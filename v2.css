@@ -1,0 +1,25 @@
+/* Maturatrainer v2: gilt auf allen Seiten. Schrift lokal (keine Google-Fonts), Kopfzeile, Tippflächen. */
+@font-face{font-family:'B612';src:url(vendor/fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-style:normal;font-display:swap;unicode-range:U+0000-02FF,U+0370-FFFF}
+@font-face{font-family:'B612';src:url(vendor/fonts/schibsted-grotesk-latin-wght-italic.woff2) format('woff2');font-weight:400 900;font-style:italic;font-display:swap;unicode-range:U+0000-02FF,U+0370-FFFF}
+@font-face{font-family:'B612 Mono';src:url(vendor/fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-style:normal;font-display:swap;unicode-range:U+0000-02FF,U+0370-FFFF}
+:root{--f:'B612',system-ui,sans-serif;--fm:'B612 Mono',ui-monospace,monospace}
+html{-webkit-text-size-adjust:100%}
+::selection{background:rgba(255,181,71,.38);color:#fff}
+input,textarea{caret-color:#FFB547}
+header.top{min-height:68px;gap:8px 16px}
+.brand{font:700 19px var(--f);min-height:44px}
+nav.main{gap:4px;font-size:16px}
+nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;color:var(--tx2);white-space:nowrap}
+nav.main a:hover{color:var(--tx);background:var(--panel)}
+nav.main a[aria-current]{color:var(--tx);background:var(--panel2)}
+@media (max-width:700px){
+  header.top{padding:8px 0 6px}
+  nav.main{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 32px);margin:0 -16px;padding:0 10px;scrollbar-width:none}
+  nav.main::-webkit-scrollbar{display:none}
+  nav.main a{padding:0 10px;font-size:15px}
+}
+@media (pointer:coarse){
+  .nav28 button{height:44px;min-width:44px;font-size:14px}
+  .btn.sm,.seg button{min-height:44px}
+  .cb{flex-basis:32px;height:32px}
+}
