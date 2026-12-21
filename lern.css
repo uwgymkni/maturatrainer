@@ -227,17 +227,11 @@ nav.main a[aria-current]{color:var(--tx);background:var(--panel2)}
 .fig svg text:not([font-weight]){font-weight:550}
 .scn-main.side .fig{flex:1 1 0;min-height:300px}
 .scn-main.side .ctlw{flex:0 0 clamp(270px,29%,340px);display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}
-.scn-main.side .fig svg text:not([transform]){transform-box:fill-box;transform-origin:left center;transform:scale(1.12)}
-.scn-main.side .fig svg text[text-anchor="middle"]:not([transform]){transform-origin:center}
-.scn-main.side .fig svg text[text-anchor="end"]:not([transform]){transform-origin:right center}
 .scn-main.mix{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,29%,340px);grid-template-rows:repeat(23,auto) 1fr;gap:0 24px}
 .scn-main.mix .ctlw{display:contents}
 .scn-main.mix .ctlw>*{grid-column:2;order:3;margin-bottom:10px;min-width:0}
 .scn-main.mix .ctlw>.ctl:has(.seg){grid-column:1/-1;order:1;justify-content:center;margin-bottom:8px}
 .scn-main.mix .fig{grid-column:1;order:2;min-height:250px}
-.scn-main.mix .fig svg text:not([transform]){transform-box:fill-box;transform-origin:left center;transform:scale(1.12)}
-.scn-main.mix .fig svg text[text-anchor="middle"]:not([transform]){transform-origin:center}
-.scn-main.mix .fig svg text[text-anchor="end"]:not([transform]){transform-origin:right center}
 .scn-main.mix .bhelp{min-height:4.4em}
 .scn-main.side .ctl label:has(input[type=range]),.scn-main.mix .ctl label:has(input[type=range]){display:grid;grid-template-columns:fit-content(50%) minmax(0,1fr);align-items:center;column-gap:12px;flex:1 1 100%!important}
 .scn-main.side .ctl label:has(input[type=range]) span.b6,.scn-main.mix .ctl label:has(input[type=range]) span.b6{line-height:1.2}

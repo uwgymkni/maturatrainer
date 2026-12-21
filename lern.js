@@ -192,7 +192,10 @@ function spick(slug){load(slug,()=>{const G=GKDATA[slug],g=gOf(slug);ST=null;
 
 /* ---------- Abbildung so groß wie möglich ---------- */
 /* Probiert beide Anordnungen (Bedienung daneben oder darüber und darunter) und nimmt die mit der größeren Abbildung, die noch auf den Bildschirm passt. */
-function fit(fig){const sv=fig.querySelector('svg');if(!sv||!sv.viewBox||!sv.viewBox.baseVal.width)return;const r=sv.viewBox.baseVal.width/sv.viewBox.baseVal.height;fig.style.setProperty('--r',r.toFixed(3));
+/* Beschriftungen in schmaleren Anordnungen um 12 % größer: über font-size, weil Safari ein CSS-scale an SVG-Text um den Nullpunkt der Grafik rechnet und alles verschiebt */
+function grow(fig){const m=fig.closest('.scn-main'),on=!!m&&/\b(side|mix)\b/.test(m.className);fig.querySelectorAll('svg text:not([transform])').forEach(t=>{let o=t.dataset.g;if(o===undefined){o=t.getAttribute('font-size');if(!o||isNaN(+o))return;t.dataset.g=o}t.setAttribute('font-size',(on?+o*1.12:+o).toFixed(2))})}
+function fit(fig){if(!fig.__mo){fig.__mo=new MutationObserver(()=>grow(fig));fig.__mo.observe(fig,{childList:true,subtree:true})}fit0(fig);grow(fig)}
+function fit0(fig){const sv=fig.querySelector('svg');if(!sv||!sv.viewBox||!sv.viewBox.baseVal.width)return;const r=sv.viewBox.baseVal.width/sv.viewBox.baseVal.height;fig.style.setProperty('--r',r.toFixed(3));
   const m=fig.closest('.scn-main');if(!m)return;const key=r.toFixed(2)+'|'+innerWidth+'x'+innerHeight;if(fig.__fit===key)return;fig.__fit=key;
   if(matchMedia('(max-width:900px),(orientation:portrait)').matches){m.className='scn-main side';return}
   const cw=m.querySelector('.ctlw'),kids=cw?[...cw.children]:[],tabs=kids.filter(e=>e.classList.contains('ctl')&&e.querySelector('.seg')).length;
