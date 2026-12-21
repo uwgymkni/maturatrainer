@@ -50,13 +50,13 @@ const LQ={'ws1:urliste':['Wie werden aus 20 Messwerten fünf Zahlen?','Von der L
  'fa1:eindeutig':['Jedem x genau ein y: Hält der Graph das ein?','Funktion oder nicht?'],'fa1:eigensch':['Was erzählt eine Temperaturkurve über den Tag?','Eigenschaften lesen'],
  'fa1:schnitt':['Zwei Tarife: Ab wie vielen Minuten ist welcher günstiger?','Schnittpunkt'],
  'fa2:darst':['Zwei Punkte reichen. Wie werden daraus $k$, $d$ und die Gleichung?','Punkte, Tabelle, Gleichung'],'fa2:kd':['Was machen $k$ und $d$ mit der Geraden?','k und d'],
- 'fa2:schritt':['Woran erkennt man lineares Wachstum?','Gleicher Schritt, gleicher Zuwachs'],'fa2:prop':['Doppelt so viel vom einen. Was passiert mit dem anderen?','Direkt und indirekt'],
+ 'fa2:schritt':['Woran erkennt man lineares Wachstum?','Gleicher Schritt, gleicher Zuwachs'],'fa2:modell':['Kommt pro Schritt gleich viel dazu?','Differenzen prüfen'],'fa5:modell':['Wird pro Schritt mit derselben Zahl multipliziert?','Quotienten prüfen'],'fa2:prop':['Doppelt so viel vom einen. Was passiert mit dem anderen?','Direkt und indirekt'],
  'fa3:potenz':['Was macht die Hochzahl mit dem Graphen?','Fünf Grundformen'],
  'fa4:grad':['Wie viele Hügel schafft eine Achterbahn vom Grad $n$?','Grad und Verlauf'],'fa4:argument':['Der Wert ist bekannt. An welchen Stellen wird er erreicht?','Wert sucht Stelle'],
  'fa4:new':['Wie viele Nullstellen, Extremstellen und Wendestellen sind höchstens möglich?','N, E, W zählen'],
  'fa5:prozent':['Plus 50 %, minus 50 %: Alles wieder beim Alten?','Prozent als Faktor'],'fa5:expo':['Wachsen oder schrumpfen: Wer entscheidet das?','c und a'],
  'fa5:vergleich':['Immer plus 20 oder immer mal 1,2: Wer liegt nach acht Schritten vorn?','Plus gegen mal'],'fa5:hwz':['Wie lange wirkt der Kaffee noch?','Halbwertszeit'],
- 'fa1:tabgraph':['Wie wird aus einer Tabelle ein Graph?','Tabelle und Graph'],'fa1:ablesen':['Wie warm ist es um 12 Uhr, und wann hat es 16 °C?','Wert oder Argument'],'fa1:modell':['Wie lange stimmt ein Modell?','Gültigkeitsbereich'],'fa1:mehrvar':['Was passiert mit dem Volumen, wenn der Radius doppelt so groß wird?','Faktoren'],'fa3:potab':['Was machen a und b mit dem Graphen?','Strecken und verschieben'],'fa3:hyperbel':['Doppeltes x, halber Wert?','Das Produkt bleibt'],'fa6:viertel':['Wo ist der Sinus am höchsten?','Viertel der Periode'],'fa6:sinvgl':['Welcher Graph schlägt höher aus, welcher schwingt schneller?','Zwei Graphen vergleichen'],'fa6:versch':['Wie wird aus dem Sinus der Cosinus?','Verschieben'],'fa6:riesenrad':['Wann ist die Gondel wieder ganz oben?','Eine Periode'],'fa6:sinus':['Was haben ein Riesenrad und die Gezeiten gemeinsam?','a und b'],
+ 'fa1:tabgraph':['Wie wird aus einer Tabelle ein Graph?','Tabelle und Graph'],'fa1:ablesen':['Wie warm ist es um 12 Uhr, und wann hat es 16 °C?','Wert oder Argument'],'fa1:modell':['Wie lange stimmt ein Modell?','Gültigkeitsbereich'],'fa1:mehrvar':['Was passiert mit dem Volumen, wenn der Radius doppelt so groß wird?','Faktoren'],'fa3:potab':['Was machen a und b mit dem Graphen?','Strecken und verschieben'],'fa3:hyperbel':['Doppeltes x, halber Wert?','Das Produkt bleibt'],'fa6:viertel':['Wo ist der Sinus am höchsten?','Viertel der Periode'],'fa6:sinvgl':['Welcher Graph schlägt höher aus, welcher schwingt schneller?','Zwei Graphen vergleichen'],'fa6:versch':['Wie wird aus dem Sinus der Cosinus?','Verschieben'],'fa6:riesenrad':['Wann ist die Gondel wieder ganz oben?','Eine Periode'],'fa6:sinus':['Was haben ein Riesenrad und die Gezeiten gemeinsam?','a und b'],'fa6:tangente':['Wie steil ist der Sinus an jeder Stelle?','Steigung abtasten'],
  'an1:bars':['Um wie viel ist das Kinoticket teurer geworden?','Absolut, relativ, Faktor'],'an1:secant':['Wie schnell ist man in einem einzigen Augenblick?','Sekante wird Tangente'],
  'an1:translate':['Tacho oder Navi: Wer misst was?','Sätze übersetzen'],
  'an2:werkstatt':['Welche Regel ist bei welchem Schritt dran?','Regeln anwenden'],'an2:stauch':['Der Graph wird gestaucht. Was macht das mit der Steigung?','Faktor k'],
@@ -103,7 +103,7 @@ const CLAIMS={'WS 1.1':[['Wie viele Kinder genau 125 cm groß sind, verrät ein 
  'AN 4.1':[['Mit den linken Randwerten der Streifen erhält man immer die Untersumme.',false]],
  'AN 4.2':[['$\\int x^3\\,\\mathrm{d}x=\\frac{x^4}{4}+C$.',true],['$\\int\\mathrm{e}^{2x}\\,\\mathrm{d}x=2\\,\\mathrm{e}^{2x}+C$.',false]],
  'AN 4.3':[['$\\int_a^b f(x)\\,\\mathrm{d}x$ ist immer der Flächeninhalt zwischen Graph und $x$-Achse.',false],['$\\int_0^{10} r(t)\\,\\mathrm{d}t$ gibt an, wie viel Wasser nach 10 Minuten im Teich ist.',false]],
- 'FA 1.3':[['Ein Punkt drei Kästchen über der $x$-Achse hat immer den $y$-Wert 3.',false]],
+ 'FA 1.1':[['Jede Gleichung mit $x$ und $y$ beschreibt eine Funktion $y=f(x)$.',false]],'FA 1.3':[['Ein Punkt drei Kästchen über der $x$-Achse hat immer den $y$-Wert 3.',false]],
  'FA 1.5':[['Wo eine Funktion am größten ist, steigt sie auch am stärksten.',false]],
  'FA 2.3':[['„Der Preis steigt um 1,80 €“ ist eine vollständige Deutung von $k=1{,}8$.',false]],
  'FA 2.4':[['Für $f(x)=a\\cdot x+b$ gilt $f(x+2)=f(x)+2\\cdot a$.',true]],
@@ -137,7 +137,7 @@ const CLAIMS={'WS 1.1':[['Wie viele Kinder genau 125 cm groß sind, verrät ein 
  'FA 1.8':[['Verdreifacht man in $V=\\pi r^2h$ den Radius, wird das Volumen verdreifacht.',false]],
  'FA 1.9':[['Bei exponentiellem Wachstum kommt pro Schritt derselbe Betrag dazu.',false]],
  'FA 6.2':[['Ob der Taschenrechner in Grad oder im Bogenmaß rechnet, ist für $\\sin(2x)$ egal.',false]],
- 'FA 6.4':[['Zwischen zwei Zeitpunkten mit derselben Höhe liegt immer genau eine Periode.',false]]};
+ 'FA 6.4':[['Zwischen zwei Zeitpunkten mit derselben Höhe liegt immer genau eine Periode.',false]],'FA 6.6':[['$(\\cos x)^\\prime=\\sin x$.',false]]};
 const LBL={merke:'Merke',falle:'Denkfalle',weg:'Vorgerechnet',zuord:'Zuordnen',check:'Matura-Aufgabe',kontext:'Im Kontext',text:''};
 const gOf=slug=>M.G.find(g=>M.slug(g.code)===slug);
 const per=g=>M.nf(g.n/17);
