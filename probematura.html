@@ -247,6 +247,7 @@ a.gk{text-decoration:none;cursor:pointer}a.gk:hover{filter:brightness(1.25)}
 </style>
 <link rel="stylesheet" href="v2.css">
 <style>.bm{margin-left:auto;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2,#2A3650);background:none;color:var(--tx2);font:500 15px B612,sans-serif;cursor:pointer}.bm[aria-pressed=true]{border-color:var(--amber);color:var(--tx)}html.beamer{background:#070B14;filter:invert(1) hue-rotate(180deg)}html.beamer #app{zoom:1.15}.nav28 button{height:46px;min-width:46px;font-size:15px}.nav28 .nb{gap:5px}.nav28{gap:10px 24px}</style>
+<style>.nx3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0 4px}.nx3>div{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}.nx3 b{font-size:18px;line-height:1.25}.nx3 p{margin:0;font-size:15px;color:var(--tx2);flex:1}.nx3 .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.arb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 6px}.arb span{display:block;font-size:15px;color:var(--tx2);margin-bottom:6px}.arb b{color:var(--tx);white-space:nowrap}.arb i{display:block;height:8px;border-radius:4px;background:rgba(201,210,224,.14);overflow:hidden}.arb i::after{content:'';display:block;height:100%;width:var(--w);background:var(--green)}@media (max-width:640px){.arb{grid-template-columns:repeat(2,minmax(0,1fr))}}.result td .gkc{margin-left:8px;font-size:12px}</style>
 </head>
 <body>
 <div class="wrap">
@@ -409,9 +410,11 @@ return {cv,ok,no,half,inr,IN,ARW,svgPt,dragOn,ggbView,typeIn,casStep,handStep,HA
 window.TERMDATA=window.TERMDATA||{};
 </script>
 
+<script src="gk-index.js"></script>
+<script src="v2.js"></script>
 <script>
 (function(){
-const {fmt,X,RM}=OM;
+const {fmt,X,RM}=OM,MR=MT2.rep;
 const KEY='maturatrainer.v1';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
 const save=d=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
@@ -481,18 +484,29 @@ function uePool(){const P=[];UEALL().forEach(id=>{const TD=window.TERMDATA[id];i
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const ueRes=(term,id)=>ueData().res[term+':'+id];
 const ueWeakR=r=>r&&(r.p<1||(r.h||0)>=3);
-const UEDUE=2*864e5,ueWeakT=t=>Math.max(...t.items.map(id=>{const r=ueRes(t.term,id);return ueWeakR(r)?(r.t||0):0}));
+/* Wann ist eine Aufgabe zum Wiederholen dran? 0: gar nicht */
+const ueDue=t=>Math.min(...t.items.map(id=>{const x=MR.an(ueRes(t.term,id));return x?x.d:Infinity}));
 function ueStatI(its){let n=0,ok=0;its.forEach(x=>{const r=ueRes(x.term,x.id);if(r){n++;ok+=r.p}});return {n,ok,all:its.length}}
 function ueItems(P,pred){const o=[];P.forEach(t=>t.its.forEach(x=>{if(pred(x.k))o.push({term:t.term,id:x.id})}));return o}
-function ueStart(list,title){const U=ueData();U.sess={list:list.map(t=>[t.term,t.nr]),i:0,title};UE.hs={};save(data);location.hash='ueben-run'}
+function ueStart(list,title){const U=ueData();U.sess={list:list.map(t=>[t.term,t.nr]),i:0,title};ueLeer(U.sess.list);UE.hs={};save(data);location.hash='ueben-run'}
+function ueLeer(L){const A=ueData().ans;L.forEach(([t,nr])=>{const k=window.TERMDATA[t]&&window.TERMDATA[t].tasks.find(x=>x.nr===nr);if(k&&A[t])k.items.forEach(i=>delete A[t][i.id])})}
 function ueRing(s,size){const r=size/2-3,c=2*Math.PI*r,f=s.n?s.ok/s.n:0;return '<svg class="ue-ring" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" aria-hidden="true"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="rgba(201,210,224,.14)" stroke-width="4"/>'+(s.n?'<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 '+size/2+' '+size/2+')"/>':'')+'</svg>'}
 const ueAcc=s=>s.n?Math.round(100*s.ok/s.n)+' %':'–';
 function uePick(P,pred,n1){const t1=P.filter(t=>t.teil===1&&t.ks.some(pred)),t2=P.filter(t=>t.teil===2&&t.ks.some(pred));
   const fresh=t=>!t.items.some(id=>ueRes(t.term,id));const s1=shuffle(t1.slice()).sort((a,b)=>fresh(b)-fresh(a));
   return [...s1.slice(0,n1),...shuffle(t2.slice()).slice(0,1)]}
+function ueStation(s){const P=uePool();history.replaceState(null,'','#ueben');
+  if(s==='t2'){ueStart([shuffle(P.filter(t=>t.teil===2&&t.term!=='nv-2027'))[0]],'Teil 2');return}
+  const x=MT2.all().find(y=>y.s+'-'+y.i===s);if(!x){renderUeben();return}
+  const alt=t=>t.items.some(id=>ueRes(t.term,id)),nimm=f=>shuffle(P.filter(t=>t.teil===1&&f(t))).sort((a,b)=>alt(a)-alt(b)),A=nimm(t=>t.ks.includes(x.gk)).slice(0,5);
+  ueStart(A.concat(nimm(t=>t.gs.includes(x.s)&&!A.includes(t)).slice(0,5-A.length)),x.gk+' '+x.t)}
 function renderUeben(){const P=uePool(),U=ueData(),H=UH();
   const t1=P.filter(t=>t.teil===1),t2=P.filter(t=>t.teil===2);
-  const weak=P.filter(t=>t.items.some(id=>ueWeakR(ueRes(t.term,id)))),now=Date.now(),due=weak.filter(t=>now-ueWeakT(t)>=UEDUE).sort((a,b)=>ueWeakT(a)-ueWeakT(b)),later=weak.filter(t=>!due.includes(t)),nextDue=later.length?Math.min(...later.map(ueWeakT))+UEDUE:0;
+  const now=Date.now(),weak=P.filter(t=>ueDue(t)<Infinity).sort((a,b)=>ueDue(a)-ueDue(b)),due=weak.filter(t=>ueDue(t)<=now),later=weak.filter(t=>ueDue(t)>now),nextDue=later.length?ueDue(later[0]):0;
+  const wv=Object.keys(data.wv||{}).map(k=>Object.assign({k},data.wv[k],MR.an(data.wv[k]))).sort((a,b)=>a.d-b.d);
+  Object.keys(data.gk||{}).forEach(k=>{if(data.gk[k]&&(MT2.find(k)||{}).p)MR.start(data,k)});
+  /* geschaffte Stationen, die nach 7 oder 21 Tagen eine neue Aufgabe bekommen */
+  const auf=MR.faellig(data).gz,neu=k=>uePick(P,x=>x===k,1).find(t=>t.teil===1),dran=due.length+auf.length;
   const T2G=UEG.map(([g,name])=>({g,name,n:t2.filter(t=>t.gs.includes(g)).length})).filter(x=>x.n>=10).sort((a,b)=>b.n-a.n).slice(0,8),t2op=t2.filter(t=>t.op);
   const G=UEG.map(([g,name,f])=>{const its=ueItems(P,k=>gkGroup(k)===g),s=ueStatI(its),acc=(s.ok+1)/(s.n+2);
     const sts=Object.keys(H.st).filter(k=>H.st[k].g===g).map(k=>{const si=ueItems(P,x=>x===k);return {k,t:H.st[k].t,id:H.st[k].id,its:si,s:ueStatI(si),n:P.filter(t=>t.ks.includes(k)).length}});
@@ -502,10 +516,9 @@ function renderUeben(){const P=uePool(),U=ueData(),H=UH();
   let h='<section style="padding:56px 0 8px"><h1>Üben</h1><p class="lead">Echte Maturaaufgaben ohne Uhr. Wenn es hakt, gibt es Hilfe in Stufen: erst das Werkzeug, dann Tipps, zuletzt den Lösungsweg zum Mitdenken.</p></section>';
   h+='<div class="ue-top"><div class="ue-rec"><span class="ue-tag">Empfehlung für jetzt</span><div class="ue-rech"><span class="b6">'+rec.g.toUpperCase().replace(/(\d)/,' $1')+'</span> '+rec.name+'</div><p>'+why+'</p>'+(rg.m?'<p class="ue-motto">„'+mdk(rg.m)+'“</p>':'')+'<button class="btn pri" data-ue="g:'+rec.g+'">8 Aufgaben starten</button></div>'+
     '<div class="ue-modes"><button class="ue-tile" data-ue="mix"><span class="ue-tag">Mischung</span><span class="ue-h">Wie in der Matura</span><span class="ue-p">12 Teil-1-Aufgaben nach Häufigkeit, dazu eine Teil-2-Aufgabe</span></button>'+
-    '<button class="ue-tile" data-ue="weak"'+(weak.length?'':' disabled')+'><span class="ue-tag">Wiederholen</span><span class="ue-h">'+(due.length?due.length+(due.length===1?' Aufgabe fällig':' Aufgaben fällig'):weak.length?weak.length+' vorgemerkt':'Noch keine')+'</span><span class="ue-p">'+(due.length?'In einer Station oder beim Üben nicht ganz richtig oder nur mit Lösungsweg geschafft'+(later.length?'. '+later.length+(later.length===1?' weitere kommt':' weitere kommen')+' später':''):weak.length?'Wieder fällig ab '+new Date(nextDue).toLocaleDateString('de-AT',{day:'numeric',month:'numeric'})+' Früher üben geht auch.':'Was Sie falsch prüfen oder nur mit Lösungsweg schaffen, kommt nach zwei Tagen wieder')+'</span></button>'+
+    '<button class="ue-tile" data-ue="weak"'+(weak.length||auf.length?'':' disabled')+'><span class="ue-tag">Wiederholen</span><span class="ue-h">'+(dran?dran+(dran===1?' Aufgabe fällig':' Aufgaben fällig'):weak.length?weak.length+' vorgemerkt':'Noch keine')+'</span><span class="ue-p">'+(dran?[due.length?due.length+(due.length===1?' Fehler':' Fehler'):'',auf.length?auf.length+(auf.length===1?' geschaffte Station':' geschaffte Stationen')+' auffrischen':''].filter(Boolean).join(', ')+(later.length?'. '+later.length+(later.length===1?' weitere kommt':' weitere kommen')+' später':''):weak.length?'Wieder fällig ab '+new Date(nextDue).toLocaleDateString('de-AT',{day:'numeric',month:'numeric'})+' Früher üben geht auch.':'Falsches kommt nach 2, 7 und 21 Tagen wieder, auch aus der Probematura')+'</span></button>'+
     '<button class="ue-tile" data-ue="t2"><span class="ue-tag">Teil 2</span><span class="ue-h">Eine ganze Aufgabe</span><span class="ue-p">Zufällig aus '+t2.length+' Teil-2-Aufgaben</span></button></div></div>';
-  const wv=Object.keys(data.wv||{}).map(k=>Object.assign({k},data.wv[k])).sort((a,b)=>a.t-b.t);
-  if(wv.length)h+='<div class="ue-t2t"><span class="ue-t2l">Aus den Stationen offen</span>'+wv.slice(0,12).map(x=>'<a class="btn sec sm" href="grundkompetenzen.html#'+x.h+'">'+x.n+'</a>').join('')+'</div>';
+  if(wv.length)h+='<div class="ue-t2t"><span class="ue-t2l">Aus den Stationen offen</span>'+wv.slice(0,12).map(x=>'<a class="btn sec sm" href="grundkompetenzen.html#'+x.h+'">'+x.n+(x.d>now?' <span class="ue-t2n">ab '+new Date(x.d).toLocaleDateString('de-AT',{day:'numeric',month:'numeric'})+'</span>':'')+'</a>').join('')+'</div>';
   h+='<div class="ue-t2t"><span class="ue-t2l">Teil 2 nach Thema</span>'+T2G.map(x=>'<button class="btn sec sm" data-ue="t2g:'+x.g+'" title="'+x.n+' Teil-2-Aufgaben">'+x.g.toUpperCase().replace(/(\d)/,' $1')+' '+x.name+' <span class="ue-t2n">'+x.n+'</span></button>').join('')+'<button class="btn sec sm" data-ue="t2op" title="'+t2op.length+' Teil-2-Aufgaben">Deuten und begründen <span class="ue-t2n">'+t2op.length+'</span></button></div>';
   const NVT=P.filter(t=>t.term==='nv-2027'),nvS=ueStatI(ueItems(NVT,()=>true));
   if(NVT.length)h+='<div class="ue-nv"><div><span class="ue-tag">Neu ab Mai 2027</span><div class="ue-nvh">Normalverteilung</div><p>WS 3.4 und 3.5 sind ab Ihrer Matura neu. In den bisherigen Terminen gab es dazu so gut wie nichts, deshalb hat OpenMath '+NVT.filter(t=>t.teil===1).length+' Teil-1-Aufgaben und '+NVT.filter(t=>t.teil===2).length+' Teil-2-Aufgaben im Stil der neuen Formate geschrieben: vom Ablesen am Bild bis zum Quantil mit GeoGebra. Ein Durchgang bringt 10 davon aus Teil 1 und eine aus Teil 2.</p></div><div class="ue-nvr">'+ueRing(nvS,44)+'<span>'+(nvS.n?ueAcc(nvS)+' richtig':'noch nicht geübt')+'</span><button class="btn pri" data-ue="nv">Normalverteilung üben</button></div></div>';
@@ -520,7 +533,7 @@ function renderUeben(){const P=uePool(),U=ueData(),H=UH();
   app.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{const g=b.dataset.tg,bx=$('gb_'+g),o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);bx.hidden=o});
   app.querySelectorAll('[data-ue]').forEach(b=>b.onclick=()=>{const k=b.dataset.ue;
     if(k==='mix'){const tot=UEG.reduce((s,x)=>s+x[2],0),pick=[];const byG={};UEG.forEach(([g])=>byG[g]=shuffle(t1.filter(t=>t.gs.includes(g))));let guard=0;while(pick.length<12&&guard++<500){let r=Math.random()*tot,g=UEG[0][0];for(const x of UEG){r-=x[2];if(r<=0){g=x[0];break}}const c=byG[g].find(t=>!pick.includes(t));if(c)pick.push(c)}ueStart([...pick,shuffle(t2.slice())[0]],'Mischung wie in der Matura')}
-    else if(k==='weak')ueStart((due.length?due:later.sort((a,b)=>ueWeakT(a)-ueWeakT(b))).slice(0,10),'Wiederholen');
+    else if(k==='weak'){const L=due.slice(0,10);auf.forEach(g=>{if(L.length<10){const t=neu(g);if(t&&!L.includes(t))L.push(t)}});ueStart(L.length?L:later.slice(0,10),'Wiederholen')}
     else if(k.startsWith('t2g:')){const g=k.slice(4),nm=UEG.find(x=>x[0]===g)[1];ueStart(shuffle(t2.filter(t=>t.gs.includes(g))).slice(0,3),'Teil 2: '+nm)}
     else if(k==='t2op')ueStart(shuffle(t2op.slice()).slice(0,3),'Teil 2: Deuten und begründen');
     else if(k==='t2')ueStart([shuffle(t2.slice())[0]],'Teil 2');
@@ -566,13 +579,13 @@ function renderUeSum(){const U=ueData(),S=U.sess,H=UH();UE.on=false;let n=0,ok=0
     const p=chk.length?chk.reduce((s,r)=>s+r.p,0)/t.items.length:null,hl=chk.reduce((m,r)=>Math.max(m,r.h||0),0);
     return '<div class="ue-row"><span class="ue-dot '+(p==null?'':p>=1?'ok':p>0?'half':'no')+'"></span><span style="flex:1">'+t.title+'</span>'+(chk.length?'<span class="ue-hb h'+hl+'">'+UEHL[hl]+'</span>':'<span class="ue-hb">nicht geprüft</span>')+'<span class="b6" style="font-size:12px;color:var(--tx3)">'+(TD.own?'OpenMath, Normalverteilung':TD.date+', Aufgabe '+nr)+'</span></div>'}).join('');
   const tot=n+miss,seg=(v,c)=>tot&&v?'<i class="'+c+'" style="flex:'+v+'"></i>':'';
-  const okN=n-half-bad,repK=Object.keys(rep).sort((a,b)=>rep[b]-rep[a]).slice(0,3);
+  const nx=MT2.next(data),okN=n-half-bad,repK=Object.keys(rep).sort((a,b)=>rep[b]-rep[a]).slice(0,3);
   app.innerHTML='<section style="padding:48px 0 8px"><h1>Geschafft</h1><p class="lead">'+(n?fmt(ok)+' von '+n+' geprüften Punkten richtig.':'Sie haben keine Aufgabe geprüft.')+(miss?' '+miss+' Teilaufgaben haben Sie nicht geprüft.':'')+'</p></section>'+
     (tot?'<div class="ue-stack" aria-hidden="true">'+seg(okN,'ok')+seg(half,'half')+seg(bad,'no')+seg(miss,'mi')+'</div><div class="ue-leg"><span><i class="ok"></i>richtig '+okN+'</span><span><i class="half"></i>halb '+half+'</span><span><i class="no"></i>falsch '+bad+'</span><span><i class="mi"></i>nicht geprüft '+miss+'</span></div>':'')+
     '<div class="ue-list">'+rows+'</div>'+
     (repK.length?'<h2 class="ue-sub">Das lohnt sich noch einmal</h2><p class="ue-note">Hier hat es gehakt oder ging nur mit dem Lösungsweg.</p><div class="ue-rep">'+repK.map(k=>wzHTML(k,H.st[k],true)).join('')+'</div>':'')+
-    '<div class="pager"><a class="btn sec" href="#ueben">Zur Übersicht</a><button class="btn pri" id="again">Gleiche Aufgaben nochmal</button></div>';
-  $('again').onclick=()=>{S.i=0;UE.hs={};save(data);renderUeRun()};window.scrollTo(0,0)}
+    '<div class="pager"><a class="btn sec" href="#ueben">Zur Übersicht</a><button class="btn sec" id="again">Gleiche Aufgaben nochmal</button>'+(nx?'<a class="btn pri" href="grundkompetenzen.html#'+nx.s.s+'-'+nx.n+'">Weiter lernen: '+nx.s.t+'</a>':'')+'</div>';
+  $('again').onclick=()=>{S.i=0;ueLeer(S.list);UE.hs={};save(data);renderUeRun()};window.scrollTo(0,0)}
 
 /* ---------- Mix 2027 ---------- */
 const GORD=['ag1','ag2','ag3','ag4','fa1','fa2','fa3','fa4','fa5','fa6','an1','an2','an3','an4','ws1','ws2','ws3'];
@@ -593,7 +606,7 @@ function ensureMix(cb){loadAll(()=>{if(!data.mix||!data.mix.list||data.mix.list.
 
 /* ---------- Routing ---------- */
 let timerInt=0;
-function route(){clearInterval(timerInt);UE.on=false;const h=location.hash.slice(1);document.querySelectorAll('nav.main a').forEach(a=>{const u=/^ueben/.test(h);if((u&&/#ueben$/.test(a.getAttribute('href')))||(!u&&/probematura\.html$/.test(a.getAttribute('href'))))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(h==='ueben'||h==='ueben-run'){loadAll(()=>h==='ueben'?renderUeben():renderUeRun());return}const m=h.match(/^(\d{4}-\d{2}|mix)-(lern|ernst)(?:-(\d+))?$/);
+function route(){clearInterval(timerInt);UE.on=false;const h=location.hash.slice(1);document.querySelectorAll('nav.main a').forEach(a=>{const u=/^ueben/.test(h);if((u&&/#ueben$/.test(a.getAttribute('href')))||(!u&&/probematura\.html$/.test(a.getAttribute('href'))))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(/^ueben/.test(h)){const st=(h.match(/^ueben-(t2|[a-z]{2}\d-\d+)$/)||[])[1];loadAll(()=>st?ueStation(st):h==='ueben-run'?renderUeRun():renderUeben());return}const m=h.match(/^(\d{4}-\d{2}|mix)-(lern|ernst)(?:-(\d+))?$/);
   if(m&&m[1]==='mix'){const h0=location.hash;ensureMix(()=>{if(location.hash!==h0)return;useTerm('mix');renderExam(m[2],m[3]?+m[3]:null)});return}
   if(m&&AVAIL.includes(m[1])){const h0=location.hash;loadTerm(m[1],()=>{if(location.hash!==h0)return;useTerm(m[1]);renderExam(m[2],m[3]?+m[3]:null)})}else renderList()}
 window.addEventListener('hashchange',route);
@@ -634,18 +647,27 @@ function renderExam(mode,nr){
     if(submitted&&rec.showRes){renderResult(A,rec)}
   }
   window.scrollTo(0,0);
-  function submit(){rec.left=Math.max(0,270*60-Math.floor((Date.now()-rec.start)/1000));rec.submitted=true;rec.showRes=true;rec.ts=Date.now();rec.points=total(A).tot;save(data);clearInterval(timerInt);route();setTimeout(()=>{const r=$('resultBox');if(r)r.scrollIntoView({behavior:RM?'auto':'smooth'})},50)}
+  function submit(){rec.left=Math.max(0,270*60-Math.floor((Date.now()-rec.start)/1000));rec.submitted=true;rec.showRes=true;rec.ts=Date.now();rec.points=total(A).tot;festhalten(A);save(data);clearInterval(timerInt);route();setTimeout(()=>{const r=$('resultBox');if(r)r.scrollIntoView({behavior:RM?'auto':'smooth'})},50)}
 }
 
 function total(A){const t1=T.tasks.filter(t=>t.teil===1).reduce((s,t)=>s+taskPts(t,A),0);const p=nr=>taskPts(T.tasks.find(t=>t.nr===nr),A);const t2=[p(25),p(26),p(27),p(28)];const bo=t2.slice(1),drop=bo.indexOf(Math.min(...bo))+26;
   return {t1,t2,drop,tot:t1+t2[0]+bo.reduce((s,v)=>s+v,0)-Math.min(...bo)}}
 const GR=p=>p>=32?'Sehr gut':p>=27?'Gut':p>=22?'Befriedigend':p>=17?'Genügend':'Nicht genügend';
 
+/* Wo gingen die meisten Punkte verloren? Verlorene Punkte mal Häufigkeit in der Matura. */
+const quelle=nr=>T.id==='mix'?data.mix.list[nr-1]:[T.id,nr];
+function vorschlag(A){const V={};ALLITEMS.forEach(it=>{const k=gkKey(it.gk),x=MT2.find(k);if(!x||it.entf)return;const w=1-grade(it,A[it.id])[0];if(w>0&&(it.task.teil===1||ueAnswered(A[it.id]))){V[k]=V[k]||{x,w:0,l:[]};V[k].w+=w;V[k].l.push(it.task.nr+(it.task.teil===2&&it.label?' '+it.label:''))}});
+  return Object.values(V).sort((a,b)=>b.w*(4+b.x.n)-a.w*(4+a.x.n)).slice(0,3)}
 function renderResult(A,rec){const r=total(A);rec.points=r.tot;save(data);
   const selfItems=ALLITEMS.filter(it=>(it.type==='self'||it.type==='open')&&(A[it.id]||{}).self==null),prov=selfItems.filter(it=>it.type==='open');
   $('resultBox').innerHTML='<div class="result"><h2>Auswertung</h2><div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:8px"><span class="sg" style="font-size:56px;font-weight:700">'+fmt(r.tot)+'</span><span style="font-size:20px">von 36 Punkten</span><span style="font-size:22px;font-weight:600;color:'+(r.tot>=17?'var(--green)':'var(--coral)')+'">'+GR(r.tot)+'</span></div>'+
   (selfItems.length?'<div class="key">'+(prov.length?'Die Punktzahl enthält '+prov.length+' vorläufig bewertete Antwort'+(prov.length>1?'en':'')+'. ':'')+'Offene Antworten bestätigen Sie selbst mit dem Lösungsschlüssel: '+selfItems.map(it=>'<div style="margin-top:10px"><b>'+it.task.nr+' '+(it.label||'')+'</b>: '+(it.type==='open'?'Vorbewertung '+fmt(grade(it,A[it.id])[0])+' P., ':'')+'Lösung in der Aufgabe aufklappen, dann bewerten<div class="selfb" data-id="'+it.id+'">'+[0,1].map(v=>'<button aria-pressed="'+((A[it.id]||{}).self===v)+'" data-v="'+v+'">'+v+' P.</button>').join('')+'</div></div>').join('')+'</div>':'')+
-  '<table><tbody>'+T.tasks.map(t=>{const p=taskPts(t,A);return '<tr class="'+(t.nr===r.drop?'drop':'')+'"><td class="b6" style="color:var(--amber);width:56px">'+t.nr+'</td><td>'+t.title+(t.nr===r.drop?' <span style="color:var(--tx3)">(Best-of, fällt weg)</span>':'')+'</td><td class="b6" style="text-align:right;white-space:nowrap">'+fmt(p)+' / '+taskMax(t)+'</td></tr>'}).join('')+'</tbody></table><p style="color:var(--tx3);font-size:14px">Teil 1: '+fmt(r.t1)+' von 24 · Teil 2 (25 + zwei beste aus 26–28): '+fmt(r.tot-r.t1)+' von 12. Tippen Sie oben auf eine Aufgabennummer, um Lösung und Lösungsweg zu sehen.</p></div>';
+  (()=>{const N={AG:'Algebra, Geometrie',FA:'Funktionen',AN:'Analysis',WS:'Wahrscheinlichkeit'},B={};T.tasks.filter(t=>t.teil===1).forEach(t=>{const a=gkKey(t.items[0].gk).slice(0,2);if(N[a]){B[a]=B[a]||[0,0];B[a][0]+=taskPts(t,A);B[a][1]+=taskMax(t)}});const V=vorschlag(A),F=T.tasks.filter(t=>t.items.some(it=>grade(it,A[it.id])[0]<1&&(t.teil===1||ueAnswered(A[it.id]))));
+    return '<div class="arb">'+Object.keys(N).filter(a=>B[a]).map(a=>'<div><span>'+N[a]+' <b>'+fmt(B[a][0])+' von '+B[a][1]+'</b></span><i style="--w:'+Math.round(100*B[a][0]/B[a][1])+'%"></i></div>').join('')+'</div>'+
+      (V.length?'<h3 style="margin:22px 0 0;font-size:22px">Das bringt jetzt am meisten</h3><p style="color:var(--tx2);font-size:15px;margin:4px 0 0">Verlorene Punkte, gewichtet nach der Häufigkeit in der Matura.</p><div class="nx3">'+V.map(v=>'<div><b>'+v.x.t+'</b><p>'+v.x.gk+', '+(v.l.length>1?'Aufgaben ':'Aufgabe ')+v.l.join(', ')+(v.x.n?'. Kam '+v.x.n+'-mal in 17 Terminen.':'.')+'</p><div class="bt"><a class="btn pri sm" href="grundkompetenzen.html#'+v.x.s+'-'+v.x.i+'">Zur Station</a>'+(v.x.p?'<a class="btn sec sm" href="#ueben-'+v.x.s+'-'+v.x.i+'">5 Aufgaben üben</a>':'')+'</div></div>').join('')+'</div>':'')+
+      (F.length?'<div style="margin:12px 0 20px"><button class="btn sec" id="fehlerUeben">Fehler jetzt üben ('+Math.min(12,F.length)+(F.length>12?' von '+F.length:'')+')</button> <span style="color:var(--tx3);font-size:14px">Sonst kommen sie in zwei Tagen in „Üben“ wieder.</span></div>':'')})()+
+  '<table><tbody>'+T.tasks.map(t=>{const p=taskPts(t,A);return '<tr class="'+(t.nr===r.drop?'drop':'')+'"><td class="b6" style="color:var(--amber);width:56px">'+t.nr+'</td><td>'+t.title+(t.nr===r.drop?' <span style="color:var(--tx3)">(Best-of, fällt weg)</span>':'')+(t.teil===1&&t.items[0].gk?' <span class="gkc">'+gkChip(t.items[0].gk)+'</span>':'')+'</td><td class="b6" style="text-align:right;white-space:nowrap">'+fmt(p)+' / '+taskMax(t)+'</td></tr>'}).join('')+'</tbody></table><p style="color:var(--tx3);font-size:14px">Teil 1: '+fmt(r.t1)+' von 24 · Teil 2 (25 + zwei beste aus 26–28): '+fmt(r.tot-r.t1)+' von 12. Tippen Sie oben auf eine Aufgabennummer, um Lösung und Lösungsweg zu sehen.</p></div>';
+  const fu=$('fehlerUeben');if(fu)fu.onclick=()=>ueStart(T.tasks.filter(t=>t.items.some(it=>grade(it,A[it.id])[0]<1&&(t.teil===1||ueAnswered(A[it.id])))).slice(0,12).map(t=>{const q=quelle(t.nr);return {term:q[0],nr:q[1]}}),'Fehler aus der Probematura');
   $('resultBox').querySelectorAll('.selfb').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{A[g.dataset.id]=A[g.dataset.id]||{};A[g.dataset.id].self=+b.dataset.v;save(data);renderResult(A,rec)}));
 }
 
@@ -667,14 +689,20 @@ function renderTask(task,A,ernst,submitted,lock){
       tl.querySelector('[data-a="sol"]').onclick=()=>toggleSol(it,A);
       const wb=tl.querySelector('[data-a="walk"]');if(wb)wb.onclick=()=>toggleWalk(it);const mbb=tl.querySelector('[data-a="mb"]');if(mbb)mbb.onclick=()=>toggleBrille(it);
       const kb=tl.querySelector('[data-a="ktx"]');if(kb)kb.onclick=()=>{const h=$('hint_'+it.id);h.innerHTML=h.dataset.k?'':'<div class="ktx"><div class="kh">Im Kontext heißt hier</div>'+it.kontext+'</div>';h.dataset.k=h.dataset.k?'':'1'};
-      if(lock)showFb(it,A);
+      if(lock){REC=false;showFb(it,A);REC=true}
     }
   });
 }
 const ueAnswered=a=>!!a&&Object.keys(a).some(k=>{const v=a[k];return v!=null&&v!==''&&!(Array.isArray(v)&&!v.some(x=>x!=null&&x!==''))});
-function ueRec(it,pts){if(!UE.on)return;const a=((ueData().ans[UE.term])||{})[it.id];if(!ueAnswered(a))return;const U=ueData(),tk=T.tasks.find(t=>t.items.includes(it));U.res[UE.term+':'+it.id]={p:pts,t:Date.now(),h:tk?ueLevel(it,tk):0};save(data)}
-function showFb(it,A){if(it.type==='open'){const a=A[it.id]||{},el=$('fb_'+it.id),v=PK.vorb(it.rub,a.text);ueRec(it,a.self!=null?a.self:v.pts);el.className='fb';el.innerHTML=PK.vorbHTML(v,it.rub)+(a.self!=null?'<div class="vv ok" style="margin-top:8px">Selbst bestätigt: '+fmt(a.self)+' P.</div>':'');if(a.self==null)toggleSol(it,A,true);return}
-  const g=grade(it,A[it.id]),el=$('fb_'+it.id);if(!(it.type==='self'&&(A[it.id]||{}).self==null))ueRec(it,g[0]);el.className='fb '+(g[2]?'half':g[0]>=1?'ok':g[0]>0?'half':'no');el.textContent=(it.type==='self'?'':(g[0]>=1?'✓ ':g[0]>0?'½ ':'✗ '))+g[1];if(it.type==='self'&&A[it.id]&&A[it.id].self==null)toggleSol(it,A,true)}
+let REC=true;
+function merke(term,id,gk,p,h){const U=ueData(),k=term+':'+id,gut=p>=1&&h<3;U.res[k]=Object.assign({p,t:Date.now(),h},MR.weiter(U.res[k],gut));MR.zug(data,gkKey(gk),gut);save(data)}
+function ueRec(it,pts,A){if(!REC||!ueAnswered(A[it.id]))return;const tk=T.tasks.find(t=>t.items.includes(it)),offen=k=>!!($(k+it.id)||{}).innerHTML;
+  if(UE.on)merke(UE.term,it.id,it.gk,pts,tk?ueLevel(it,tk):0);else merke(it.srcTerm||T.id,it.srcId||it.id,it.gk,pts,it.type!=='self'&&(offen('sol_')||offen('walk_'))?3:0)}
+/* Nach dem Abgeben: Beantwortetes zählt, leere Teil-1-Aufgaben zählen als falsch, wenn wenigstens die Hälfte von Teil 1 bearbeitet ist */
+function festhalten(A){const L=ALLITEMS.filter(it=>!it.entf),an=it=>ueAnswered(A[it.id]),halb=L.filter(it=>it.task.teil===1&&an(it)).length>=12;
+  L.forEach(it=>{const leer=!an(it);if(leer&&(it.task.teil===2||!halb))return;const g=leer?[0]:grade(it,A[it.id]);if(it.type==='self'&&(A[it.id]||{}).self==null&&!leer)return;merke(it.srcTerm||T.id,it.srcId||it.id,it.gk,g[0],0)})}
+function showFb(it,A){if(it.type==='open'){const a=A[it.id]||{},el=$('fb_'+it.id),v=PK.vorb(it.rub,a.text);ueRec(it,a.self!=null?a.self:v.pts,A);el.className='fb';el.innerHTML=PK.vorbHTML(v,it.rub)+(a.self!=null?'<div class="vv ok" style="margin-top:8px">Selbst bestätigt: '+fmt(a.self)+' P.</div>':'');if(a.self==null)toggleSol(it,A,true);return}
+  const g=grade(it,A[it.id]),el=$('fb_'+it.id);if(!(it.type==='self'&&(A[it.id]||{}).self==null))ueRec(it,g[0],A);el.className='fb '+(g[2]?'half':g[0]>=1?'ok':g[0]>0?'half':'no');el.textContent=(it.type==='self'?'':(g[0]>=1?'✓ ':g[0]>0?'½ ':'✗ '))+g[1];if(it.type==='self'&&A[it.id]&&A[it.id].self==null)toggleSol(it,A,true)}
 function toggleSol(it,A,force){const box=$('sol_'+it.id);if(box.innerHTML&&!force){box.innerHTML='';return}
   if(it.erk){erkPanel(it,A,box,force);return}
   box.innerHTML='<div class="solp">'+(it.expl?'<div class="off">Erklärung</div><div style="color:var(--tx)">'+it.expl+'</div>':'')+'<div class="off" style="color:var(--amber);margin-top:14px">Ergebnis</div><div class="lo">'+it.sol+'</div>'+((it.type==='self'||it.type==='open')?'<div style="margin-top:14px;color:var(--tx)">Wie viele Punkte hätten Sie bekommen?</div><div class="selfb">'+[0,1].map(v=>'<button aria-pressed="'+((A[it.id]||{}).self===v)+'" data-v="'+v+'">'+v+' P.</button>').join('')+'</div>':'')+'</div>';

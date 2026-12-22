@@ -199,9 +199,9 @@ function ndSVG(groups,cur){
 
 function render(first){
   const groups=GROUPS.map(g=>Object.assign({},g,{done:doneOf(g.code)}));
-  const total=groups.reduce((s,g)=>s+g.done,0),mn=MT2.next(data);let cur=mn?groups.findIndex(g=>g.code===mn.g.code):groups.length;
+  const total=groups.reduce((s,g)=>s+g.done,0),mn=MT2.next(data);let cur=mn?groups.findIndex(g=>g.code===mn.g.code):-1;if(cur<0)cur=groups.length;
   if(!state.station)state.station=(groups[cur]||groups[0]).code;
-  const bn=briefN(),lp=last(),nx=mn?{href:'grundkompetenzen.html#'+MT2.slug(mn.g.code)+'-'+mn.n,gk:mn.s.gk,t:mn.s.t}:null;
+  const bn=briefN(),lp=last(),nx=mn?{href:'grundkompetenzen.html#'+MT2.slug(mn.g.code)+'-'+mn.n,gk:mn.g===MT2.T2?'Teil 2':mn.s.gk,t:mn.s.t}:null;
   document.getElementById('heroBtns').innerHTML=nx?'<a class="btn pri" href="'+nx.href+'">'+(total>0||(data.v2||{}).last?'Weiterfliegen':'Losfliegen')+': '+nx.gk+'</a><a class="btn sec" href="probematura.html">Probematura wählen</a>':'<a class="btn pri" href="probematura.html">Probematura wählen</a><a class="btn sec" href="allgemeines.html">Prüfungstipps</a>';
   document.getElementById('nd').innerHTML=ndSVG(groups,cur);
   const wrap=document.getElementById('ndWrap');wrap.querySelectorAll('.wp').forEach(b=>b.remove());

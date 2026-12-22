@@ -4,8 +4,8 @@ const OK=!/claude|anthropic/.test(location.hostname);
 const get=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
 /* Beamer: heller Hintergrund und größere Schrift, gilt bis das Fenster geschlossen wird */
 const root=document.documentElement,mark=()=>{document.querySelectorAll('[data-beamer]').forEach(b=>b.setAttribute('aria-pressed',root.classList.contains('beamer')));
-  /* antippbar sind nur Befehle mit Zahlen, nicht Muster wie Länge(a) */
-  if(OK)document.querySelectorAll('code.ggb:not([data-c])').forEach(c=>{c.dataset.c='';if(/\(.*\d.*\)/.test(c.textContent)){c.classList.add('run');c.tabIndex=0;c.setAttribute('role','button')}})};
+  /* antippbar sind nur Befehle mit Zahlen, nicht Muster wie Länge(a) oder Löse(f''(t)=0) */
+  if(OK)document.querySelectorAll('code.ggb:not([data-c])').forEach(c=>{c.dataset.c='';if(/\(.*\d.*\)/.test(c.textContent)&&!/['…]|\bt1\b|\bT\)|\{f/.test(c.textContent)){c.classList.add('run');c.tabIndex=0;c.setAttribute('role','button')}})};
 if(get('mt.beamer')==='1')root.classList.add('beamer');
 document.addEventListener('click',e=>{if(!e.target.closest)return;const b=e.target.closest('[data-beamer]');if(b){const on=root.classList.toggle('beamer');put('mt.beamer',on?'1':'0');mark();window.dispatchEvent(new Event('resize'));return}
   const c=e.target.closest('code.ggb.run');if(c&&OK){e.preventDefault();open(c.textContent)}});

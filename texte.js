@@ -23,7 +23,7 @@ CLAIMS:{'WS 1.1':[['Wie viele Kinder genau 125 cm groß sind, verrät ein Boxplo
  'AG 4.2':[['$\\sin\\alpha=0{,}5$ hat zwischen 0° und 360° nur die Lösung 30°.',false]],
  'AN 1.1':[['Steigt ein Preis um 25 % und fällt danach um 25 %, ist er wieder beim Anfangswert.',false],['Steigt ein Zinssatz von 2 % auf 3 %, ist er um 50 % gestiegen.',true]],
  'AN 1.2':[['$\\frac{f(5)-f(2)}{3}$ ist die momentane Änderungsrate an der Stelle 3,5.',false],['$f(b)-f(a)$ hat dieselbe Einheit wie $f$ und ist deshalb noch keine Änderungsrate.',true]],
- 'AN 1.3':[['$N^\\prime(2)=500$ Bakterien pro Stunde gilt nur für den Zeitpunkt 2. In der dritten Stunde können es mehr oder weniger als 500 werden.',true],['„Die Steigung von $V$ bei 3 ist $-12$“ ist eine vollständige Deutung im Kontext.',false]],
+ 'AN 1.3':[['$N^\\prime(2)=500$ Bakterien pro Stunde gilt nur für den Zeitpunkt 2. In der dritten Stunde können es mehr oder weniger als 500 werden.',true],['„Die Steigung von $V$ bei 3 ist $-15$“ ist eine vollständige Deutung im Kontext.',false]],
  'AN 2.1':[['$(x+7)^\\prime=1$, weil die 7 beim Ableiten wegfällt.',true],['$[\\sin(3x)]^\\prime=\\cos(3x)$.',false]],
  'AN 3.1':[['Heißt es „zu Beginn 35 m/s“, darf man für die Konstante trotzdem einfach $C=0$ nehmen.',false]],
  'AN 3.2':[['Wo $f^\\prime$ einen Hochpunkt hat, hat $f$ eine Wendestelle.',true],['Liegt der Graph von $f^\\prime$ weit unter der $x$-Achse, fällt $f$ dort steil.',true]],
@@ -65,7 +65,12 @@ CLAIMS:{'WS 1.1':[['Wie viele Kinder genau 125 cm groß sind, verrät ein Boxplo
  'FA 1.8':[['Verdreifacht man in $V=\\pi r^2h$ den Radius, wird das Volumen verdreifacht.',false]],
  'FA 1.9':[['Bei exponentiellem Wachstum kommt pro Schritt derselbe Betrag dazu.',false]],
  'FA 6.2':[['Ob der Taschenrechner in Grad oder im Bogenmaß rechnet, ist für $\\sin(2x)$ egal.',false]],
- 'FA 6.4':[['Zwei Zeitpunkte mit derselben Höhe können näher beisammen liegen als eine Periode.',true]],'FA 6.6':[['$(\\cos x)^\\prime=\\sin x$.',false]]},
+ 'FA 6.4':[['Zwei Zeitpunkte mit derselben Höhe können näher beisammen liegen als eine Periode.',true]],'FA 6.6':[['$(\\cos x)^\\prime=\\sin x$.',false]],
+ 'T2.1':[['Wo ein Bestand am größten ist, wächst er am schnellsten.',false]],
+ 'T2.2':[['Das Integral der Zuflussrate gibt an, wie viel Wasser am Ende im Becken ist.',false]],
+ 'T2.3':[['Aus der Angabe „Hochpunkt $(4\\,|\\,5)$“ gewinnt man zwei Gleichungen.',true]],
+ 'T2.4':[['74 % Zuwachs in 40 Jahren sind $74:40=1{,}85$ % pro Jahr.',false]],
+ 'T2.5':[['„Mindestens ein Treffer“ rechnet man am schnellsten über „kein Treffer“.',true]]},
 VOR:{
 'ag1:mengen':{0:['Welche ist die kleinste Menge, in der $-\\sqrt{169}$ liegt?',['$\\mathbb{N}$','$\\mathbb{Z}$','$\\mathbb{Q}$','$\\mathbb{R}$'],1,'Tippen Sie $-\\sqrt{169}$ an und sehen Sie nach.']},
 'ag1:gleich':{0:['Sind $(x+3)^2$ und $x^2+9$ äquivalent?',['Ja','Nein'],1,'Prüfen Sie das erste Paar mit einer anderen Zahl als 0.'],
@@ -145,7 +150,12 @@ VOR:{
  2:['**n = 10, p = 0,3**: Bei welchem Fach liegt der Erwartungswert?',['0,3','3','5'],1,'Stellen Sie **n = 10** und **p = 0,3** ein.']},
 'ws3:glocke':{0:['σ wird **doppelt so groß**. Wie sieht die Glocke dann aus?',['breiter und höher','breiter und niedriger','gleich, nur verschoben'],1,'Machen Sie σ **doppelt so groß**.'],
  2:['Wie wahrscheinlich enthält eine Flasche **genau 500,000… ml**?',['50 %','10 %','0 %'],2,'Wählen Sie „zwischen a und b“ und machen Sie **a = b**.']},
-'ws3:intervall':{0:['Wie viel Prozent liegen im Bereich **μ ± 2σ**?',['rund 68 %','rund 95 %','rund 99,7 %'],1,'Lassen Sie sich den Bereich μ ± 2σ zeigen.']}
+'ws3:intervall':{0:['Wie viel Prozent liegen im Bereich **μ ± 2σ**?',['rund 68 %','rund 95 %','rund 99,7 %'],1,'Lassen Sie sich den Bereich μ ± 2σ zeigen.']},
+'t2:steil':{0:['Wann wächst der Fischbestand am schnellsten?',['ganz am Anfang','etwa in der Mitte','kurz vor dem Höchststand'],1,'Ziehen Sie die Zeit dorthin, wo die Kurve **am steilsten** ist.'],
+ 1:['Nach 7 Monaten ist $B^{\\prime\\prime}$ negativ. Was macht der Bestand?',['Er nimmt ab','Er wächst, aber immer langsamer','Er bleibt gleich'],1,'Stellen Sie die Zeit auf **7 Monate** und vergleichen Sie beide Graphen.']},
+'t2:rate':{0:['Nach 4 Stunden sinkt die Ladeleistung. Was macht der Akku?',['Er wird leerer','Er wird weiter voller','Er bleibt gleich voll'],1,'Ziehen Sie die Zeit über **4 Stunden** hinaus.']},
+'t2:steck':{0:['Bekannt ist nur: Die Parabel geht durch $(0\\,|\\,1)$. Wie viele Parabeln passen?',['genau eine','unendlich viele','keine'],1,'Schalten Sie **nur** „Start bei (0 | 1)“ ein.']},
+'t2:zwei':{0:['Von 76 auf 132 Millionen in 40 Jahren sind rund 74 % mehr. Wie viel ist das pro Jahr?',['rund 1,4 %','rund 1,85 %','rund 7,4 %'],0,'Stellen Sie die Zunahme so ein, dass die Kurve durch **beide Punkte** geht.']}
 },
 TIP:{
 'ag1:mengen':{2:'Zuerst vereinfachen. Brüche und periodische Dezimalzahlen gehören zu $\\mathbb{Q}$.'},
@@ -293,6 +303,25 @@ FB:{
 'WS 3.1:0':{tip:'Berechnen Sie zuerst den Erwartungswert der Auszahlung. Davon wird der Einsatz abgezogen.',fb:[[0,4.5,'Das ist $E(X)$. Der erwartete Reingewinn ist $E(X)-a=-0{,}5$.'],[0,4,'$4{,}5-a=-0{,}5$: Der Einsatz ist höher als die erwartete Auszahlung.']]},
 'WS 3.2:0':{tip:'$E(X)=n\\cdot p$ und $\\sigma=\\sqrt{n\\cdot p\\cdot(1-p)}$.',fb:[[1,8,'Das ist die Varianz. Noch die Wurzel ziehen.'],[1,3.162,'Unter der Wurzel fehlt der Faktor $1-p$.']]},
 'WS 3.4:0':{tip:'173 und 187 liegen gleich weit von 180 entfernt. Die Glocke ist symmetrisch.',fb:[[0,84.1,'Auch rechts von 187 liegen 15,9 %.'],[0,31.8,'Das ist der Anteil außerhalb. Gefragt ist der Anteil dazwischen.'],[0,34.1,'Das ist nur eine Hälfte.']]},
-'WS 3.5:0':{tip:'Der Anteil ist gegeben, die Grenze gesucht: `InversNormal`.',fb:[[0,160.95,'Das ist die Grenze für 20 %. Bei 80 % muss sie über dem Mittel liegen.'],[0,170.8,'Nicht 80 % von $\\sigma$: Verwenden Sie `InversNormal`.']]}
+'WS 3.5:0':{tip:'Der Anteil ist gegeben, die Grenze gesucht: `InversNormal`.',fb:[[0,160.95,'Das ist die Grenze für 20 %. Bei 80 % muss sie über dem Mittel liegen.'],[0,170.8,'Nicht 80 % von $\\sigma$: Verwenden Sie `InversNormal`.']]},
+'AN 1.3:1':{tip:'Eine Rate aus Geschwindigkeiten ist eine Beschleunigung.'},
+'AN 1.3:2':{tip:'$T^\\prime(1)$ gilt für den Zeitpunkt 1. Wird die Kurve danach steiler oder flacher?',mc:{0:'Die Kurve wird flacher. Bei 2 fällt die Temperatur langsamer als bei 1.',1:'$T^\\prime(1)$ ist eine Rate zum Zeitpunkt 1, keine Differenz seit Beginn.',4:'In der ersten Stunde fällt die Kurve steiler als bei $t=1$, im Schnitt also um mehr als 15 °C.'}},
+'AN 3.3:1':{tip:'$f^\\prime$ sagt: steigt oder fällt. $f^{\\prime\\prime}$ sagt: Links- oder Rechtskurve.',mc:{0:'Von $-5$ bis zum Hochpunkt bei $-4$ steigt der Graph.',3:'$f^{\\prime\\prime}(x)=0$ ist die Wendestelle. Sie liegt in der Mitte zwischen Hoch- und Tiefpunkt, bei etwa $-2$.',4:'Bei $x=1$ steigt der Graph schon wieder.'}},
+'AN 3.3:2':{tip:'Bei einer Polynomfunktion 3. Grades liegt die Wendestelle genau in der Mitte zwischen den Extremstellen.'},
+'AN 3.3:3':{tip:'Der Graph zeigt $f^\\prime$. Wo er unter der Achse liegt, fällt $f$. Seine Extremstellen sind Wendestellen von $f$.',mc:{0:'Eine Extremstelle von $f$ braucht einen Vorzeichenwechsel von $f^\\prime$. Bei 0 wird die Achse nur berührt.',3:'Über die Höhe von $f$ verrät $f^\\prime$ nichts, also auch nichts über Nullstellen von $f$.',4:'Links und rechts von 0 ist $f^\\prime$ negativ. $f$ fällt dort einfach weiter.'}},
+'AN 4.3:2':{tip:'Hauptsatz: $F(7)-F(0)$. Beide Werte stehen am strichlierten Graphen.'},
+'AN 4.3:3':{tip:'Welches der beiden Integrale ist negativ?',mc:{2:'Von $-4$ bis 0 liegt die Fläche unter der Achse, das Integral ist negativ.',3:'Das ergibt den richtigen Betrag, aber mit negativem Vorzeichen.',4:'Die beiden Teile heben sich auf: Dieses Integral ist 0.'}},
+'WS 3.2:1':{tip:'Höchstens 4 heißt $X\\le 4$: in GeoGebra `Binomial(100, 0.02, 4, true)`.',fb:[[0,0.0902,'Das ist $P(X=4)$. Höchstens 4 heißt 0, 1, 2, 3 oder 4.'],[0,0.0508,'Das ist das Gegenteil: mehr als 4.'],[0,0.859,'Das ist $P(X\\le 3)$. Die 4 gehört dazu.']]},
+'WS 3.2:2':{tip:'Wo steht der höchste Stab? Dort in der Nähe liegt $E(X)=n\\cdot p$.',mc:{0:'Der höchste Stab steht bei 17 oder 18, nicht bei 20.',1:'$1-P(X\\le 17)=P(X\\ge 18)$. Rechts ab 18 liegt mehr als die Hälfte.',3:'Fast 1, aber nicht genau: Auch kleinere und größere Werte sind möglich.'}},
+'T2.1:0':{tip:'Größte Änderungsrate: $A^{\\prime\\prime}(t)=0$. Dann vom Beginn des Jahres 1997 weiterzählen.',fb:[[1,2010,'$t=12{,}26$ liegt im 13. Jahr der Zählung: 1997 plus 12 ist 2009.'],[1,2008,'1997 plus 12 ist 2009.']]},
+'T2.1:1':{tip:'$h^{\\prime\\prime}(t)=0$ hat zwei Lösungen. Gesucht ist die mit $h^\\prime(t)<0$. Rechner auf RAD stellen.',fb:[[0,9.88,'Dort steigt der Wasserstand am stärksten. Gesucht ist die zweite Lösung.'],[0,283.9,'Dort ist der Wasserstand am niedrigsten. Gefragt ist, wann er am stärksten sinkt.']]},
+'T2.2:0':{tip:'Rechtecke zählen: Breite 3 min, zum Schluss 1 min. Dann mal 60.',fb:[[0,4340,'Das ist das Integral. Jetzt noch mal 60.'],[0,306000,'Die letzte Stufe dauert nur 1 Minute, nicht 3.']]},
+'T2.2:1':{tip:'Vergleichen Sie Flächen unter dem Graphen. Integral durch 6 ist ein Durchschnitt pro Monat.'},
+'T2.3:0':{tip:'Zwei Bedingungen, zwei Gleichungen: $f(10)=90$ und $f(25)=260$.',fb:[[0,11.33,'Hier fehlt die dritte Potenz: $10^3=1\\,000$ und $25^3=15\\,625$.']]},
+'T2.3:1':{tip:'Beschleunigung ist $v^\\prime$. Maximale Beschleunigung heißt $v^{\\prime\\prime}(3)=0$.',fb:[[0,0.1111,'Vorzeichen: $216p+36\\cdot(-9p)=-108p=12$.']]},
+'T2.4:0':{tip:'1955 ist $t=0$, 2017 ist $t=62$.',fb:[[1,3.335,'Das ist das Verhältnis durch 62. Gebraucht wird die 62. Wurzel.'],[1,206.8,'Das ist das Verhältnis der beiden Werte. Jetzt die 62. Wurzel ziehen.'],[1,8.98,'Gesucht ist der Faktor $b$, nicht der Prozentsatz.']]},
+'T2.4:1':{tip:'Halb so viele: $0{,}84^t=0{,}5$.',fb:[[0,3.125,'50 durch 16 wäre linear. Hier werden jedes Jahr 16 % vom kleineren Bestand abgezogen.']]},
+'T2.5:0':{tip:'Höchstens 1 Ziffer heißt keine oder genau eine. Trefferwahrscheinlichkeit ist $\\frac{10}{36}$.',fb:[[0,0.074,'Das ist nur der Fall „keine Ziffer“. Genau eine Ziffer gehört auch dazu.'],[0,0.228,'Das ist nur der Fall „genau eine Ziffer“. Keine Ziffer gehört auch dazu.']]},
+'T2.5:1':{tip:'Das Gegenteil von „höchstens 2 von 3“ ist „alle 3“.',fb:[[0,0.207,'Das ist die Wahrscheinlichkeit für alle 3. Gesucht ist das Gegenteil.'],[0,0.784,'Das wäre mit Zurücklegen. Hier ändern sich Zähler und Nenner bei jedem Zug.']]}
 }
 };

@@ -1,6 +1,6 @@
 /* Aufgaben in den Stationen: Zahlenfelder, Term, Antwortsatz, Ankreuzen (mc), Zuordnen (zu), Lückentext (lu).
    Antworten bleiben gespeichert (data.ca). Ein ernsthafter Versuch genügt, damit die Station zählt.
-   Falsch oder nur mit Lösung geschafft: Die Aufgabe kommt in „Üben“ wieder (echte SRP-Aufgabe: data.ue.res, eigene Aufgabe: data.wv). */
+   Falsch oder nur mit Lösung geschafft: Die Aufgabe kommt in „Üben“ nach 2, 7 und 21 Tagen wieder (echte SRP-Aufgabe: data.ue.res, eigene Aufgabe: data.wv; Leiter: MT2.rep). */
 (function(){
 const C=window.CORE,{tex,md}=C,data=C.data,save=()=>C.save(data);
 data.ca=data.ca||{};data.wv=data.wv||{};
@@ -38,19 +38,20 @@ function init(b,el,W,o){const fb=el.querySelector('.fb'),ls=el.querySelector('.l
     if(b.kind==='open'){const h=C.vorb(W.rub[b.rub],v),c=(h.match(/class="vv (\w+)/)||[])[1];return {s:c==='ok'?1:c==='half'?.5:0,ernst:v.trim().split(/\s+/).length>=4,h}}
     if(b.kind==='term'){const r=W.chk[b.chk](v);return {s:r[0]?1:0,ernst:v.replace(/\s/g,'').length>=2,h:r[1]}}
     if(b.mc){const r=b.mc.r,ok=v.length===r.length&&r.every(x=>v.includes(x)),bad=v.filter(x=>!r.includes(x));
-      return {s:ok?1:0,ernst:v.length>0,h:ok?'Richtig.':v.length<r.length&&!bad.length?'Das stimmt, es fehlt aber noch eine Antwort.':(bad.map(x=>(own.mc||{})[x]).filter(Boolean)[0])||(r.length>1&&bad.length<v.length?'Eine Antwort stimmt, eine nicht.':'Noch nicht.')}}
+      return {s:ok?1:0,ernst:v.length>0,h:!v.length?'Bitte zuerst etwas ankreuzen.':ok?'Richtig.':v.length<r.length&&!bad.length?'Das stimmt, es fehlt aber noch eine Antwort.':(bad.map(x=>(own.mc||{})[x]).filter(Boolean)[0])||(r.length>1&&bad.length<v.length?'Eine Antwort stimmt, eine nicht.':'Noch nicht.')}}
     if(b.zu||b.lu){const want=b.zu?b.zu.z.map(z=>z[1]):b.lu.filter(x=>typeof x!=='string').map(x=>x[1]),okk=want.map((w,i)=>v[i]!==''&&+v[i]===w),k=okk.filter(Boolean).length;q('select').forEach((s,i)=>{s.classList.toggle('ok',okk[i]);s.classList.toggle('no',v[i]!==''&&!okk[i])});
       return {s:k===want.length?1:0,ernst:v.every(x=>x!==''),h:k===want.length?'Richtig.':v.some(x=>x==='')?'Bitte überall etwas auswählen.':k+' von '+want.length+' richtig. Rot markiert ist, was noch nicht passt.'}}
     const okk=b.fields.map((f,i)=>Math.abs(val(v[i],f[1])-f[1])<=(f[2]||1e-6)),all=okk.every(Boolean);q('input').forEach((s,i)=>{s.classList.toggle('ok',okk[i]);s.classList.toggle('no',v[i].trim()!==''&&!okk[i])});
     return {s:all?1:0,ernst:v.every(x=>!isNaN(num(x))),h:all?'Richtig.':b.fields.map((f,i)=>okk[i]?'':(b.fields.length>1?tex(f[0])+': ':'')+why(val(v[i],f[1]),f,i,b,own.fb)).filter(Boolean).join('<br>')}};
   const ueKey=()=>{const m=String(b.link||'').match(/#(\d{4}-\d{2})-lern-(\d+)/);if(!m)return null;if(+m[2]<=24)return m[1]+':A'+m[2];const t=b.src.match(/Aufgabe (\d+)\s*([a-d]\d?)/);return t?m[1]+':'+t[1]+t[2]:null};
-  const merk=(p)=>{const k=ueKey(),U=data.ue=data.ue||{};U.res=U.res||{};if(k){if(p>=1&&!R.l){if(U.res[k]&&U.res[k].st)delete U.res[k]}else U.res[k]={p,t:Date.now(),h:R.l?3:0,st:1}}
-    else if(p>=1&&!R.l)delete data.wv[key];else data.wv[key]={t:Date.now(),h:o.hash,n:o.name}};
+  const merk=(p)=>{const k=ueKey(),U=data.ue=data.ue||{};U.res=U.res||{};const gut=p>=1&&!R.l;if(k)U.res[k]=Object.assign({p,t:Date.now(),h:R.l?3:0},MT2.rep.weiter(U.res[k],gut));
+    else{const w=MT2.rep.weiter(data.wv[key],gut);if(w.d)data.wv[key]=Object.assign({t:Date.now(),h:o.hash,n:o.name},w);else delete data.wv[key]}};
   const show=(r,fresh)=>{const ok=r.s>=1;fb.className='fb '+(ok?'ok':r.s>0?'half':'no');
     let h=b.kind==='open'?r.h:(ok?'<span class="fm">✓</span> ':'')+md(r.h);
     if(!ok&&r.ernst&&own.tip&&b.kind!=='open')h+='<p class="ft"><b>Tipp:</b> '+md(own.tip)+'</p>';
     if(fresh&&r.ernst)h+='<p class="fn">'+(ok&&!R.l?'':ok?'Sie haben die Lösung vorher gesehen. Die Aufgabe kommt deshalb in zwei Tagen in „Üben“ noch einmal.':'Versuchen Sie es noch einmal oder sehen Sie die Lösung an. Die Aufgabe kommt in „Üben“ wieder.')+'</p>';
-    else if(fresh&&!r.ernst&&b.kind==='open')h+='';
+    else if(fresh&&!r.ernst)h+='<p class="fn">Das zählt noch nicht als Versuch. '+(b.kind==='open'?'Schreiben Sie wenigstens einen kurzen Satz.':b.kind==='term'?'Tragen Sie einen Term ein.':'Füllen Sie alles aus, auch wenn Sie unsicher sind.')+'</p>';
+    if(fresh&&ok&&b.kind!=='open'){ls.hidden=false;ls.innerHTML='<div class="ans"><b>So geht es:</b> '+md(b.a)+'</div>'}
     fb.innerHTML=h};
   write(R.v);if(R.s!=null)show(rate(),false);
   el.addEventListener('input',()=>{R.v=read();save()});el.addEventListener('change',()=>{R.v=read();save()});
