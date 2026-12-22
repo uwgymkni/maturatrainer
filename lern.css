@@ -448,9 +448,9 @@ textarea.inp{width:100%;min-height:96px}
 /* Beschriftungen, die auf einer Linie liegen, bekommen einen Rand in der Hintergrundfarbe */
 .fig svg text{paint-order:stroke;stroke:#0C1626;stroke-width:3.5px;stroke-linejoin:round}
 /* GeoGebra */
-html.ggb code.ggb{cursor:pointer;border:1px solid #35507A}
-html.ggb code.ggb::after{content:' ▸';color:#5CE1E6}
+code.ggb.run{cursor:pointer;border:1px solid #35507A;padding:6px 8px}
+code.ggb.run::after{content:' ▸';color:#5CE1E6}
 .gg{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:20;width:min(960px,calc(100vw - 24px));padding:14px 16px;border-radius:18px;border:1px solid var(--line2);background:#0C1322;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 .gg-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.gg-i{flex:1 1 260px;width:auto}
-.gg-o{margin:10px 2px;font-size:17px;min-height:1.5em}.gg-n{font-size:13px;color:var(--tx3);margin-top:6px}
-.gg-a{overflow:auto;border-radius:10px;background:#fff}
+.gg-o{margin:10px 2px;font-size:20px;font-weight:650;min-height:1.5em}.gg-n{font-size:13px;color:var(--tx3);margin-top:6px}
+.gg-a{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
