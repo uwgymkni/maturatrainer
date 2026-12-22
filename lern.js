@@ -35,7 +35,14 @@ const pic=s=>'<svg class="pic" viewBox="0 0 48 36" fill="none" stroke="currentCo
 const TN={'AG 2':'(Un\u2011)Glei\u00ADchungen,<br class="lg"> Glei\u00ADchungs\u00ADsysteme','FA 1':'Funktions\u00ADbegriff und Dar\u00ADstel\u00ADlungen','FA 3':'Potenz\u00ADfunktion','FA 4':'Polynom\u00ADfunktion','FA 5':'Expo\u00ADnential\u00ADfunktion','FA 6':'Sinus- und Cosinus\u00ADfunktion',
  'AN 1':'Änderungs\u00ADmaße','AN 3':'Ableitungs- und Stamm\u00ADfunktion','WS 2':'Wahrschein\u00ADlichkeits\u00ADrechnung','WS 3':'Wahrschein\u00ADlichkeits\u00ADverteilungen'};
 /* Leitfragen und Schrittnamen für die ausgearbeiteten Gebiete; sonst gilt der Kontextsatz der Abbildung */
-const LQ={'ws1:urliste':['Wie werden aus 20 Messwerten fünf Zahlen?','Von der Liste zum Boxplot'],'ws1:boxplot':['Was verraten fünf Marken über 20 Kinder?','Den Boxplot lesen'],'ws1:histo':['Warum ist das höchste Rechteck nicht die größte Gruppe?','Das Histogramm'],
+const LQ={'ag1:gleich':['Zwei Terme, derselbe Wert: immer oder nur manchmal?','Äquivalente Terme'],
+ 'fa1:formtyp':['Eine Formel, mehrere Größen: Welcher Funktionstyp ist das?','Welche Größe läuft?'],
+ 'fa1:detektiv':['Fünf Tabellen: Welcher Typ steckt dahinter?','Typ-Detektiv'],
+ 'fa2:zweip':['Zwei Rechnungen: Wie hoch ist die Grundgebühr?','Zwei Werte genügen'],
+ 'fa3:param':['Zwei Punkte: Welche Potenzfunktion geht hindurch?','a und z finden'],
+ 'fa4:gradtab':['Zwei gleiche Werte: Liegt der Tiefpunkt genau in der Mitte?','Tabelle und Graph'],
+ 'fa5:faktor':['90 Aufrufe an Tag 2, 810 an Tag 4: Wie hat es angefangen?','Faktor und Startwert'],
+ 'ws1:urliste':['Wie werden aus 20 Messwerten fünf Zahlen?','Von der Liste zum Boxplot'],'ws1:boxplot':['Was verraten fünf Marken über 20 Kinder?','Den Boxplot lesen'],'ws1:histo':['Warum ist das höchste Rechteck nicht die größte Gruppe?','Das Histogramm'],
  'ws1:achse':['Wie wird aus 9 % Zuwachs eine Sensation?','Die Achse'],'ws1:boxbau':['Wie werden aus elf Zahlen fünf Marken?','Boxplot bauen'],
  'ws1:kennzahlen':['Ein Wert reißt aus. Wer merkt es: Mittelwert oder Median?','Mittelwert und Median'],'ws1:streuung':['Beide Haltestellen: im Schnitt 10 Minuten. Welche nehmen Sie?','Die Streuung'],
  'ws1:gewogen':['32 Punkte und 27 Punkte. Warum ist das Klassenmittel nicht 29,5?','Gewogenes Mittel'],
@@ -43,22 +50,22 @@ const LQ={'ws1:urliste':['Wie werden aus 20 Messwerten fünf Zahlen?','Von der L
  'ag3:rechnen':['Was passiert, wenn zwei Pfeile gleichzeitig ziehen?','Pfeile addieren'],'ag3:gerade':['Wie passt eine ganze Route in eine Gleichung?','Punkt plus t mal Richtung'],
  'ag3:normal':['Woran erkennt man einen rechten Winkel, ohne zu messen?','Normalvektor'],
  'ag1:mengen':['Wo wohnt die Zahl: in $\\mathbb{N}$, $\\mathbb{Z}$, $\\mathbb{Q}$ oder $\\mathbb{R}$?','Zahlenmengen'],'ag1:defm':['Welche Zahlen darf man in den Term nicht einsetzen?','Definitionsmenge'],
- 'ag2:formel':['Erst 25 % Rabatt, dann 20 % Steuer: Ist das dasselbe wie 5 % Rabatt?','Faktoren verketten'],'ag2:linfall':['Kann eine Gleichung keine Lösung haben? Oder unendlich viele?','Drei Fälle'],
- 'ag2:quadrat':['Wie oft trifft die Parabel die x-Achse?','Zwei, eine, keine'],'ag2:ungl':['Warum dreht sich das Zeichen, wenn man durch −3 teilt?','Zeichen drehen'],
- 'ag2:lgs':['Zwei Geraden: ein Schnittpunkt, keiner oder unendlich viele?','Zwei Geraden'],
+ 'ag2:formel':['Erst 30 % Rabatt, dann 20 % Steuer: Sind das zusammen 10 % Rabatt?','Faktoren verketten'],'ag2:linfall':['Jede Woche kommen $a$ Euro aufs Konto. Wann sind es $b$?','Drei Fälle'],
+ 'ag2:quadrat':['Wie oft berührt das Seil das Wasser?','Zwei, eine, keine'],'ag2:ungl':['Warum dreht sich das Zeichen, wenn man durch −3 teilt?','Zeichen drehen'],
+ 'ag2:lgs':['Zwei gerade Straßen: Kreuzen sie sich immer?','Zwei Geraden'],
  'ag4:dreieck':['Wie steil darf eine Rollstuhlrampe sein?','Sinus, Cosinus, Tangens'],'ag4:kreis':['Gleiche Höhe, zwei Gondeln: Wie kann das sein?','Einheitskreis'],
  'fa1:eindeutig':['Jedem x genau ein y: Hält der Graph das ein?','Funktion oder nicht?'],'fa1:eigensch':['Was erzählt eine Temperaturkurve über den Tag?','Eigenschaften lesen'],
  'fa1:schnitt':['Zwei Tarife: Ab wie vielen Minuten ist welcher günstiger?','Schnittpunkt'],
  'fa2:darst':['Zwei Punkte reichen. Wie werden daraus $k$, $d$ und die Gleichung?','Punkte, Tabelle, Gleichung'],'fa2:kd':['Was machen $k$ und $d$ mit der Geraden?','k und d'],
- 'fa2:schritt':['Woran erkennt man lineares Wachstum?','Gleicher Schritt, gleicher Zuwachs'],'fa2:modell':['Kommt pro Schritt gleich viel dazu?','Differenzen prüfen'],'fa5:modell':['Wird pro Schritt mit derselben Zahl multipliziert?','Quotienten prüfen'],'fa2:prop':['Doppelt so viel vom einen. Was passiert mit dem anderen?','Direkt und indirekt'],
+ 'fa2:schritt':['Wie hoch steht das Wasser ein paar Stunden später?','Gleicher Schritt, gleicher Zuwachs'],'fa2:modell':['Kommt pro Schritt gleich viel dazu?','Differenzen prüfen'],'fa5:modell':['Wird pro Schritt mit derselben Zahl multipliziert?','Quotienten prüfen'],'fa2:prop':['Doppelt so viel vom einen. Was passiert mit dem anderen?','Direkt und indirekt'],
  'fa3:potenz':['Was macht die Hochzahl mit dem Graphen?','Fünf Grundformen'],
- 'fa4:grad':['Wie viele Hügel schafft eine Achterbahn vom Grad $n$?','Grad und Verlauf'],'fa4:argument':['Der Wert ist bekannt. An welchen Stellen wird er erreicht?','Wert sucht Stelle'],
+ 'fa4:grad':['Was verraten Grad und Vorzeichen über den Graphen?','Grad und Verlauf'],'fa4:argument':['Der Wert ist bekannt. An welchen Stellen wird er erreicht?','Wert sucht Stelle'],
  'fa4:new':['Wie viele Nullstellen, Extremstellen und Wendestellen sind höchstens möglich?','N, E, W zählen'],
  'fa5:prozent':['Plus 50 %, minus 50 %: Alles wieder beim Alten?','Prozent als Faktor'],'fa5:expo':['Wachsen oder schrumpfen: Wer entscheidet das?','c und a'],
- 'fa5:vergleich':['Immer plus 20 oder immer mal 1,2: Wer liegt nach acht Schritten vorn?','Plus gegen mal'],'fa5:hwz':['Wie lange wirkt der Kaffee noch?','Halbwertszeit'],
- 'fa1:tabgraph':['Wie wird aus einer Tabelle ein Graph?','Tabelle und Graph'],'fa1:ablesen':['Wie warm ist es um 12 Uhr, und wann hat es 16 °C?','Wert oder Argument'],'fa1:modell':['Wie lange stimmt ein Modell?','Gültigkeitsbereich'],'fa1:mehrvar':['Was passiert mit dem Volumen, wenn der Radius doppelt so groß wird?','Faktoren'],'fa3:potab':['Was machen a und b mit dem Graphen?','Strecken und verschieben'],'fa3:hyperbel':['Doppeltes x, halber Wert?','Das Produkt bleibt'],'fa6:viertel':['Wo ist der Sinus am höchsten?','Viertel der Periode'],'fa6:sinvgl':['Welcher Graph schlägt höher aus, welcher schwingt schneller?','Zwei Graphen vergleichen'],'fa6:versch':['Wie wird aus dem Sinus der Cosinus?','Verschieben'],'fa6:riesenrad':['Wann ist die Gondel wieder ganz oben?','Eine Periode'],'fa6:sinus':['Was haben ein Riesenrad und die Gezeiten gemeinsam?','a und b'],'fa6:tangente':['Wie steil ist der Sinus an jeder Stelle?','Steigung abtasten'],
+ 'fa5:vergleich':['Taschengeld: plus 20 € oder plus 20 % im Monat?','Plus gegen mal'],'fa5:hwz':['Wie lange wirkt der Kaffee noch?','Halbwertszeit'],
+ 'fa1:tabgraph':['Wie wird aus einer Tabelle ein Graph?','Tabelle und Graph'],'fa1:ablesen':['Wie warm ist es um 12 Uhr, und wann hat es 16 °C?','Wert oder Argument'],'fa1:modell':['Wie lange stimmt ein Modell?','Gültigkeitsbereich'],'fa1:mehrvar':['Was passiert mit dem Volumen, wenn der Radius doppelt so groß wird?','Faktoren'],'fa3:potab':['Stärkere Lampe oder mehr Tageslicht: Was ändert den Graphen wie?','Strecken und verschieben'],'fa3:hyperbel':['Doppelt so viele Leute: Was zahlt dann jeder?','Das Produkt bleibt'],'fa6:viertel':['Wo ist der Sinus am höchsten?','Viertel der Periode'],'fa6:sinvgl':['Welcher Graph schlägt höher aus, welcher schwingt schneller?','Zwei Graphen vergleichen'],'fa6:versch':['Wie wird aus dem Sinus der Cosinus?','Verschieben'],'fa6:riesenrad':['Wann ist die Gondel wieder ganz oben?','Eine Periode'],'fa6:sinus':['Lauter oder höher: Was machen $a$ und $b$ mit einem Ton?','a und b'],'fa6:tangente':['Wie steil ist der Sinus an jeder Stelle?','Steigung abtasten'],
  'an1:bars':['Um wie viel ist das Kinoticket teurer geworden?','Absolut, relativ, Faktor'],'an1:secant':['Wie schnell ist man in einem einzigen Augenblick?','Sekante wird Tangente'],
- 'an1:translate':['Tacho oder Navi: Wer misst was?','Sätze übersetzen'],
+ 'an1:translate':['„Minus 15 Liter pro Minute“: Wie wird daraus ein ganzer Satz?','Sätze übersetzen'],
  'an2:werkstatt':['Welche Regel ist bei welchem Schritt dran?','Regeln anwenden'],'an2:stauch':['Der Graph wird gestaucht. Was macht das mit der Steigung?','Faktor k'],
  'an2:zahlen':['Gegeben sind nur $f^\\prime(2)$ und $g^\\prime(2)$. Wie groß ist $h^\\prime(2)$?','Mit Werten rechnen'],
  'an3:trace':['Was verrät die Steigung über die Radtour?','f und f′'],'an3:plusc':['Gleiche Steigung, andere Höhe: Woher kommt das $+C$?','Das + C'],
@@ -74,82 +81,19 @@ const HL={ws1:['Daten lesen.','Nichts glauben.'],ag3:['Zahlen mit','Richtung'],a
  fa1:['Jedem x','genau ein y'],fa2:['Pro Schritt','gleich viel dazu'],fa3:['Die Hochzahl','macht die Form'],fa4:['Hügel, Täler,','Nullstellen'],fa5:['Pro Schritt','mal dieselbe Zahl'],
  fa6:['Höhe a,','Tempo b'],an1:['Um wie viel?','Wie schnell?'],an2:['Vier Regeln,','dann Routine'],an3:['Bergauf, Gipfel,','bergab'],an4:['Viele Streifen,','ein Ganzes'],
  ws2:['Richtig zählen','statt raten'],ws3:['Viele Zufälle','haben eine Form']};
-/* Fallen als Behauptung: [Satz, stimmt?] in der Reihenfolge der Fallen einer Station */
-const CLAIMS={'WS 1.1':[['Wie viele Kinder genau 125 cm groß sind, verrät ein Boxplot nicht.',true],['Im Histogramm zeigt das höchste Rechteck immer die Klasse mit den meisten Werten.',false]],
- 'WS 1.2':[['Ein Säulendiagramm, dessen Achse erst bei 1 000 beginnt, ist nicht falsch. Nur das Verhältnis der Säulenhöhen sagt dann nichts mehr.',true]],
- 'WS 1.3':[['Der Median von 7, 2, 9 ist 2, weil die 2 in der Mitte steht.',false]],
- 'WS 1.4':[['Gruppe A hat das Mittel 32, Gruppe B das Mittel 27. Zusammen ist das Mittel sicher 29,5.',false]],
- 'AG 3.1':[['Ein Gesamtpreis ist eine Zahl und kein Vektor.',true]],
- 'AG 3.2':[['Den Vektor von $A$ nach $B$ erhält man mit $A-B$.',false]],
- 'AG 3.3':[['$(-2\\,|\\,-4\\,|\\,-6)$ ist parallel zu $(1\\,|\\,-2\\,|\\,3)$.',false]],
- 'AG 3.4':[['Haben zwei Geraden verschiedene Startpunkte, sind es sicher verschiedene Geraden.',false]],
- 'AG 3.5':[['$(2\\,|\\,3)$ und $(3\\,|\\,2)$ stehen normal aufeinander.',false]],
- 'AG 1.1':[['$-\\sqrt{169}$ ist eine irrationale Zahl.',false]],
- 'AG 1.2':[['Der Term $\\sqrt{x}-1$ ist für alle $x\\geq 0$ definiert.',true]],
- 'AG 2.1':[['Minus 25 % und danach plus 20 % ergibt insgesamt minus 5 %.',false]],
- 'AG 2.2':[['Die Gleichung $a\\cdot x=15$ hat für jedes $a$ genau eine Lösung, nämlich $x=\\frac{15}{a}$.',false]],
- 'AG 2.3':[['Die Gleichung $x^2+4=0$ hat keine reelle Lösung.',true]],
- 'AG 2.4':[['Aus $-3x\\leq 6$ folgt $x\\leq -2$.',false]],
- 'AG 2.5':[['Sind die linken Seiten zweier Gleichungen Vielfache voneinander, hat das System unendlich viele Lösungen.',false]],
- 'AG 4.1':[['Die Seite, die für $\\alpha$ die Gegenkathete ist, ist für den anderen spitzen Winkel die Ankathete.',true]],
- 'AG 4.2':[['$\\sin\\alpha=0{,}5$ hat zwischen 0° und 360° nur die Lösung 30°.',false]],
- 'AN 1.1':[['Steigt ein Preis um 25 % und fällt danach um 25 %, ist er wieder beim Anfangswert.',false],['Steigt ein Zinssatz von 2 % auf 3 %, ist er um 50 % gestiegen.',true]],
- 'AN 1.2':[['$\\frac{f(5)-f(2)}{3}$ ist die momentane Änderungsrate an der Stelle 3,5.',false],['$f(b)-f(a)$ ist eine mittlere Änderungsrate.',false]],
- 'AN 1.3':[['$N^\\prime(2)=500$ Bakterien pro Stunde heißt: In der dritten Stunde kommen genau 500 Bakterien dazu.',false],['„Die Steigung von $V$ bei 3 ist $-12$“ ist eine vollständige Deutung im Kontext.',false]],
- 'AN 2.1':[['$(x+7)^\\prime=1$, weil die 7 beim Ableiten wegfällt.',true],['$[\\sin(3x)]^\\prime=\\cos(3x)$.',false]],
- 'AN 3.1':[['Heißt es „zu Beginn 35 m/s“, darf man für die Konstante trotzdem einfach $C=0$ nehmen.',false]],
- 'AN 3.2':[['Wo $f^\\prime$ einen Hochpunkt hat, hat auch $f$ einen Hochpunkt.',false],['Liegt der Graph von $f^\\prime$ weit unter der $x$-Achse, fällt $f$ dort steil.',true]],
- 'AN 3.3':[['Ist $f^\\prime(x_0)=0$, hat $f$ an der Stelle $x_0$ sicher einen Hoch- oder Tiefpunkt.',false],['Ein steigender Graph ist immer linksgekrümmt.',false]],
- 'AN 4.1':[['Mit den linken Randwerten der Streifen erhält man immer die Untersumme.',false]],
- 'AN 4.2':[['$\\int x^3\\,\\mathrm{d}x=\\frac{x^4}{4}+C$.',true],['$\\int\\mathrm{e}^{2x}\\,\\mathrm{d}x=2\\,\\mathrm{e}^{2x}+C$.',false]],
- 'AN 4.3':[['$\\int_a^b f(x)\\,\\mathrm{d}x$ ist immer der Flächeninhalt zwischen Graph und $x$-Achse.',false],['$\\int_0^{10} r(t)\\,\\mathrm{d}t$ gibt an, wie viel Wasser nach 10 Minuten im Teich ist.',false]],
- 'FA 1.1':[['Jede Gleichung mit $x$ und $y$ beschreibt eine Funktion $y=f(x)$.',false]],'FA 1.3':[['Ein Punkt drei Kästchen über der $x$-Achse hat immer den $y$-Wert 3.',false]],
- 'FA 1.5':[['Wo eine Funktion am größten ist, steigt sie auch am stärksten.',false]],
- 'FA 2.3':[['„Der Preis steigt um 1,80 €“ ist eine vollständige Deutung von $k=1{,}8$.',false]],
- 'FA 2.4':[['Für $f(x)=a\\cdot x+b$ gilt $f(x+2)=f(x)+2\\cdot a$.',true]],
- 'FA 2.5':[['„Jeden Tag 2 % weniger“ beschreibt eine lineare Abnahme.',false]],
- 'FA 2.6':[['Jede lineare Funktion ist direkt proportional.',false]],
- 'FA 3.3':[['Bei $f(x)=3\\cdot x^{-1}+2$ ist 2 der Funktionswert an der Stelle 0.',false]],
- 'FA 3.4':[['$f(x)=10-x$ ist indirekt proportional, weil der Wert kleiner wird, wenn $x$ größer wird.',false]],
- 'FA 4.1':[['Ein Graph mit zwei Bögen kann Grad 3 haben, aber nicht Grad 2.',true]],
- 'FA 4.2':[['Gilt $f(0)=f(4)$, liegt bei jeder Polynomfunktion eine Extremstelle bei 2.',false]],
- 'FA 4.4':[['Eine Polynomfunktion vom Grad 4 hat mindestens 2 Nullstellen.',false]],
- 'FA 5.1':[['„Erhöht sich jede Stunde um 100 %“ heißt Faktor 2 pro Stunde.',true]],
- 'FA 5.3':[['Bei $N(t)=N_0\\cdot\\mathrm{e}^{0{,}5t}$ nimmt $N$ ab, weil $\\lambda=0{,}5$ kleiner als 1 ist.',false]],
- 'FA 5.4':[['Verneunfacht sich ein Bestand in 2 Stunden, wird er pro Stunde mit 4,5 multipliziert.',false]],
- 'FA 5.5':[['Nach einer halben Halbwertszeit sind noch 75 % da.',false]],
- 'FA 5.6':[['„Jedes Jahr 5 % des aktuellen Werts dazu“ ist exponentielles Wachstum.',true]],
- 'FA 6.3':[['Je größer $b$ in $a\\cdot\\sin(b\\cdot x)$, desto länger die Periode.',false]],
- 'FA 6.5':[['$\\sin\\left(x+\\frac{\\pi}{2}\\right)$ ist der Sinusgraph, um $\\frac{\\pi}{2}$ nach rechts verschoben.',false]],
- 'WS 2.1':[['Bei zwei gezogenen Karten ist das Gegenteil von „höchstens eine rote“ das Ereignis „keine rote“.',false]],
- 'WS 2.2':[['Bei der relativen Häufigkeit stehen im Nenner alle Beobachtungen, die Treffer selbst eingeschlossen.',true]],
- 'WS 2.3':[['Die Wahrscheinlichkeit für genau eine gerade Zahl bei drei Würfen ist $\\frac{1}{8}$.',false]],
- 'WS 2.4':[['Für Gold, Silber und Bronze unter $n$ Personen gibt es $\\binom{n}{3}$ Möglichkeiten.',false]],
- 'WS 3.1':[['Der Erwartungswert ist der Wert, der am häufigsten vorkommt.',false]],
- 'WS 3.2':[['„Weniger als 3 Treffer“ heißt $X\\le 2$.',true]],
- 'WS 3.3':[['Zieht man aus 20 Karten 5 ohne Zurücklegen, ist die Anzahl der Herzkarten binomialverteilt.',false]],
- 'WS 3.4':[['$f(\\mu)$ ist die Wahrscheinlichkeit, genau den Wert $\\mu$ zu erhalten.',false],['Wird $\\sigma$ größer, wird die Glockenkurve breiter und niedriger.',true]],
- 'WS 3.5':[['Für ein symmetrisches 95-%-Intervall sucht man die Grenze $b$ mit $P(X\\le b)=0{,}95$.',false]],
- 'FA 1.2':[['$V=\\frac{1}{3}r^2\\pi h$ ist als Funktion von $h$ eine quadratische Funktion.',false]],
- 'FA 1.4':[['Die Frage „Wann ist $f(x)=w$?“ hat immer genau eine Antwort.',false]],
- 'FA 1.6':[['Mit der Lösung von $f(x)=g(x)$ ist der Schnittpunkt vollständig angegeben.',false]],
- 'FA 1.7':[['Liefert ein Modell für eine Menge einen negativen Wert, ist die Menge dort negativ.',false]],
- 'FA 1.8':[['Verdreifacht man in $V=\\pi r^2h$ den Radius, wird das Volumen verdreifacht.',false]],
- 'FA 1.9':[['Bei exponentiellem Wachstum kommt pro Schritt derselbe Betrag dazu.',false]],
- 'FA 6.2':[['Ob der Taschenrechner in Grad oder im Bogenmaß rechnet, ist für $\\sin(2x)$ egal.',false]],
- 'FA 6.4':[['Zwischen zwei Zeitpunkten mit derselben Höhe liegt immer genau eine Periode.',false]],'FA 6.6':[['$(\\cos x)^\\prime=\\sin x$.',false]]};
+const TXT=window.TXT,CLAIMS=TXT.CLAIMS;
 const LBL={merke:'Merke',falle:'Denkfalle',weg:'Vorgerechnet',zuord:'Zuordnen',check:'Matura-Aufgabe',kontext:'Im Kontext',text:''};
 const gOf=slug=>M.G.find(g=>M.slug(g.code)===slug);
 const per=g=>M.nf(g.n/17);
 const hours=()=>M.doneAll(data);
-const rank=h=>h>=72?'Kapitänsstreifen':h>=50?'Langstrecke':h>=20?'Linienflug':h>=5?'Erste Soloflüge':'Flugschule';
+const rank=h=>h>=72?'Kapitänsstreifen':h>=50?'Langstrecke':h>=20?'Linienflug':h>=5?'Erste Soloflüge':'Am Start';
 function load(slug,cb){if(window.GKDATA&&GKDATA[slug]){cb();return}const sc=document.createElement('script');sc.src='gk-'+slug+'.js';
   sc.onload=()=>{let n=0;const go=()=>{if(window.katex||n++>30)cb();else setTimeout(go,100)};go()};sc.onerror=()=>{app.innerHTML='<p class="pad">Die Datei für dieses Gebiet fehlt.</p>'};document.head.appendChild(sc)}
-function nextOf(){const last=data.v2.last;if(last){const m=last.match(/^([a-z]{2}\d)-(\d+)$/);if(m){const L=(window.GKIDX||{})[m[1]]||[],x=L[+m[2]-1];if(x&&!data.gk[x.gk])return {g:gOf(m[1]),s:m[1],n:+m[2],t:x.t}}}
-  for(const g of M.ORDER){const s=M.slug(g.code),L=(window.GKIDX||{})[s]||[];for(let i=0;i<L.length;i++)if(!data.gk[L[i].gk])return {g,s,n:i+1,t:L[i].t}}return null}
+const nextOf=()=>{const x=M.next(data);return x&&{g:x.g,s:M.slug(x.g.code),n:x.n,t:x.s.t}};
+const BEAM='<button type="button" class="bm" data-beamer aria-pressed="false" title="Heller Hintergrund und größere Schrift für den Beamer">Beamer</button>';
 const head=cur=>'<header class="top"><a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#FFB547" stroke-width="2"/><path d="M6 19 L17 13 L28 19" fill="none" stroke="#5CE1E6" stroke-width="2.5" stroke-linecap="round"/><circle cx="17" cy="13" r="2.5" fill="#FFB547"/></svg>Maturatrainer</a>'+
   '<nav class="main" aria-label="Bereiche"><a href="grundkompetenzen.html"'+(cur?' aria-current="page"':'')+'>Lernen</a><a href="probematura.html#ueben">Üben</a><a href="probematura.html">Probematura</a><a href="allgemeines.html">Prüfungstipps</a></nav>'+
-  '<a class="hrs" href="index.html" title="Jede abgeschlossene Station zählt als Flugstunde">'+ic(PLANE,18)+'<b>'+hours()+'</b> Flugstunden<i>'+rank(hours())+'</i></a></header>';
+  BEAM+'<a class="hrs" href="index.html" title="Geschaffte Stationen">'+ic(PLANE,18)+'<b>'+hours()+'</b> von 72 Stationen<i>'+rank(hours())+'</i></a></header>';
 
 /* ---------- Startseite: Flugroute und Gebiete ---------- */
 function route(){const W=1100,H=116,x0=46,x1=1054,P=t=>{const x=x0+(x1-x0)*t,y=84-50*Math.sin(Math.PI*t);return [x,y]},d=[];
@@ -164,7 +108,7 @@ function route(){const W=1100,H=116,x0=46,x1=1054,P=t=>{const x=x0+(x1-x0)*t,y=8
     '<g class="pl" transform="translate('+p[0].toFixed(1)+' '+(p[1]-1).toFixed(1)+') rotate('+ang.toFixed(1)+') translate(-15 -15) scale(1.15)">'+PLANE+'</g></svg>'}
 function tile(g,nx){const s=M.slug(g.code),dn=M.done(data,g);
   return '<a class="tile'+(nx&&nx.s===s?' nx':'')+(dn>=g.tot?' all':'')+'" href="'+LERN+'#'+s+'" data-area="'+g.a+'" style="--n:'+g.n+';--k:'+g.tot+'">'+pic(s)+'<span class="tn">'+(TN[g.code]||g.name)+'</span>'+(HL[s]?'<span class="tg">'+HL[s].join(' ')+'</span>':'')+
-    '<span class="bx" role="img" aria-label="'+dn+' von '+g.tot+' Stationen abgeschlossen">'+Array.from({length:g.tot},(_,i)=>'<i'+(i<dn?' class="on"':'')+'></i>').join('')+'</span><span class="tc">'+g.code+'</span><span class="ts">rund '+per(g)+' pro Matura</span></a>'}
+    '<span class="bx" role="img" aria-label="'+dn+' von '+g.tot+' Stationen geschafft">'+Array.from({length:g.tot},(_,i)=>'<i'+(i<dn?' class="on"':'')+'></i>').join('')+'</span><span class="tc">'+g.code+'</span><span class="ts">rund '+per(g)+' pro Matura</span></a>'}
 function columns(nx){return '<div class="mosaic">'+AREAS.map(a=>'<section class="mc" data-area="'+a+'"><h2><b>'+ANAME[a]+'</b><small>'+ARANGE[a]+'</small></h2><div class="mt">'+M.G.filter(g=>g.a===a).sort((x,y)=>y.n-x.n).map(g=>tile(g,nx)).join('')+'</div></section>').join('')+'</div>'}
 function home(){document.title='Maturatrainer Mathematik';const nx=nextOf(),cov=M.cover(data),any=hours()>0;
   const cta=nx?'<a class="btn pri big" href="'+LERN+'#'+nx.s+'-'+nx.n+'"><span>'+(any?'Weiterfliegen':'Boarding')+'</span>'+I.right+'</a><small>'+nx.g.name+', Station '+nx.n+': '+nx.t+'</small>':'<a class="btn pri big" href="probematura.html"><span>Zur Probematura</span>'+I.right+'</a><small>Alle 72 Stationen sind abgeschlossen.</small>';
@@ -183,8 +127,8 @@ function gebiet(slug){load(slug,()=>{const G=GKDATA[slug],g=gOf(slug),W=(window.
   app.innerHTML='<div class="wrap" data-area="'+g.a+'">'+head(1)+'<a class="back" href="#">'+I.left+'<span>Alle Gebiete</span></a>'+
     '<section class="gh"><div class="gh-t"><p class="kick">'+G.code+' · '+ANAME[g.a]+'</p><h1>'+(hl?hl[0]+' <em>'+hl[1]+'</em>':G.title)+'</h1>'+(hl?'<p class="gh-n">'+G.title+'</p>':'')+(hl&&same(hl.join(' '),G.motto||'')?'':'<p class="motto">'+md(G.motto||'')+'</p>')+'<p class="intro">'+md(G.intro||'')+'</p>'+
     '<p class="facts"><span>rund <b>'+per(g)+'</b> Aufgaben pro Matura</span><span><b>'+L.length+'</b> Stationen</span></p></div><div class="gh-f">'+(fw&&W[fw]?'<div class="fig"></div><div class="ctlw"></div><p class="gh-c">Zum Anfassen: probieren Sie es gleich aus.</p>':pic(slug))+'</div>'+
-    '<div class="go"><div><b>'+(dn>=L.length?'Alles abgeschlossen. Noch eine Runde?':dn?'Weiter, wo Sie aufgehört haben':'Bereit für den ersten Schritt?')+'</b><span>Station '+(at+1)+': '+L[at].title+'</span></div><a class="btn pri big" href="#'+slug+'-'+(at+1)+'"><span>'+(dn?'Weiter':'Los geht’s')+'</span>'+I.right+'</a></div></section>'+
-    '<ol class="sts">'+L.map((s,i)=>{const d=!!data.gk[s.gk],n=steps(s).length;return '<li><a href="#'+slug+'-'+(i+1)+'"'+(d?' class="dn"':'')+'><span class="no">'+(d?I.check:i+1)+'</span><span class="st-t"><strong>'+s.title+'</strong><span class="z">'+md(s.ziel||'')+'</span></span><span class="stt">'+(d?'erledigt':n+(n===1?' Schritt':' Schritte'))+'</span></a></li>'}).join('')+'</ol>'+
+    '<div class="go"><div><b>'+(dn>=L.length?'Alles geschafft. Noch eine Runde?':dn?'Weiter, wo Sie aufgehört haben':'Bereit für den ersten Schritt?')+'</b><span>Station '+(at+1)+': '+L[at].title+'</span></div><a class="btn pri big" href="#'+slug+'-'+(at+1)+'"><span>'+(dn?'Weiter':'Los geht’s')+'</span>'+I.right+'</a></div></section>'+
+    '<ol class="sts">'+L.map((s,i)=>{const d=!!data.gk[s.gk],n=steps(s).length;return '<li><a href="#'+slug+'-'+(i+1)+'"'+(d?' class="dn"':'')+'><span class="no">'+(d?I.check:i+1)+'</span><span class="st-t"><strong>'+s.title+'</strong><span class="z">'+md(s.ziel||'')+'</span></span><span class="stt">'+(d?'geschafft':n+(n===1?' Schritt':' Schritte'))+'</span></a></li>'}).join('')+'</ol>'+
     '<p class="links"><a href="#'+slug+'-s">Spickzettel: alle Formeln auf einen Blick</a><a href="heft-'+slug+'.pdf" download>Lernheft als PDF</a></p></div>';
   const fg=app.querySelector('.gh-f .fig');if(fg){W[fw](fg,app.querySelector('.gh-f .ctlw'),G);fit(fg)}window.scrollTo(0,0)})}
 function spick(slug){load(slug,()=>{const G=GKDATA[slug],g=gOf(slug);ST=null;
@@ -206,18 +150,27 @@ function fit0(fig){const sv=fig.querySelector('svg');if(!sv||!sv.viewBox||!sv.vi
   const cand=['wide','side'].concat(tabs&&kids.length>tabs?['mix']:[]);let best='side',bs=-1;cand.forEach(c=>{const v=sc(c)*(c==='wide'?1:1.04);if(v>bs){bs=v;best=c}});m.className='scn-main '+best}
 
 /* ---------- Auftrag auf der Bühne ---------- */
-function auf(fig,list,key,box,onAll){let i=Math.min(data.au[key]||0,list.length),solved=false;const n=list.length;
+/* TXT.VOR[key][i]=[Frage, Antworten, richtige Antwort, Auftrag]: zuerst tippen, dann an der Abbildung nachsehen */
+/* Zeichnet neu, ohne das svg auszutauschen: Sonst reißt das Ziehen mit Finger oder Maus nach dem ersten Schritt ab. */
+GKUTIL.bild=(fig,html)=>{const o=fig.querySelector('svg');if(!o){fig.innerHTML=html;return}
+  const t=document.createElement('div');t.innerHTML=html;const n=t.firstElementChild;for(const a of n.attributes)o.setAttribute(a.name,a.value);o.replaceChildren(...n.childNodes)};
+function auf(fig,list,key,box,onAll){let i=Math.min(data.au[key]||0,list.length),solved=false,tp=null;const n=list.length,V=TXT.VOR[key]||{},TP=TXT.TIP[key]||{};
   const dots=k=>'<span class="dots" aria-hidden="true">'+list.map((_,j)=>'<i class="'+(j<k?'on':'')+'"></i>').join('')+'</span>';
-  const render=msg=>{if(i>=n){box.className='auf done';box.innerHTML='<span class="auf-k">'+I.check+'Alle '+n+' Aufträge gelöst'+dots(n)+'</span><p class="auf-q">Probieren Sie ruhig weiter. Unter der Abbildung geht es mit dem Merkstoff weiter.</p><span class="auf-r"><button type="button" class="lnk" data-r>Noch einmal</button></span>';
-      box.querySelector('[data-r]').onclick=()=>{i=0;solved=false;data.au[key]=0;save();render()};onAll(true);return}
-    const a=list[i];box.className='auf'+(solved?' ok':'');
-    box.innerHTML='<span class="auf-k">'+(solved?I.check:TARGET)+'Auftrag '+(i+1)+' von '+n+dots(i+(solved?1:0))+'</span><p class="auf-q">'+md(solved?(msg||'Genau.'):a.q)+'</p>'+(!solved&&msg?'<p class="auf-h">'+md(msg)+'</p>':'')+
-      '<span class="auf-r">'+(solved?'<button type="button" class="btn pri" data-n>'+(i+1<n?'Nächster Auftrag':'Fertig')+I.right+'</button>':(a.tip?'<button type="button" class="chip" data-t>'+I.bulb+'Tipp</button>':''))+'</span>';
-    const bn=box.querySelector('[data-n]');if(bn)bn.onclick=()=>{i++;solved=false;data.au[key]=i;save();render();if(fig.__s)fig.__au.chk()};
-    const bt=box.querySelector('[data-t]');if(bt)bt.onclick=()=>render(a.tip)};
-  fig.__au={chk(){fit(fig);if(solved||i>=n)return;const s=fig.__s,a=list[i];if(!s)return;let ok=false;try{ok=a.ok(s)}catch(e){}
-    if(ok){solved=true;render(a.yes||'Genau.');const st=fig.closest('.scn');if(st){st.classList.remove('hit');void st.offsetWidth;st.classList.add('hit')}}
-    else if(a.no){let m='';try{m=a.no(s)||''}catch(e){}const cur=box.querySelector('.auf-h');if((cur?cur.innerHTML:'')!==(m?md(m):''))render(m)}}};
+  const render=msg=>{if(i>=n){box.className='auf done';box.innerHTML='<span class="auf-k">'+I.check+'Alle '+n+' Aufträge gelöst'+dots(n)+'</span><p class="auf-q">Probieren Sie ruhig weiter. Darunter wartet der Merkstoff.</p><span class="auf-r"><button type="button" class="lnk" data-r>Noch einmal</button></span>';
+      box.querySelector('[data-r]').onclick=()=>{i=0;solved=false;tp=null;data.au[key]=0;save();render()};onAll(true);return}
+    const a=list[i],v=V[i],ask=v&&tp===null&&!solved,tip=a.tip||TP[i];box.className='auf'+(solved?' ok':ask?' ask':'');
+    const head='<span class="auf-k">'+(solved?I.check:ask?I.bulb:TARGET)+(ask?'Erst tippen':'Auftrag '+(i+1)+' von '+n)+dots(i+(solved?1:0))+'</span>';
+    if(ask){box.innerHTML=head+'<p class="auf-q">'+md(v[0])+'</p><div class="auf-t">'+v[1].map((o,k)=>'<button type="button" class="chip" data-tp="'+k+'">'+md(o)+'</button>').join('')+'</div>';
+      box.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{tp=+b.dataset.tp;render();if(fig.__s)fig.__au.chk()});return}
+    const gu=v&&tp!==null?(solved?(tp===v[2]?'<b class="tr">Gut getippt.</b> ':'<b class="tf">Getippt war '+md(v[1][tp])+'.</b> '):''):'';
+    box.innerHTML=head+'<p class="auf-q">'+(solved?gu+md(msg||'Genau.'):md(v?v[3]:a.q))+'</p>'+(!solved&&v?'<p class="auf-h">Ihr Tipp: '+md(v[1][tp])+(msg?'. '+md(msg):'')+'</p>':!solved&&msg?'<p class="auf-h">'+md(msg)+'</p>':'')+
+      '<span class="auf-r">'+(solved?'<button type="button" class="btn pri" data-n>'+(i+1<n?'Nächster Auftrag':'Fertig')+I.right+'</button>':(tip?'<button type="button" class="chip" data-t>'+I.bulb+'Tipp</button>':''))+'</span>';
+    const bn=box.querySelector('[data-n]');if(bn)bn.onclick=()=>{i++;solved=false;tp=null;data.au[key]=i;save();render();if(fig.__s)fig.__au.chk()};
+    const bt=box.querySelector('[data-t]');if(bt)bt.onclick=()=>render(tip)};
+  let lm='';
+  fig.__au={chk(){fit(fig);if(solved||i>=n||(V[i]&&tp===null))return;const s=fig.__s,a=list[i];if(!s)return;let ok=false;try{ok=a.ok(s)}catch(e){}
+    if(ok){solved=true;lm='';render(a.yes||'Genau.');const st=fig.closest('.scn');if(st){st.classList.remove('hit');void st.offsetWidth;st.classList.add('hit')}}
+    else if(a.no){let m='';try{m=a.no(s)||''}catch(e){}if(m!==lm){lm=m;render(m)}}}};
   render()}
 
 /* ---------- Station: Schritte als Szenen ---------- */
@@ -225,16 +178,20 @@ let ST=null;
 function steps(s){const out=[];let cur=null,lead=[];const has=s.blocks.some(b=>b.t==='widget'&&!b.heft);
   s.blocks.forEach((b,k)=>{if(b.heft)return;if(b.t==='widget'){cur={w:b,rest:lead,k};lead=[];out.push(cur)}else if(!cur&&has)lead.push({b,k});else{if(!cur){cur={w:null,rest:[],k};out.push(cur)}cur.rest.push({b,k})}});return out}
 const sname=(T,j)=>{const x=T.steps[j];if(x.w){const q=LQ[T.slug+':'+x.w.id];if(q)return q[1]}return T.steps.length>1?'Schritt '+(j+1):T.s.title};
-function station(slug,n,k){load(slug,()=>{const G=GKDATA[slug],W=(window.GKW||{})[slug]||{},s=G.stations[n-1];if(!s){gebiet(slug);return}
+function station(slug,n,k,then){load(slug,()=>{const G=GKDATA[slug],W=(window.GKW||{})[slug]||{},s=G.stations[n-1];if(!s){gebiet(slug);return}
   ST={G,W,slug,n,s,steps:steps(s),k:0,g:gOf(slug)};document.title=s.title+' · '+G.title;data.v2.last=slug+'-'+n;save();
-  app.innerHTML='<div class="frame" data-area="'+ST.g.a+'"><header class="lbar"><a class="back" href="#'+slug+'">'+I.left+'<span>'+G.title+'</span></a><div class="ttl"><span class="no">Station '+n+' von '+G.stations.length+'</span><strong>'+s.title+'</strong></div><nav class="tns" aria-label="Schritte dieser Station"></nav></header>'+
+  app.innerHTML='<div class="frame" data-area="'+ST.g.a+'"><header class="lbar"><a class="back" href="#'+slug+'">'+I.left+'<span>'+G.title+'</span></a><div class="ttl"><span class="no">Station '+n+' von '+G.stations.length+'</span><strong>'+s.title+'</strong></div><nav class="tns" aria-label="Schritte dieser Station"></nav>'+BEAM+'</header>'+
     '<main class="body"></main><footer class="nbar"><a class="nb prev"></a><div class="nmid"></div><a class="nb next"></a></footer></div>';
-  show(k||0)})}
+  show(k||0);if(then)setTimeout(then,60)})}
+const cn=(s,k)=>s.blocks.slice(0,k).filter(b=>b.t==='check').length;
 const sdKey=(T,j)=>T.s.gk+':'+j;
-function stepDone(j){const T=ST;if(!data.sd[sdKey(T,j)]){data.sd[sdKey(T,j)]=1;save()}if(T.steps.every((_,i)=>data.sd[sdKey(T,i)])&&!data.gk[T.s.gk]){data.gk[T.s.gk]=true;save();finish(true)}bars()}
+function stepDone(j){const T=ST;if(!data.sd[sdKey(T,j)]){data.sd[sdKey(T,j)]=1;save()}bars()}
+/* Eine Station ist geschafft, sobald eine Matura-Aufgabe ernsthaft versucht wurde (auch falsch) */
+function tried(){const T=ST,neu=!data.gk[T.s.gk];data.gk[T.s.gk]=true;data.sd[sdKey(T,T.k)]=1;save();finish(neu);bars()}
 function bars(){const T=ST,k=T.k,N=T.G.stations.length,L=T.steps.length,dn=T.steps.filter((_,i)=>data.sd[sdKey(T,i)]).length;
   app.querySelector('.tns').innerHTML=L>1?T.steps.map((_,j)=>'<a href="#'+T.slug+'-'+T.n+'-'+(j+1)+'" class="'+(j===k?'cur':'')+(data.sd[sdKey(T,j)]?' ok':'')+'"'+(j===k?' aria-current="step"':'')+' aria-label="Schritt '+(j+1)+': '+sname(T,j)+'">'+(j+1)+'</a>').join(''):'';
-  app.querySelector('.nmid').innerHTML='<b>'+dn+' / '+L+'</b><span>'+(L===1?'Schritt':'Schritte')+' erledigt</span>';
+  const gd=!!data.gk[T.s.gk],mid=app.querySelector('.nmid');mid.classList.toggle('gd',gd);
+  mid.innerHTML=gd?'<b>'+I.check+'</b><span>Station geschafft</span>':k<L-1?'<b>'+dn+' / '+(L+1)+'</b><span>dann die Matura-Aufgabe</span>':'<button type="button" class="chip" data-zuma>Matura-Aufgabe'+I.down+'</button>';
   const pv=app.querySelector('.nb.prev'),nx=app.querySelector('.nb.next');
   if(k>0){pv.href='#'+T.slug+'-'+T.n+'-'+k;pv.innerHTML='<small>'+I.left+'Zurück zu Schritt '+k+'</small><b>'+sname(T,k-1)+'</b>'}
   else if(T.n>1){pv.href='#'+T.slug+'-'+(T.n-1);pv.innerHTML='<small>'+I.left+'Vorige Station</small><b>'+T.G.stations[T.n-2].title+'</b>'}
@@ -242,45 +199,50 @@ function bars(){const T=ST,k=T.k,N=T.G.stations.length,L=T.steps.length,dn=T.ste
   if(k<L-1){nx.href='#'+T.slug+'-'+T.n+'-'+(k+2);nx.innerHTML='<small>Weiter zu Schritt '+(k+2)+I.right+'</small><b>'+sname(T,k+1)+'</b>'}
   else if(T.n<N){nx.href='#'+T.slug+'-'+(T.n+1);nx.innerHTML='<small>Nächste Station'+I.right+'</small><b>'+T.G.stations[T.n].title+'</b>'}
   else{nx.href='#'+T.slug;nx.innerHTML='<small>Gebiet fertig'+I.right+'</small><b>Zum Überblick</b>'}
-  nx.classList.toggle('rdy',!!data.sd[sdKey(T,k)])}
+  nx.classList.toggle('rdy',k<L-1?!!data.sd[sdKey(T,k)]:gd)}
 function wk(x,id,fi){const b=x.b,T=ST;
   if(b.t==='merke')return '<section class="wk merke" id="w-'+x.k+'"><p class="wl">Merke</p>'+(b.title?'<h3>'+md(b.title)+'</h3>':'')+'<div class="mrows">'+b.rows.map(r=>'<div class="mr"><span class="mn">'+md(r[0])+'</span>'+(r[1]?'<span class="mf">'+tex('\\displaystyle '+r[1])+'</span>':'')+'<span class="md">'+md(r[2])+(r[3]?' <i>'+md(r[3])+'</i>':'')+'</span></div>').join('')+'</div>'+(b.foot?'<p class="mft">'+md(b.foot)+'</p>':'')+'</section>';
   if(b.t==='falle'){const cl=(CLAIMS[T.s.gk]||[])[fi];
     return '<section class="wk falle" id="w-'+x.k+'" data-fi="'+fi+'"><p class="wl">Denkfalle</p><blockquote>'+md(cl?cl[0]:b.title)+'</blockquote><div class="yn">'+(cl?'<span>Stimmt das?</span><button type="button" class="btn" data-xyn="1">Stimmt</button><button type="button" class="btn" data-xyn="0">Stimmt nicht</button>':'<button type="button" class="btn" data-xyn="x">Auflösen</button>')+'</div><div class="sol" hidden><p class="verdict"></p>'+(cl?'<h3>'+md(b.title)+'</h3>':'')+b.p.map(p=>'<p>'+md(p)+'</p>').join('')+'</div></section>'}
+  if(b.t==='check')return '<section class="wk check" id="w-'+x.k+'">'+AUFG.html(b,id)+'</section>';
   return '<section class="wk '+b.t+'" id="w-'+x.k+'">'+(b.t==='zuord'?'<p class="wl">Zuordnen</p>':'')+C.block(b,id)+'</section>'}
 function show(k){const T=ST;k=Math.max(0,Math.min(T.steps.length-1,k));T.k=k;const x=T.steps[k],body=app.querySelector('.body'),b=x.w,last=k===T.steps.length-1;let fi=0;
   for(let j=0;j<k;j++)fi+=T.steps[j].rest.filter(y=>y.b.t==='falle').length;
   const q=b?(LQ[T.slug+':'+b.id]||[b.ctx||T.s.title])[0]:T.s.title,sub=b?(LQ[T.slug+':'+b.id]&&b.ctx?b.ctx:(!b.ctx?T.s.ziel:'')):T.s.ziel;
   const jump=x.rest.filter(y=>LBL[y.b.t]).map(y=>'<a href="#w-'+y.k+'" data-j="w-'+y.k+'">'+LBL[y.b.t]+'</a>').join('');
-  const rest=x.rest.map(y=>{const h=wk(y,T.slug+'-'+(T.n-1)+'-'+y.k,fi);if(y.b.t==='falle')fi++;return h}).join('');
+  /* Stationen ohne Merke-Block bekommen die Kurzfassung als Merke */
+  const kz=!T.s.blocks.some(y=>y.t==='merke'&&!y.heft)&&T.s.kurz&&k===0?'<section class="wk merke"><p class="wl">Merke</p><ul class="kz">'+T.s.kurz.map(z=>'<li>'+md(z)+'</li>').join('')+'</ul></section>':'';
+  const rest=kz+x.rest.map(y=>{const h=wk(y,T.slug+'-'+(T.n-1)+'-'+y.k,fi);if(y.b.t==='falle')fi++;return h}).join('');
   body.innerHTML=(b?'<section class="scn"><header class="scn-h"><div><h2 class="scn-q">'+md(q)+'</h2>'+(sub?'<p class="scn-s">'+md(sub)+'</p>':'')+'</div><div class="scn-x"></div></header><div class="auf" aria-live="polite"></div><div class="scn-main side"><div class="fig"></div><div class="ctlw"></div></div></section>'
       :'<section class="scn plain"><header class="scn-h"><div><h2 class="scn-q">'+md(q)+'</h2>'+(sub?'<p class="scn-s">'+md(sub)+'</p>':'')+'</div></header></section>')+
-    (jump?'<nav class="jump" aria-label="Darunter"><span>Darunter</span>'+jump+I.down+'</nav>':'')+'<div class="work">'+rest+(last?'<section class="wk fin" id="w-fin"><p class="wl">Kurz gefasst</p>'+(T.s.kurz?'<ul class="kz">'+T.s.kurz.map(z=>'<li>'+md(z)+'</li>').join('')+'</ul>':'')+'<div class="reward"></div></section>':'')+'</div>';
+    (jump?'<nav class="jump" aria-label="Darunter"><span>Darunter</span>'+jump+I.down+'</nav>':'')+'<div class="work">'+rest+(last?'<div class="reward" id="w-fin"></div>':'')+'</div>';
   body.scrollTop=0;window.scrollTo(0,0);
   if(b){const fg=body.querySelector('.fig'),bx=body.querySelector('.auf'),ctl=body.querySelector('.ctlw');if(b.lay)fg.dataset.lay=b.lay;if(T.W[b.id])T.W[b.id](fg,ctl,T.G);fit(fg);if(!fg.querySelector('svg,canvas')){fg.closest('.scn-main').className='scn-main flow';fg.closest('.scn').classList.add('textual')}
     const dm=ctl.querySelector('.lnk.demo');if(dm){dm.className='xplain';dm.innerHTML='<i>'+PLAY+'</i>'+dm.textContent;body.querySelector('.scn-x').appendChild(dm)}
     fg.addEventListener('pointerdown',()=>fg.classList.add('touched'));
     if(T.W.auf&&T.W.auf[b.id])auf(fg,T.W.auf[b.id],T.slug+':'+b.id,bx,ok=>{if(ok)stepDone(k)});else{bx.remove();new MutationObserver(()=>fit(fg)).observe(fg,{childList:true})}
     fg.__fit=null;fit(fg)}
-  x.rest.forEach(y=>{const el=document.getElementById('b-'+T.slug+'-'+(T.n-1)+'-'+y.k);if(!el)return;if(y.b.t==='weg')C.wegInit(el);if(y.b.t==='zuord')C.zuordInit(y.b,el);if(y.b.t==='check')C.checkInit(y.b,el,T.W)});
+  x.rest.forEach(y=>{const el=document.getElementById('b-'+T.slug+'-'+(T.n-1)+'-'+y.k);if(!el)return;if(y.b.t==='weg')C.wegInit(el);if(y.b.t==='zuord')C.zuordInit(y.b,el);if(y.b.t==='check')AUFG.init(y.b,el,T.W,{key:T.s.gk+':'+cn(T.s,y.k),hash:T.slug+'-'+T.n+'-'+(k+1)+'-a',name:T.s.gk+' '+T.s.title,onTry:tried})});
   if(last)finish(false);bars()}
-function finish(fresh){const T=ST,box=app.querySelector('.reward');if(!box)return;const s=T.s,N=T.G.stations.length;
-  if(!data.gk[s.gk]){box.innerHTML='<button type="button" class="btn pri big" data-xdone>'+I.check+'Station abschließen</button>';return}
-  const dn=M.done(data,T.g),nx=T.n<N?{h:'#'+T.slug+'-'+(T.n+1),t:T.G.stations[T.n].title}:{h:'#',t:'Alle Gebiete'},h=hours();
-  box.innerHTML='<div class="rw'+(fresh?' in':'')+'"><span class="badge">'+ic(PLANE,34)+'</span><div><strong>'+(dn>=T.g.tot?'Gebiet komplett. ':'Station '+T.n+' sitzt. ')+'Flugstunde '+h+' im Logbuch.</strong><span class="bx big" aria-hidden="true">'+Array.from({length:T.g.tot},(_,i)=>'<i class="'+(i<dn?'on':'')+(fresh&&i===dn-1?' new':'')+'"></i>').join('')+'</span><span>'+dn+' von '+T.g.tot+' Stationen in diesem Gebiet. Stoff für '+M.nf(M.cover(data))+' von 24 Aufgaben ist durch.</span></div></div>'+
-    '<div class="rw-nav"><a class="btn pri big" href="'+nx.h+'"><span>Weiter: '+nx.t+'</span>'+I.right+'</a><button type="button" class="lnk" data-xundo>Abschluss zurücknehmen</button></div>';
+function finish(fresh){const T=ST,box=app.querySelector('.reward');if(!box)return;const s=T.s;
+  if(!data.gk[s.gk]){box.innerHTML='<div class="rw wait"><div><strong>Ein ernsthafter Versuch genügt.</strong><span>Sobald Sie eine Matura-Aufgabe dieser Station geprüft haben, zählt sie als geschafft. Was noch nicht stimmt, kommt in „Üben“ wieder.</span></div></div>';return}
+  const dn=M.done(data,T.g),off=T.s.blocks.map((b,k)=>b.t==='check'&&!AUFG.versucht(s.gk+':'+cn(s,k))?k:-1).filter(k=>k>=0),ne=nextOf(),nx=ne?{h:'#'+ne.s+'-'+ne.n,t:ne.t}:{h:'probematura.html',t:'Zur Probematura'},h=hours();
+  box.innerHTML='<div class="rw'+(fresh?' in':'')+'"><span class="badge">'+ic(PLANE,34)+'</span><div><strong>'+(dn>=T.g.tot?'Gebiet komplett. ':'Station '+T.n+' geschafft. ')+'Flugstunde '+h+' im Logbuch.</strong><span class="bx big" aria-hidden="true">'+Array.from({length:T.g.tot},(_,i)=>'<i class="'+(i<dn?'on':'')+(fresh&&i===dn-1?' new':'')+'"></i>').join('')+'</span><span>'+dn+' von '+T.g.tot+' Stationen in diesem Gebiet. Stoff für '+M.nf(M.cover(data))+' von 24 Aufgaben ist durch.</span></div></div>'+
+    '<div class="rw-nav"><a class="btn pri big" href="'+nx.h+'"><span>Weiter: '+nx.t+'</span>'+I.right+'</a>'+(off.length?'<button type="button" class="btn" data-off="'+off[0]+'">'+(off.length===1?'Eine Aufgabe ist noch offen':off.length+' Aufgaben sind noch offen')+'</button>':'')+'<button type="button" class="lnk" data-xundo>Zurücksetzen</button></div>';
   if(fresh){const hb=app.querySelector('.nmid');if(hb)hb.classList.add('pop')}}
+const zuma=()=>{const el=app.querySelector('.wk.check');if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
 app.addEventListener('click',e=>{const j=e.target.closest('[data-j]');if(j){e.preventDefault();const el=document.getElementById(j.dataset.j);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
   const nb=e.target.closest('.nb.next');if(nb&&ST){const x=ST.steps[ST.k];if(!(x.w&&ST.W.auf&&ST.W.auf[x.w.id]))stepDone(ST.k);return}
   const b=e.target.closest('button');if(!b||!ST)return;const T=ST,D=b.dataset;
   if(D.xyn!=null){const sec=b.closest('.falle'),cl=(CLAIMS[T.s.gk]||[])[+sec.dataset.fi],v=sec.querySelector('.verdict');if(cl){const right=(D.xyn==='1')===cl[1];v.className='verdict '+(right?'ok':'no');v.innerHTML='<b>'+(right?'Richtig.':'Leider nein.')+'</b> Die Behauptung '+(cl[1]?'stimmt.':'stimmt nicht.');sec.querySelectorAll('[data-xyn]').forEach(y=>{y.disabled=true;y.classList.toggle('pick',y===b);y.classList.toggle('true',(y.dataset.xyn==='1')===cl[1])})}else{v.remove();b.hidden=true}
     sec.querySelector('.sol').hidden=false}
-  else if(D.xdone!=null){T.steps.forEach((_,i)=>{data.sd[sdKey(T,i)]=1});data.gk[T.s.gk]=true;save();finish(true);bars()}
-  else if(D.xundo!=null){delete data.gk[T.s.gk];T.steps.forEach((_,i)=>{delete data.sd[sdKey(T,i)]});save();finish(false);bars()}});
+  else if(D.zuma!=null)zuma();
+  else if(D.off!=null){const el=document.getElementById('w-'+D.off);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(D.xundo!=null){delete data.gk[T.s.gk];T.steps.forEach((_,i)=>{delete data.sd[sdKey(T,i)]});Object.keys(data.ca).forEach(k=>{if(k.indexOf(T.s.gk+':')===0)delete data.ca[k]});save();show(T.k)}});
 document.addEventListener('keydown',e=>{if(!ST||e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;const a=app.querySelector(e.key==='ArrowRight'?'.nb.next':e.key==='ArrowLeft'?'.nb.prev':'x');if(a)a.click()});
 function go(){const h=location.hash.slice(1);let m;
   if(PAGE==='start'){ST=null;home();return}
-  if((m=h.match(/^([a-z]{2}\d)-(\d+)(?:-(\d+))?$/))&&gOf(m[1])){if(ST&&ST.slug===m[1]&&ST.n===+m[2]&&app.querySelector('.frame'))show(m[3]?+m[3]-1:0);else station(m[1],+m[2],m[3]?+m[3]-1:0)}
+  if((m=h.match(/^([a-z]{2}\d)-(\d+)(?:-(\d+))?(-a)?$/))&&gOf(m[1])){const j=m[3]?+m[3]-1:0;if(ST&&ST.slug===m[1]&&ST.n===+m[2]&&app.querySelector('.frame'))show(j);else station(m[1],+m[2],j,m[4]?zuma:null)}
   else if((m=h.match(/^([a-z]{2}\d)-s$/))&&gOf(m[1]))spick(m[1]);
   else if(gOf(h))gebiet(h);else{ST=null;overview()}}
 window.addEventListener('hashchange',go);window.addEventListener('resize',()=>{document.querySelectorAll('.fig').forEach(f=>{f.__fit=null;fit(f)})});

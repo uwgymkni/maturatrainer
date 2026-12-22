@@ -246,6 +246,7 @@ a.gk{text-decoration:none;cursor:pointer}a.gk:hover{filter:brightness(1.25)}
 @media (max-width:700px){.tools.uet{flex:1 1 100%}.uh{margin:0 12px 12px;padding:14px 16px}}
 </style>
 <link rel="stylesheet" href="v2.css">
+<style>.bm{margin-left:auto;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2,#2A3650);background:none;color:var(--tx2);font:500 15px B612,sans-serif;cursor:pointer}.bm[aria-pressed=true]{border-color:var(--amber);color:var(--tx)}html.beamer{background:#070B14;filter:invert(1) hue-rotate(180deg)}html.beamer #app{zoom:1.15}.nav28 button{height:46px;min-width:46px;font-size:15px}.nav28 .nb{gap:5px}.nav28{gap:10px 24px}</style>
 </head>
 <body>
 <div class="wrap">
@@ -496,13 +497,15 @@ function renderUeben(){const P=uePool(),U=ueData(),H=UH();
   const G=UEG.map(([g,name,f])=>{const its=ueItems(P,k=>gkGroup(k)===g),s=ueStatI(its),acc=(s.ok+1)/(s.n+2);
     const sts=Object.keys(H.st).filter(k=>H.st[k].g===g).map(k=>{const si=ueItems(P,x=>x===k);return {k,t:H.st[k].t,id:H.st[k].id,its:si,s:ueStatI(si),n:P.filter(t=>t.ks.includes(k)).length}});
     return {g,name,f,its,s,pr:f*(1-acc),sts}});
-  const rec=G.slice().sort((a,b)=>b.pr-a.pr)[0],rg=H.groups[rec.g]||{};
+  const gl=x=>Object.keys(data.gk||{}).some(k=>data.gk[k]&&k.toLowerCase().replace(' ','').indexOf(x.g+'.')===0),cand=G.filter(x=>x.s.n||gl(x)),rec=(cand.length?cand.sort((a,b)=>b.pr-a.pr):G)[0],rg=H.groups[rec.g]||{};
   const why=rec.s.n?'Bisher '+fmt(rec.s.ok)+' von '+rec.s.n+' geprüften Teilaufgaben richtig. In jeder Matura kommen etwa '+fq(rec.f)+' Aufgaben dazu.':'In jeder Matura kommen etwa '+fq(rec.f)+' Aufgaben dazu, und Sie haben hier noch nichts geprüft.';
   let h='<section style="padding:56px 0 8px"><h1>Üben</h1><p class="lead">Echte Maturaaufgaben ohne Uhr. Wenn es hakt, gibt es Hilfe in Stufen: erst das Werkzeug, dann Tipps, zuletzt den Lösungsweg zum Mitdenken.</p></section>';
   h+='<div class="ue-top"><div class="ue-rec"><span class="ue-tag">Empfehlung für jetzt</span><div class="ue-rech"><span class="b6">'+rec.g.toUpperCase().replace(/(\d)/,' $1')+'</span> '+rec.name+'</div><p>'+why+'</p>'+(rg.m?'<p class="ue-motto">„'+mdk(rg.m)+'“</p>':'')+'<button class="btn pri" data-ue="g:'+rec.g+'">8 Aufgaben starten</button></div>'+
     '<div class="ue-modes"><button class="ue-tile" data-ue="mix"><span class="ue-tag">Mischung</span><span class="ue-h">Wie in der Matura</span><span class="ue-p">12 Teil-1-Aufgaben nach Häufigkeit, dazu eine Teil-2-Aufgabe</span></button>'+
-    '<button class="ue-tile" data-ue="weak"'+(weak.length?'':' disabled')+'><span class="ue-tag">Wiederholen</span><span class="ue-h">'+(due.length?due.length+(due.length===1?' Aufgabe fällig':' Aufgaben fällig'):weak.length?weak.length+' vorgemerkt':'Noch keine')+'</span><span class="ue-p">'+(due.length?'Vor mindestens zwei Tagen nicht ganz richtig oder nur mit Lösungsweg geschafft'+(later.length?'. '+later.length+(later.length===1?' weitere kommt':' weitere kommen')+' später':''):weak.length?'Wieder fällig ab '+new Date(nextDue).toLocaleDateString('de-AT',{day:'numeric',month:'numeric'})+'. Früher üben geht auch':'Was Sie falsch prüfen oder nur mit Lösungsweg schaffen, kommt nach zwei Tagen wieder')+'</span></button>'+
+    '<button class="ue-tile" data-ue="weak"'+(weak.length?'':' disabled')+'><span class="ue-tag">Wiederholen</span><span class="ue-h">'+(due.length?due.length+(due.length===1?' Aufgabe fällig':' Aufgaben fällig'):weak.length?weak.length+' vorgemerkt':'Noch keine')+'</span><span class="ue-p">'+(due.length?'In einer Station oder beim Üben nicht ganz richtig oder nur mit Lösungsweg geschafft'+(later.length?'. '+later.length+(later.length===1?' weitere kommt':' weitere kommen')+' später':''):weak.length?'Wieder fällig ab '+new Date(nextDue).toLocaleDateString('de-AT',{day:'numeric',month:'numeric'})+' Früher üben geht auch.':'Was Sie falsch prüfen oder nur mit Lösungsweg schaffen, kommt nach zwei Tagen wieder')+'</span></button>'+
     '<button class="ue-tile" data-ue="t2"><span class="ue-tag">Teil 2</span><span class="ue-h">Eine ganze Aufgabe</span><span class="ue-p">Zufällig aus '+t2.length+' Teil-2-Aufgaben</span></button></div></div>';
+  const wv=Object.keys(data.wv||{}).map(k=>Object.assign({k},data.wv[k])).sort((a,b)=>a.t-b.t);
+  if(wv.length)h+='<div class="ue-t2t"><span class="ue-t2l">Aus den Stationen offen</span>'+wv.slice(0,12).map(x=>'<a class="btn sec sm" href="grundkompetenzen.html#'+x.h+'">'+x.n+'</a>').join('')+'</div>';
   h+='<div class="ue-t2t"><span class="ue-t2l">Teil 2 nach Thema</span>'+T2G.map(x=>'<button class="btn sec sm" data-ue="t2g:'+x.g+'" title="'+x.n+' Teil-2-Aufgaben">'+x.g.toUpperCase().replace(/(\d)/,' $1')+' '+x.name+' <span class="ue-t2n">'+x.n+'</span></button>').join('')+'<button class="btn sec sm" data-ue="t2op" title="'+t2op.length+' Teil-2-Aufgaben">Deuten und begründen <span class="ue-t2n">'+t2op.length+'</span></button></div>';
   const NVT=P.filter(t=>t.term==='nv-2027'),nvS=ueStatI(ueItems(NVT,()=>true));
   if(NVT.length)h+='<div class="ue-nv"><div><span class="ue-tag">Neu ab Mai 2027</span><div class="ue-nvh">Normalverteilung</div><p>WS 3.4 und 3.5 sind ab Ihrer Matura neu. In den bisherigen Terminen gab es dazu so gut wie nichts, deshalb hat OpenMath '+NVT.filter(t=>t.teil===1).length+' Teil-1-Aufgaben und '+NVT.filter(t=>t.teil===2).length+' Teil-2-Aufgaben im Stil der neuen Formate geschrieben: vom Ablesen am Bild bis zum Quantil mit GeoGebra. Ein Durchgang bringt 10 davon aus Teil 1 und eine aus Teil 2.</p></div><div class="ue-nvr">'+ueRing(nvS,44)+'<span>'+(nvS.n?ueAcc(nvS)+' richtig':'noch nicht geübt')+'</span><button class="btn pri" data-ue="nv">Normalverteilung üben</button></div></div>';
@@ -590,7 +593,7 @@ function ensureMix(cb){loadAll(()=>{if(!data.mix||!data.mix.list||data.mix.list.
 
 /* ---------- Routing ---------- */
 let timerInt=0;
-function route(){clearInterval(timerInt);UE.on=false;const h=location.hash.slice(1);if(h==='ueben'||h==='ueben-run'){loadAll(()=>h==='ueben'?renderUeben():renderUeRun());return}const m=h.match(/^(\d{4}-\d{2}|mix)-(lern|ernst)(?:-(\d+))?$/);
+function route(){clearInterval(timerInt);UE.on=false;const h=location.hash.slice(1);document.querySelectorAll('nav.main a').forEach(a=>{const u=/^ueben/.test(h);if((u&&/#ueben$/.test(a.getAttribute('href')))||(!u&&/probematura\.html$/.test(a.getAttribute('href'))))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(h==='ueben'||h==='ueben-run'){loadAll(()=>h==='ueben'?renderUeben():renderUeRun());return}const m=h.match(/^(\d{4}-\d{2}|mix)-(lern|ernst)(?:-(\d+))?$/);
   if(m&&m[1]==='mix'){const h0=location.hash;ensureMix(()=>{if(location.hash!==h0)return;useTerm('mix');renderExam(m[2],m[3]?+m[3]:null)});return}
   if(m&&AVAIL.includes(m[1])){const h0=location.hash;loadTerm(m[1],()=>{if(location.hash!==h0)return;useTerm(m[1]);renderExam(m[2],m[3]?+m[3]:null)})}else renderList()}
 window.addEventListener('hashchange',route);
@@ -746,5 +749,6 @@ function toggleWalk(it){const box=$('walk_'+it.id);if(box.innerHTML){box.innerHT
 route();
 })();
 </script>
+<script src="extras.js"></script>
 </body>
 </html>

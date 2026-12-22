@@ -7,7 +7,8 @@ let data=load();data.gk=data.gk||{};
 const $=id=>document.getElementById(id);
 const fmt=(v,d)=>{const r=d==null?v:Math.round(v*10**d)/10**d;return String(r).replace('-','−').replace('.',',')};
 /* Mathe: $…$ mit KaTeX, sonst lesbarer Ersatz */
-function tex(s,disp){if(window.katex){try{return katex.renderToString(s,{throwOnError:false,displayMode:!!disp})}catch(e){}}
+function teile(s){const r=[];let d=0,a=0;for(let i=0;i<s.length;i++){const c=s[i];if(c==='{')d++;else if(c==='}')d--;else if(c==='\\'){const m=s.slice(i).match(/^\\(left|right|begin|end|qquad|quad)(?![a-zA-Z])/);if(m){if(m[1]==='left'||m[1]==='begin')d++;else if(m[1]==='right'||m[1]==='end')d--;else if(d===0){r.push(s.slice(a,i));i+=m[0].length-1;a=i+1;continue}}i+=m?m[0].length-1:1}}r.push(s.slice(a));return r.map(t=>t.trim()).filter(Boolean)}
+function tex(s,disp){if(disp){const P=teile(String(s));if(P.length>1)return '<span class="tks">'+P.map(p=>'<span>'+tex(p,true)+'</span>').join('')+'</span>'}if(window.katex){try{return katex.renderToString(s,{throwOnError:false,displayMode:!!disp})}catch(e){}}
   return '<span class="b6">'+s.replace(/\\[dt]?frac\{([^}]*)\}\{([^}]*)\}/g,'($1)/($2)').replace(/\\lim\\limits_\{([^}]*)\}|\\lim_\{([^}]*)\}/g,'lim[$1$2] ').replace(/\\to/g,'→').replace(/\\cdot/g,'·').replace(/\\,|\\;|\\!/g,' ').replace(/\\%/g,'%').replace(/\{,\}/g,',').replace(/\\[a-z]+/g,'').replace(/[{}]/g,'')+'</span>'}
 function md(t){return String(t).split(/(\$[^$]+\$)/).map(p=>p[0]==='$'&&p.length>1?tex(p.slice(1,-1)):p.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code class="ggb">$1</code>')).join('')}
 /* Terme der Lernenden lesen: Komma, Malpunkt, Hochzahlen, Wurzel, π, ℯ, sin, cos; Rückgabe f(V) oder null */

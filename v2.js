@@ -9,7 +9,7 @@ const G=[['AG','AG 1','Grundbegriffe der Algebra',2,17],['AG','AG 2','(Un-)Gleic
 ['AN','AN 1','Änderungsmaße',3,35],['AN','AN 2','Regeln für das Differenzieren',1,7],['AN','AN 3','Ableitungs- und Stammfunktion',3,35],['AN','AN 4','Summation und Integral',3,25],
 ['WS','WS 1','Beschreibende Statistik',4,39],['WS','WS 2','Wahrscheinlichkeitsrechnung',4,29],['WS','WS 3','Wahrscheinlichkeitsverteilungen',5,33]].map(g=>({a:g[0],code:g[1],name:g[2],tot:g[3],n:g[4]}));
 const NS=G.reduce((s,g)=>s+g.n,0);
-const ORDER=['WS 1','AG 3','AN 1','AN 3','WS 3','WS 2','AG 2','AN 4','FA 5','FA 2','FA 4','AG 4','AG 1','FA 1','FA 3','FA 6','AN 2'].map(c=>G.find(g=>g.code===c));
+const ORDER=['WS 1','AG 3','AN 1','AN 3','WS 2','WS 3','AG 2','AN 4','FA 5','FA 2','FA 4','AG 4','AG 1','FA 1','FA 3','FA 6','AN 2'].map(c=>G.find(g=>g.code===c));
 const AREA={AG:['Algebra und Geometrie','Algebra','Aufgaben 1 bis 6'],FA:['Funktionale Abhängigkeiten','Funktionen','7 bis 12'],AN:['Analysis','Analysis','13 bis 18'],WS:['Wahrscheinlichkeit und Statistik','Statistik','19 bis 24']};
 const slug=c=>c.toLowerCase().replace(' ','');
 const nf=(x,dig)=>x.toFixed(dig==null?1:dig).replace('.',',');
@@ -18,8 +18,9 @@ const doneAll=d=>G.reduce((s,g)=>s+done(d,g),0);
 /* Stoff für wie viele der 24 Aufgaben von Teil 1 ist durch? Jedes Gebiet zählt mit seiner Häufigkeit. */
 const cover=d=>G.reduce((s,g)=>s+g.n*done(d,g)/g.tot,0)*24/NS;
 const IDX=()=>window.GKIDX||{};
-function next(d){const gk=(d&&d.gk)||{},L=(d&&d.v2&&d.v2.last)||'',m=L.match(/^([a-z]{2}\d)-(\d+)$/);
-  if(m){const g=G.find(x=>slug(x.code)===m[1]),I=IDX()[m[1]];if(g&&I&&I[m[2]-1]&&!gk[I[m[2]-1].gk])return {g,n:+m[2],s:I[m[2]-1]}}
+/* Eine nächste Station für alle Seiten: die zuletzt geöffnete, dann die nächste offene im selben Gebiet, sonst nach Häufigkeit in der Matura */
+function next(d){const gk=(d&&d.gk)||{},m=((d&&d.v2&&d.v2.last)||'').match(/^([a-z]{2}\d)-(\d+)$/);
+  if(m){const g=G.find(x=>slug(x.code)===m[1]),I=IDX()[m[1]]||[];if(g)for(let i=0;i<I.length;i++){const j=(+m[2]-1+i)%I.length;if(!gk[I[j].gk])return {g,n:j+1,s:I[j]}}}
   for(const g of ORDER){const I=IDX()[slug(g.code)]||[];for(let i=0;i<I.length;i++)if(!gk[I[i].gk])return {g,n:i+1,s:I[i]}}
   return null}
 const icon={check:'<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg>',

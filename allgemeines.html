@@ -110,6 +110,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="v2.css">
+<style>.bm{margin-left:auto;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2,#2A3650);background:none;color:var(--tx2);font:500 15px B612,sans-serif;cursor:pointer}.bm[aria-pressed=true]{border-color:var(--amber);color:var(--tx)}html.beamer{background:#070B14;filter:invert(1) hue-rotate(180deg)}html.beamer #app{zoom:1.15}</style>
 </head>
 <body>
 <div class="wrap">
@@ -526,5 +527,6 @@ $('kxSol').onclick=()=>{$('kxOut').innerHTML='<div class="verdict v2">Bei einer 
 renderChecklist();
 })();
 </script>
+<script src="extras.js"></script>
 </body>
 </html>
