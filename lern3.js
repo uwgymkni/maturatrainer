@@ -99,7 +99,7 @@ const rank=h=>h>=72?'Kapitänsstreifen':h>=50?'Langstrecke':h>=20?'Linienflug':h
 function load(slug,cb){if(window.GKDATA&&GKDATA[slug]){cb();return}const sc=document.createElement('script');sc.src='gk-'+slug+'.js';
   sc.onload=()=>{let n=0;const go=()=>{if(window.katex||n++>30)cb();else setTimeout(go,100)};go()};sc.onerror=()=>{app.innerHTML='<p class="pad">Die Datei für dieses Gebiet fehlt.</p>'};document.head.appendChild(sc)}
 const nextOf=()=>{const x=M.next(data);return x&&{g:x.g,s:M.slug(x.g.code),n:x.n,t:x.s.t}};
-const BEAM='<button type="button" class="bm" data-beamer aria-pressed="false" title="Heller Hintergrund und größere Schrift für den Beamer">Beamer</button>';
+const BEAM=V.KNOPF;
 const head=()=>V.kopf('lernen',data);
 data.v3=data.v3||{};
 /* Karte erst laden, wenn sie gebraucht wird */

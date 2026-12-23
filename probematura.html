@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(r){try{if(sessionStorage.getItem('mt.beamer')==='1')r.add('beamer');if((sessionStorage.getItem('mt.hell')||localStorage.getItem('mt.hell'))==='1')r.add('hell')}catch(e){}})(document.documentElement.classList)</script>
 <title>Probematura · Maturatrainer Mathematik</title>
 <meta name="claude:search" content="Probematura zur schriftlichen Reifeprüfung Mathematik AHS mit Terminauswahl, Modus mit Hilfe, Tipps und Lösungen und Ernstfall mit 270-Minuten-Uhr und Gesamtauswertung samt Best-of und Note. Der Haupttermin Mai 2026 ist vollständig umgesetzt, mit interaktiven Antwortfeldern und animierten Lösungswegen im dunklen Cockpit-Design.">
 <style>
-:root{--bg:#070B14;--panel:#0C1322;--panel2:#111B30;--line:#1C2638;--line2:#2A3650;--tx:#E6ECF5;--tx2:#AEB9CC;--tx3:#8A97AD;--amber:#FFB547;--cyan:#5CE1E6;--green:#5BD38A;--coral:#FF7A59;--magenta:#C9D2E0;--disp:#03060B;--paper:#F6F4EE;--ink:#1F2A44;--pen:#1F4FBF}
+:root{--bg:#070B14;--panel:#0C1322;--panel2:#111B30;--line:#1C2638;--line2:#2A3650;--tx:#E6ECF5;--tx2:#AEB9CC;--tx3:#8A97AD;--amber:var(--am);--cyan:#5CE1E6;--green:#5BD38A;--coral:#FF7A59;--magenta:#C9D2E0;--disp:#03060B;--paper:#F6F4EE;--ink:#1F2A44;--pen:#1F4FBF}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Schibsted Grotesk,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--amber);text-decoration:none}
+a{color:var(--amt);text-decoration:none}
 .sg{font-family:'Schibsted Grotesk',sans-serif}.b6{font-family:'Schibsted Grotesk',monospace;font-variant-numeric:tabular-nums}
 .wrap{max-width:1200px;margin:0 auto;padding:0 40px 96px}
 header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;min-height:76px;border-bottom:1px solid var(--line)}
@@ -32,7 +33,7 @@ h2{margin:0;font:700 30px/1.15 'Schibsted Grotesk',sans-serif}
 .mode button{min-height:40px;padding:0 14px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--tx2);font:500 14px Schibsted Grotesk,sans-serif;cursor:pointer}
 .mode button[aria-pressed="true"]{background:var(--panel2);border-color:rgba(255,181,71,.5);color:var(--tx)}
 .clock{font:700 22px 'Schibsted Grotesk',monospace;padding:6px 14px;border-radius:10px;background:var(--disp);border:1px solid var(--line);color:var(--green)}
-.clock.warn{color:var(--amber)}
+.clock.warn{color:var(--amt)}
 .optgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 16px}
 .symbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.symbar button{min-width:42px;min-height:40px;border-radius:8px;border:1.5px solid rgba(31,42,68,.35);background:#fff;color:var(--ink);font:17px 'Schibsted Grotesk',monospace;cursor:pointer}
 .pv{margin-top:10px;font-size:16px;color:var(--ink);min-height:24px}.pv .lb{font:12px 'Schibsted Grotesk',monospace;color:#5C6478;margin-right:8px}
@@ -40,7 +41,7 @@ h2{margin:0;font:700 30px/1.15 'Schibsted Grotesk',sans-serif}
 .vorb .vh{font:12px 'Schibsted Grotesk',monospace;color:#5C6478}.vorb .vv{font-weight:600;margin:4px 0 6px}.vv.ok{color:#0E7A43}.vv.half{color:#9A5B00}.vv.no{color:#B4321B}
 .vorb ul{list-style:none;margin:0;padding:0}.vorb li{display:flex;gap:10px;padding:4px 0;color:#5C6478}.vorb li span{flex:0 0 16px;font-weight:700}.vorb li.y{color:var(--ink)}.vorb li.y span{color:#0E7A43}.vorb li.w{color:#9A5B00}
 .vorb .vn{font-size:13px;color:#5C6478;margin-top:8px}
-.mbx{margin:0 32px 20px;padding:18px 20px;border-radius:14px;background:#0E1424;border:1px solid var(--line2);color:var(--tx);font-size:15px}.mbx .mbt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:12px}.mbx .mbt b{font:700 17px var(--b)}.mbx .mbt span{font-size:13px;color:var(--tx3)}.mbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.mbg .c{border-radius:10px;padding:12px 14px;background:rgba(255,255,255,.03);border-left:3px solid var(--line2);color:var(--tx)}.mbg .c .h{font:12px "Schibsted Grotesk",monospace;margin-bottom:6px}.mbg .c ul{margin:0;padding-left:18px}.mbg .c li{margin:2px 0}.mbg .cf{border-left-color:var(--amber)}.mbg .cf .h{color:var(--amber)}.mbg .cg{border-left-color:var(--cyan)}.mbg .cg .h{color:var(--cyan)}.mbg .ci{border-left-color:var(--green)}.mbg .ci .h{color:var(--green)}.mbg .cx{border-left-color:var(--coral)}.mbg .cx .h{color:var(--coral)}.mbx [hidden],.mbg [hidden]{display:none!important}.mbx .more{margin-top:12px}mark.mb{color:inherit;border-radius:3px;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}mark.mb.mf{background:#FFD98A}mark.mb.mg{background:#BDEFF1}.walk .fig .mbg{padding:8px}@media (max-width:700px){.mbx{margin:0 20px 16px}}
+.mbx{margin:0 32px 20px;padding:18px 20px;border-radius:14px;background:#0E1424;border:1px solid var(--line2);color:var(--tx);font-size:15px}.mbx .mbt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:12px}.mbx .mbt b{font:700 17px var(--b)}.mbx .mbt span{font-size:13px;color:var(--tx3)}.mbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.mbg .c{border-radius:10px;padding:12px 14px;background:rgba(255,255,255,.03);border-left:3px solid var(--line2);color:var(--tx)}.mbg .c .h{font:12px "Schibsted Grotesk",monospace;margin-bottom:6px}.mbg .c ul{margin:0;padding-left:18px}.mbg .c li{margin:2px 0}.mbg .cf{border-left-color:var(--amber)}.mbg .cf .h{color:var(--amt)}.mbg .cg{border-left-color:var(--cyan)}.mbg .cg .h{color:var(--cyan)}.mbg .ci{border-left-color:var(--green)}.mbg .ci .h{color:var(--green)}.mbg .cx{border-left-color:var(--coral)}.mbg .cx .h{color:var(--coral)}.mbx [hidden],.mbg [hidden]{display:none!important}.mbx .more{margin-top:12px}mark.mb{color:inherit;border-radius:3px;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}mark.mb.mf{background:#FFD98A}mark.mb.mg{background:#BDEFF1}.walk .fig .mbg{padding:8px}@media (max-width:700px){.mbx{margin:0 20px 16px}}
 .ktx{margin:0 32px 20px;padding:16px 20px;border-radius:14px;background:#12101F;border:1px solid #3B2D63;color:#E6ECF5;font-size:15px}.ktx .kh{font:12px 'Schibsted Grotesk',monospace;color:var(--magenta);margin-bottom:6px}
 @media (max-width:700px){.tools{flex:1 1 100%}}
 .nav28{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:24px 0}
@@ -48,7 +49,7 @@ h2{margin:0;font:700 30px/1.15 'Schibsted Grotesk',sans-serif}
 .nav28 .nl{font-size:13px;color:var(--tx3);white-space:nowrap}
 .nav28 .nb{display:flex;gap:3px;flex-wrap:wrap}
 .nav28 button{position:relative;height:34px;min-width:34px;padding:0 4px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--tx2);font:12px 'Schibsted Grotesk',monospace;cursor:pointer}
-.nav28 button[aria-current="true"]{border-color:var(--amber);background:#1A140A;color:var(--amber)}
+.nav28 button[aria-current="true"]{border-color:var(--amber);background:#1A140A;color:var(--amt)}
 .nav28 button.done::after{content:'';position:absolute;right:3px;top:3px;width:5px;height:5px;border-radius:3px;background:var(--cyan)}
 .nav28 button.r1{border-color:#173A25;color:var(--green)}.nav28 button.r0{border-color:#5A2414;color:#FFB4A0}.nav28 button.rh{border-color:#4A3410;color:#FFD08A}
 .ctx{background:var(--paper);color:var(--ink);border-radius:18px;padding:28px 32px;font-size:16px}
@@ -59,7 +60,7 @@ h2{margin:0;font:700 30px/1.15 'Schibsted Grotesk',sans-serif}
 .part{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden}
 .part-h{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;padding:28px 32px}
 .part-h .q{flex:1 1 460px;min-width:0}
-.part-h .pid{font:700 15px 'Schibsted Grotesk',monospace;color:var(--amber)}
+.part-h .pid{font:700 15px 'Schibsted Grotesk',monospace;color:var(--amt)}
 .paperq{background:var(--paper);color:var(--ink);border-radius:14px;padding:20px 24px;margin-top:12px;font-size:15px}
 .paperq svg{max-width:100%;height:auto;display:block}
 .pmark{font:12px 'Schibsted Grotesk',monospace;color:#5C6478;float:right;margin-left:12px}
@@ -81,9 +82,9 @@ textarea.inp{width:100%;min-height:110px;font:16px/1.5 Schibsted Grotesk,sans-se
 .fb.ok{color:#0E7A43}.fb.no{color:#B4321B}.fb.half{color:#9A5B00}
 .hint{margin:0 32px 20px;padding:14px 18px;border-radius:12px;background:#06161A;border:1px solid #154248;color:#BDF3F5;font-size:15px}
 .solp{margin:0 32px 24px;padding:20px 24px;border-radius:16px;background:#06120B;border:1px solid #173A25}
-.erk .eg{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}.erk .eg.wf{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.erk .ef{background:var(--paper);border-radius:12px;padding:8px}.erk .ef svg{display:block;width:100%;height:auto}.erk ol{list-style:none;margin:6px 0 0;padding:0;counter-reset:es}.erk ol li{counter-increment:es;margin:0 0 14px;padding-left:38px;position:relative;color:var(--tx)}.erk ol li:before{content:counter(es);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:13px;border:1px solid var(--green);color:var(--green);font:13px "Schibsted Grotesk",monospace;display:flex;align-items:center;justify-content:center}.erk ol li b{display:block;margin-bottom:3px;font-weight:600}.erk ol li .w{color:var(--tx2)}.erk ol li.cur .w{color:var(--tx)}.erk [hidden]{display:none!important}.erk .ectl{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.erk .hint0{color:var(--tx3);font-size:14px;margin:4px 0 10px}.erk .erg .off{color:var(--amber)}@media (max-width:820px){.erk .eg.wf{grid-template-columns:1fr}}
+.erk .eg{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}.erk .eg.wf{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.erk .ef{background:var(--paper);border-radius:12px;padding:8px}.erk .ef svg{display:block;width:100%;height:auto}.erk ol{list-style:none;margin:6px 0 0;padding:0;counter-reset:es}.erk ol li{counter-increment:es;margin:0 0 14px;padding-left:38px;position:relative;color:var(--tx)}.erk ol li:before{content:counter(es);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:13px;border:1px solid var(--green);color:var(--green);font:13px "Schibsted Grotesk",monospace;display:flex;align-items:center;justify-content:center}.erk ol li b{display:block;margin-bottom:3px;font-weight:600}.erk ol li .w{color:var(--tx2)}.erk ol li.cur .w{color:var(--tx)}.erk [hidden]{display:none!important}.erk .ectl{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.erk .hint0{color:var(--tx3);font-size:14px;margin:4px 0 10px}.erk .erg .off{color:var(--amt)}@media (max-width:820px){.erk .eg.wf{grid-template-columns:1fr}}
 .erk .ehead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.erk .ehead b{font:700 17px var(--b);color:var(--tx)}.erk .einfo{font:13px "Schibsted Grotesk",monospace;color:var(--tx3)}.erk .ehead .sp{flex:1}@media (min-width:861px){.erk .eg.wf{grid-template-columns:minmax(0,11fr) minmax(0,10fr)}.erk .el{position:sticky;top:96px}}.erk .el{align-self:start}.erk .ef{background:var(--paper);border-radius:12px;padding:6px}.erk .ef svg{display:block;width:100%;height:auto;max-height:440px}.erk .ectl{display:flex;gap:12px;align-items:center;margin-top:10px;color:var(--tx);font-size:14px}.erk .ectl input{flex:1}.erk .ectl output{font:14px "Schibsted Grotesk",monospace;min-width:70px;text-align:right}.erk ol li{animation:erise .35s ease both}.erk .ma{font-size:19px;color:#fff;margin-top:6px;line-height:1.6}.erk .merk{margin:6px 0 10px;padding:12px 14px;border-radius:10px;border:1px solid #154248;background:#06161A;color:#BDF3F5}@keyframes erise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.ef .an-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:edraw .8s ease forwards}.ef .an-pop{animation:epop .45s cubic-bezier(.2,1.4,.4,1) both;transform-box:fill-box;transform-origin:center}.ef .an-fade{animation:efade .6s ease both}.ef .an-growy{animation:egrowy .7s ease both;transform-box:fill-box;transform-origin:center bottom}.ef .an-growx{animation:egrowx .7s ease both;transform-box:fill-box;transform-origin:left center}@keyframes edraw{to{stroke-dashoffset:0}}@keyframes epop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}@keyframes efade{from{opacity:0}to{opacity:1}}@keyframes egrowy{from{transform:scaleY(0)}to{transform:none}}@keyframes egrowx{from{transform:scaleX(0)}to{transform:none}}.ef g.stg{transition:opacity .5s}.ef g.stg.past{opacity:.42}.ef.noanim .an-draw,.ef.noanim [class*="an-"]{animation:none!important;stroke-dashoffset:0}
-.w2.solp{background:#09101D;border-color:var(--line2)}.w2 .w2l li{padding-left:0;animation:none;color:var(--tx)}.w2 .w2l li:before{content:none;display:none}.w2 .w2l li b{display:inline;margin:0;font-weight:700}.w2 .el .fig{margin:0}.w2 .w2l{list-style:none;margin:0;padding:0}.w2 .w2l li{margin:0 0 8px}.w2 .w2l li.done button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--tx3);font:15px Schibsted Grotesk,sans-serif;cursor:pointer}.w2 .w2l li.done button:hover{color:var(--tx);border-color:var(--line2)}.w2 .w2l li span{font:12px "Schibsted Grotesk",monospace;min-width:18px;color:var(--tx3)}.w2 .w2l li.cur{border:1px solid var(--line2);border-radius:12px;padding:14px 16px;background:var(--panel)}.w2 .w2l li.cur.new{animation:erise .35s ease both}.w2 .w2n{font:13px "Schibsted Grotesk",monospace;color:var(--amber);margin-bottom:6px}.w2 .w2b h3{margin-top:0}.w2 .w2l li.next{display:flex;gap:10px;padding:8px 12px;color:var(--tx3);opacity:.55;font-size:15px;border:1px dashed var(--line);border-radius:10px}
+.w2.solp{background:#09101D;border-color:var(--line2)}.w2 .w2l li{padding-left:0;animation:none;color:var(--tx)}.w2 .w2l li:before{content:none;display:none}.w2 .w2l li b{display:inline;margin:0;font-weight:700}.w2 .el .fig{margin:0}.w2 .w2l{list-style:none;margin:0;padding:0}.w2 .w2l li{margin:0 0 8px}.w2 .w2l li.done button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--tx3);font:15px Schibsted Grotesk,sans-serif;cursor:pointer}.w2 .w2l li.done button:hover{color:var(--tx);border-color:var(--line2)}.w2 .w2l li span{font:12px "Schibsted Grotesk",monospace;min-width:18px;color:var(--tx3)}.w2 .w2l li.cur{border:1px solid var(--line2);border-radius:12px;padding:14px 16px;background:var(--panel)}.w2 .w2l li.cur.new{animation:erise .35s ease both}.w2 .w2n{font:13px "Schibsted Grotesk",monospace;color:var(--amt);margin-bottom:6px}.w2 .w2b h3{margin-top:0}.w2 .w2l li.next{display:flex;gap:10px;padding:8px 12px;color:var(--tx3);opacity:.55;font-size:15px;border:1px dashed var(--line);border-radius:10px}
 .aus6{margin:10px 0 4px;padding:10px 14px;border-radius:10px;background:#FFF4DC;border:1px solid #E9C67A;color:#5A4410;font-size:14px}.solp .off{font:12px 'Schibsted Grotesk',monospace;color:var(--green);margin-bottom:6px}
 .solp .lo{background:var(--paper);color:var(--ink);border-radius:10px;padding:12px 16px;margin:8px 0 14px;font-family:'Schibsted Grotesk',monospace;font-size:15px}
 .solp p{margin:8px 0 0;color:var(--tx2)}
@@ -128,7 +129,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:32px}
 .readout{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-family:'Schibsted Grotesk',monospace;font-size:15px}
 .readout span{padding:6px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
 .trivia{margin-top:12px}
-.trivia summary{cursor:pointer;color:var(--amber);font-weight:600;min-height:44px;display:flex;align-items:center}
+.trivia summary{cursor:pointer;color:var(--amt);font-weight:600;min-height:44px;display:flex;align-items:center}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
 .result{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px 32px}
 .result table{width:100%;border-collapse:collapse;margin-top:12px}
@@ -149,19 +150,19 @@ a.gk{text-decoration:none;cursor:pointer}a.gk:hover{filter:brightness(1.25)}
 .ue-tile:hover,.ue-tile:focus-visible{border-color:#5CE1E6;transform:translateY(-2px)}.ue-tile:focus-visible{outline:2px solid #5CE1E6;outline-offset:2px}
 .ue-tile[disabled]{opacity:.45;cursor:default;transform:none}
 .ue-hl{border-color:rgba(255,181,71,.55);background:rgba(255,181,71,.07)}
-.ue-tag{font-family:'Schibsted Grotesk',monospace;font-size:12px;color:#5CE1E6}.ue-hl .ue-tag{color:#FFB547}
+.ue-tag{font-family:'Schibsted Grotesk',monospace;font-size:12px;color:#5CE1E6}.ue-hl .ue-tag{color:var(--am)}
 .ue-h{font-size:19px;font-weight:700;color:var(--tx);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}.ue-tile{min-width:0}.ue-p{font-size:13.5px;color:var(--tx2);line-height:1.45;flex-grow:1}
 .ue-bar{height:4px;border-radius:2px;background:rgba(201,210,224,.12);overflow:hidden}.ue-bar i{display:block;height:100%;background:#5CE1E6}
 .ue-m{font-size:12px;color:var(--tx3)}.ue-sub{font-size:22px;margin:36px 0 0}
-.ue-prog{display:flex;gap:4px;margin-top:14px}.ue-prog i{flex:1;height:5px;border-radius:3px;background:rgba(201,210,224,.14)}.ue-prog i.d{background:#5CE1E6}.ue-prog i.c{background:#FFB547}
+.ue-prog{display:flex;gap:4px;margin-top:14px}.ue-prog i{flex:1;height:5px;border-radius:3px;background:rgba(201,210,224,.14)}.ue-prog i.d{background:#5CE1E6}.ue-prog i.c{background:var(--am)}
 .ue-list{display:flex;flex-direction:column;gap:8px;margin:12px 0}.ue-row{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03)}
-.ue-dot{width:12px;height:12px;border-radius:50%;background:rgba(201,210,224,.25)}.ue-dot.ok{background:#4CC38A}.ue-dot.half{background:#FFB547}.ue-dot.no{background:#FF7A6B}
+.ue-dot{width:12px;height:12px;border-radius:50%;background:rgba(201,210,224,.25)}.ue-dot.ok{background:#4CC38A}.ue-dot.half{background:var(--am)}.ue-dot.no{background:#FF7A6B}
 .ue-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin:18px 0 8px}
 @media (max-width:820px){.ue-top{grid-template-columns:1fr}}
 .ue-rec{padding:26px;border-radius:18px;border:1px solid rgba(255,181,71,.5);background:linear-gradient(165deg,rgba(255,181,71,.11),rgba(255,181,71,.015) 70%);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.ue-rec .ue-tag{color:var(--amber)}
+.ue-rec .ue-tag{color:var(--amt)}
 .ue-rech{font:700 28px/1.15 'Schibsted Grotesk',sans-serif;color:var(--tx)}
-.ue-rech .b6{font-size:17px;color:var(--amber);margin-right:4px;vertical-align:3px}
+.ue-rech .b6{font-size:17px;color:var(--amt);margin-right:4px;vertical-align:3px}
 .ue-rec p{margin:0;color:var(--tx2);max-width:520px}
 .ue-motto{font-style:italic;color:var(--tx3)!important;font-size:14px;margin:0}
 .ue-rec .btn{margin-top:8px}
@@ -227,13 +228,13 @@ a.gk{text-decoration:none;cursor:pointer}a.gk:hover{filter:brightness(1.25)}
 .ue-rep .uh{margin:0 0 12px}
 .ue-hb{font:11px 'Schibsted Grotesk',monospace;padding:3px 8px;border-radius:6px;border:1px solid var(--line2);color:var(--tx3);white-space:nowrap}
 .ue-hb.h0{color:var(--green);border-color:#1E5A3A}
-.ue-hb.h3{color:var(--amber);border-color:#5A4214}
+.ue-hb.h3{color:var(--amt);border-color:#5A4214}
 .ue-stack{display:flex;gap:3px;height:14px;max-width:680px;margin:8px 0 10px}
 .ue-stack i{display:block;border-radius:4px}
 .ue-stack .ok,.ue-leg .ok{background:var(--green)}.ue-stack .half,.ue-leg .half{background:var(--amber)}.ue-stack .no,.ue-leg .no{background:var(--coral)}.ue-stack .mi,.ue-leg .mi{background:rgba(201,210,224,.18)}
 .ue-leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--tx2);margin-bottom:14px}.ue-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .erk ol li.ask .w,.erk ol li.ask .ma{display:none}
-.erk .aq{color:var(--amber);font-size:14px;margin-top:4px}
+.erk .aq{color:var(--amt);font-size:14px;margin-top:4px}
 .ue-nv{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;margin:6px 0 10px;padding:22px 26px;border-radius:18px;border:1px solid rgba(92,225,230,.35);background:linear-gradient(165deg,rgba(92,225,230,.08),rgba(92,225,230,.01) 70%)}
 .ue-nv>div:first-child{flex:1 1 420px}.ue-nv .ue-tag{color:var(--cyan)}.ue-nvh{font:700 24px/1.2 'Schibsted Grotesk',sans-serif;margin:4px 0 6px}.ue-nv p{margin:0;color:var(--tx2);max-width:620px}
 .ue-nvr{display:flex;align-items:center;gap:12px;font:12px 'Schibsted Grotesk',monospace;color:var(--tx2);flex-wrap:wrap}
@@ -665,7 +666,7 @@ function renderResult(A,rec){const r=total(A);rec.points=r.tot;save(data);
     return '<div class="arb">'+Object.keys(N).filter(a=>B[a]).map(a=>'<div><span>'+N[a]+' <b>'+fmt(B[a][0])+' von '+B[a][1]+'</b></span><i style="--w:'+Math.round(100*B[a][0]/B[a][1])+'%"></i></div>').join('')+'</div>'+
       (V.length?'<h3 style="margin:22px 0 0;font-size:22px">Das bringt jetzt am meisten</h3><p style="color:var(--tx2);font-size:15px;margin:4px 0 0">Verlorene Punkte, gewichtet nach der Häufigkeit in der Matura.</p><div class="nx3">'+V.map(v=>'<div><b>'+v.x.t+'</b><p>'+v.x.gk+', '+(v.l.length>1?'Aufgaben ':'Aufgabe ')+v.l.join(', ')+(v.x.n?'. Kam '+v.x.n+'-mal in 17 Terminen.':'.')+'</p><div class="bt"><a class="btn pri sm" href="grundkompetenzen.html#'+v.x.s+'-'+v.x.i+'">Zur Station</a>'+(v.x.p?'<a class="btn sec sm" href="#ueben-'+v.x.s+'-'+v.x.i+'">5 Aufgaben üben</a>':'')+'</div></div>').join('')+'</div>':'')+
       (F.length?'<div style="margin:12px 0 20px"><button class="btn sec" id="fehlerUeben">Fehler jetzt üben ('+Math.min(12,F.length)+(F.length>12?' von '+F.length:'')+')</button> <span style="color:var(--tx3);font-size:14px">Sonst kommen sie in zwei Tagen in „Üben“ wieder.</span></div>':'')})()+
-  '<table><tbody>'+T.tasks.map(t=>{const p=taskPts(t,A);return '<tr class="'+(t.nr===r.drop?'drop':'')+'"><td class="b6" style="color:var(--amber);width:56px">'+t.nr+'</td><td>'+t.title+(t.nr===r.drop?' <span style="color:var(--tx3)">(Best-of, fällt weg)</span>':'')+(t.teil===1&&t.items[0].gk?' <span class="gkc">'+gkChip(t.items[0].gk)+'</span>':'')+'</td><td class="b6" style="text-align:right;white-space:nowrap">'+fmt(p)+' / '+taskMax(t)+'</td></tr>'}).join('')+'</tbody></table><p style="color:var(--tx3);font-size:14px">Teil 1: '+fmt(r.t1)+' von 24 · Teil 2 (25 + zwei beste aus 26–28): '+fmt(r.tot-r.t1)+' von 12. Tippen Sie oben auf eine Aufgabennummer, um Lösung und Lösungsweg zu sehen.</p></div>';
+  '<table><tbody>'+T.tasks.map(t=>{const p=taskPts(t,A);return '<tr class="'+(t.nr===r.drop?'drop':'')+'"><td class="b6" style="color:var(--amt);width:56px">'+t.nr+'</td><td>'+t.title+(t.nr===r.drop?' <span style="color:var(--tx3)">(Best-of, fällt weg)</span>':'')+(t.teil===1&&t.items[0].gk?' <span class="gkc">'+gkChip(t.items[0].gk)+'</span>':'')+'</td><td class="b6" style="text-align:right;white-space:nowrap">'+fmt(p)+' / '+taskMax(t)+'</td></tr>'}).join('')+'</tbody></table><p style="color:var(--tx3);font-size:14px">Teil 1: '+fmt(r.t1)+' von 24 · Teil 2 (25 + zwei beste aus 26–28): '+fmt(r.tot-r.t1)+' von 12. Tippen Sie oben auf eine Aufgabennummer, um Lösung und Lösungsweg zu sehen.</p></div>';
   const fu=$('fehlerUeben');if(fu)fu.onclick=()=>ueStart(T.tasks.filter(t=>t.items.some(it=>grade(it,A[it.id])[0]<1&&(t.teil===1||ueAnswered(A[it.id])))).slice(0,12).map(t=>{const q=quelle(t.nr);return {term:q[0],nr:q[1]}}),'Fehler aus der Probematura');
   $('resultBox').querySelectorAll('.selfb').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{A[g.dataset.id]=A[g.dataset.id]||{};A[g.dataset.id].self=+b.dataset.v;save(data);renderResult(A,rec)}));
 }
@@ -704,7 +705,7 @@ function showFb(it,A){if(it.type==='open'){const a=A[it.id]||{},el=$('fb_'+it.id
   const g=grade(it,A[it.id]),el=$('fb_'+it.id);if(!(it.type==='self'&&(A[it.id]||{}).self==null))ueRec(it,g[0],A);el.className='fb '+(g[2]?'half':g[0]>=1?'ok':g[0]>0?'half':'no');el.textContent=(it.type==='self'?'':(g[0]>=1?'✓ ':g[0]>0?'½ ':'✗ '))+g[1];if(it.type==='self'&&A[it.id]&&A[it.id].self==null)toggleSol(it,A,true)}
 function toggleSol(it,A,force){const box=$('sol_'+it.id);if(box.innerHTML&&!force){box.innerHTML='';return}
   if(it.erk){erkPanel(it,A,box,force);return}
-  box.innerHTML='<div class="solp">'+(it.expl?'<div class="off">Erklärung</div><div style="color:var(--tx)">'+it.expl+'</div>':'')+'<div class="off" style="color:var(--amber);margin-top:14px">Ergebnis</div><div class="lo">'+it.sol+'</div>'+((it.type==='self'||it.type==='open')?'<div style="margin-top:14px;color:var(--tx)">Wie viele Punkte hätten Sie bekommen?</div><div class="selfb">'+[0,1].map(v=>'<button aria-pressed="'+((A[it.id]||{}).self===v)+'" data-v="'+v+'">'+v+' P.</button>').join('')+'</div>':'')+'</div>';
+  box.innerHTML='<div class="solp">'+(it.expl?'<div class="off">Erklärung</div><div style="color:var(--tx)">'+it.expl+'</div>':'')+'<div class="off" style="color:var(--amt);margin-top:14px">Ergebnis</div><div class="lo">'+it.sol+'</div>'+((it.type==='self'||it.type==='open')?'<div style="margin-top:14px;color:var(--tx)">Wie viele Punkte hätten Sie bekommen?</div><div class="selfb">'+[0,1].map(v=>'<button aria-pressed="'+((A[it.id]||{}).self===v)+'" data-v="'+v+'">'+v+' P.</button>').join('')+'</div>':'')+'</div>';
   box.querySelectorAll('.selfb button').forEach(b=>b.onclick=()=>{A[it.id]=A[it.id]||{};A[it.id].self=+b.dataset.v;save(data);toggleSol(it,A,true);showFb(it,A)});
   if(it.solFig){const f=box.querySelector('.solp');const d=document.createElement('div');d.className='fig';d.style.marginTop='14px';f.appendChild(d);it.solFig(d)}}
 /* ===== Matura-Brille ===== */

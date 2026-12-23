@@ -281,7 +281,7 @@ window.T1_2025_09=T1;
 (function(){
 const {fr,P,num,expr,fmt,anim}=OM;
 const {ok,no,half,IN,ARW,casStep,handStep,HANDBTNS,CASBTN}=PK;
-const INK='#1F2A44',CY='#5CE1E6',AM='#FFB547',NE='#C9D2E0',TX='#AEB9CC',WH='#E6ECF5';
+const INK='#1F2A44',CY='#5CE1E6',AM='var(--am)',NE='#C9D2E0',TX='#AEB9CC',WH='#E6ECF5';
 const T2=[];
 const numP=s=>{const v=num(String(s||'').replace(/\.(?=\d{3}(\D|$))/g,''));return /%/.test(String(s||''))?v/100:v};
 const T=(x,y,s,c,o)=>'<text x="'+x+'" y="'+y+'" fill="'+(c||TX)+'" font-family="Schibsted Grotesk" font-size="'+((o&&o.fs)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';

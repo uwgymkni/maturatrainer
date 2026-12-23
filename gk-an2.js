@@ -3,7 +3,7 @@ window.GKDATA=window.GKDATA||{};GKDATA.an2={"code": "AN 2", "slug": "an2", "titl
 /* AN 2 · interaktive Abbildungen (Glascockpit-Stil) */
 (function(){
 const {tex,md,fmt,ev}=GKUTIL;
-const CY='#5CE1E6',AM='#FFB547',GR='#5BD38A',CO='#FF7A59',MA='#C9D2E0',TX='#AEB9CC',TX3='#8A97AD',LN='#2A3650',INK='#E6ECF5',GRID='#111A2B';
+const CY='#5CE1E6',AM='var(--am)',GR='#5BD38A',CO='#FF7A59',MA='#C9D2E0',TX='#AEB9CC',TX3='#8A97AD',LN='#2A3650',INK='#E6ECF5',GRID='#111A2B';
 const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" fill="'+((o&&o.c)||TX)+'" font-family="'+((o&&o.f)||'Schibsted Grotesk')+'" font-size="'+((o&&o.s)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
 const svgPt=(svg,e)=>{const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return [(e.clientX-r.left)/r.width*vb.width,(e.clientY-r.top)/r.height*vb.height]};
 const seg=(items,cur,attr)=>'<div class="seg">'+items.map(i=>'<button type="button" '+attr+'="'+i[0]+'" aria-pressed="'+(String(i[0])===String(cur))+'">'+i[1]+'</button>').join('')+'</div>';
@@ -17,7 +17,7 @@ function plot(o){const {x0,x1,y0,y1}=o,L=o.l||50,R=o.r||20,Tp=o.t||18,B=o.b||30,
   return {sx,sy,grid,path,L,R,Tp,B,W,H,ix:px=>x0+(px-L)/(W-L-R)*(x1-x0)}}
 
 /* ---------- Schritt für Schritt ableiten ---------- */
-const H=x=>'\\textcolor{#FFB547}{'+x+'}';
+const H=x=>'\\textcolor{#ffb547}{'+x+'}';
 const WS={
  poly:{lab:'Polynom',auf:"f(x)=5x^4-3x+8",st:[
   ['Summenregel',"f'(x)="+H("(5x^4)'")+"-"+H("(3x)'")+"+"+H("(8)'"),'Eine Summe wird Glied für Glied abgeleitet.'],

@@ -322,7 +322,7 @@ T1.push({nr:36,title:'Flächen vergleichen',items:[{id:'N30',type:'mc',gk:'WS 3.
 (function(){
 const {fr,P,num,expr,fmt,anim}=OM;
 const {ok,no,half,IN,svgPt,casStep,handStep,HANDBTNS,CASBTN}=PK;
-const INK='#1F2A44',PEN='#1F4FBF',OKC='#2E8B57',CY='#5CE1E6',AM='#FFB547',NE='#C9D2E0',TX='#AEB9CC',WH='#E6ECF5';
+const INK='#1F2A44',PEN='#1F4FBF',OKC='#2E8B57',CY='#5CE1E6',AM='var(--am)',NE='#C9D2E0',TX='#AEB9CC',WH='#E6ECF5';
 const T2=[];
 const numP=s=>{const t=String(s||'').replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'');const v=num(t.replace(/[%€]/g,''));return /%/.test(t)?v/100:v};
 const tol=(v,x,e)=>!isNaN(v)&&Math.abs(v-x)<=e;
@@ -419,7 +419,7 @@ window.T2_NV=T2;
 (function(){
 const {fr,P,num,expr,fmt,anim}=OM;
 const {ok,no,half,IN,svgPt,casStep,handStep,HANDBTNS,CASBTN}=PK;
-const INK='#1F2A44',PEN='#1F4FBF',OKC='#2E8B57',CY='#5CE1E6',AM='#FFB547',NE='#C9D2E0',TX='#AEB9CC',WH='#E6ECF5';
+const INK='#1F2A44',PEN='#1F4FBF',OKC='#2E8B57',CY='#5CE1E6',AM='var(--am)',NE='#C9D2E0',TX='#AEB9CC',WH='#E6ECF5';
 const numP=s=>{const t=String(s||'').replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'');const v=num(t.replace(/[%€]/g,''));return /%/.test(t)?v/100:v};
 const tol=(v,x,e)=>!isNaN(v)&&Math.abs(v-x)<=e;
 const Ex=(s,v)=>expr(String(s||'').replace(/(\d),(\d)/g,'$1.$2').replace(/√/g,'sqrt').replace(/\be\s*\^\s*\(/g,'exp(').replace(/\be\s*\^\s*([a-zA-Z0-9.]+)/g,'exp($1)').replace(/ℯ/g,'e'),v);

@@ -1,5 +1,5 @@
 /* Üben, Probematura, Prüfungstipps im Kleid von Version 3 */
-:root{--bg:#050912;--panel:#101A2D;--panel2:#17243D;--line:#1d2a44;--line2:#33456A;--disp:#0A1120;--cyan:#9DBEFF;--green:#63D69A;--amber:#FFB547}
+:root{--bg:#050912;--panel:#101A2D;--panel2:#17243D;--line:#1d2a44;--line2:#33456A;--disp:#0A1120;--cyan:#9DBEFF;--green:#63D69A;--amber:var(--licht)}
 body{background:linear-gradient(#0a1329,#060b17 420px,#050912 900px) no-repeat #050912;font-family:var(--f)}
 .wrap{max-width:1240px;padding:0 28px 90px}.wrap>.top{margin:0 -28px;border:0}
 .brand{font:700 18px var(--b)}nav.main a{padding:0 13px}nav.main a[aria-current]{background:rgba(150,180,235,.15)}nav.main a:hover{background:rgba(150,180,235,.10)}
@@ -14,9 +14,9 @@ h1,h2,h3{font-family:var(--b)!important;letter-spacing:0!important}
 .ue-tile{padding:16px 20px!important}.ue-tile:not([disabled]):hover{background:var(--panel2)!important}.ue-tag{font-size:14px!important;color:var(--licht2)!important;letter-spacing:0!important;text-transform:none!important}.ue-h{font-size:18px!important}.ue-p{font-size:15.5px!important;color:var(--tx2)!important}
 .ue-t2l{font-size:16px!important;color:var(--tx2)!important;text-transform:none!important;letter-spacing:0!important}
 .btn{border-radius:11px}.btn.sec{background:rgba(150,180,235,.11);border-color:transparent}.btn.sec:hover{background:rgba(150,180,235,.2);border-color:transparent}
-.bar{background:#080f20!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.mode{border:0!important;background:#0d1730!important;border-radius:12px!important;padding:4px!important}.mode button{border:0!important;border-radius:9px!important;min-height:42px}.mode button[aria-pressed=true],.mode button.on{background:#2a3c66!important;color:#fff!important}
+.bar{margin-left:-28px!important;margin-right:-28px!important;padding-left:28px!important;padding-right:28px!important;background:#080f20!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.mode{border:0!important;background:#0d1730!important;border-radius:12px!important;padding:4px!important}.mode button{border:0!important;border-radius:9px!important;min-height:42px}.mode button[aria-pressed=true],.mode button.on{background:#2a3c66!important;color:#fff!important}
 /* Aufgabenleiste: eine Zeile für Teil 1, eine für Teil 2 */
-.nav28{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:0 26px!important;align-items:end;margin-bottom:22px!important}.nav28 .ng{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;width:100%}.nav28 .nl{font-size:14.5px!important;color:var(--tx3)}.nav28 .nb{display:flex;flex-wrap:nowrap!important;gap:4px!important;width:100%}
+.nav28{display:grid!important;grid-template-columns:minmax(0,1fr) 196px;gap:0 26px!important;align-items:end;margin-bottom:22px!important}.nav28 .ng{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;width:100%}.nav28 .nl{font-size:14.5px!important;color:var(--tx3)}.nav28 .nb{display:flex;flex-wrap:nowrap!important;gap:4px!important;width:100%}
 .nav28 button{flex:1 1 0;min-width:0!important;width:auto!important;height:46px!important;padding:0!important;border-radius:8px!important;border:1.5px solid transparent;background:var(--panel);font-size:15.5px!important}.nav28 .ng:last-child button{flex:0 0 46px}
 /* Aufgabe: das Blatt liegt direkt auf dem Tisch */
 .part{border:0!important;background:none!important;padding:0!important;box-shadow:none!important}.part-h{padding:0 0 10px!important;gap:26px!important}.paperq,.paper{border-radius:6px!important;box-shadow:0 20px 44px rgba(0,0,0,.42)}.paperq{padding:26px 32px!important;font-size:17.5px}
@@ -27,6 +27,4 @@ h1,h2,h3{font-family:var(--b)!important;letter-spacing:0!important}
 .part{overflow:visible!important}[class*=intro],.t2intro{border-radius:6px!important}
 [id^=walk_]>div,[id^=sol_]>div,[id^=mb_]>div,[id^=hint_]>div{margin-left:0!important;margin-right:0!important}
 [id^=walk_]>*,[id^=sol_]>*,[id^=mb_]>*,[id^=hint_]>*{border-color:transparent!important;background-color:var(--panel)!important;background-image:none!important;border-radius:16px!important}
-/* Beamer kehrt die Seite um: Papier und helle Abbildungen bleiben hell */
-html.beamer :is(.paperq,.ef,.taskView>.ctx,.erg>.lo,.solp>.lo,.case>.paper,.docPaper>.paper,.docNote>.ggb,.grid2>.task,.chap>.task){filter:invert(1) hue-rotate(180deg)}
-html.beamer :is(.paperq,.ef,.taskView>.ctx,.erg>.lo,.solp>.lo) :is(.paperq,.ef,.lo){filter:none}
+html.hell .key{background:var(--creme);border-color:transparent}

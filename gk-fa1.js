@@ -3,7 +3,7 @@ window.GKDATA=window.GKDATA||{};GKDATA.fa1={"code": "FA 1", "slug": "fa1", "titl
 /* FA 1 · interaktive Abbildungen (Glascockpit-Stil). Farbregel: Cyan = Graph, Amber = Fokus, Rest neutral. */
 (function(){
 const {tex,fmt}=GKUTIL;
-const CY='#5CE1E6',AM='#FFB547',TX='#AEB9CC',TX3='#8A97AD',NE='#C9D2E0',GRID='#16223A',AX='#3A4866',CO='#FF8A7A',GN='#7BE0A4';
+const CY='#5CE1E6',AM='var(--am)',TX='#AEB9CC',TX3='#8A97AD',NE='#C9D2E0',GRID='#16223A',AX='#3A4866',CO='#FF8A7A',GN='#7BE0A4';
 const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" fill="'+((o&&o.c)||TX)+'" font-family="'+((o&&o.f)||'Schibsted Grotesk')+'" font-size="'+((o&&o.s)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
 const seg=(items,cur,attr)=>'<div class="seg">'+items.map(i=>'<button type="button" '+attr+'="'+i[0]+'" aria-pressed="'+(String(i[0])===String(cur))+'">'+i[1]+'</button>').join('')+'</div>';
 const press=(ctl,attr,b)=>ctl.querySelectorAll('['+attr+']').forEach(z=>z.setAttribute('aria-pressed',z===b));
@@ -55,7 +55,7 @@ function eigensch(fig,ctl){let e='frei',tv=6;const w=Math.PI/11,f=t=>1-6*Math.co
   GKUTIL.play(fig,ctl,(Q,done)=>{wahl('frei');Q.tween(4200,k=>set(24*k),()=>{const L=['mono','ext','wend','null','frei'];let i=0;const nx=()=>{if(i>=L.length){done();return}wahl(L[i++]);Q.wait(1700,nx)};nx()})})}
 
 /* ---------------------------------------------------------------- Formel: Welche Größe läuft? (FA 1.2) */
-function formtyp(fig,ctl){const HI='#FFB547',P=Math.PI;
+function formtyp(fig,ctl){const HI='var(--am)',P=Math.PI;
   const F=[{n:'Kegel',f:v=>'V=\\tfrac{1}{3}\\cdot '+(v==='r'?H('r^2'):'r^2')+'\\cdot\\pi\\cdot '+(v==='h'?H('h'):'h'),y:'V in cm³',
      v:{h:['h','Höhe h',12,x=>P*9*x/3,340,'linear, sogar direkt proportional','$h$ ist ein Faktor. Doppeltes $h$, doppeltes $V$.',2,'r = 3 cm fest'],r:['r','Radius r',6,x=>P*x*x*9/3,340,'quadratisch','$r$ steht im Quadrat. Doppeltes $r$, viermal so großes $V$.',2,'h = 9 cm fest']}},
     {n:'Fahrzeit',f:v=>'t=\\frac{'+(v==='s'?H('s'):'s')+'}{'+(v==='v'?H('v'):'v')+'}',y:'t in h',

@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(r){try{if(sessionStorage.getItem('mt.beamer')==='1')r.add('beamer');if((sessionStorage.getItem('mt.hell')||localStorage.getItem('mt.hell'))==='1')r.add('hell')}catch(e){}})(document.documentElement.classList)</script>
 <title>Prüfungstipps · Maturatrainer Mathematik</title>
 <meta name="claude:search" content="Prüfungstipps-Seite eines Maturatrainers für Mathematik an der AHS: Ablauf und Notenrechner mit Best-of-Wertung, alle Antwortformate zum Ausprobieren, wie man falsch Angekreuztes korrigiert, wie die Korrektur bewertet und wie man Rechenwege händisch und mit GeoGebra dokumentiert. Sechs Stationen mit Checkliste im Cockpit-Design.">
 <style>
-:root{--bg:#070B14;--panel:#0C1322;--panel2:#111B30;--line:#1C2638;--line2:#2A3650;--tx:#E6ECF5;--tx2:#AEB9CC;--tx3:#8A97AD;--amber:#FFB547;--cyan:#5CE1E6;--green:#5BD38A;--coral:#FF7A59;--disp:#03060B;--paper:#F6F4EE;--ink:#1F2A44;--pen:#1F4FBF}
+:root{--bg:#070B14;--panel:#0C1322;--panel2:#111B30;--line:#1C2638;--line2:#2A3650;--tx:#E6ECF5;--tx2:#AEB9CC;--tx3:#8A97AD;--amber:var(--am);--cyan:#5CE1E6;--green:#5BD38A;--coral:#FF7A59;--disp:#03060B;--paper:#F6F4EE;--ink:#1F2A44;--pen:#1F4FBF}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Schibsted Grotesk,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--amber);text-decoration:none}
+a{color:var(--amt);text-decoration:none}
 .sg{font-family:'Schibsted Grotesk',sans-serif}.b6{font-family:'Schibsted Grotesk',monospace;font-variant-numeric:tabular-nums}
 .wrap{max-width:1200px;margin:0 auto;padding:0 40px 96px}
 header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;min-height:76px;border-bottom:1px solid var(--line)}
@@ -140,7 +141,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 
 <div class="grid2">
 <div class="box"><div class="b6" style="color:var(--cyan);font-size:13px">Teil 1</div><div class="sg" style="font-size:28px;font-weight:700;margin:4px 0">24 Aufgaben</div><div style="color:var(--tx2)">Je eine Grundkompetenz, je 1 Punkt. Halbe Punkte gibt es nur, wo rechts [0 / ½ / 1 P.] steht.</div></div>
-<div class="box"><div class="b6" style="color:var(--amber);font-size:13px">Teil 2</div><div class="sg" style="font-size:28px;font-weight:700;margin:4px 0">Aufgaben 25 bis 28</div><div style="color:var(--tx2)">Längere Aufgaben mit Kontext, aufgeteilt in Teilaufgaben wie 25a1. Aufgabe 25 zählt immer, von 26, 27 und 28 zählen die zwei besten.</div></div>
+<div class="box"><div class="b6" style="color:var(--amt);font-size:13px">Teil 2</div><div class="sg" style="font-size:28px;font-weight:700;margin:4px 0">Aufgaben 25 bis 28</div><div style="color:var(--tx2)">Längere Aufgaben mit Kontext, aufgeteilt in Teilaufgaben wie 25a1. Aufgabe 25 zählt immer, von 26, 27 und 28 zählen die zwei besten.</div></div>
 </div>
 
 <h3>Zeitplaner</h3>
@@ -339,7 +340,7 @@ CH.forEach(k=>io.observe($(k)));
 
 /* 1 Zeitplaner */
 function tp(){const t1=+$('tT1').value,res=+$('tRes').value,t2=270-t1-res;$('tT1v').textContent=t1+' min';$('tResv').textContent=res+' min';
-  $('timeline').innerHTML='<div style="flex-grow:'+t1+';background:#5CE1E6">Teil 1 · '+t1+'</div><div style="flex-grow:'+Math.max(t2,0)+';background:#FFB547">Teil 2 · '+t2+'</div><div style="flex-grow:'+res+';background:#8A97AD">'+(res?res:'')+'</div>';
+  $('timeline').innerHTML='<div style="flex-grow:'+t1+';background:#5CE1E6">Teil 1 · '+t1+'</div><div style="flex-grow:'+Math.max(t2,0)+';background:var(--am)">Teil 2 · '+t2+'</div><div style="flex-grow:'+res+';background:#8A97AD">'+(res?res:'')+'</div>';
   const per=Math.round(t2/4);$('tMsg').innerHTML='Für jede der vier Teil-2-Aufgaben bleiben rund <b style="color:var(--tx)">'+per+' Minuten</b>. Pro Teil-1-Aufgabe sind es rund <b style="color:var(--tx)">'+fmt(Math.round(t1/24*10)/10)+' Minuten</b>.'+(per<25?' Das wird knapp für Teil 2.':'')}
 ['tT1','tRes'].forEach(id=>$(id).oninput=tp);tp();
 
@@ -388,7 +389,7 @@ function renderFmt(){
   $('fmtTabs').innerHTML=FMT.map(f=>'<button role="tab" aria-selected="'+(f.id===fmtSel)+'" data-f="'+f.id+'">'+f.name+'</button>').join('');
   document.querySelectorAll('#fmtTabs button').forEach(b=>b.onclick=()=>{fmtSel=b.dataset.f;renderFmt()});
   const f=FMT.find(x=>x.id===fmtSel);
-  $('fmtBody').innerHTML='<div class="grid2" style="align-items:start"><div class="task">'+f.html+'</div><div><div class="box"><div class="b6" style="color:var(--cyan);font-size:13px">So funktioniert es</div><p style="margin:8px 0 0">'+f.desc+'</p><div class="b6" style="color:var(--amber);font-size:13px;margin-top:18px">So wird bewertet</div><p style="margin:8px 0 0;color:var(--tx2)">'+f.score+'</p></div></div></div>';
+  $('fmtBody').innerHTML='<div class="grid2" style="align-items:start"><div class="task">'+f.html+'</div><div><div class="box"><div class="b6" style="color:var(--cyan);font-size:13px">So funktioniert es</div><p style="margin:8px 0 0">'+f.desc+'</p><div class="b6" style="color:var(--amt);font-size:13px;margin-top:18px">So wird bewertet</div><p style="margin:8px 0 0;color:var(--tx2)">'+f.score+'</p></div></div></div>';
   if(f.opts){mcSel[f.id]=mcSel[f.id]||[];$(f.id+'o').innerHTML=f.opts.map((o,i)=>'<div class="opt" data-i="'+i+'"><span style="flex:1">'+o+'</span><button type="button" class="cb" aria-pressed="'+mcSel[f.id].includes(i)+'" aria-label="Aussage '+(i+1)+' ankreuzen">'+(mcSel[f.id].includes(i)?X:'')+'</button></div>').join('');
     document.querySelectorAll('#'+f.id+'o .opt').forEach(r=>r.onclick=()=>{const i=+r.dataset.i,s=mcSel[f.id];const p=s.indexOf(i);p>=0?s.splice(p,1):s.push(i);renderFmt()})}
   if(f.id==='lueck'){[['lk1',f.g1,0],['lk2',f.g2,1]].forEach(([id,arr,gi])=>{$(id).innerHTML='<div class="b6" style="font-size:12px;opacity:.7">'+(gi+1)+'</div>'+arr.map((o,i)=>'<div class="opt" data-i="'+i+'"><span style="flex:1">'+o+'</span><button type="button" class="cb" aria-label="'+o+' wählen">'+(lk[gi]===i?X:'')+'</button></div>').join('');
@@ -409,7 +410,7 @@ function drawK(){const s=$('kSvg'),u=35,o=160,X0=v=>o+v*u,Y0=v=>o-v*u;let h='';
   for(let i=-4;i<=4;i++){h+='<line x1="'+X0(i)+'" y1="20" x2="'+X0(i)+'" y2="300" stroke="rgba(31,42,68,.15)"/><line x1="20" y1="'+Y0(i)+'" x2="300" y2="'+Y0(i)+'" stroke="rgba(31,42,68,.15)"/>';if(i)h+='<text x="'+X0(i)+'" y="'+(o+16)+'" font-size="11" text-anchor="middle" fill="#1F2A44">'+i+'</text><text x="'+(o-8)+'" y="'+(Y0(i)+4)+'" font-size="11" text-anchor="end" fill="#1F2A44">'+i+'</text>'}
   h+='<line x1="16" y1="'+o+'" x2="304" y2="'+o+'" stroke="#1F2A44" stroke-width="1.5"/><line x1="'+o+'" y1="304" x2="'+o+'" y2="16" stroke="#1F2A44" stroke-width="1.5"/><text x="300" y="'+(o-8)+'" font-size="13" fill="#1F2A44">x</text><text x="'+(o+8)+'" y="24" font-size="13" fill="#1F2A44">f(x)</text>';
   const [a,b]=kp;if(a[0]!==b[0]){const k=(b[1]-a[1])/(b[0]-a[0]),d=a[1]-k*a[0];h+='<line x1="'+X0(-4.5)+'" y1="'+Y0(k*-4.5+d)+'" x2="'+X0(4.5)+'" y2="'+Y0(k*4.5+d)+'" stroke="#1F4FBF" stroke-width="2.5" clip-path="inset(0)"/>'}
-  kp.forEach((p,i)=>h+='<circle data-p="'+i+'" cx="'+X0(p[0])+'" cy="'+Y0(p[1])+'" r="11" fill="#FFB547" stroke="#1F2A44" stroke-width="1.5" style="cursor:grab"/>');
+  kp.forEach((p,i)=>h+='<circle data-p="'+i+'" cx="'+X0(p[0])+'" cy="'+Y0(p[1])+'" r="11" fill="var(--am)" stroke="#1F2A44" stroke-width="1.5" style="cursor:grab"/>');
   s.innerHTML=h;
   s.querySelectorAll('circle').forEach(c=>c.onpointerdown=e=>{e.preventDefault();const i=+c.dataset.p;s.setPointerCapture(e.pointerId);s.onpointermove=ev=>{const r=s.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*320,y=(ev.clientY-r.top)/r.height*320;const nx=Math.max(-4,Math.min(4,Math.round((x-o)/u))),ny=Math.max(-4,Math.min(4,Math.round((o-y)/u)));if(nx!==kp[i][0]||ny!==kp[i][1]){kp[i]=[nx,ny];drawK()}};s.onpointerup=()=>{s.onpointermove=null}})}
 renderFmt();

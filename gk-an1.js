@@ -3,7 +3,7 @@ window.GKDATA=window.GKDATA||{};GKDATA.an1={"code": "AN 1", "slug": "an1", "titl
 /* AN 1 · interaktive Abbildungen (Glascockpit-Stil) */
 (function(){
 const {tex,md,fmt}=GKUTIL;
-const CY='#5CE1E6',AM='#FFB547',GR='#5BD38A',CO='#FF7A59',MA='#C9D2E0',TX='#AEB9CC',TX3='#8A97AD',LN='#2A3650',INK='#E6ECF5';
+const CY='#5CE1E6',AM='var(--am)',GR='#5BD38A',CO='#FF7A59',MA='#C9D2E0',TX='#AEB9CC',TX3='#8A97AD',LN='#2A3650',INK='#E6ECF5';
 const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" fill="'+((o&&o.c)||TX)+'" font-family="'+((o&&o.f)||'Schibsted Grotesk')+'" font-size="'+((o&&o.s)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
 const svgPt=(svg,e)=>{const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return [(e.clientX-r.left)/r.width*vb.width,(e.clientY-r.top)/r.height*vb.height]};
 const eur=v=>fmt(v.toFixed(2)).replace(/,00$/,'')+' €';

@@ -313,7 +313,7 @@ window.T1_2026_09=T1;
 (function(){
 const {fr,sqrt,vec,X,P,num,expr,fmt,anim,fly,RM}=OM;
 const {cv,ok,no,half,inr,IN,ARW,dragOn,casStep,handStep,HANDBTNS,CASBTN,binom}=PK;
-const INK='#1F2A44',CY='#5CE1E6',AM='#FFB547',GR='#5BD38A',CO='#FF7A59',MA='#C9D2E0',TX='#AEB9CC',LN='#2A3650';
+const INK='#1F2A44',CY='#5CE1E6',AM='var(--am)',GR='#5BD38A',CO='#FF7A59',MA='#C9D2E0',TX='#AEB9CC',LN='#2A3650';
 const T2=[];
 const range=(id,lab,min,max,step,val)=>'<label for="'+id+'" class="b6" style="font-size:13px;color:var(--tx3)">'+lab+'</label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'">';
 const f2=(v,d)=>fmt(Math.round(v*10**(d==null?2:d))/10**(d==null?2:d));

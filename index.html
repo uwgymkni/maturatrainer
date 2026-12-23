@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(r){try{if(sessionStorage.getItem('mt.beamer')==='1')r.add('beamer');if((sessionStorage.getItem('mt.hell')||localStorage.getItem('mt.hell'))==='1')r.add('hell')}catch(e){}})(document.documentElement.classList)</script>
 <title>Maturatrainer Mathematik</title>
 <meta name="claude:search" content="Maturatrainer Mathematik für die AHS-Matura (SRP), Version 3: Nachtflug über Österreich in 3D. Jede geschaffte Station der Kernroute schaltet eine Stadt ein, die Flughöhe zeigt den gelernten Stoff in Punkten, dazu Simulator, Üben, Probematura mit Abflügen und Bordkarte.">
 <link rel="stylesheet" href="v3.css">
@@ -10,7 +11,7 @@
 .hero{position:relative;height:max(660px,min(100vh,900px));height:max(660px,min(100svh,900px));overflow:hidden;background:linear-gradient(#04070f 0%,#081127 12%,#12214a 21%,#1d2f5c 25.5%,#0c1630 33%,#050912 62%)}
 .hero .top{position:absolute;left:0;right:0;top:0}
 .sterne{position:absolute;inset:0 0 auto;height:26%;width:100%}
-#karte{position:absolute;inset:0}
+#karte{position:absolute;inset:0;isolation:isolate}
 .hl{position:absolute;left:max(28px,env(safe-area-inset-left));top:92px;pointer-events:none}.hl h1{font-size:clamp(34px,4.3vw,52px);letter-spacing:-.012em;line-height:1.1;text-shadow:0 2px 18px rgba(4,8,18,.7)}
 .hoehe{position:absolute;right:20px;top:104px;bottom:172px;width:158px;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:var(--tx2)}.hoehe svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .hoehe:hover .hw{fill:#fff}
@@ -41,11 +42,11 @@
 footer{margin-top:72px;padding-top:18px;border-top:1px solid var(--li);display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center;font-size:14.5px;color:var(--tx3)}footer .lnk{font-size:14.5px;color:var(--tx3);padding:8px 0}
 @media (max-width:1000px){.mehr{grid-template-columns:1fr 1fr}.fl3.sim{grid-row:auto;grid-column:1/-1;min-height:330px}.fl3.sim svg{width:58%}.fl{grid-template-columns:minmax(0,1fr)}.pcol{position:static}.hero{height:max(760px,min(86svh,1040px))}}
 @media (max-width:640px){.fl3.sim svg{width:68%}}
-@media (max-width:760px){.hero{height:640px}.hl{left:16px;top:118px}.hl h1{font-size:30px}.hoehe{display:none}.dock{grid-template-columns:1fr;padding:40px 16px 14px}.dk-b{justify-content:flex-start}.mehr,.flights{grid-template-columns:minmax(0,1fr)}.erkl{right:20px}}
+@media (max-width:760px){.hero{height:700px}.hl{left:16px;top:118px}.hl h1{font-size:30px}.hoehe{display:none}.dock{grid-template-columns:1fr;padding:40px 16px 14px}.dk-b{justify-content:flex-start}.mehr,.flights{grid-template-columns:minmax(0,1fr)}.erkl{right:20px}}
 </style>
 </head>
 <body>
-<section class="hero" aria-label="Nachtflug über Österreich">
+<section class="hero nachtbild" aria-label="Nachtflug über Österreich">
 <canvas class="sterne" aria-hidden="true"></canvas>
 <div id="karte" class="kt"></div>
 <div id="kopf"></div>
@@ -57,7 +58,7 @@ footer{margin-top:72px;padding-top:18px;border-top:1px solid var(--li);display:f
 <main class="wrap">
 <section class="mehr" aria-label="Bereiche">
 <a class="fl3 sim" href="simulator.html"><h2>Simulator</h2><p>Fünf Flüge, bei denen die Mathematik am Steuer sitzt: Ableitung, Vektoren, Integral, Halbwertszeit und Zufall.</p>
-<svg viewBox="0 0 460 190" fill="none" aria-hidden="true"><path d="M0 128h460" stroke="#3a5288" stroke-width="1.5"/><path d="M0 128C70 128 96 26 178 26S300 104 356 104 420 84 460 72" stroke="#FFB547" stroke-width="3.5"/><path d="M0 154C46 96 92 84 178 154S282 204 356 154 430 136 460 134" stroke="#8FB7FF" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M178 26v128M356 104v50" stroke="#EDF2FB" stroke-width="1.2" stroke-dasharray="4 5" opacity=".7"/><circle cx="178" cy="26" r="6" fill="#0c1630" stroke="#fff" stroke-width="2.5"/><circle cx="356" cy="104" r="6" fill="#0c1630" stroke="#fff" stroke-width="2.5"/><circle cx="178" cy="154" r="5" fill="#8FB7FF"/><circle cx="356" cy="154" r="5" fill="#8FB7FF"/><g transform="translate(262 66) rotate(142) scale(1.5)"><path d="M0-12c.9 0 1.5 1.2 1.5 2.6v5l9 5.2v2.2l-9-2.6v5.4l2.6 2v1.9L0 8.5l-4.1 1.2V7.8l2.6-2V.4l-9 2.6V.8l9-5.2v-5C-1.5-10.8-.9-12 0-12z" fill="#fff"/></g></svg><em>Zum Simulator</em></a>
+<svg viewBox="0 0 460 190" fill="none" aria-hidden="true"><path d="M0 128h460" stroke="#3a5288" stroke-width="1.5"/><path d="M0 128C70 128 96 26 178 26S300 104 356 104 420 84 460 72" stroke="var(--am)" stroke-width="3.5"/><path d="M0 154C46 96 92 84 178 154S282 204 356 154 430 136 460 134" stroke="#8FB7FF" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M178 26v128M356 104v50" stroke="#EDF2FB" stroke-width="1.2" stroke-dasharray="4 5" opacity=".7"/><circle cx="178" cy="26" r="6" fill="#0c1630" stroke="#fff" stroke-width="2.5"/><circle cx="356" cy="104" r="6" fill="#0c1630" stroke="#fff" stroke-width="2.5"/><circle cx="178" cy="154" r="5" fill="#8FB7FF"/><circle cx="356" cy="154" r="5" fill="#8FB7FF"/><g transform="translate(262 66) rotate(142) scale(1.5)"><path d="M0-12c.9 0 1.5 1.2 1.5 2.6v5l9 5.2v2.2l-9-2.6v5.4l2.6 2v1.9L0 8.5l-4.1 1.2V7.8l2.6-2V.4l-9 2.6V.8l9-5.2v-5C-1.5-10.8-.9-12 0-12z" fill="#fff"/></g></svg><em>Zum Simulator</em></a>
 <a class="fl3" href="probematura.html#ueben"><h2>Üben</h2><p id="ueT"></p><em id="ueN"></em></a>
 <a class="fl3" href="grundkompetenzen.html#gebiete"><h2>Alle Gebiete</h2><p>72 Stationen in 17 Gebieten. Die Kernroute ist das Wichtigste davon, der Rest macht Licht bei den Nachbarn.</p><em id="geN"></em></a>
 <a class="fl3" href="allgemeines.html"><h2>Prüfungstipps</h2><p>Ablauf, Punkte, falsch angekreuzt, Rechenweg und was „im Kontext“ heißt.</p><em id="brN"></em></a>
@@ -99,7 +100,9 @@ $('kopf').innerHTML=V.kopf('',data);
 /* ---------- Karte ---------- */
 const L=V.lage(data),alt=(data.v3||{}).karte,neu=!!alt&&!kein&&(alt.pos!==L.pos||alt.n!==L.on.filter(Boolean).length);
 const hoch=()=>innerHeight>innerWidth;
-const K=KARTE.create($('karte'),{rand:innerWidth<760?{l:.03,r:.05,t:.34,b:.36}:hoch()?{l:.03,r:.17,t:.2,b:.24}:{l:.035,r:.155,t:.235,b:.215},neigung:hoch()?66:47,onPick:i=>waehle(i),onReady(){if(neu)setTimeout(ankunft,650)}});
+/* Hochkant: Die Karte endet über der Leiste mit dem nächsten Halt, wie hoch die auch gerade ist */
+const unten=v=>Math.max(v,($('dock').offsetHeight-20)/$('karte').offsetHeight+.05);
+const K=KARTE.create($('karte'),{rand:innerWidth<760?{l:.03,r:.05,t:.31,get b(){return unten(.36)}}:hoch()?{l:.03,r:.17,t:.2,get b(){return unten(.24)}}:{l:.035,r:.155,t:.235,b:.215},neigung:hoch()?66:47,onPick:i=>waehle(i),onReady(){if(neu)setTimeout(ankunft,650)}});
 if(neu)K.zeige({on:alt.on,wien:alt.wien,aus:alt.aus,cur:L.cur,pos:alt.pos,titel:L.titel},true);else K.zeige(L,true);
 function ankunft(){K.zeige({on:L.on,wien:L.wien,aus:L.aus});const d=Math.abs(L.pos-alt.pos);if(d>.01)K.fliege(alt.pos,L.pos,Math.min(5200,1500+d*900))}
 data.v3=data.v3||{};data.v3.karte={on:L.on,wien:L.wien,aus:L.aus,pos:L.pos,n:L.on.filter(Boolean).length};save();
@@ -117,11 +120,11 @@ dock();
 const H=V.hoehe(data),pm=V.letzte(data);
 function mess(){const b=$('hoehe'),h=b.clientHeight||400,w=158,y=p=>h-8-(h-16)*p/36,cx=44;let s='<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><defs><linearGradient id="wk" x1="0" x2="1"><stop offset="0" stop-color="#cfe0ff" stop-opacity="0"/><stop offset=".25" stop-color="#cfe0ff" stop-opacity=".5"/><stop offset="1" stop-color="#cfe0ff" stop-opacity=".1"/></linearGradient><filter id="wb" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="5"/></filter></defs>';
   s+='<g filter="url(#wb)" opacity=".8">'+[[52,24,7],[78,30,10],[108,34,8],[136,26,6]].map(e=>'<ellipse cx="'+e[0]+'" cy="'+(y(17)+4)+'" rx="'+e[1]+'" ry="'+e[2]+'" fill="#b9cdf5" opacity=".42"/>').join('')+'</g>';
-  s+='<path d="M'+cx+' '+y(0)+'V'+y(36)+'" stroke="#4a5f8c" stroke-width="2"/><path d="M'+cx+' '+y(0)+'V'+y(H.h)+'" stroke="#FFB547" stroke-width="4" stroke-linecap="round"/>';
+  s+='<path d="M'+cx+' '+y(0)+'V'+y(36)+'" stroke="#4a5f8c" stroke-width="2"/><path d="M'+cx+' '+y(0)+'V'+y(H.h)+'" stroke="var(--am)" stroke-width="4" stroke-linecap="round"/>';
   for(let p=0;p<=36;p+=2)s+='<path d="M'+cx+' '+y(p)+'h'+(p%10?7:12)+'" stroke="#6d82b0" stroke-width="1.5"/>'+(p%10===0?'<text x="'+(cx+17)+'" y="'+(y(p)+5)+'" fill="#8A9AB6" font-family="B612" font-size="13">'+p+'</text>':'');
   V.STUFEN.forEach(q=>{const da=H.h>=q[0];s+='<path d="M'+(cx-7)+' '+y(q[0])+'h'+(q[0]===17?112:22)+'" stroke="'+(q[0]===17?'#dfe9ff':'#7f94c2')+'" stroke-width="'+(q[0]===17?2:1.5)+'"/><text x="'+(cx+21)+'" y="'+(y(q[0])-6)+'" fill="'+(da?'#FFD99C':q[0]===17?'#fff':'#B7C3D9')+'" font-family="Schibsted Grotesk" font-weight="'+(q[0]===17?700:500)+'" font-size="14.5">'+q[1]+'</text>'});
   if(pm)s+='<path d="M'+(cx-14)+' '+y(pm.p)+'l9 -5v10z" fill="#63D69A"/>';
-  const yy=y(H.h);s+='<g transform="translate('+cx+' '+yy+')"><circle r="15" fill="#050912" stroke="#FFB547" stroke-width="2.5"/><g transform="rotate(48) scale(.78)"><path d="M0-12c.9 0 1.5 1.2 1.5 2.6v5l9 5.2v2.2l-9-2.6v5.4l2.6 2v1.9L0 8.5l-4.1 1.2V7.8l2.6-2V.4l-9 2.6V.8l9-5.2v-5C-1.5-10.8-.9-12 0-12z" fill="#FFB547"/></g></g>';
+  const yy=y(H.h);s+='<g transform="translate('+cx+' '+yy+')"><circle r="15" fill="#050912" stroke="var(--am)" stroke-width="2.5"/><g transform="rotate(48) scale(.78)"><path d="M0-12c.9 0 1.5 1.2 1.5 2.6v5l9 5.2v2.2l-9-2.6v5.4l2.6 2v1.9L0 8.5l-4.1 1.2V7.8l2.6-2V.4l-9 2.6V.8l9-5.2v-5C-1.5-10.8-.9-12 0-12z" fill="var(--am)"/></g></g>';
   const tx=Math.abs(y(17)-yy)<30&&H.h<17?26:H.h<2.500?-8:5;s+='<text class="hw" x="'+(cx+(H.h<17||true?24:0))+'" y="'+(yy+tx)+'" fill="#FFD99C" font-family="B612" font-weight="700" font-size="22" style="paint-order:stroke;stroke:#050912;stroke-width:5px">'+M.nf(H.h)+'</text></svg>';
   b.innerHTML=s;b.setAttribute('aria-label','Flughöhe '+M.nf(H.h)+' von 36 Punkten. Erklärung anzeigen')}
 mess();addEventListener('resize',mess);if(document.fonts)document.fonts.ready.then(mess);

@@ -3,7 +3,7 @@ window.GKDATA=window.GKDATA||{};GKDATA.ws3={"code": "WS 3", "slug": "ws3", "titl
 /* WS 3 · interaktive Abbildungen (Glascockpit-Stil) */
 (function(){
 const {tex,md,fmt}=GKUTIL;
-const CY='#5CE1E6',AM='#FFB547',GR='#5BD38A',CO='#FF7A59',MA='#C9D2E0',TX='#AEB9CC',TX3='#8A97AD',LN='#2A3650',INK='#E6ECF5',GRID='#111A2B',BG='#0A1120';
+const CY='#5CE1E6',AM='var(--am)',GR='#5BD38A',CO='#FF7A59',MA='#C9D2E0',TX='#AEB9CC',TX3='#8A97AD',LN='#2A3650',INK='#E6ECF5',GRID='#111A2B',BG='#0A1120';
 const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" fill="'+((o&&o.c)||TX)+'" font-family="'+((o&&o.f)||'Schibsted Grotesk')+'" font-size="'+((o&&o.s)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
 const seg=(items,cur,attr)=>'<div class="seg">'+items.map(i=>'<button type="button" '+attr+'="'+i[0]+'" aria-pressed="'+(String(i[0])===String(cur))+'">'+i[1]+'</button>').join('')+'</div>';
 const nf=(v,d)=>fmt(Number(v.toFixed(d==null?2:d))).replace(/^-/,'−');
@@ -61,7 +61,7 @@ function rad(fig,ctl){let v=-5,n=0,nw=0,sum=0,hist=[],rot=0,busy=false;
 /* ---------- WS 3.2 Galtonbrett ---------- */
 function galton(fig,ctl){let n=6,p=0.5,cnt=[],N=0,balls=[],last=null,curve=false,raf=0,queue=0,qT=0;
   fig.innerHTML='<canvas width="1280" height="680" style="width:100%;height:auto;display:block" role="img" aria-label="Galtonbrett"></canvas>';
-  const cv=fig.querySelector('canvas'),c=cv.getContext('2d');c.scale(2,2);
+  const AM='#FFB547',cv=fig.querySelector('canvas'),c=cv.getContext('2d');c.scale(2,2);
   const reset=()=>{cnt=new Array(n+1).fill(0);N=0;balls=[];last=null;queue=0};
   const geo=()=>{const dx=Math.min(44,560/(n+1)),y0=30,yB=192,dy=(yB-18-y0)/n;return {dx,y0,yB,dy,cx:320}};
   const node=(G,path,s)=>{if(s<0)return [G.cx,G.y0-G.dy*0.9];let k=0;for(let i=0;i<s;i++)k+=path[i];return [G.cx+(k-s/2)*G.dx,s<n?G.y0+s*G.dy-7:G.yB-4]};

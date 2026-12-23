@@ -1,13 +1,14 @@
-/* Zusätze für alle Seiten: Beamer-Ansicht und GeoGebra auf Knopfdruck. */
+/* Zusätze für alle Seiten: helle Ansicht, Beamer und GeoGebra auf Knopfdruck. */
 (function(){
 const OK=!/claude|anthropic/.test(location.hostname);
 const get=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
-/* Beamer: heller Hintergrund und größere Schrift, gilt bis das Fenster geschlossen wird */
-const root=document.documentElement,mark=()=>{document.querySelectorAll('[data-beamer]').forEach(b=>b.setAttribute('aria-pressed',root.classList.contains('beamer')));
+/* Hell: bleibt gemerkt. Beamer: große Schrift auf hellem Grund, gilt bis das Fenster geschlossen wird. Beim Laden setzt der Kopf jeder Seite beides. */
+const root=document.documentElement,hell=()=>root.classList.contains('hell'),merk=()=>{try{return localStorage.getItem('mt.hell')==='1'}catch(e){return false}},
+mark=()=>{document.querySelectorAll('[data-beamer]').forEach(b=>b.setAttribute('aria-pressed',root.classList.contains('beamer')));document.querySelectorAll('[data-hell]').forEach(b=>{b.setAttribute('aria-label',hell()?'Dunkle Ansicht einschalten':'Helle Ansicht einschalten');b.title=hell()?'Dunkle Ansicht':'Helle Ansicht'});
   /* antippbar sind nur Befehle mit Zahlen, nicht Muster wie Länge(a) oder Löse(f''(t)=0) */
   if(OK)document.querySelectorAll('code.ggb:not([data-c])').forEach(c=>{c.dataset.c='';if(/\(.*\d.*\)/.test(c.textContent)&&!/['…]|\bt1\b|\bT\)|\{f/.test(c.textContent)){c.classList.add('run');c.tabIndex=0;c.setAttribute('role','button')}})};
-if(get('mt.beamer')==='1')root.classList.add('beamer');
-document.addEventListener('click',e=>{if(!e.target.closest)return;const b=e.target.closest('[data-beamer]');if(b){const on=root.classList.toggle('beamer');put('mt.beamer',on?'1':'0');mark();window.dispatchEvent(new Event('resize'));return}
+document.addEventListener('click',e=>{if(!e.target.closest)return;const b=e.target.closest('[data-beamer]');if(b){const on=root.classList.toggle('beamer');put('mt.beamer',on?'1':'0');put('mt.hell',on?'1':'');root.classList.toggle('hell',on||merk());mark();window.dispatchEvent(new Event('resize'));return}
+  if(e.target.closest('[data-hell]')){const on=root.classList.toggle('hell');put('mt.hell','');try{localStorage.setItem('mt.hell',on?'1':'0')}catch(x){}mark();window.dispatchEvent(new Event('resize'));return}
   const c=e.target.closest('code.ggb.run');if(c&&OK){e.preventDefault();open(c.textContent)}});
 /* GeoGebra: wird erst beim Antippen eines Befehls von geogebra.org geladen. In der Claude-Vorschau sind fremde Server gesperrt. */
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('code.ggb.run'))open(e.target.textContent)});
@@ -27,6 +28,5 @@ function open(cmd){if(!box){box=document.createElement('div');box.className='gg'
     const s=document.createElement('script');s.src='https://www.geogebra.org/apps/deployggb.js';s.onerror=()=>{weg=true;box.querySelector('.gg-o').textContent=WEG};
     s.onload=()=>{new window.GGBApplet({appName:'classic',perspective:'C',width:600,height:300,showToolBar:false,showMenuBar:false,showAlgebraInput:false,errorDialogsActive:false,showKeyboardOnFocus:false,language:'de',country:'AT',appletOnLoad:a=>{api=a;run(box.querySelector('.gg-i').value,25)}},true).inject('ggbox')};document.head.appendChild(s)}
   box.hidden=false;box.querySelector('.gg-i').value=cmd;run(cmd,8)}
-/* Knopf auf den Seiten ohne eigene Kopfzeile aus lern.js */
-addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('header.top');if(h&&!h.querySelector('[data-beamer]')&&document.body.dataset.page!=='lernen'){const b=document.createElement('button');b.type='button';b.className='bm';b.dataset.beamer='';b.textContent='Beamer';b.title='Heller Hintergrund und größere Schrift für den Beamer';h.appendChild(b)}mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true})});
+addEventListener('DOMContentLoaded',()=>{mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true})});
 })();

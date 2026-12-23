@@ -3,7 +3,7 @@ window.GKDATA=window.GKDATA||{};GKDATA.ag1={"code": "AG 1", "slug": "ag1", "titl
 /* AG 1 · interaktive Abbildungen (Glascockpit-Stil). Farbregel: Cyan = Mengen bzw. erlaubter Bereich, Amber = gerade gewählt. */
 (function(){
 const {tex,fmt}=GKUTIL;
-const CY='#5CE1E6',AM='#FFB547',TX='#AEB9CC',TX3='#8A97AD',NE='#C9D2E0',AX='#3A4866',CO='#FF8A7A',GN='#7BE0A4';
+const CY='#5CE1E6',AM='var(--am)',TX='#AEB9CC',TX3='#8A97AD',NE='#C9D2E0',AX='#3A4866',CO='#FF8A7A',GN='#7BE0A4';
 const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" fill="'+((o&&o.c)||TX)+'" font-family="'+((o&&o.f)||'Schibsted Grotesk')+'" font-size="'+((o&&o.s)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
 const seg=(items,cur,attr)=>'<div class="seg">'+items.map(i=>'<button type="button" '+attr+'="'+i[0]+'" aria-pressed="'+(String(i[0])===String(cur))+'">'+i[1]+'</button>').join('')+'</div>';
 const press=(ctl,attr,b)=>ctl.querySelectorAll('['+attr+']').forEach(z=>z.setAttribute('aria-pressed',z===b));

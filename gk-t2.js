@@ -3,7 +3,7 @@ window.GKDATA=window.GKDATA||{};GKDATA.t2={"code": "T2", "slug": "t2", "title": 
 /* Teil 2 · fünf Muster: interaktive Abbildungen */
 (function(){
 const {fmt}=GKUTIL,RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-const CY='#5CE1E6',AM='#FFB547',GR='#5BD38A',CO='#FF7A59',TX='#AEB9CC',TX3='#8A97AD',LN='#2A3650',INK='#E6ECF5',GRID='#111A2B';
+const CY='#5CE1E6',AM='var(--am)',GR='#5BD38A',CO='#FF7A59',TX='#AEB9CC',TX3='#8A97AD',LN='#2A3650',INK='#E6ECF5',GRID='#111A2B';
 const T=(x,y,s,o)=>{o=o||{};return '<text x="'+x+'" y="'+y+'" fill="'+(o.c||TX)+'" font-size="'+(o.s||13)+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>'};
 const nf=(v,d)=>fmt(Number(v.toFixed(d==null?2:d))).replace(/^-/,'−');
 const svgPt=(svg,e)=>{const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,k=Math.min(r.width/vb.width,r.height/vb.height);return [(e.clientX-r.left-(r.width-vb.width*k)/2)/k,(e.clientY-r.top-(r.height-vb.height*k)/2)/k]};

@@ -3,7 +3,7 @@ window.GKDATA=window.GKDATA||{};GKDATA.fa5={"code": "FA 5", "slug": "fa5", "titl
 /* FA 5 · interaktive Abbildungen (Glascockpit-Stil). Schreibweise f(x) = c · a^x. Farbregel: Cyan = Graph, Amber = Fokus, Rest neutral. */
 (function(){
 const {tex,fmt}=GKUTIL;
-const CY='#5CE1E6',AM='#FFB547',TX='#AEB9CC',TX3='#8A97AD',NE='#C9D2E0',GRID='#16223A',AX='#3A4866';
+const CY='#5CE1E6',AM='var(--am)',TX='#AEB9CC',TX3='#8A97AD',NE='#C9D2E0',GRID='#16223A',AX='#3A4866';
 const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" fill="'+((o&&o.c)||TX)+'" font-family="'+((o&&o.f)||'Schibsted Grotesk')+'" font-size="'+((o&&o.s)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
 const nf=(v,d)=>fmt(Math.round(v*Math.pow(10,d==null?3:d))/Math.pow(10,d==null?3:d)),nt=(v,d)=>String(nf(v,d)).replace(',','{,}'),ns=(v,d)=>(v<0?'−'+nf(-v,d):String(nf(v,d)));
 const rng=(lab,k,min,max,st,val,w,f)=>'<label class="b6" style="display:inline-flex;gap:8px;align-items:center;margin-right:14px">'+lab+' = <input type="range" min="'+min+'" max="'+max+'" step="'+st+'" value="'+val+'" data-r="'+k+'" style="width:'+(w||150)+'px"> <span data-rv="'+k+'" style="min-width:44px">'+(f?f(val):ns(val))+'</span></label>';
