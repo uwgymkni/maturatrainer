@@ -82,7 +82,7 @@ VOR:{
  2:['Zuerst +20 %, dann −30 %: Kommt etwas anderes heraus als umgekehrt?',['Ja, mehr','Ja, weniger','Nein, dasselbe'],2,'Bauen Sie die Kette **zuerst +20 %, dann −30 %**.']},
 'ag2:ungl':{0:['Was wird aus ≤, wenn man durch −3 teilt?',['Es bleibt ≤','Es wird ≥','Es wird ='],1,'Gehen Sie bei **−3x + 4 ≤ 10** alle Schritte durch.'],
  2:['Erfüllt **x = 4** die Ungleichung $2x-3<5$?',['Ja','Nein'],1,'Wählen Sie **2x − 3 < 5** und ziehen Sie die Testzahl auf 4.']},
-'ag3:tupel':{2:['Im Ergebnis von $M-D$ steht bei den Kipferln **−15**. Was heißt das?',['Am Montag waren es 15 mehr','Am Dienstag waren es 15 mehr','15 Kipferl blieben übrig'],1,'Tippen Sie unten den Ausdruck an, bei dem diese negative Zahl herauskommt.']},
+'ag3:tupel':{2:['Im Ergebnis von $M-D$ steht bei den Kipferln **−15**. Was heißt das?',['Am Montag waren es 15 mehr','Am Dienstag waren es 15 mehr','15 Kipferl blieben übrig'],1,'Tippen Sie den Ausdruck an, bei dem diese negative Zahl herauskommt.']},
 'ag3:pfeil':{2:['Wie ändern sich die Komponenten beim **Gegenvektor**?',['Beide Vorzeichen drehen sich um','Die Komponenten tauschen die Plätze','Nur ein Vorzeichen ändert sich'],0,'Tippen Sie „Gegenvektor“ und vergleichen Sie.']},
 'ag4:dreieck':{0:['Höchstens **6 % Steigung**: Welcher Winkel ist das ungefähr?',['3,4°','6°','60°'],0,'Ziehen Sie $B$ nach unten, bis die Steigung 6 % beträgt.'],
  3:['Der Winkel $\\alpha$ wird flacher. Was macht $\\sin\\alpha$?',['Er wird größer','Er wird kleiner','Er bleibt gleich'],1,'Machen Sie den Winkel **kleiner als 20°**.']},

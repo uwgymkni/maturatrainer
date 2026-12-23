@@ -247,7 +247,7 @@ const INK='#1F2A44',PEN='#1F4FBF',OKC='#2E8B57',CY='#5CE1E6',AM='#FFB547',NE='#C
 const T2=[];
 const numP=s=>{const v=num(String(s||'').replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,''));return /%/.test(String(s||''))?v/100:v};
 const tol=(v,x,e)=>!isNaN(v)&&Math.abs(v-x)<=e;
-const T=(x,y,s,c,o)=>'<text x="'+x+'" y="'+y+'" fill="'+(c||TX)+'" font-family="B612 Mono" font-size="'+((o&&o.fs)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
+const T=(x,y,s,c,o)=>'<text x="'+x+'" y="'+y+'" fill="'+(c||TX)+'" font-family="Schibsted Grotesk" font-size="'+((o&&o.fs)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
 const SV=(lab,inner,h)=>'<svg viewBox="0 0 640 '+(h||300)+'" role="img" aria-label="'+lab+'">'+inner+'</svg>';
 const tx=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" font-size="'+((o&&o.fs)||11)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.it?' font-style="italic"':'')+' fill="'+((o&&o.c)||INK)+'">'+s+'</text>';
 
@@ -336,7 +336,7 @@ T2.push({nr:26,teil:2,title:'Wirkstoffe',intro:'Wirkstoffe werden im menschliche
   flags:[{re:/genau\s*(einer|eine|1)\b/i,msg:'1 – 0,86ⁿ ist das Gegenereignis von „niemand“, also „mindestens eine Person“, nicht „genau eine“.'}]},
  hints:['0,86ⁿ: Bei keiner der n Personen tritt Übelkeit auf.','1 – 0,86ⁿ ist das Gegenereignis.'],sol:'Die Wahrscheinlichkeit, dass bei mindestens 1 der n ausgewählten Personen Übelkeit auftritt, beträgt mindestens 90 %.',
  expl:'0,86<sup>n</sup> ist die Wahrscheinlichkeit, dass bei keiner Person Übelkeit auftritt. 1 minus das ist „mindestens eine“. Die Ungleichung verlangt dafür mindestens 90 %.',
- walk:()=>[{t:'Gegenereignis',html:'<h3>Was ist 0,86<sup>n</sup>?</h3><div class="eq" style="font-size:16px">0,86<sup>n</sup> = P(bei niemandem Übelkeit)<br>1 – 0,86<sup>n</sup> = P(bei mindestens einer Person Übelkeit)</div><div class="key">Die Wahrscheinlichkeit, dass bei mindestens einer der n Personen Übelkeit auftritt, beträgt mindestens 90 %.</div>',fig:el=>{el.innerHTML=SV('Gegenereignis','<g font-family="B612 Mono">'+T(320,110,'0,86ⁿ  →  niemand',NE,{a:'middle',fs:20})+T(320,170,'1 − 0,86ⁿ  →  mindestens eine Person',AM,{a:'middle',fs:20,w:700})+T(320,220,'≥ 0,90  →  mindestens 90 %',NE,{a:'middle',fs:18})+'</g>')}}]},
+ walk:()=>[{t:'Gegenereignis',html:'<h3>Was ist 0,86<sup>n</sup>?</h3><div class="eq" style="font-size:16px">0,86<sup>n</sup> = P(bei niemandem Übelkeit)<br>1 – 0,86<sup>n</sup> = P(bei mindestens einer Person Übelkeit)</div><div class="key">Die Wahrscheinlichkeit, dass bei mindestens einer der n Personen Übelkeit auftritt, beträgt mindestens 90 %.</div>',fig:el=>{el.innerHTML=SV('Gegenereignis','<g font-family="Schibsted Grotesk">'+T(320,110,'0,86ⁿ  →  niemand',NE,{a:'middle',fs:20})+T(320,170,'1 − 0,86ⁿ  →  mindestens eine Person',AM,{a:'middle',fs:20,w:700})+T(320,220,'≥ 0,90  →  mindestens 90 %',NE,{a:'middle',fs:18})+'</g>')}}]},
 {id:'26c2',label:'c2',type:'input',gk:'WS 2.3*',
  q:'Die Wahrscheinlichkeit, dass nach der Einnahme des Wirkstoffs C Müdigkeit als Nebenwirkung auftritt, beträgt a.<br>Die Nebenwirkungen Müdigkeit und Übelkeit treten unabhängig voneinander auf.<br>Die Wahrscheinlichkeit, dass sowohl Müdigkeit als auch Übelkeit als Nebenwirkung auftreten, beträgt 0,0126.<br><br><b>2)</b> Berechnen Sie a.',
  fields:[IN('<span class="b6">a =</span>','',110,'a')],
@@ -369,7 +369,7 @@ T2.push({nr:27,teil:2,title:'Mount-Everest-Marathon',intro:'Der 42,195 km lange 
  q:'Nach Absolvierung des Marathons werden zur Analyse für alle Läuferinnen und Läufer jeweils folgende zwei Größen berechnet:<br>• die Durchschnittsgeschwindigkeit v (in km/h)<br>• die sogenannte Pace c (in min/km)<br>Die Pace gibt an, wie viele Minuten im Durchschnitt pro gelaufenem Kilometer benötigt worden sind.<br><br><b>1)</b> Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.',
  sentence:'Die Pace c kann mithilfe der Gleichung {1} berechnet werden und wird bei doppelter Durchschnittsgeschwindigkeit v {2}.',g1:['c = '+fr(60,'v'),'c = '+fr(1,'v'),'c = '+fr('3,6','v')],g2:['halbiert','verdoppelt','vervierfacht'],ans:[0,0],
  hints:['v = 10 km/h: Wie viele Minuten für 1 km?'],sol:'① c = 60/v &nbsp;&nbsp; ② halbiert',expl:'Mit v km/h braucht man für 1 km 1/v Stunden, das sind 60/v Minuten. c ist indirekt proportional zu v: doppelte Geschwindigkeit, halbe Pace.',
- walk:()=>[{t:'Mit einem Beispiel',html:'<h3>10 km/h</h3><p>10 km in 60 min, also 6 min pro km: c = 60/10. Mit 20 km/h sind es 3 min pro km, die Hälfte.</p>',fig:el=>{el.innerHTML=SV('Pace und Geschwindigkeit','<g font-family="B612 Mono">'+T(320,110,'v = 10 km/h  →  c = 60/10 = 6 min/km',NE,{a:'middle',fs:18})+T(320,170,'v = 20 km/h  →  c = 60/20 = 3 min/km',AM,{a:'middle',fs:18,w:700})+'</g>')}}]}
+ walk:()=>[{t:'Mit einem Beispiel',html:'<h3>10 km/h</h3><p>10 km in 60 min, also 6 min pro km: c = 60/10. Mit 20 km/h sind es 3 min pro km, die Hälfte.</p>',fig:el=>{el.innerHTML=SV('Pace und Geschwindigkeit','<g font-family="Schibsted Grotesk">'+T(320,110,'v = 10 km/h  →  c = 60/10 = 6 min/km',NE,{a:'middle',fs:18})+T(320,170,'v = 20 km/h  →  c = 60/20 = 3 min/km',AM,{a:'middle',fs:18,w:700})+'</g>')}}]}
 ]});
 
 /* ================= 28 Schokolade ================= */

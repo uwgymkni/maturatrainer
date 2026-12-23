@@ -4,7 +4,7 @@ window.GKDATA=window.GKDATA||{};GKDATA.fa1={"code": "FA 1", "slug": "fa1", "titl
 (function(){
 const {tex,fmt}=GKUTIL;
 const CY='#5CE1E6',AM='#FFB547',TX='#AEB9CC',TX3='#8A97AD',NE='#C9D2E0',GRID='#16223A',AX='#3A4866',CO='#FF8A7A',GN='#7BE0A4';
-const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" fill="'+((o&&o.c)||TX)+'" font-family="'+((o&&o.f)||'B612 Mono')+'" font-size="'+((o&&o.s)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
+const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" fill="'+((o&&o.c)||TX)+'" font-family="'+((o&&o.f)||'Schibsted Grotesk')+'" font-size="'+((o&&o.s)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
 const seg=(items,cur,attr)=>'<div class="seg">'+items.map(i=>'<button type="button" '+attr+'="'+i[0]+'" aria-pressed="'+(String(i[0])===String(cur))+'">'+i[1]+'</button>').join('')+'</div>';
 const press=(ctl,attr,b)=>ctl.querySelectorAll('['+attr+']').forEach(z=>z.setAttribute('aria-pressed',z===b));
 const nf=(v,d)=>fmt(Math.round(v*Math.pow(10,d==null?2:d))/Math.pow(10,d==null?2:d)),ns=(v,d)=>(v<0?'−'+nf(-v,d):String(nf(v,d)));
@@ -36,11 +36,11 @@ function eigensch(fig,ctl){let e='frei',tv=6;const w=Math.PI/11,f=t=>1-6*Math.co
   const draw=()=>{let s='<svg viewBox="0 0 640 330" role="img" aria-label="Temperatur an einem Wintertag">',help='';
     for(let x=0;x<=24;x+=3)s+='<line x1="'+sx(x)+'" y1="'+t0+'" x2="'+sx(x)+'" y2="'+b+'" stroke="'+(x?GRID:AX)+'" stroke-width="'+(x?1:1.6)+'"/>'+T(sx(x),b+20,x,{a:'middle',c:TX3,s:13});
     for(let y=Y0;y<=Y1;y+=2)s+='<line x1="'+l+'" y1="'+sy(y)+'" x2="'+r+'" y2="'+sy(y)+'" stroke="'+(y?GRID:AX)+'" stroke-width="'+(y?1:1.6)+'"/>'+T(l-8,sy(y)+5,ns(y,0),{a:'end',c:TX3,s:13});
-    s+=T(l+8,t0+4,'T in °C',{c:TX3,s:13,f:'B612'})+T(r,b+38,'t in Stunden',{a:'end',c:TX3,s:13,f:'B612'});
-    if(e==='mono'){[[0,4,0],[4,15,1],[15,24,0]].forEach(z=>s+='<path d="'+pth(f,z[0],z[1],sx,sy,80)+'" fill="none" stroke="'+(z[2]?CY:AM)+'" stroke-width="4.5"/>');s+=T(sx(9.2)-14,sy(f(9.2))-10,'steigt',{a:'end',c:CY,s:15,w:700,f:'B612'})+T(sx(20.2)+14,sy(f(20.2))-10,'fällt',{c:AM,s:15,w:700,f:'B612'});
+    s+=T(l+8,t0+4,'T in °C',{c:TX3,s:13,f:'Schibsted Grotesk'})+T(r,b+38,'t in Stunden',{a:'end',c:TX3,s:13,f:'Schibsted Grotesk'});
+    if(e==='mono'){[[0,4,0],[4,15,1],[15,24,0]].forEach(z=>s+='<path d="'+pth(f,z[0],z[1],sx,sy,80)+'" fill="none" stroke="'+(z[2]?CY:AM)+'" stroke-width="4.5"/>');s+=T(sx(9.2)-14,sy(f(9.2))-10,'steigt',{a:'end',c:CY,s:15,w:700,f:'Schibsted Grotesk'})+T(sx(20.2)+14,sy(f(20.2))-10,'fällt',{c:AM,s:15,w:700,f:'Schibsted Grotesk'});
       help='Von 4 bis 15 Uhr streng monoton steigend, davor und danach streng monoton fallend.'}
     else s+='<path d="'+pth(f,0,24,sx,sy)+'" fill="none" stroke="'+CY+'" stroke-width="3.2"/>';
-    const mk=(t,n,dy,a)=>s+='<circle cx="'+sx(t)+'" cy="'+sy(f(t))+'" r="7" fill="'+AM+'"/>'+T(sx(t)+(a==='start'?12:a==='end'?-12:0),sy(f(t))+dy,n,{a:a||'middle',c:AM,s:14,w:700,f:'B612'});
+    const mk=(t,n,dy,a)=>s+='<circle cx="'+sx(t)+'" cy="'+sy(f(t))+'" r="7" fill="'+AM+'"/>'+T(sx(t)+(a==='start'?12:a==='end'?-12:0),sy(f(t))+dy,n,{a:a||'middle',c:AM,s:14,w:700,f:'Schibsted Grotesk'});
     if(e==='ext'){mk(4,'Tiefpunkt (4 | −5)',24);mk(15,'Hochpunkt (15 | 7)',-13);help='Um 15 Uhr wechselt der Graph von steigend zu fallend: am wärmsten. Um 4 Uhr ist es am kältesten.'}
     if(e==='wend'){[9.5,20.5].forEach(t=>{const k=f1(t);s+='<line x1="'+sx(t-2.4)+'" y1="'+sy(f(t)-2.4*k)+'" x2="'+sx(t+2.4)+'" y2="'+sy(f(t)+2.4*k)+'" stroke="'+NE+'" stroke-width="2" stroke-dasharray="6 5"/>'});mk(9.5,'steigt am stärksten',5,'end');mk(20.5,'fällt am stärksten',5,'end');help='An den Wendestellen wechselt die Krümmung. Dort ist die Steigung am größten oder am kleinsten.'}
     if(e==='null'){mk(z1,'0 °C um '+uhr(z1),24,'start');mk(z2,'0 °C um '+uhr(z2),24,'end');help='Nullstellen sind die Schnittpunkte mit der waagrechten Achse: Hier hat es genau 0 °C.'}
@@ -66,7 +66,7 @@ function formtyp(fig,ctl){const HI='#FFB547',P=Math.PI;
   let k=2,v='K0',q=.4;
   const draw=()=>{const G=F[k],V=G.v[v],X=V[2],g=V[3],Y=V[4],l=64,r=606,t0=22,b=270,sx=x=>l+x/X*(r-l),sy=y=>b-y/Y*(b-t0);let s='<svg viewBox="0 0 640 318" role="img" aria-label="'+G.n+' als Funktion von '+V[1]+'"><defs><clipPath id="ftc"><rect x="'+l+'" y="'+t0+'" width="'+(r-l)+'" height="'+(b-t0)+'"/></clipPath></defs>';
     for(let i=0;i<=4;i++)s+='<line x1="'+sx(X*i/4)+'" y1="'+t0+'" x2="'+sx(X*i/4)+'" y2="'+b+'" stroke="'+(i?GRID:AX)+'"/>'+T(sx(X*i/4),b+20,nf(X*i/4,1),{a:'middle',c:TX3,s:13})+'<line x1="'+l+'" y1="'+(b-(b-t0)*i/4)+'" x2="'+r+'" y2="'+(b-(b-t0)*i/4)+'" stroke="'+(i?GRID:AX)+'"/>';
-    s+=T(l+8,t0+4,G.y,{c:TX3,s:14,f:'B612'})+T(r,b+42,V[1],{a:'end',c:AM,s:15,w:700,f:'B612'})+T(r,t0+4,V[8],{a:'end',c:TX3,s:14,f:'B612'});
+    s+=T(l+8,t0+4,G.y,{c:TX3,s:14,f:'Schibsted Grotesk'})+T(r,b+42,V[1],{a:'end',c:AM,s:15,w:700,f:'Schibsted Grotesk'})+T(r,t0+4,V[8],{a:'end',c:TX3,s:14,f:'Schibsted Grotesk'});
     s+='<path clip-path="url(#ftc)" d="'+pth(x=>Math.min(Y*3,g(x)),v==='v'?X*.03:0,X,sx,sy)+'" fill="none" stroke="'+CY+'" stroke-width="3.2"/>';
     const x1=X*q*(V[7]?.5+.0:1),x2=V[7]?2*x1:x1+1,pt=(x,c)=>'<line x1="'+sx(x)+'" y1="'+b+'" x2="'+sx(x)+'" y2="'+sy(g(x))+'" stroke="'+c+'" stroke-width="2"/><line x1="'+l+'" y1="'+sy(g(x))+'" x2="'+sx(x)+'" y2="'+sy(g(x))+'" stroke="'+c+'" stroke-dasharray="4 5"/><circle cx="'+sx(x)+'" cy="'+sy(g(x))+'" r="7" fill="'+c+'"/>'+T(l-8,sy(g(x))+5,nf(g(x),g(x)<20?1:0),{a:'end',c:c,s:14,w:700});
     if(x2<=X*1.001)s+=pt(x1,NE)+pt(x2,AM);
@@ -90,7 +90,7 @@ function detektiv(fig,ctl){const X=[1,2,3,4],F=[['A',[5,8,11,14],'lin',x=>3*x+2]
     let R=[];if(te==='d'||te==='q'){R=[0,1,2].map(i=>te==='d'?Y[i+1]-Y[i]:Y[i+1]/Y[i])}else if(te)R=X.map((x,i)=>te==='yx'?Y[i]/x:te==='xy'?Y[i]*x:Y[i]/x/x);
     const same=R.length&&R.every(r=>Math.abs(r-R[0])<1e-9),co=same?GN:CO;
     R.forEach((r,i)=>{const cx=R.length===3?l+66+(i+.5)*cw:l+66+i*cw;if(R.length===3)s+='<path d="M'+(cx-40)+' 148 q40 26 80 0" fill="none" stroke="'+co+'" stroke-width="2"/>';s+=T(cx,R.length===3?192:178,nf(r),{a:'middle',c:co,s:18,w:700})});
-    if(R.length)s+=T(l+66+1.5*cw,228,same?'überall gleich':'nicht überall gleich',{a:'middle',c:co,s:16,w:700,f:'B612'});else s+=T(l+66+1.5*cw,190,'Wählen Sie einen Test.',{a:'middle',c:TX3,s:16,f:'B612'});
+    if(R.length)s+=T(l+66+1.5*cw,228,same?'überall gleich':'nicht überall gleich',{a:'middle',c:co,s:16,w:700,f:'Schibsted Grotesk'});else s+=T(l+66+1.5*cw,190,'Wählen Sie einen Test.',{a:'middle',c:TX3,s:16,f:'Schibsted Grotesk'});
     const gx=408,gw=212,gy=30,gh=214,ym=Math.max(...Y)*1.15,sx=x=>gx+x/4.4*gw,sy=y=>gy+gh-y/ym*gh;s+='<line x1="'+gx+'" y1="'+(gy+gh)+'" x2="'+(gx+gw)+'" y2="'+(gy+gh)+'" stroke="'+AX+'" stroke-width="1.6"/><line x1="'+gx+'" y1="'+gy+'" x2="'+gx+'" y2="'+(gy+gh)+'" stroke="'+AX+'" stroke-width="1.6"/>';
     X.forEach((x,i)=>s+=T(sx(x),gy+gh+20,x,{a:'middle',c:TX3,s:13}));
     if(ok){let a=ty==='ind'?.9:0;s+='<path d="'+pth(g,a,4.3,sx,sy,120)+'" fill="none" stroke="'+CY+'" stroke-width="3"/>'}
@@ -110,7 +110,7 @@ function schnitt(fig,ctl){let g0=10;const X1=500,Y1=50,l=40,t=12,W=380,H=260,sx=
     for(let x=0;x<=X1;x+=100)s+='<line x1="'+sx(x)+'" y1="'+sy(0)+'" x2="'+sx(x)+'" y2="'+sy(Y1)+'" stroke="'+(x?GRID:AX)+'"/>'+T(sx(x),sy(0)+16,x,{a:'middle',c:TX3,s:11});
     for(let y=0;y<=Y1;y+=10)s+='<line x1="'+sx(0)+'" y1="'+sy(y)+'" x2="'+sx(X1)+'" y2="'+sy(y)+'" stroke="'+(y?GRID:AX)+'"/>'+T(sx(0)-6,sy(y)+4,y,{a:'end',c:TX3,s:11});
     s+='<line x1="'+sx(0)+'" y1="'+sy(g0)+'" x2="'+sx(X1)+'" y2="'+sy(g0+0.05*X1)+'" stroke="'+CY+'" stroke-width="2.8"/><line x1="'+sx(0)+'" y1="'+sy(0)+'" x2="'+sx(X1)+'" y2="'+sy(0.09*X1)+'" stroke="'+NE+'" stroke-width="2.4"/>';
-    s+=T(sx(X1)-4,sy(g0+0.05*X1)+18,'A',{a:'end',c:CY,s:14,f:'B612',w:700})+T(sx(X1)-4,sy(45)-8,'B',{a:'end',c:NE,s:14,f:'B612',w:700});
+    s+=T(sx(X1)-4,sy(g0+0.05*X1)+18,'A',{a:'end',c:CY,s:14,f:'Schibsted Grotesk',w:700})+T(sx(X1)-4,sy(45)-8,'B',{a:'end',c:NE,s:14,f:'Schibsted Grotesk',w:700});
     if(ts<=X1)s+='<line x1="'+sx(ts)+'" y1="'+sy(ys)+'" x2="'+sx(ts)+'" y2="'+sy(0)+'" stroke="'+AM+'" stroke-dasharray="4 4"/><circle cx="'+sx(ts)+'" cy="'+sy(ys)+'" r="7" fill="'+AM+'"/>'+T(sx(ts)-10,sy(ys)-12,'('+nf(ts,0)+' | '+nf(ys,2)+')',{a:'end',c:AM,s:12,w:700});
     s+=T(sx(X1),sy(0)-8,'t in min',{a:'end',c:TX3,s:11});fig.innerHTML=s+'</svg>';
     ctl.querySelector('.ex').innerHTML=tex(nf(g0,1).replace(',','{,}')+'+0{,}05t=0{,}09t\\ \\Rightarrow\\ t='+nf(ts,0),true);

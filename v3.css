@@ -1,0 +1,35 @@
+/* Maturatrainer Version 3: Grundlage für alle Seiten. B612 ist die Schrift der Airbus-Cockpits, hier für Überschriften und Anzeigen. */
+@font-face{font-family:'B612';src:url(vendor/fonts/b612-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-02FF,U+0370-FFFF}
+@font-face{font-family:'B612';src:url(vendor/fonts/b612-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-02FF,U+0370-FFFF}
+@font-face{font-family:'Schibsted Grotesk';src:url(vendor/fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0000-02FF,U+0370-FFFF}
+@font-face{font-family:'Schibsted Grotesk';src:url(vendor/fonts/schibsted-grotesk-latin-wght-italic.woff2) format('woff2');font-weight:400 900;font-style:italic;font-display:swap;unicode-range:U+0000-02FF,U+0370-FFFF}
+:root{--nacht:#050912;--tief:#0A1120;--fl:#101A2D;--fl2:#17243D;--li:#22304B;--li2:#33456A;--tx:#EDF2FB;--tx2:#B7C3D9;--tx3:#8A9AB6;--licht:#FFB547;--licht2:#FFD99C;--gut:#63D69A;--rot:#FF8A7A;--papier:#F6F3EB;--tinte:#16203A;--f:'Schibsted Grotesk',system-ui,sans-serif;--b:'B612','Schibsted Grotesk',sans-serif;
+--bg:var(--nacht);--amber:var(--licht);color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:var(--nacht)}
+body{margin:0;background:var(--nacht);color:var(--tx);font:400 17px/1.5 var(--f);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:inherit}h1,h2,h3{font-family:var(--b);font-weight:700;margin:0;line-height:1.18;text-wrap:balance}
+button{font:inherit;color:inherit}.ic{flex:none;vertical-align:-.18em}
+:focus-visible{outline:2.5px solid var(--licht2);outline-offset:3px;border-radius:6px}
+.top{display:flex;align-items:center;gap:4px 10px;min-height:68px;padding:10px max(28px,env(safe-area-inset-left));position:relative;z-index:5;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px var(--b);text-decoration:none;margin-right:14px}
+.main{display:flex;gap:2px;flex-wrap:wrap}.main a{display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:10px;text-decoration:none;color:var(--tx2);font-size:16px;transition:color .15s,background-color .15s}.main a:hover{color:var(--tx);background:rgba(150,180,235,.10)}.main a[aria-current]{color:var(--tx);background:rgba(150,180,235,.15);font-weight:600}
+.bm{margin-left:auto;min-height:44px;padding:0 13px;border-radius:10px;border:0;background:none;color:var(--tx3);font-size:15px;cursor:pointer}.bm:hover{color:var(--tx)}.bm[aria-pressed=true]{background:rgba(150,180,235,.15);color:var(--tx)}
+.hh{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;background:rgba(255,181,71,.13);color:var(--licht2);text-decoration:none;font-size:15px}.hh b{font:700 17px var(--b);color:#fff}.hh .ic{color:var(--licht)}.hh:hover{background:rgba(255,181,71,.2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 20px;border-radius:12px;border:1.5px solid var(--li2);background:rgba(20,32,56,.72);color:var(--tx);font:600 16.5px/1.25 var(--f);text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s,transform .1s}.btn:hover{border-color:#5a71a0;background:rgba(34,51,86,.85)}.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--licht);border-color:var(--licht);color:#201403}.btn.pri:hover{background:#FFC46B;border-color:#FFC46B}.btn.big{min-height:58px;padding:12px 26px;font-size:18.5px;border-radius:14px}
+.lnk{background:none;border:0;padding:10px 4px;min-height:44px;color:var(--licht2);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:7px}.lnk:hover{color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px 80px}
+html.beamer{background:#060a14;filter:invert(1) hue-rotate(180deg)}
+/* Karte */
+.kt{position:relative;overflow:hidden}.kt-c{position:absolute;inset:0;width:100%;height:100%}.kt-o{position:absolute;inset:0}
+.kt-m{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;color:#A9B8D4;font:500 13.5px/1 var(--f);cursor:pointer;text-shadow:0 0 3px #050912,0 0 3px #050912,0 1px 6px #050912}
+.kt-m::before{content:"";position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%}
+.kt-m i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;border:1.8px solid #A9B8D4;background:#0a1222;transition:background-color .4s,border-color .4s}
+.kt-m span{position:absolute;left:11px;top:-7px;white-space:nowrap;pointer-events:none}.kt-m.li span{left:auto;right:11px}.kt-m.ob span{left:0;top:-25px;transform:translateX(-50%)}.kt-m.un span{left:0;top:13px;transform:translateX(-50%)}
+.kt-m.on{color:#FFE2B4}.kt-m.on i{background:var(--licht);border-color:#fff3da}.kt-m.cur{color:#fff;z-index:2}.kt-m.cur span{font:700 16px/1 var(--b)}.kt-m.cur i{width:16px;height:16px;left:-8px;top:-8px;border:3px solid #fff;background:#0a1222}.kt-m.cur.on i{background:var(--licht)}
+.kt-m.sel i{box-shadow:0 0 0 5px rgba(255,217,156,.32)}.kt-m:hover{color:#fff}.kt-m:focus-visible{outline:0}.kt-m:focus-visible i{box-shadow:0 0 0 4px var(--licht2)}
+.kt-p{position:absolute;left:0;top:0;filter:drop-shadow(0 2px 4px #000)}
+@media (max-width:760px){.top{padding:8px 16px}.main{order:9;width:100%;overflow-x:auto;flex-wrap:nowrap}.main a{padding:0 10px;font-size:15px;white-space:nowrap}.hh span{display:none}.wrap{padding:0 16px 60px}.kt-m span{display:none}.kt-m.cur span,.kt-m.sel span{display:block}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (max-width:1000px){.hh span{display:none}.top{padding-left:20px;padding-right:20px}.main a{padding:0 10px}.brand{margin-right:4px}}
+@media (max-width:900px){.top .bm{display:none}.top .hh{margin-left:auto}.main a{padding:0 9px;font-size:15.5px}.kt-m span{display:none}.kt-m[data-i="2"] span,.kt-m[data-i="8"] span,.kt-m[data-i="10"] span,.kt-m[data-i="14"] span,.kt-m[data-i="16"] span,.kt-m[data-i="22"] span,.kt-m.cur span,.kt-m.sel span{display:block}}

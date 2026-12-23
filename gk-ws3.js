@@ -4,7 +4,7 @@ window.GKDATA=window.GKDATA||{};GKDATA.ws3={"code": "WS 3", "slug": "ws3", "titl
 (function(){
 const {tex,md,fmt}=GKUTIL;
 const CY='#5CE1E6',AM='#FFB547',GR='#5BD38A',CO='#FF7A59',MA='#C9D2E0',TX='#AEB9CC',TX3='#8A97AD',LN='#2A3650',INK='#E6ECF5',GRID='#111A2B',BG='#0A1120';
-const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" fill="'+((o&&o.c)||TX)+'" font-family="'+((o&&o.f)||'B612 Mono')+'" font-size="'+((o&&o.s)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
+const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" fill="'+((o&&o.c)||TX)+'" font-family="'+((o&&o.f)||'Schibsted Grotesk')+'" font-size="'+((o&&o.s)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
 const seg=(items,cur,attr)=>'<div class="seg">'+items.map(i=>'<button type="button" '+attr+'="'+i[0]+'" aria-pressed="'+(String(i[0])===String(cur))+'">'+i[1]+'</button>').join('')+'</div>';
 const nf=(v,d)=>fmt(Number(v.toFixed(d==null?2:d))).replace(/^-/,'−');
 const pc=(v,d)=>nf(100*v,d==null?1:d)+' %';
@@ -65,7 +65,7 @@ function galton(fig,ctl){let n=6,p=0.5,cnt=[],N=0,balls=[],last=null,curve=false
   const reset=()=>{cnt=new Array(n+1).fill(0);N=0;balls=[];last=null;queue=0};
   const geo=()=>{const dx=Math.min(44,560/(n+1)),y0=30,yB=192,dy=(yB-18-y0)/n;return {dx,y0,yB,dy,cx:320}};
   const node=(G,path,s)=>{if(s<0)return [G.cx,G.y0-G.dy*0.9];let k=0;for(let i=0;i<s;i++)k+=path[i];return [G.cx+(k-s/2)*G.dx,s<n?G.y0+s*G.dy-7:G.yB-4]};
-  const font=(sz,w)=>(w||'')+' '+sz+'px "B612 Mono",monospace';
+  const font=(sz,w)=>(w||'')+' '+sz+'px "Schibsted Grotesk",monospace';
   const draw=()=>{const G=geo();c.clearRect(0,0,640,340);
     const P=[];for(let k=0;k<=n;k++)P.push(bpmf(n,p,k));const pm=Math.max(...P),mx=Math.max(...cnt,1);
     const H=118,yb=318,scale=N?Math.max(mx,N*pm)*1.08:pm*1.08,val=k=>N?cnt[k]:0;

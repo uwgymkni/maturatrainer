@@ -4,7 +4,7 @@ window.GKDATA=window.GKDATA||{};GKDATA.fa4={"code": "FA 4", "slug": "fa4", "titl
 (function(){
 const {tex,fmt}=GKUTIL;
 const CY='#5CE1E6',AM='#FFB547',TX='#AEB9CC',TX3='#8A97AD',NE='#C9D2E0',GRID='#16223A',AX='#3A4866';
-const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" fill="'+((o&&o.c)||TX)+'" font-family="'+((o&&o.f)||'B612 Mono')+'" font-size="'+((o&&o.s)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
+const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" fill="'+((o&&o.c)||TX)+'" font-family="'+((o&&o.f)||'Schibsted Grotesk')+'" font-size="'+((o&&o.s)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
 const seg=(items,cur,attr)=>'<div class="seg">'+items.map(i=>'<button type="button" '+attr+'="'+i[0]+'" aria-pressed="'+(String(i[0])===String(cur))+'">'+i[1]+'</button>').join('')+'</div>';
 const press=(ctl,attr,b)=>ctl.querySelectorAll('['+attr+']').forEach(z=>z.setAttribute('aria-pressed',z===b));
 const nf=(v,d)=>fmt(Math.round(v*Math.pow(10,d==null?2:d))/Math.pow(10,d==null?2:d)),nt=(v,d)=>String(nf(v,d)).replace(',','{,}'),ns=(v,d)=>(v<0?'−'+nf(-v,d):String(nf(v,d)));
@@ -17,9 +17,9 @@ const roots=(p,a,b)=>{const r=[],N=1400;let px=a,pv=ev(p,a);for(let i=1;i<=N;i++
 const axf=(l,r,t,b,X0,X1,dx,Y0,Y1,dy,lx,ly)=>{const sx=x=>l+(x-X0)*(r-l)/(X1-X0),sy=y=>b-(y-Y0)*(b-t)/(Y1-Y0);let s='';
   for(let x=X0;x<=X1+1e-9;x+=dx)s+='<line x1="'+sx(x)+'" y1="'+t+'" x2="'+sx(x)+'" y2="'+b+'" stroke="'+(Math.abs(x)<1e-9?AX:GRID)+'" stroke-width="'+(Math.abs(x)<1e-9?1.6:1)+'"/>'+T(sx(x),b+20,ns(x),{a:'middle',c:TX3,s:13});
   for(let y=Y0;y<=Y1+1e-9;y+=dy)s+='<line x1="'+l+'" y1="'+sy(y)+'" x2="'+r+'" y2="'+sy(y)+'" stroke="'+(Math.abs(y)<1e-9?AX:GRID)+'" stroke-width="'+(Math.abs(y)<1e-9?1.6:1)+'"/>'+T(l-8,sy(y)+5,ns(y),{a:'end',c:TX3,s:13});
-  return {s:s+T(r,b+36,lx,{a:'end',c:TX3,s:13,f:'B612'})+T(l+8,t+4,ly,{c:TX3,s:13,f:'B612'}),sx,sy}};
+  return {s:s+T(r,b+36,lx,{a:'end',c:TX3,s:13,f:'Schibsted Grotesk'})+T(l+8,t+4,ly,{c:TX3,s:13,f:'Schibsted Grotesk'}),sx,sy}};
 function panel(p,X0,X1,y0,h,W,l,col,lab,marks,mx){let ys=[];for(let i=0;i<=200;i++)ys.push(ev(p,X0+(X1-X0)*i/200));let tf=v=>v;if(mx){const m0=Math.max(...ys.filter((v,i)=>Math.abs(X0+(X1-X0)*i/200)<=mx).map(Math.abs))||1,sc=0.12*m0;tf=v=>Math.asinh(v/sc);ys=ys.map(tf)}const M=Math.max(...ys.map(Math.abs))||1,sx=x=>l+(x-X0)*(W-l-10)/(X1-X0),sy=v=>y0+h/2-v/M*h*0.46;
-  let s='<line x1="'+l+'" y1="'+sy(0)+'" x2="'+(W-10)+'" y2="'+sy(0)+'" stroke="'+AX+'" stroke-width="1.4"/>'+T(l-8,sy(0)+4,lab,{a:'end',c:col,s:14,f:'B612',w:700});
+  let s='<line x1="'+l+'" y1="'+sy(0)+'" x2="'+(W-10)+'" y2="'+sy(0)+'" stroke="'+AX+'" stroke-width="1.4"/>'+T(l-8,sy(0)+4,lab,{a:'end',c:col,s:14,f:'Schibsted Grotesk',w:700});
   let d='';ys.forEach((v,i)=>d+=(i?'L':'M')+sx(X0+(X1-X0)*i/200).toFixed(1)+' '+sy(Math.max(-1.08*M,Math.min(1.08*M,v))).toFixed(1));s+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.6"/>';
   (marks||[]).forEach(m=>s+='<circle cx="'+sx(m[0])+'" cy="'+sy(tf(ev(p,m[0])))+'" r="5.5" fill="'+m[1]+'"/>');return {s,sx,sy:v=>sy(tf(v))}}
 

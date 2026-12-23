@@ -1,8 +1,5 @@
 /* Maturatrainer v2: gilt auf allen Seiten. Schrift lokal (keine Google-Fonts), Kopfzeile, Tippflächen. */
-@font-face{font-family:'B612';src:url(vendor/fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-style:normal;font-display:swap;unicode-range:U+0000-02FF,U+0370-FFFF}
-@font-face{font-family:'B612';src:url(vendor/fonts/schibsted-grotesk-latin-wght-italic.woff2) format('woff2');font-weight:400 900;font-style:italic;font-display:swap;unicode-range:U+0000-02FF,U+0370-FFFF}
-@font-face{font-family:'B612 Mono';src:url(vendor/fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-style:normal;font-display:swap;unicode-range:U+0000-02FF,U+0370-FFFF}
-:root{--f:'B612',system-ui,sans-serif;--fm:'B612 Mono',ui-monospace,monospace}
+:root{--f:'Schibsted Grotesk',system-ui,sans-serif;--fm:'Schibsted Grotesk',ui-monospace,monospace}
 html{-webkit-text-size-adjust:100%}
 ::selection{background:rgba(255,181,71,.38);color:#fff}
 input,textarea{caret-color:#FFB547}

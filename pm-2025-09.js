@@ -284,7 +284,7 @@ const {ok,no,half,IN,ARW,casStep,handStep,HANDBTNS,CASBTN}=PK;
 const INK='#1F2A44',CY='#5CE1E6',AM='#FFB547',NE='#C9D2E0',TX='#AEB9CC',WH='#E6ECF5';
 const T2=[];
 const numP=s=>{const v=num(String(s||'').replace(/\.(?=\d{3}(\D|$))/g,''));return /%/.test(String(s||''))?v/100:v};
-const T=(x,y,s,c,o)=>'<text x="'+x+'" y="'+y+'" fill="'+(c||TX)+'" font-family="B612 Mono" font-size="'+((o&&o.fs)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
+const T=(x,y,s,c,o)=>'<text x="'+x+'" y="'+y+'" fill="'+(c||TX)+'" font-family="Schibsted Grotesk" font-size="'+((o&&o.fs)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
 const SV=(lab,inner,h)=>'<svg viewBox="0 0 640 '+(h||300)+'" role="img" aria-label="'+lab+'">'+inner+'</svg>';
 const f2=(v,d)=>fmt(Math.round(v*10**(d==null?2:d))/10**(d==null?2:d));
 const tol=(v,x,e)=>!isNaN(v)&&Math.abs(v-x)<=e;
@@ -377,7 +377,7 @@ T2.push({nr:26,teil:2,title:'Wasserflöhe',intro:'Wasserflöhe werden in Gartent
    const go=()=>anim(2000,k=>{let s=pl.axes([5,10,15,20,25,30],[-500,0,500,1000,1500],'t in Tagen','pro Tag')+'<path d="'+pl.area(v26,t1,t2)+'" fill="rgba(92,225,230,.22)"/><path d="'+pl.path(v26,0,30)+'" fill="none" stroke="'+CY+'" stroke-width="2.6"/>';
     if(k>0.4)s+='<rect x="'+pl.sx(t1)+'" y="'+pl.sy(h)+'" width="'+(pl.sx(t2)-pl.sx(t1))+'" height="'+(pl.sy(0)-pl.sy(h))+'" fill="rgba(255,181,71,'+(0.25*Math.min(1,(k-0.4)*3))+')" stroke="'+AM+'" stroke-width="2"/>'+T(pl.sx(t2)+8,pl.sy(h)+4,'Durchschnitt '+fmt(Math.round(h)),AM,{fs:12});
     s+=T(pl.sx(t1),pl.sy(0)+18,'t₁',WH,{a:'middle'})+T(pl.sx(t2),pl.sy(0)+18,'t₂',WH,{a:'middle'});el.innerHTML=SV('Fläche unter v und Rechteck mit derselben Fläche',s)});go();return go}},
- {t:'Antwortsatz',html:'<h3>Im Kontext</h3><div class="key">Im Zeitintervall [t<sub>1</sub>; t<sub>2</sub>] kommen durchschnittlich 270 Wasserflöhe pro Tag dazu.</div><p>Ohne „durchschnittlich“ klingt es nach einem festen Wert jeden Tag. Ohne „pro Tag“ fehlt die Einheit.</p>',fig:el=>{el.innerHTML=SV('Antwortsatz','<g font-family="B612 Mono">'+T(320,110,'Mittelwert der Rate',NE,{a:'middle',fs:16})+T(320,150,'270 Wasserflöhe pro Tag',AM,{a:'middle',fs:24,w:700})+T(320,190,'im Zeitintervall [t₁; t₂]',NE,{a:'middle',fs:16})+'</g>')}}]},
+ {t:'Antwortsatz',html:'<h3>Im Kontext</h3><div class="key">Im Zeitintervall [t<sub>1</sub>; t<sub>2</sub>] kommen durchschnittlich 270 Wasserflöhe pro Tag dazu.</div><p>Ohne „durchschnittlich“ klingt es nach einem festen Wert jeden Tag. Ohne „pro Tag“ fehlt die Einheit.</p>',fig:el=>{el.innerHTML=SV('Antwortsatz','<g font-family="Schibsted Grotesk">'+T(320,110,'Mittelwert der Rate',NE,{a:'middle',fs:16})+T(320,150,'270 Wasserflöhe pro Tag',AM,{a:'middle',fs:24,w:700})+T(320,190,'im Zeitintervall [t₁; t₂]',NE,{a:'middle',fs:16})+'</g>')}}]},
 {id:'26b2',label:'b2',type:'input',gk:'AN 4.3*',
  q:'Zum Zeitpunkt t = 0 sind 2 500 Wasserflöhe im Gartenteich vorhanden.<br><br><b>2)</b> Ermitteln Sie die maximale Anzahl der Wasserflöhe im Gartenteich.',
  fields:[IN('','Wasserflöhe',120,'maximale Anzahl')],
@@ -470,7 +470,7 @@ T2.push({nr:28,teil:2,title:'Spielwürfel',intro:'Bei den folgenden Spielen werd
  hints:['Zwei Wege: sofort 5 oder 6, oder zuerst unter 5 und dann 5 oder 6.'],sol:'P(X ≥ 5) = '+fr(5,9)+' ≈ 0,556',
  expl:'Erster Wurf 5 oder 6: 2/6 = 1/3. Erster Wurf unter 5 (4/6), dann 5 oder 6 (2/6): 4/6 · 2/6 = 2/9. Zusammen 1/3 + 2/9 = 5/9.',
  walk:()=>[{t:'Baumdiagramm',html:'<h3>Zwei Pfade führen zu X ≥ 5</h3><p>Pfadregel: entlang multiplizieren. Summenregel: Pfade addieren.</p><button class="btn sec sm" data-replay>Nochmal</button>',
-  fig:el=>{const go=()=>anim(2000,k=>{let s='<g font-family="B612 Mono">'+'<circle cx="70" cy="150" r="6" fill="'+NE+'"/>';
+  fig:el=>{const go=()=>anim(2000,k=>{let s='<g font-family="Schibsted Grotesk">'+'<circle cx="70" cy="150" r="6" fill="'+NE+'"/>';
    s+='<line x1="70" y1="150" x2="250" y2="70" stroke="'+(k>0.2?AM:NE)+'" stroke-width="2.6"/>'+T(150,95,'2/6',AM,{a:'middle'})+T(262,74,'5 oder 6',AM);
    s+='<line x1="70" y1="150" x2="250" y2="220" stroke="'+NE+'" stroke-width="2"/>'+T(150,205,'4/6',NE,{a:'middle'})+T(262,224,'unter 5',NE);
    if(k>0.45)s+='<line x1="350" y1="220" x2="500" y2="170" stroke="'+AM+'" stroke-width="2.6"/>'+T(420,185,'2/6',AM,{a:'middle'})+T(510,174,'5 oder 6',AM)+'<line x1="350" y1="220" x2="500" y2="265" stroke="'+NE+'"/>'+T(510,270,'1 bis 4',NE);

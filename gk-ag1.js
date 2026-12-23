@@ -4,7 +4,7 @@ window.GKDATA=window.GKDATA||{};GKDATA.ag1={"code": "AG 1", "slug": "ag1", "titl
 (function(){
 const {tex,fmt}=GKUTIL;
 const CY='#5CE1E6',AM='#FFB547',TX='#AEB9CC',TX3='#8A97AD',NE='#C9D2E0',AX='#3A4866',CO='#FF8A7A',GN='#7BE0A4';
-const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" fill="'+((o&&o.c)||TX)+'" font-family="'+((o&&o.f)||'B612 Mono')+'" font-size="'+((o&&o.s)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
+const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" fill="'+((o&&o.c)||TX)+'" font-family="'+((o&&o.f)||'Schibsted Grotesk')+'" font-size="'+((o&&o.s)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
 const seg=(items,cur,attr)=>'<div class="seg">'+items.map(i=>'<button type="button" '+attr+'="'+i[0]+'" aria-pressed="'+(String(i[0])===String(cur))+'">'+i[1]+'</button>').join('')+'</div>';
 const press=(ctl,attr,b)=>ctl.querySelectorAll('['+attr+']').forEach(z=>z.setAttribute('aria-pressed',z===b));
 const nf=(v,d)=>fmt(Math.round(v*Math.pow(10,d==null?3:d))/Math.pow(10,d==null?3:d)),ns=v=>(v<0?'−'+nf(-v):String(nf(v)));
@@ -15,7 +15,7 @@ function mengen(fig,ctl){const S=['ℕ','ℤ','ℚ','ℝ','ℂ'],R=[210,310,410,
     ['√1,44','\\sqrt{1{,}44}',2,'√1,44 = 1,2 = 6/5: rational.'],['−0,75','-0{,}75',2,'Endliche Dezimalzahl, −3/4: rational.'],['√7','\\sqrt{7}',3,'7 ist keine Quadratzahl, √7 ist unendlich und nicht periodisch: irrational.'],['π/4','\\tfrac{\\pi}{4}',3,'π ist irrational, ein Viertel davon auch.'],['2i','2\\cdot i',4,'i² = −1 gibt es in ℝ nicht. 2i ist komplex, nicht reell.']];
   let placed=[],cur=null;
   const draw=()=>{let s='<svg viewBox="0 0 640 300" role="img" aria-label="Zahlenmengen ineinander">';
-    for(let k=4;k>=0;k--){const q=4-k,x=12+q*10,y=12+q*34,on=cur&&cur[2]===k;s+='<rect x="'+x+'" y="'+y+'" width="'+(R[k]-x)+'" height="'+(288-y-q*6)+'" rx="16" fill="rgba(92,225,230,'+(0.03+0.02*(4-k))+')" stroke="'+(on?AM:CY)+'" stroke-width="'+(on?2.6:1.4)+'"/>'+T(x+12,y+22,S[k],{c:on?AM:CY,s:18,f:'B612',w:700})}
+    for(let k=4;k>=0;k--){const q=4-k,x=12+q*10,y=12+q*34,on=cur&&cur[2]===k;s+='<rect x="'+x+'" y="'+y+'" width="'+(R[k]-x)+'" height="'+(288-y-q*6)+'" rx="16" fill="rgba(92,225,230,'+(0.03+0.02*(4-k))+')" stroke="'+(on?AM:CY)+'" stroke-width="'+(on?2.6:1.4)+'"/>'+T(x+12,y+22,S[k],{c:on?AM:CY,s:18,f:'Schibsted Grotesk',w:700})}
     const cnt=[0,0,0,0,0];placed.forEach(z=>{const k=z[2],i=cnt[k]++,x0=k?R[k-1]+12:70,y=12+(4-k)*34+(k?40:46)+i*30;const on=cur&&cur[0]===z[0];
       s+='<rect x="'+(x0-6)+'" y="'+(y-18)+'" width="'+Math.max(56,z[0].length*11+12)+'" height="26" rx="8" fill="'+(on?'rgba(255,181,71,.22)':'rgba(201,210,224,.08)')+'" stroke="'+(on?AM:'#3A4866')+'"/>'+T(x0,y,z[0],{c:on?'#FFE2B3':NE,s:15,w:700})});
     fig.innerHTML=s+'</svg>';ctl.querySelector('.bhelp').innerHTML=cur?'<b>'+cur[0]+'</b> liegt in '+S[cur[2]]+(cur[2]?' und nicht in '+S[cur[2]-1]:'')+'. '+cur[3]:'Tippen Sie eine Zahl an.';GKUTIL.st(fig,{placed:placed.map(z=>Z.indexOf(z)),all:placed.length===Z.length})};

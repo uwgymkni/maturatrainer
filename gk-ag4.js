@@ -4,7 +4,7 @@ window.GKDATA=window.GKDATA||{};GKDATA.ag4={"code": "AG 4", "slug": "ag4", "titl
 (function(){
 const {tex,fmt}=GKUTIL;
 const CY='#5CE1E6',AM='#FFB547',TX='#AEB9CC',TX3='#8A97AD',NE='#C9D2E0',GRID='#16223A',AX='#3A4866';
-const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" fill="'+((o&&o.c)||TX)+'" font-family="'+((o&&o.f)||'B612 Mono')+'" font-size="'+((o&&o.s)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
+const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" fill="'+((o&&o.c)||TX)+'" font-family="'+((o&&o.f)||'Schibsted Grotesk')+'" font-size="'+((o&&o.s)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
 const seg=(items,cur,attr)=>'<div class="seg">'+items.map(i=>'<button type="button" '+attr+'="'+i[0]+'" aria-pressed="'+(String(i[0])===String(cur))+'">'+i[1]+'</button>').join('')+'</div>';
 const press=(ctl,attr,b)=>ctl.querySelectorAll('['+attr+']').forEach(z=>z.setAttribute('aria-pressed',z===b));
 const nf=(v,d)=>fmt(Math.round(v*Math.pow(10,d==null?2:d))/Math.pow(10,d==null?2:d)),nt=(v,d)=>String(nf(v,d)).replace(',','{,}'),ns=(v,d)=>(v<0?'−'+nf(-v,d):String(nf(v,d)));
@@ -26,7 +26,7 @@ function dreieck(fig,ctl){let b=[470,205],ask='G';const A=[70,270],C0=()=>[b[0],
     const r=46;s+='<path d="M'+(A[0]+r)+' '+A[1]+' A'+r+' '+r+' 0 0 0 '+(A[0]+r*Math.cos(al))+' '+(A[1]-r*Math.sin(al))+'" fill="none" stroke="'+NE+'" stroke-width="2"/>'+(al/R<17?T(A[0]+8,A[1]+24,'α = '+nf(al/R,1)+'°',{c:NE,s:14,w:700}):T(A[0]+r+10,A[1]-12,'α = '+nf(al/R,1)+'°',{c:NE,s:14,w:700}));
     s+=T((A[0]+C[0])/2,C[1]+24,'Ankathete '+nf(Ak,1),{a:'middle',c:col('A'),s:13,w:700})+T(C[0]+12,(C[1]+Bp[1])/2,'Gegen-',{c:col('G'),s:13,w:700})+T(C[0]+12,(C[1]+Bp[1])/2+17,'kathete '+nf(G,1),{c:col('G'),s:13,w:700});
     s+=T((A[0]+Bp[0])/2-14,(A[1]+Bp[1])/2-12,'Hypotenuse '+nf(H,1),{a:'end',c:col('H'),s:13,w:700});
-    s+=T(A[0]-10,A[1]+18,'A',{a:'end',c:NE,s:15,f:'B612',w:700})+T(C[0]+8,C[1]+18,'C',{c:NE,s:15,f:'B612',w:700})+hd('B',Bp[0],Bp[1],NE)+T(Bp[0]+16,Bp[1]-12,'B',{c:NE,s:15,f:'B612',w:700});
+    s+=T(A[0]-10,A[1]+18,'A',{a:'end',c:NE,s:15,f:'Schibsted Grotesk',w:700})+T(C[0]+8,C[1]+18,'C',{c:NE,s:15,f:'Schibsted Grotesk',w:700})+hd('B',Bp[0],Bp[1],NE)+T(Bp[0]+16,Bp[1]-12,'B',{c:NE,s:15,f:'Schibsted Grotesk',w:700});
     fig.innerHTML=s+'</svg>';
     const F={G:['G=H\\cdot\\sin\\alpha=A\\cdot\\tan\\alpha',nf(H,1)+' · sin('+nf(al/R,1)+'°) = '+nf(H*Math.sin(al),2)],A:['A=H\\cdot\\cos\\alpha=\\frac{G}{\\tan\\alpha}',nf(H,1)+' · cos('+nf(al/R,1)+'°) = '+nf(H*Math.cos(al),2)],H:['H=\\frac{G}{\\sin\\alpha}=\\frac{A}{\\cos\\alpha}',nf(G,1)+' : sin('+nf(al/R,1)+'°) = '+nf(G/Math.sin(al),2)]}[ask];
     ctl.querySelector('.ex').innerHTML=tex('\\sin\\alpha=\\tfrac{G}{H}='+nt(Math.sin(al),3)+'\\quad\\cos\\alpha=\\tfrac{A}{H}='+nt(Math.cos(al),3)+'\\quad\\tan\\alpha=\\tfrac{G}{A}='+nt(Math.tan(al),3),true)+'<div style="margin-top:8px">'+tex(F[0],true)+'</div>';

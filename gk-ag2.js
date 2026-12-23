@@ -4,7 +4,7 @@ window.GKDATA=window.GKDATA||{};GKDATA.ag2={"code": "AG 2", "slug": "ag2", "titl
 (function(){
 const {tex,fmt}=GKUTIL;
 const CY='#5CE1E6',AM='#FFB547',TX='#AEB9CC',TX3='#8A97AD',NE='#C9D2E0',GRID='#16223A',AX='#3A4866',CO='#FF8A7A',GN='#7BE0A4';
-const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" fill="'+((o&&o.c)||TX)+'" font-family="'+((o&&o.f)||'B612 Mono')+'" font-size="'+((o&&o.s)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
+const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" fill="'+((o&&o.c)||TX)+'" font-family="'+((o&&o.f)||'Schibsted Grotesk')+'" font-size="'+((o&&o.s)||13)+'"'+(o&&o.a?' text-anchor="'+o.a+'"':'')+(o&&o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';
 const seg=(items,cur,attr)=>'<div class="seg">'+items.map(i=>'<button type="button" '+attr+'="'+i[0]+'" aria-pressed="'+(String(i[0])===String(cur))+'">'+i[1]+'</button>').join('')+'</div>';
 const press=(ctl,attr,b)=>ctl.querySelectorAll('['+attr+']').forEach(z=>z.setAttribute('aria-pressed',z===b));
 const nf=v=>fmt(Math.round(v*1000)/1000);const nt=v=>String(nf(v)).replace(',','{,}');const ns=v=>(v<0?'−'+nf(-v):String(nf(v)));
@@ -21,10 +21,10 @@ function grid(o){const {x0,x1,y0,y1,l,t,U}=o,V=o.V||U,sx=x=>l+(x-x0)*U,sy=y=>t+(
 /* ---------------------------------------------------------------- Prozentkette */
 function formel(fig,ctl){let ch=[0.7,1.2];const ST=[['−30 %',0.7],['+20 %',1.2],['−10 %',0.9],['+5 %',1.05],['−50 %',0.5]];
   const draw=()=>{const n=ch.length,W=640,gap=n?Math.min(150,(W-120)/n):0,x0=n?(W-gap*n)/2:W/2,Y=96;let v=100,s='<svg viewBox="0 0 640 180" role="img" aria-label="Kette von Prozentänderungen">';
-    const node=(x,val,lab,c)=>'<circle cx="'+x+'" cy="'+Y+'" r="32" fill="'+(c===AM?'rgba(255,181,71,.16)':'rgba(92,225,230,.08)')+'" stroke="'+c+'" stroke-width="2"/>'+T(x,Y+6,nf(val),{a:'middle',c:c===AM?'#FFE2B3':NE,s:17,w:700})+T(x,Y+56,lab,{a:'middle',c:c,s:17,f:'B612',w:700});
+    const node=(x,val,lab,c)=>'<circle cx="'+x+'" cy="'+Y+'" r="32" fill="'+(c===AM?'rgba(255,181,71,.16)':'rgba(92,225,230,.08)')+'" stroke="'+c+'" stroke-width="2"/>'+T(x,Y+6,nf(val),{a:'middle',c:c===AM?'#FFE2B3':NE,s:17,w:700})+T(x,Y+56,lab,{a:'middle',c:c,s:17,f:'Schibsted Grotesk',w:700});
     s+=node(x0,v,'N',CY);ch.forEach((f,i)=>{const xa=x0+gap*i+32,xb=x0+gap*(i+1)-32;s+='<line x1="'+xa+'" y1="'+Y+'" x2="'+(xb-8)+'" y2="'+Y+'" stroke="'+NE+'" stroke-width="2"/><polygon points="'+xb+','+Y+' '+(xb-10)+','+(Y-5)+' '+(xb-10)+','+(Y+5)+'" fill="'+NE+'"/>'+T((xa+xb)/2,Y-14,'· '+nf(f),{a:'middle',c:NE,s:16});
       v*=f;s+=node(x0+gap*(i+1),v,i===n-1?'P':'',i===n-1?AM:'#3A4866')});
-    s+=T(320,26,'Probe mit N = 100',{a:'middle',c:TX3,s:12,f:'B612'});fig.innerHTML=s+'</svg>';GKUTIL.st(fig,{ch:ch.slice()});
+    s+=T(320,26,'Probe mit N = 100',{a:'middle',c:TX3,s:12,f:'Schibsted Grotesk'});fig.innerHTML=s+'</svg>';GKUTIL.st(fig,{ch:ch.slice()});
     const F=ch.reduce((a,b)=>a*b,1),add=ch.reduce((a,f)=>a+(f-1)*100,0);
     ctl.querySelector('.ex').innerHTML=n?tex('P=N'+ch.map(f=>'\\cdot '+nt(f)).join('')+'='+nt(F)+'\\cdot N\\qquad N=\\frac{P}{'+nt(F)+'}',true):tex('P=N',true);
     ctl.querySelector('.bhelp').innerHTML=n<2?'Jede Änderung ist ein Faktor. Fügen Sie eine zweite hinzu.':'Gesamtfaktor '+nf(F)+', also '+(F>=1?'plus ':'minus ')+nf(Math.abs(F-1)*100)+' %. Wer die Prozente addiert, bekommt '+(add>=0?'plus ':'minus ')+nf(Math.abs(add))+' %'+(Math.abs(add-(F-1)*100)>1e-9?', und das ist falsch.':'. Hier stimmt das zufällig.')};
@@ -45,7 +45,7 @@ function linfall(fig,ctl){let a=1.5,b=3;const o={x0:-6,x1:6,y0:-5,y1:5,l:20,t:12
 
 /* ---------------------------------------------------------------- Quadratische Gleichung */
 function quadrat(fig,ctl){let p=2,q=-3;const o={x0:-7,x1:7,y0:-7,y1:9,l:20,t:12,U:26,V:18,lab:2,id:'qdc'};
-  const draw=()=>{const g=grid(o),D=p*p/4-q;let s='<svg viewBox="0 0 404 316" role="img" aria-label="Seil als Parabel y = x² + p x + q über dem Wasser">'+g.s+'<rect x="'+g.sx(o.x0)+'" y="'+g.sy(0)+'" width="'+(g.sx(o.x1)-g.sx(o.x0))+'" height="'+(g.sy(o.y0)-g.sy(0))+'" fill="#2F6FB5" opacity=".28"/>'+T(g.sx(o.x1)-6,g.sy(o.y0)-8,'Wasser',{a:'end',c:'#8FB8E8',s:12,f:'B612'})+g.path(x=>x*x+p*x+q,CY,2.8);let txt,help;
+  const draw=()=>{const g=grid(o),D=p*p/4-q;let s='<svg viewBox="0 0 404 316" role="img" aria-label="Seil als Parabel y = x² + p x + q über dem Wasser">'+g.s+'<rect x="'+g.sx(o.x0)+'" y="'+g.sy(0)+'" width="'+(g.sx(o.x1)-g.sx(o.x0))+'" height="'+(g.sy(o.y0)-g.sy(0))+'" fill="#2F6FB5" opacity=".28"/>'+T(g.sx(o.x1)-6,g.sy(o.y0)-8,'Wasser',{a:'end',c:'#8FB8E8',s:12,f:'Schibsted Grotesk'})+g.path(x=>x*x+p*x+q,CY,2.8);let txt,help;
     const tx='x^2'+(p?(p>0?'+':'-')+(Math.abs(p)===1?'':Math.abs(p))+'x':'')+(q?(q>0?'+':'-')+Math.abs(q):'')+'=0';
     if(D>1e-9){const r=Math.sqrt(D),x1=-p/2-r,x2=-p/2+r;[x1,x2].forEach(x=>{if(x>=o.x0&&x<=o.x1)s+='<circle cx="'+g.sx(x)+'" cy="'+g.sy(0)+'" r="6" fill="'+AM+'"/>'});
       txt=tx+'\\quad\\left(\\tfrac{p}{2}\\right)^2-q='+nt(D)+'>0\\quad x_{1,2}='+nt(-p/2)+'\\pm\\sqrt{'+nt(D)+'}';help='Positiv unter der Wurzel: zwei Lösungen, '+nf(x1)+' und '+nf(x2)+'. Die Parabel schneidet die x-Achse zweimal.'}
