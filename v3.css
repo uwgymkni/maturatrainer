@@ -29,7 +29,11 @@ html.beamer{background:#060a14;filter:invert(1) hue-rotate(180deg)}
 .kt-m.on{color:#FFE2B4}.kt-m.on i{background:var(--licht);border-color:#fff3da}.kt-m.cur{color:#fff;z-index:2}.kt-m.cur span{font:700 16px/1 var(--b)}.kt-m.cur i{width:16px;height:16px;left:-8px;top:-8px;border:3px solid #fff;background:#0a1222}.kt-m.cur.on i{background:var(--licht)}
 .kt-m.sel i{box-shadow:0 0 0 5px rgba(255,217,156,.32)}.kt-m:hover{color:#fff}.kt-m:focus-visible{outline:0}.kt-m:focus-visible i{box-shadow:0 0 0 4px var(--licht2)}
 .kt-p{position:absolute;left:0;top:0;filter:drop-shadow(0 2px 4px #000)}
-@media (max-width:760px){.top{padding:8px 16px}.main{order:9;width:100%;overflow-x:auto;flex-wrap:nowrap}.main a{padding:0 10px;font-size:15px;white-space:nowrap}.hh span{display:none}.wrap{padding:0 16px 60px}.kt-m span{display:none}.kt-m.cur span,.kt-m.sel span{display:block}}
+@media (max-width:760px){.top{padding:8px 16px}.hh span{display:none}.wrap{padding:0 16px 60px}.kt-m span{display:none}.kt-m.cur span,.kt-m.sel span{display:block}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-@media (max-width:1000px){.hh span{display:none}.top{padding-left:20px;padding-right:20px}.main a{padding:0 10px}.brand{margin-right:4px}}
+@media (max-width:1140px){.hh span{display:none}.main a{padding:0 11px}.brand{margin-right:4px}}
 @media (max-width:900px){.top .bm{display:none}.top .hh{margin-left:auto}.main a{padding:0 9px;font-size:15.5px}.kt-m span{display:none}.kt-m[data-i="2"] span,.kt-m[data-i="8"] span,.kt-m[data-i="10"] span,.kt-m[data-i="14"] span,.kt-m[data-i="16"] span,.kt-m[data-i="22"] span,.kt-m.cur span,.kt-m.sel span{display:block}}
+@media (max-width:900px){.top{padding-left:18px;padding-right:18px;gap:4px 6px}.main a{padding:0 8px;font-size:15px}.brand{margin-right:0}.hh{padding:0 11px}}
+@media (max-width:800px){.brand span{display:none}}
+@media (max-width:760px){.top{padding-left:12px;padding-right:12px;gap:4px 2px}.main a{padding:0 6px;font-size:14.5px}.hh{padding:0 8px}}
+@media (max-width:640px){nav.main{margin-left:0;margin-right:0;max-width:100%}.main{order:9;width:100%;overflow-x:auto;flex-wrap:nowrap}.main a{padding:0 10px;font-size:15px;white-space:nowrap}}
