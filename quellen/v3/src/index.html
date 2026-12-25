@@ -147,5 +147,6 @@ tafel();
 const rb=$('reset');let rt=0;rb.onclick=()=>{if(rb.dataset.arm!=='1'){rb.dataset.arm='1';rb.textContent='Wirklich alles löschen?';clearTimeout(rt);rt=setTimeout(()=>{rb.dataset.arm='';rb.textContent='Fortschritt löschen'},4000);return}M.save({});location.reload()};
 })();
 </script>
+<script src="/portal.js" defer></script>
 </body>
 </html>
