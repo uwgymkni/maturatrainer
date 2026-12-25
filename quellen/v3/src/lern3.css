@@ -96,3 +96,21 @@ html.hell .flz ellipse{fill:#C98A2A}
 /* Aufgabenblatt: Die Bilder sind für Papier gezeichnet. lern.css hellt sie für dunklen Grund auf, auf dem Blatt gilt das nicht. */
 .check .paper :is(.abb,.zul,.zuz) [stroke="#1F2A44"]{stroke:#1F2A44}.check .paper :is(.abb,.zul,.zuz) [fill="#1F2A44"]{fill:#1F2A44}.check .paper .abb [stroke^="rgba(31"]{stroke:rgba(31,42,68,.2)}
 .fmth{margin:10px 0 4px;padding:10px 14px;border-radius:10px;background:#FFF4DC;border:1px solid #E9C67A;color:#5A4410;font-size:15px;line-height:1.4}.blatt.zuord .fmth{background:var(--creme,#2b1d08);border-color:transparent;color:var(--licht2)}
+/* 25.12.2026, zweite Lieferung */
+/* Link zum Original: Tippziel 44 px, ohne dass die Zeile höher wird */
+.check .paper .src{align-items:center}.check .paper .src a{display:inline-flex;align-items:center;min-height:44px;margin:-11px 0;padding:0 2px}
+/* Abbildungen in Aufgaben größer: Achsenbeschriftungen waren am Tablet rund 10 px hoch */
+.check .abb{max-width:680px}
+/* Quer ab 1000 px: Bild links, Frage und Antworten rechts. Bild und Auswahl bleiben gemeinsam sichtbar. Nicht im Check-in, dort ist die Karte darüber. */
+@media (min-width:1000px) and (orientation:landscape){
+ .v3f:not(.cif) .blatt.check:has(.paper>.abb){max-width:none;width:100%}
+ .v3f:not(.cif) .blatt.check .paper:has(>.abb){display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto repeat(8,auto) 1fr;column-gap:30px;align-content:start}
+ .v3f:not(.cif) .blatt.check .paper:has(>.abb)>*{grid-column:2;min-width:0}
+ .v3f:not(.cif) .blatt.check .paper:has(>.abb)>.src{grid-column:1/-1}
+ .v3f:not(.cif) .blatt.check .paper:has(>.abb)>.abb{grid-column:1;grid-row:2/-1;align-self:start;max-width:none;margin:8px 0 0}
+ /* Zuordnen mit kleinen Graphen: zwei Spalten statt einer langen Liste */
+ .check .paper .zuz:has(svg){display:grid;grid-template-columns:1fr 1fr;column-gap:30px}
+}
+/* Erste Station und andere kurze Antworten: größere Knöpfe */
+.v3 .auf-t.kurz .chip{min-width:62px;min-height:54px;font-size:21px;justify-content:center}
+.v3 .ctl.gross .btn{min-height:54px;min-width:58px;padding:6px 15px;font-size:19px}

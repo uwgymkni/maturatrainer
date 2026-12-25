@@ -73,7 +73,22 @@ GROUP = {'code': 'AG 4',
                            'q': 'Zwei rechtwinkelige Dreiecke haben die Seite $y$ gemeinsam. Oben gilt $\\tan\\beta=\\frac{y}{z}$, unten '
                                 '$\\tan\\alpha=\\frac{y}{x}$. Berechnen Sie $x$ für $z=6$, $\\beta=40^\\circ$, $\\alpha=25^\\circ$ (auf zwei Dezimalstellen).',
                            'fields': [['x', 10.8, 0.01]],
-                           'a': '$y=z\\cdot\\tan\\beta$, $x=\\frac{y}{\\tan\\alpha}=\\frac{6\\cdot\\tan 40^\\circ}{\\tan 25^\\circ}\\approx 10{,}80$.'}]},
+                           'a': '$y=z\\cdot\\tan\\beta$, $x=\\frac{y}{\\tan\\alpha}=\\frac{6\\cdot\\tan 40^\\circ}{\\tan 25^\\circ}\\approx 10{,}80$.'},
+                          {'t': 'check',
+                           'src': 'SRP 21.05.2021, Aufgabe 6',
+                           'link': 'probematura.html#2021-05-lern-6',
+                           'voll': True,
+                           'q': 'Eine Rampe mit einer (schrägen) Länge von $d$ Metern überwindet einen Höhenunterschied von $h$ Metern ($d>0$, $h>0$). Der '
+                                'Steigungswinkel der Rampe wird mit $\\alpha$ bezeichnet. Kreuzen Sie die beiden Gleichungen an, die den gegebenen Sachverhalt '
+                                'richtig beschreiben.',
+                           'mc': {'o': ['$d=\\dfrac{h}{\\sin(\\alpha)}$',
+                                        '$d=h\\cdot\\cos(\\alpha)$',
+                                        '$d=\\dfrac{h}{\\cos(90^\\circ-\\alpha)}$',
+                                        '$d=h\\cdot\\sin(90^\\circ-\\alpha)$',
+                                        '$d=h\\cdot\\tan(\\alpha)$'],
+                                  'r': [0, 2]},
+                           'a': '$d$ ist die Hypotenuse, $h$ liegt $\\alpha$ gegenüber: $\\sin(\\alpha)=\\frac{h}{d}$, also $d=\\frac{h}{\\sin(\\alpha)}$. '
+                                'Weil $\\cos(90^\\circ-\\alpha)=\\sin(\\alpha)$ gilt, ist die dritte Gleichung dieselbe.'}]},
               {'gk': 'AG 4.2',
                'id': 'ag4-2',
                'title': 'Einheitskreis',

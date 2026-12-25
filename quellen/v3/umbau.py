@@ -41,7 +41,8 @@ def build(OUT):
         assert '-animiert' not in (OUT/p).read_text(encoding='utf-8')
     h=(OUT/'probematura.html').read_text(encoding='utf-8');(OUT/'probematura.html').write_text(h.replace('"B612",sans-serif','var(--b)'),encoding='utf-8')
     # Helle Ansicht: vor dem ersten Bild setzen, sonst blitzt die Seite dunkel auf. Orange als Variable, damit es hell nicht braun wird.
-    KOPF="<script>(function(r){try{if(sessionStorage.getItem('mt.beamer')==='1')r.add('beamer');if((sessionStorage.getItem('mt.hell')||localStorage.getItem('mt.hell'))==='1')r.add('hell')}catch(e){}})(document.documentElement.classList)</script>\n"
+    # Symbol und Angaben für den Home-Bildschirm (als App dort löscht Safari den Stand nicht nach einer Woche). Die Farbe der Statusleiste folgt der Ansicht.
+    KOPF='<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">\n<meta name="theme-color" content="#050912">\n<meta name="apple-mobile-web-app-title" content="Maturatrainer">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'+"<script>(function(r){try{if(sessionStorage.getItem('mt.beamer')==='1')r.add('beamer');if((sessionStorage.getItem('mt.hell')||localStorage.getItem('mt.hell'))==='1')r.add('hell')}catch(e){}if(r.contains('hell'))document.querySelector('meta[name=theme-color]').content='#F2F6FF'})(document.documentElement.classList)</script>\n"
     for p in OUT.glob('*.html'):
         h=p.read_text(encoding='utf-8');p.write_text(one(h,'<title>',KOPF+'<title>') if h.count('<title>')==1 else (_ for _ in ()).throw(AssertionError(p)),encoding='utf-8')
     p=OUT/'lern.css';c=p.read_text(encoding='utf-8');p.write_text(one(c,'html.beamer{background:#070B14;filter:invert(1) hue-rotate(180deg)}\n',''),encoding='utf-8')
@@ -56,4 +57,4 @@ def build(OUT):
     # Altes Format „4 zu 6": immer vermerken (Vorgabe). In der Probematura steht der Hinweis schon.
     F46='<div class="fmth"><b>Hinweis zum Format:</b> „4 zu 6“ gibt es bei Ihrer Matura nicht mehr. Dort ordnen Sie zwei Aussagen aus vier Möglichkeiten zu (2 zu 4).'
     p=OUT/'core.js';c=p.read_text(encoding='utf-8');p.write_text(one(c,"<div>'+md(b.intro)+'</div><div class=\"zu\">","<div>'+md(b.intro)+'</div>'+(b.rows.length===4&&b.opts.length===6?'"+F46+"</div>':'')+'<div class=\"zu\">"),encoding='utf-8')
-    p=OUT/'aufgabe.js';c=p.read_text(encoding='utf-8');p.write_text(one(c,"b.zu?'<div class=\"zul\">'","b.zu?(b.zu.z.length===4&&b.zu.o.length===6?'"+F46+(" Die Aufgabe ist hier im Original belassen.</div>':'')+'<div class=\"zul\">'")),encoding='utf-8')
+    p=OUT/'aufgabe.js';c=p.read_text(encoding='utf-8');p.write_text(one(c,"b.zu?'<div class=\"zul\">'","b.zu?(b.zu.z.length===4&&b.zu.o.length===6?'"+F46+(" Hier steht noch das Format des Originals.</div>':'')+'<div class=\"zul\">'")),encoding='utf-8')

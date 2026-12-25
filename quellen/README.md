@@ -12,7 +12,7 @@ Aus diesen Dateien entsteht die Seite im Hauptordner. Wer nur etwas am Text eine
 | `mt/v2/`, `mt/v4/` | Gemeinsamer Code der Lernseite: Fortschritt und Wiederholung (`v2.js`), Stationen (`lern.js`), Aufgabenprüfung (`aufgabe.js`), Rückmeldetexte (`texte.js`). |
 | `mt/tools/` | Bau (`alles.sh`, `build_v2.py`, `build_v4.py`) und Prüfungen (`tests/`). |
 | `mt/analyse/` | Auswertung der 17 Termine: `t1.json`, `t2.json`. |
-| `v3/` | Version 3: Startseite mit Karte, Stationen als Seiten, Simulator, helle Ansicht. `src/` sind die Quellen, `t/` die Prüfungen, `geo/` die Skripte für die Karte. |
+| `v3/` | Version 3: Startseite mit Karte, Stationen als Seiten, Simulator, helle Ansicht. `src/` sind die Quellen, `t/` die Prüfungen, `geo/` die Skripte für die Karte, `symbol/` das Symbol für den Home-Bildschirm. |
 
 ## Bauen
 

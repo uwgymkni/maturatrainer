@@ -5,6 +5,7 @@
 const C=window.CORE,{tex,md}=C,data=C.data,save=()=>C.save(data);
 data.ca=data.ca||{};data.wv=data.wv||{};
 const FB=key=>(((window.TXT||{}).FB||{})[key])||{};
+/* Etikett: „Matura-Aufgabe“ nur bei Wortlaut und Format des Originals (b.voll). Gekürzte oder umgebaute Fassungen heißen „Nach SRP …“. */
 const isSrp=b=>/^(nach )?SRP /.test(b.src);
 function num(t){t=String(t==null?'':t).replace(/[€°%\s]|cm|kg/g,'').replace(/−|–/g,'-');if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)&&t.length>4)t=t.replace(/\./g,'');t=t.replace(/,/g,'.');
   if(/^-?[\d.]+\/-?[\d.]+$/.test(t)){const p=t.split('/');return parseFloat(p[0])/parseFloat(p[1])}return /^-?(\d+\.?\d*|\.\d+)$/.test(t)?parseFloat(t):NaN}
@@ -22,7 +23,7 @@ function why(x,f,i,b,own){const w=f[1],tol=f[2]||1e-6;if(isNaN(x))return 'Bitte 
   return x>w?'Zu groß.':'Zu klein.'}
 const sel=(i,o,lab)=>'<select data-i="'+i+'" aria-label="'+lab+'"><option value="">bitte wählen</option>'+o.map((x,k)=>'<option value="'+k+'">'+x+'</option>').join('')+'</select>';
 function html(b,id){const multi=b.mc&&b.mc.r.length>1;
-  return '<div class="paper" id="b-'+id+'"><div class="src"><span>'+(isSrp(b)?'Matura-Aufgabe: ':'Aufgabe ')+b.src+'</span>'+(b.link?'<a href="'+b.link+'">In der Probematura öffnen</a>':'')+'</div><p class="qq">'+md(b.q)+'</p>'+(b.svg?'<div class="abb">'+b.svg+'</div>':'')+
+  return '<div class="paper" id="b-'+id+'"><div class="src"><span>'+(b.voll?'Matura-Aufgabe: '+b.src:isSrp(b)?'Nach '+b.src.replace(/^nach /,''):'Aufgabe '+b.src)+'</span>'+(b.link?'<a href="'+b.link+'">'+(b.voll?'In der Probematura öffnen':'Original in der Probematura')+'</a>':'')+'</div><p class="qq">'+md(b.q)+'</p>'+(b.svg?'<div class="abb">'+b.svg+'</div>':'')+
     (b.kind==='open'?'<textarea class="inp" placeholder="Ihr Antwortsatz …" aria-label="Antwortsatz"></textarea>':
      b.kind==='term'?'<div class="ctl"><input class="inp wide" placeholder="Term" aria-label="Term" autocapitalize="off" autocomplete="off" spellcheck="false"></div>':
      b.mc?'<p class="mch">'+(multi?b.mc.r.length+' Antworten sind richtig.':'Eine Antwort ist richtig.')+'</p><div class="mc" role="group">'+b.mc.o.map((o,i)=>'<button type="button" data-o="'+i+'" aria-pressed="false"><i></i><span>'+md(o)+'</span></button>').join('')+'</div>':

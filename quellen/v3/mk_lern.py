@@ -21,7 +21,7 @@ function overview(zu){document.title='Lernen · Maturatrainer';ST=null;const nx=
     (nx?'<a class="btn pri big" href="#'+nx.s.s+'-'+nx.n+'"><span>'+(k?'Weiter':'Los')+': '+nx.s.t+'</span>'+I.right+'</a>':'<a class="btn pri big" href="probematura.html"><span>Zur Probematura</span>'+I.right+'</a>')+'</header>'+
     '<ol class="halte">'+M.KERN.map((gk,i)=>halt(M.find(gk),i+1,V.STADT[i])).join('')+'</ol>'+
     '<h2>Anflug auf Wien: Muster für Teil 2</h2><ol class="halte t2">'+t2.map((x,i)=>halt(x,i+1)).join('')+'</ol>'+
-    '<p class="links"><a href="#checkin">Check-in: Was kann ich schon?</a><a href="#plan">Wochenplan bis zur Matura</a><a href="#plan">Stand sichern</a></p></section>'+
+    '<p class="links"><a href="#checkin">Check-in: Was kann ich schon?</a><a href="#plan">Wochenplan bis zur Matura</a><a href="#sichern">Stand sichern</a></p></section>'+
     '<section class="ovh" id="gebiete"><h2>Alle Gebiete</h2><p>Alle 72 Grundkompetenzen. Je höher ein Feld, desto öfter kommt das Gebiet. Was hier über die Kernroute hinausgeht, macht Licht bei den Nachbarn.</p></section>'+columns(nextOf())+'</div>';
   if(zu){const e=document.getElementById(zu);if(e){e.scrollIntoView();return}}window.scrollTo(0,0)}
 
@@ -55,6 +55,7 @@ function fit0(fig){const sv=fig.querySelector('svg');if(!sv){const m=fig.closest
 cut("/* ---------- Abbildung so groß wie möglich","/* ---------- Auftrag auf der Bühne",fit)
 one("box.innerHTML=head+'<p class=\"auf-q\">'+(solved?","requestAnimationFrame(()=>{const c=fig.closest('.scn-main'),w=c&&c.querySelector('.ctlw');if(w&&!/hoch|mix|breit/.test(c.className)&&w.scrollHeight>w.clientHeight+6){fig.__fit=null;fit(fig)}});fig.closest('.scn').classList.remove('frage');box.innerHTML=head+'<p class=\"auf-q\">'+(solved?")
 one("if(ask){box.innerHTML=head+","if(ask){fig.closest('.scn').classList.add('frage');box.innerHTML=head+")
+one("""'</p><div class="auf-t">'+v[1].map((o,k)=>""",r"""'</p><div class="auf-t'+(v[1].every(o=>String(o).replace(/\\[a-zA-Z]+|[${}]/g,'').length<5)?' kurz':'')+'">'+v[1].map((o,k)=>""")
 one("tp=+b.dataset.tp;render();","tp=+b.dataset.tp;render();fig.__fit=null;fit(fig);")
 one("i++;solved=false;tp=null;data.au[key]=i;save();render();","i++;solved=false;tp=null;data.au[key]=i;save();render();if(V[i]){fig.__fit=null;fit(fig)}")
 one("box.className='auf done';","box.className='auf done';fig.closest('.scn').classList.remove('frage');")
@@ -62,7 +63,9 @@ one("Probieren Sie ruhig weiter. Darunter wartet der Merkstoff.","Probieren Sie 
 # Station
 stat=r'''/* ---------- Station: ein Bildschirm, eine Sache ---------- */
 let ST=null;
-const ART={bild:'Ausprobieren',merke:'Merke',kurz:'Merke',falle:'Denkfalle',weg:'Vorgerechnet',zuord:'Zuordnen',check:'Matura-Aufgabe',kontext:'Im Kontext',text:'Lesen',land:'Landung'};
+const ART={bild:'Ausprobieren',merke:'Merke',kurz:'Merke',falle:'Denkfalle',weg:'Vorgerechnet',zuord:'Zuordnen',check:'Aufgabe',kontext:'Im Kontext',text:'Lesen',land:'Landung'};
+/* Flüge im Simulator, die zu einer Station passen */
+const SIMF={'AN 3.3':['knueppel','Der Steuerknüppel'],'AG 3.3':['wind','Seitenwind'],'AG 3.5':['wind','Seitenwind'],'AN 4.3':['tank','Reicht der Sprit?'],'AN 4.2':['tank','Reicht der Sprit?'],'FA 5.5':['chips','Das Chipspackerl'],'FA 5.4':['chips','Das Chipspackerl'],'WS 3.2':['voll','Überbucht'],'WS 3.1':['voll','Überbucht']};
 /* Seiten einer Station: je Abbildung und je Baustein eine, am Schluss die Landung */
 function seiten(s){const P=[],has=s.blocks.some(b=>b.t==='widget'&&!b.heft);let j=-1,fi=0,vor=[];const mk=(b,k)=>{const x={t:b.t,b,k,j:Math.max(0,j)};if(b.t==='falle')x.fi=fi++;return x};
   s.blocks.forEach((b,k)=>{if(b.heft)return;if(b.t==='widget'){j++;P.push({t:'bild',b,k,j});if(vor.length){vor.forEach(x=>{x.j=0});P.push(...vor);vor=[]}}else if(has&&j<0)vor.push(mk(b,k));else P.push(mk(b,k))});
@@ -78,11 +81,13 @@ function station(slug,n,wo){load(slug,()=>{const G=GKDATA[slug],W=(window.GKW||{
   show(Math.max(0,k))})}
 const gemacht=(T,i)=>{const x=T.P[i];return x.t==='check'?AUFG.versucht(T.s.gk+':'+cn(T.s,x.k)):x.t==='land'?!!data.gk[T.s.gk]:!!data.sd[pkey(T,i)]};
 function done1(i){const T=ST;if(!data.sd[pkey(T,i)]){data.sd[pkey(T,i)]=1;save()}bars()}
-/* Eine Station ist geschafft, sobald eine Matura-Aufgabe ernsthaft versucht wurde (auch falsch) */
+/* Eine Station ist geschafft, sobald eine Aufgabe ernsthaft versucht wurde (auch falsch) */
+/* Beschriftungen der Leiste, die aneinanderstoßen: die aktuelle bleibt, die andere weicht */
+function luft(){let r=-1e9,vor=null;app.querySelectorAll('.strecke button').forEach(b=>{const e=b.querySelector('span');if(!e.textContent)return;const q=e.getBoundingClientRect();if(q.left<r+8){if(b.classList.contains('cur')&&vor)vor.style.visibility='hidden';else{e.style.visibility='hidden';return}}r=q.right;vor=e})}
 function tried(){const T=ST,neu=!data.gk[T.s.gk];data.gk[T.s.gk]=true;if(neu){T.neu=true;if(T.g!==M.T2)M.rep.start(data,T.s.gk);if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});karte().catch(()=>{})}save();bars()}
 function bars(){const T=ST,N=T.P.length,k=T.k,x=T.P[k],nx=T.P[k+1],nach=T.P.filter((y,i)=>i<k&&y.t===x.t).length,von=T.P.filter(y=>y.t===x.t).length;
-  app.querySelector('.strecke').innerHTML='<span class="linie"><i style="width:'+(k/(N-1)*100).toFixed(1)+'%"></i></span>'+T.P.map((y,i)=>'<button type="button" data-p="'+i+'" class="'+(i===k?'cur':'')+(gemacht(T,i)?' ok':'')+(y.t==='check'?' ma':'')+(y.t==='land'?' la':'')+'" style="left:'+(i/(N-1)*100).toFixed(2)+'%"'+(i===k?' aria-current="step"':'')+' aria-label="'+ART[y.t]+', Seite '+(i+1)+' von '+N+'"><i>'+(i===k?V.FLUG:'')+'</i><span>'+(i===k||i===0||T.P[i-1].t!==y.t?ART[y.t]:'')+'</span></button>').join('');
-  const z=app.querySelector('[data-z]'),w=app.querySelector('[data-vor]'),t=app.querySelector('.fuss-t');z.disabled=!k;
+  app.querySelector('.strecke').innerHTML='<span class="linie"><i style="width:'+(k/(N-1)*100).toFixed(1)+'%"></i></span>'+T.P.map((y,i)=>'<button type="button" data-p="'+i+'" class="'+(i===k?'cur':'')+(gemacht(T,i)?' ok':'')+(y.t==='check'?' ma':'')+(y.t==='land'?' la':'')+'" style="left:'+(i/(N-1)*100).toFixed(2)+'%"'+(i===k?' aria-current="step"':'')+' aria-label="'+ART[y.t]+', Seite '+(i+1)+' von '+N+'"><i>'+(i===k?V.FLUG:'')+'</i><span>'+(i===k||i===0||T.P[i-1].t!==y.t?ART[y.t]:'')+'</span></button>').join('');luft();
+  const z=app.querySelector('.fuss [data-z]'),w=app.querySelector('.fuss [data-vor]'),t=app.querySelector('.fuss-t');z.disabled=!k;
   if(x.t==='land'){w.hidden=true;t.textContent='';return}w.hidden=false;
   const fert=gemacht(T,k)||(x.t!=='bild'&&x.t!=='check'&&x.t!=='falle'),auff=x.t==='bild'&&T.W.auf&&T.W.auf[x.b.id];
   w.classList.toggle('pri',fert);w.innerHTML='<span>'+(nx.t==='land'?(data.gk[T.s.gk]?'Landen':'Zur Landung'):'Weiter: '+(nx.t==='bild'?'Nächste Abbildung':nx.t===x.t?(nx.t==='check'?'Nächste Aufgabe':'Noch eine '+ART[nx.t]):ART[nx.t]))+'</span>'+I.right;
@@ -110,11 +115,11 @@ function show(k){weg();const T=ST;T.k=k=Math.max(0,Math.min(T.P.length-1,k));con
 
 /* ---------- Landung: das Licht geht an ---------- */
 function landung(box){const T=ST,s=T.s,da=!!data.gk[s.gk],ki=M.KERN.indexOf(s.gk),t2=T.g===M.T2,L=V.lage(data),A=T.lageVor;
-  if(!da){const i=T.P.findIndex(x=>x.t==='check');box.innerHTML='<section class="blatt warte"><h2>Die Landeerlaubnis fehlt noch</h2><p>Ein ernsthafter Versuch bei einer Matura-Aufgabe genügt, auch wenn er falsch ist. Was noch nicht stimmt, kommt in „Üben“ wieder.</p><button type="button" class="btn pri big" data-p="'+i+'">Zur Matura-Aufgabe</button></section>';return}
+  if(!da){const i=T.P.findIndex(x=>x.t==='check');box.innerHTML='<section class="blatt warte"><h2>Die Landeerlaubnis fehlt noch</h2><p>Ein ernsthafter Versuch bei einer Aufgabe genügt, auch wenn er falsch ist. Was noch nicht stimmt, kommt in „Üben“ wieder.</p><button type="button" class="btn pri big" data-p="'+i+'">Zur Aufgabe</button></section>';return}
   const neu=!!T.neu,h=V.hoehe(data).h,plus=h-T.hoeheVor,ne=nextOf(),nk=ne&&M.all().find(y=>y.s===ne.s&&y.i===ne.n),x=M.find(s.gk)||{},off=T.P.map((y,i)=>y.t==='check'&&!gemacht(T,i)?i:-1).filter(i=>i>=0),dn=M.done(data,M.T2),stadt=ki>=0?V.STADT[ki]:t2?'Wien':null;
   const mehr=t2?['ueben-t2','Eine ganze Teil-2-Aufgabe üben']:['ueben-'+T.slug+'-'+T.n,x.p>=5?'5 weitere Aufgaben dazu':'5 Aufgaben aus dem Gebiet'];
   const titel=ki>=0?stadt+' leuchtet':t2?(dn>=5?'Ganz Wien leuchtet':'Wien leuchtet zu '+['','einem Fünftel','zwei Fünfteln','drei Fünfteln','vier Fünfteln'][dn]):'Licht bei den Nachbarn',spr=ki>=0?V.SPRUCH[ki]:t2?(dn>=5?V.SPRUCH[22]:'Der Anflug läuft. Noch '+(5-dn)+(5-dn===1?' Muster':' Muster')+' bis zur Landebahn.'):'„'+s.title+'“ gehört nicht zur Kernroute'+(x.n?', bringt aber Höhe.':' und kam seit 2021 nicht vor. Jetzt können Sie es trotzdem.');
-  box.innerHTML='<section class="landung'+(neu?' neu':'')+'"><div class="kt" id="lk"></div><div class="ld"><h2>'+titel+'</h2><p class="spr">'+spr+'</p><p class="hoe">Flughöhe <b data-h>'+M.nf(neu?T.hoeheVor:h)+'</b> von 36 Punkten'+(neu&&plus>.04?'<em>+'+M.nf(plus)+'</em>':'')+'<span>'+(V.kraft(data,s.gk)<.6?'Die Station zählt erst halb. Ist eine Abschlussaufgabe ohne Blick in die Lösung richtig, zählt sie doppelt.':h<17?'Über den Wolken ist man ab 17.':'Sie sind über den Wolken.')+'</span></p><div class="ld-b">'+(nk?'<a class="btn pri big" href="#'+nk.s+'-'+nk.i+'"><span>'+(ort(nk.gk)?'Weiter nach '+ort(nk.gk)+': ':'Weiter: ')+nk.t+'</span>'+I.right+'</a>':'<a class="btn pri big" href="probematura.html"><span>Zur Probematura</span>'+I.right+'</a>')+'<a class="btn big" href="probematura.html#'+mehr[0]+'">'+mehr[1]+'</a></div><p class="links"><a href="index.html">Zur Karte</a>'+(off.length?'<button type="button" class="lnk" data-p="'+off[0]+'">'+(off.length===1?'Eine Aufgabe ist noch offen':off.length+' Aufgaben sind noch offen')+'</button>':'')+'<button type="button" class="lnk" data-xundo>Station zurücksetzen</button></p></div></section>';
+  box.innerHTML='<section class="landung'+(neu?' neu':'')+'"><div class="kt" id="lk"></div><div class="ld"><h2>'+titel+'</h2><p class="spr">'+spr+'</p><p class="hoe">Flughöhe <b data-h>'+M.nf(neu?T.hoeheVor:h)+'</b> von 36 Punkten'+(neu&&plus>.04?'<em>+'+M.nf(plus)+'</em>':'')+'<span>'+(V.kraft(data,s.gk)<.6?'Die Station zählt erst halb. Ist eine Abschlussaufgabe ohne Blick in die Lösung richtig, zählt sie doppelt.':h<17?'Über den Wolken ist man ab 17.':'Sie sind über den Wolken.')+'</span></p><div class="ld-b">'+(nk?'<a class="btn pri big" href="#'+nk.s+'-'+nk.i+'"><span>'+(ort(nk.gk)?'Weiter nach '+ort(nk.gk)+': ':'Weiter: ')+nk.t+'</span>'+I.right+'</a>':'<a class="btn pri big" href="probematura.html"><span>Zur Probematura</span>'+I.right+'</a>')+'<a class="btn big" href="probematura.html#'+mehr[0]+'">'+mehr[1]+'</a></div><p class="links"><a href="index.html">Zur Karte</a>'+(SIMF[s.gk]?'<a href="simulator.html#'+SIMF[s.gk][0]+'">Dazu im Simulator: '+SIMF[s.gk][1]+'</a>':'')+(off.length?'<button type="button" class="lnk" data-p="'+off[0]+'">'+(off.length===1?'Eine Aufgabe ist noch offen':off.length+' Aufgaben sind noch offen')+'</button>':'')+'<button type="button" class="lnk" data-xundo>Station zurücksetzen</button></p></div></section>';
   T.neu=false;const host=document.getElementById('lk'),ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
   karte().then(()=>{if(!host.isConnected)return;KA=KARTE.create(host,{rand:innerWidth>innerHeight?{l:.05,r:.05,t:.03,b:.41}:{l:.03,r:.03,t:.12,b:.5},neigung:innerWidth>innerHeight?50:58,onReady(k){if(!neu)return;
       const zi=ki>=0?ki:22,von=ki>=0?Math.max(0,ki-.62):Math.max(0,A.pos),ziel=ki>=0?ki:t2?22:A.pos;
@@ -129,7 +134,7 @@ function checkin(){if(!app.querySelector('.ci-k'))weg();ST=null;const Z=data.v3,
   if(Z.checkin==null){app.innerHTML='<div class="wrap">'+head()+'<section class="blatt ci"><h1>Check-in</h1><p>Zu jeder der '+KN+' Kernstationen kommt eine Aufgabe, die meisten aus echten Terminen. Was Sie richtig lösen, gilt vorerst als geschafft: Die Stadt leuchtet sofort, und nach einer Woche kommt zur Kontrolle eine neue Aufgabe dazu.</p><ul class="kz"><li>Ein Versuch pro Aufgabe. „Weiß ich nicht“ ist eine gute Antwort und spart Zeit.</li><li>Rund 25 Minuten. Sie können jederzeit aufhören und später weitermachen.</li><li>GeoGebra oder Taschenrechner sind erlaubt, wie bei der Matura.</li></ul><div class="ld-b"><button type="button" class="btn pri big" data-ci="0">Check-in beginnen'+I.right+'</button><a class="btn big" href="#'+M.find(M.KERN[0]).s+'-1">Lieber gleich losfliegen</a></div></section></div>';
     app.querySelector('[data-ci]').onclick=()=>{Z.checkin=0;save();checkin()};window.scrollTo(0,0);return}
   let i=Z.checkin;while(i<KN&&data.gk[M.KERN[i]])i++;
-  if(i>=KN){weg();Z.checkinFertig=1;Z.checkin=KN;save();const n=KN-offen.length,nx=M.next(data);app.innerHTML='<div class="frame v3f"><main class="body3 land"><section class="landung an"><div class="kt" id="lk"></div><div class="ld"><h2>Check-in fertig</h2><p class="spr">'+n+' von '+KN+' Städten leuchten. '+(n===KN?'Bleibt nur noch Wien.':'Der Rest liegt auf Ihrer Route.')+'</p><p class="hoe">Flughöhe <b>'+M.nf(V.hoehe(data).h)+'</b> von 36 Punkten</p><div class="ld-b">'+(nx?'<a class="btn pri big" href="#'+nx.s.s+'-'+nx.n+'"><span>'+(ort(nx.s.gk)?'Nächster Halt '+ort(nx.s.gk)+': ':'Weiter: ')+nx.s.t+'</span>'+I.right+'</a>':'')+'<a class="btn big" href="index.html">Zur Karte</a><button type="button" class="lnk" data-neu>Check-in wiederholen</button></div></div></section></main></div>';
+  if(i>=KN){weg();Z.checkinFertig=1;Z.checkin=KN;save();const n=KN-offen.length,nx=M.next(data);app.innerHTML='<div class="frame v3f"><main class="body3 land"><section class="landung an"><div class="kt" id="lk"></div><div class="ld"><h2>Check-in fertig</h2><p class="spr">'+n+' von '+KN+' Städten leuchten. '+(n===KN?'Bleibt nur noch Wien.':'Der Rest liegt auf Ihrer Route.')+'</p><p class="hoe">Flughöhe <b>'+M.nf(V.hoehe(data).h)+'</b> von 36 Punkten</p><div class="ld-b">'+(nx?'<a class="btn pri big" href="#'+nx.s.s+'-'+nx.n+'"><span>'+(ort(nx.s.gk)?'Nächstes Ziel '+ort(nx.s.gk)+': ':'Weiter: ')+nx.s.t+'</span>'+I.right+'</a>':'')+'<a class="btn big" href="index.html">Zur Karte</a><button type="button" class="lnk" data-neu>Check-in wiederholen</button></div></div></section></main></div>';
     app.querySelector('[data-neu]').onclick=()=>{Z.checkin=0;save();checkin()};karte().then(()=>{const h=document.getElementById('lk');if(!h)return;KA=KARTE.create(h,{rand:{l:.05,r:.05,t:.1,b:.36},neigung:50});KA.zeige(V.lage(data),true)});return}
   Z.checkin=i;save();const gk=M.KERN[i],x=M.find(gk);
   load(x.s,()=>{const G=GKDATA[x.s],s=G.stations[x.i-1],W=(window.GKW||{})[x.s]||{},C1=s.blocks.map((b,k)=>[b,k]).filter(y=>y[0].t==='check'),p=C1.find(y=>/SRP/.test(y[0].src)&&(y[0].mc||y[0].zu||y[0].lu))||C1.find(y=>y[0].kind!=='open')||C1[0],b=p[0],key=gk+':'+cn(s,p[1]);
@@ -144,7 +149,9 @@ function checkin(){if(!app.querySelector('.ci-k'))weg();ST=null;const Z=data.v3,
       if(gut){data.gk[gk]=true;M.rep.start(data,gk);if(KA)KA.licht(i,1);t.innerHTML='<b class="tr">Sitzt.</b> '+V.STADT[i]+' leuchtet.'}else{const o=JSON.parse(kopie);if(data.ue)data.ue.res=o[0];data.wv=o[1];if(o[2])data.ca[key]=o[2];else delete data.ca[key];el.querySelectorAll('.fn').forEach(f=>f.remove());t.textContent='Noch nicht. '+V.STADT[i]+' bleibt auf der Route.'}save();cw.onclick=naechste;cw.focus({preventScroll:true})}});
     wn.onclick=naechste})}
 
-app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ST)return;const T=ST,D=b.dataset;
+/* Nur die Knöpfe der Station selbst. Abbildungen haben eigene Knöpfe, zum Teil mit denselben Attributen (data-z, data-p):
+   Bis 25.12.2026 hat ein Tipp auf eine Zahl in AG 1.1 deshalb die Seite neu geladen. */
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ST||b.closest('.scn,.paper'))return;const T=ST,D=b.dataset;
   if(D.p!=null)show(+D.p);
   else if(D.z!=null)show(T.k-1);
   else if(D.vor!=null){const x=T.P[T.k];if(x.t==='bild'&&!(T.W.auf&&T.W.auf[x.b.id])||x.t==='falle')done1(T.k);show(T.k+1)}
@@ -153,7 +160,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ST)r
   else if(D.xundo!=null){delete data.gk[T.s.gk];if(data.gz)delete data.gz[T.s.gk];T.P.forEach((_,i)=>{delete data.sd[pkey(T,i)]});Object.keys(data.ca).forEach(k=>{if(k.indexOf(T.s.gk+':')===0)delete data.ca[k]});save();T.hoeheVor=V.hoehe(data).h;T.lageVor=V.lage(data);show(0)}});
 document.addEventListener('keydown',e=>{if(!ST||e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;if(e.key==='ArrowRight'&&ST.k<ST.P.length-1)show(ST.k+1);else if(e.key==='ArrowLeft'&&ST.k)show(ST.k-1)});
 function go(){const h=location.hash.slice(1);let m;weg();
-  if(h==='plan'){planSeite();return}if(h==='checkin'){checkin();return}
+  if(h==='plan'||h==='sichern'){planSeite();if(h==='sichern'){const e=document.getElementById('sichern');if(e)e.scrollIntoView()}return}if(h==='checkin'){checkin();return}
   if((m=h.match(/^([a-z]{1,2}\d)-(\d+)(?:\.(\d+)|(?:-(\d+))?(-a)?)$/))&&gOf(m[1]))station(m[1],+m[2],m[3]!=null?{p:+m[3]}:{j:m[4]?+m[4]-1:0,a:!!m[5]});
   else if((m=h.match(/^([a-z]{1,2}\d)-s$/))&&gOf(m[1]))spick(m[1]);
   else if(gOf(h))gebiet(h);else overview(h==='gebiete'?h:'')}
@@ -162,5 +169,14 @@ cut("/* ---------- Station: Schritte als Szenen","/* Griffe lassen sich in alle 
 s=re.sub(r'(\d\.\d*[1-9])0+(?=[\/*)])',r'\1',s)
 one("d:(data.plan||{}).ziel||''}","d:(data.plan||{}).ziel||'',s:data.sim||{}}")
 one("function ergaenze(o){","function ergaenze(o){Object.keys(o.s||{}).forEach(k=>{if(/^[a-z]+$/.test(k)){data.sim=data.sim||{};data.sim[k]=Math.max(data.sim[k]||0,Math.min(9,+o.s[k]||0))}});")
+# Wochenplan (25.12.2026): Die Lernphase endet an einem festen Tag (rund 45 % der Zeit), danach wechseln Probematura und Fehlerwoche ab.
+one("pm=Math.min(3,Math.floor(n/3)),l=Math.max(1,n-pm);","alt=Math.min(3,Math.floor(n/3));if(!P.le||P.le.z!==P.ziel){P.le={z:P.ziel,d:iso(plus(m,7*(n<9?n-alt:Math.max(6,Math.round(n*.45)))))};save()}\n  const lw=Math.round((new Date(P.le.d+'T12:00')-m)/(7*TAG)),l=Math.max(1,lw>=1?Math.min(lw,n):n-alt),pm=Math.max(0,n-l);")
+one("key=iso(m)+P.ziel+(P.alles?1:0);","key=iso(m)+P.ziel+(P.alles?1:0)+'b';")
+one("""Array.from({length:p.pm},(_,i)=>'<li class="pm"><time>'+sp(p.n-p.pm+i)+'</time><span><a href="probematura.html">Probematura im Ernstfall</a>, danach die Fehler üben</span><em>4,5 h</em></li>').join('')""","""Array.from({length:p.pm},(_,i)=>p.pm>3&&i%2?'<li class="pm ue"><time>'+sp(p.n-p.pm+i)+'</time><span><a href="probematura.html#ueben">Fehler aus der Probematura üben</a>, dazu Zusatz-Stationen</span><em>rund 1 h</em></li>':'<li class="pm"><time>'+sp(p.n-p.pm+i)+'</time><span><a href="probematura.html">Probematura im Ernstfall</a>'+(p.pm>3&&i<p.pm-1?'':', danach die Fehler üben')+'</span><em>4,5 h</em></li>').join('')""")
+# Sicherung: merken, wann zuletzt gesichert wurde (die Startseite erinnert daran)
+one("function sichernInit(){const B=app.querySelector('.sich'),","function sichernInit(){const gesichert=()=>{data.v3=data.v3||{};data.v3.sich={t:Date.now(),n:Object.keys(data.gk).filter(k=>data.gk[k]).length};save()},B=app.querySelector('.sich'),")
+one("const ok=()=>{m('aus').textContent='Kopiert.","const ok=()=>{gesichert();m('aus').textContent='Kopiert.")
+one("a.download='maturatrainer-stand-'+iso(new Date())+'.txt';a.click();","a.download='maturatrainer-stand-'+iso(new Date())+'.txt';a.click();gesichert();")
+one("und ab und zu den Code sichern. Mit dem Code","und ab und zu den Code sichern. Am Home-Bildschirm beginnt der Trainer leer: Kopieren Sie vorher hier den Code und lesen Sie ihn dort ein. Mit dem Code")
 s,n=re.subn(r"const BEAM='[^\n]*';\n","const BEAM=V.KNOPF;\n",s);assert n==1
 open('src/lern3.js','w',encoding='utf-8').write(s)

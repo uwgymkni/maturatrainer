@@ -16,7 +16,7 @@ kopie(M/'analyse',Q/'mt'/'analyse',('txt','bak','__pycache__'))
 kopie(M/'site',Q/'mt'/'site',('pdf','vendor'),('.pdf',))
 kopie(V/'src',Q/'v3'/'src')
 for f in ('b.sh','build.py','umbau.py','mk_lern.py','sheet.py','sichern.py','package.json'):shutil.copy2(V/f,Q/'v3'/f)
-for o,pat in (('t','*.py'),('geo','*.py'),('geo','*.mjs')):
+for o,pat in (('t','*.py'),('geo','*.py'),('geo','*.mjs'),('symbol','*.svg')):
     (Q/'v3'/o).mkdir(exist_ok=True)
     for p in (V/o).glob(pat):shutil.copy2(p,Q/'v3'/o/p.name)
 # Kommentare ohne Namen
@@ -36,7 +36,7 @@ Aus diesen Dateien entsteht die Seite im Hauptordner. Wer nur etwas am Text eine
 | `mt/v2/`, `mt/v4/` | Gemeinsamer Code der Lernseite: Fortschritt und Wiederholung (`v2.js`), Stationen (`lern.js`), Aufgabenprüfung (`aufgabe.js`), Rückmeldetexte (`texte.js`). |
 | `mt/tools/` | Bau (`alles.sh`, `build_v2.py`, `build_v4.py`) und Prüfungen (`tests/`). |
 | `mt/analyse/` | Auswertung der 17 Termine: `t1.json`, `t2.json`. |
-| `v3/` | Version 3: Startseite mit Karte, Stationen als Seiten, Simulator, helle Ansicht. `src/` sind die Quellen, `t/` die Prüfungen, `geo/` die Skripte für die Karte. |
+| `v3/` | Version 3: Startseite mit Karte, Stationen als Seiten, Simulator, helle Ansicht. `src/` sind die Quellen, `t/` die Prüfungen, `geo/` die Skripte für die Karte, `symbol/` das Symbol für den Home-Bildschirm. |
 
 ## Bauen
 

@@ -9,15 +9,15 @@ const nf=(v,d)=>fmt(Math.round(v*Math.pow(10,d==null?3:d))/Math.pow(10,d==null?3
 
 /* ---------------------------------------------------------------- Zahlenmengen */
 function mengen(fig,ctl){const S=['ℕ','ℤ','ℚ','ℝ','ℂ'],R=[210,310,410,510,628];
-  const Z=[['20/5','\\tfrac{20}{5}',0,'20 : 5 = 4, eine natürliche Zahl.'],['0','0',0,'In Österreich zählt 0 zu ℕ.'],['−√169','-\\sqrt{169}',1,'√169 = 13, also −13: ganz, aber nicht natürlich.'],['1,4̄','1{,}\\overline{4}',2,'Periodisch, also ein Bruch: 1,4̄ = 13/9. Rational, aber nicht ganz.'],
-    ['√1,44','\\sqrt{1{,}44}',2,'√1,44 = 1,2 = 6/5: rational.'],['−0,75','-0{,}75',2,'Endliche Dezimalzahl, −3/4: rational.'],['√7','\\sqrt{7}',3,'7 ist keine Quadratzahl, √7 ist unendlich und nicht periodisch: irrational.'],['π/4','\\tfrac{\\pi}{4}',3,'π ist irrational, ein Viertel davon auch.'],['2i','2\\cdot i',4,'i² = −1 gibt es in ℝ nicht. 2i ist komplex, nicht reell.']];
-  let placed=[],cur=null;
+  const Z=[['20/5','\\dfrac{20}{5}',0,'20 : 5 = 4, eine natürliche Zahl.'],['0','0',0,'In Österreich zählt 0 zu ℕ.'],['−√169','-\\sqrt{169}',1,'√169 = 13, also −13: ganz, aber nicht natürlich.'],['1,4̄','1{,}\\overline{4}',2,'Periodisch, also ein Bruch: 1,4̄ = 13/9. Rational, aber nicht ganz.'],
+    ['√1,44','\\sqrt{1{,}44}',2,'√1,44 = 1,2 = 6/5: rational.'],['−0,75','-0{,}75',2,'Endliche Dezimalzahl, −3/4: rational.'],['√7','\\sqrt{7}',3,'7 ist keine Quadratzahl, √7 ist unendlich und nicht periodisch: irrational.'],['π/4','\\dfrac{\\pi}{4}',3,'π ist irrational, ein Viertel davon auch.'],['2i','2\\cdot i',4,'i² = −1 gibt es in ℝ nicht. 2i ist komplex, nicht reell.']];
+  let placed=[Z[1],Z[5]],cur=null;
   const draw=()=>{let s='<svg viewBox="0 0 640 300" role="img" aria-label="Zahlenmengen ineinander">';
     for(let k=4;k>=0;k--){const q=4-k,x=12+q*10,y=12+q*34,on=cur&&cur[2]===k;s+='<rect x="'+x+'" y="'+y+'" width="'+(R[k]-x)+'" height="'+(288-y-q*6)+'" rx="16" fill="rgba(92,225,230,'+(0.03+0.02*(4-k))+')" stroke="'+(on?AM:CY)+'" stroke-width="'+(on?2.6:1.4)+'"/>'+T(x+12,y+22,S[k],{c:on?AM:CY,s:18,f:'Inter',w:700})}
     const cnt=[0,0,0,0,0];placed.forEach(z=>{const k=z[2],i=cnt[k]++,x0=k?R[k-1]+12:70,y=12+(4-k)*34+(k?40:46)+i*30;const on=cur&&cur[0]===z[0];
       s+='<rect x="'+(x0-6)+'" y="'+(y-18)+'" width="'+Math.max(56,z[0].length*11+12)+'" height="26" rx="8" fill="'+(on?'rgba(255,181,71,.22)':'rgba(201,210,224,.08)')+'" stroke="'+(on?AM:'#3A4866')+'"/>'+T(x0,y,z[0],{c:on?'#FFE2B3':NE,s:15,w:700})});
     fig.innerHTML=s+'</svg>';ctl.querySelector('.bhelp').innerHTML=cur?'<b>'+cur[0]+'</b> liegt in '+S[cur[2]]+(cur[2]?' und nicht in '+S[cur[2]-1]:'')+'. '+cur[3]:'Tippen Sie eine Zahl an.';GKUTIL.st(fig,{placed:placed.map(z=>Z.indexOf(z)),all:placed.length===Z.length})};
-  ctl.innerHTML='<div class="ctl">'+Z.map((z,i)=>'<button type="button" class="btn sec" data-z="'+i+'">'+tex(z[1])+'</button>').join('')+'</div><div class="bhelp on"></div>';
+  ctl.innerHTML='<div class="ctl gross">'+Z.map((z,i)=>'<button type="button" class="btn sec" data-z="'+i+'"'+(placed.includes(z)?' aria-pressed="true"':'')+'>'+tex(z[1])+'</button>').join('')+'</div><div class="bhelp on"></div>';
   ctl.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{cur=Z[+b.dataset.z];if(!placed.includes(cur))placed.push(cur);b.setAttribute('aria-pressed','true');draw()});draw();GKUTIL.play(fig,ctl,(Q,done)=>{const clk=q=>{const e=ctl.querySelector(q);if(e)e.click()};const inp=(q,v)=>{const e=ctl.querySelector(q);if(e){e.value=v;e.dispatchEvent(new Event('input'))}};const steps=(arr,ms,end)=>{let i=0;const nx=()=>{if(i>=arr.length){end();return}arr[i++]();Q.wait(ms,nx)};nx()};const sweep=(q,a,b,ms,st,end)=>Q.tween(ms,k=>{let v=a+(b-a)*k;if(st)v=Math.round(v/st)*st;inp(q,+v.toFixed(3))},end);const zs=[...ctl.querySelectorAll('[data-z]')];steps(zs.map(b=>()=>b.click()),1500,done);})}
 
 /* ---------------------------------------------------------------- Definitionsmenge auf der Zahlengeraden */

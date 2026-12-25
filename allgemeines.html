@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(r){try{if(sessionStorage.getItem('mt.beamer')==='1')r.add('beamer');if((sessionStorage.getItem('mt.hell')||localStorage.getItem('mt.hell'))==='1')r.add('hell')}catch(e){}})(document.documentElement.classList)</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="theme-color" content="#050912">
+<meta name="apple-mobile-web-app-title" content="Maturatrainer">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>(function(r){try{if(sessionStorage.getItem('mt.beamer')==='1')r.add('beamer');if((sessionStorage.getItem('mt.hell')||localStorage.getItem('mt.hell'))==='1')r.add('hell')}catch(e){}if(r.contains('hell'))document.querySelector('meta[name=theme-color]').content='#F2F6FF'})(document.documentElement.classList)</script>
 <title>Prüfungstipps · Maturatrainer Mathematik</title>
 <meta name="claude:search" content="Prüfungstipps-Seite eines Maturatrainers für Mathematik an der AHS: Ablauf und Notenrechner mit Best-of-Wertung, alle Antwortformate zum Ausprobieren, wie man falsch Angekreuztes korrigiert, wie die Korrektur bewertet und wie man Rechenwege händisch und mit GeoGebra dokumentiert. Sechs Stationen mit Checkliste im Cockpit-Design.">
 <style>
