@@ -53,3 +53,6 @@ html.hell :is(.paperq,.ef,[id=taskView]>.ctx,.erg>.lo,.solp>.lo) :is(.paperq,.ef
 html.hell :is(.hero,.landung,.ci-k,.sim .fig){filter:invert(1) hue-rotate(180deg);--licht:#EE8B30;--am:#EE8B30;--licht2:#FFD99C;--amber:#EE8B30;--amt:#EE8B30;--tx3:#8A9AB6;--rot:#FF8A7A}
 html.hell :is(.hero,.landung,.blatt.check,.paperq,.ef,.ctx,.lo,.case>.paper,[id=docPaper]>.paper,.grid2>.task,.chap>.task) .btn.pri{color:#201403}
 html.hell .hero :is(.top,.dock){filter:invert(1) hue-rotate(180deg);background:var(--nacht);--licht:#DB7202;--am:#DB7202;--licht2:#F39A50;--tx3:#9CABC6}html.hell .hero :is(.top,.dock) .btn.pri{color:#F6EADC}html.hell .hero .dock{padding-top:20px}html.hell .hoehe{bottom:186px}
+/* Fußzeile mit Impressum: auf allen Seiten außer in Stationen, Check-in und Simulatorflügen (.frame füllt dort den Schirm) */
+.fussz{max-width:1240px;margin:0 auto;padding:6px 28px 26px;font-size:14.5px;box-sizing:border-box}.fussz a{display:inline-flex;align-items:center;min-height:40px;color:var(--tx3);text-underline-offset:4px;text-decoration-thickness:1px}.fussz a:hover{color:var(--tx)}body:has(.frame) .fussz{display:none}
+@media (max-width:760px){.fussz{padding:6px 16px 22px}}

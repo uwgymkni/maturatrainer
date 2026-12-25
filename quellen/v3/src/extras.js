@@ -28,5 +28,7 @@ function open(cmd){if(!box){box=document.createElement('div');box.className='gg'
     const s=document.createElement('script');s.src='https://www.geogebra.org/apps/deployggb.js';s.onerror=()=>{weg=true;box.querySelector('.gg-o').textContent=WEG};
     s.onload=()=>{new window.GGBApplet({appName:'classic',perspective:'C',width:600,height:300,showToolBar:false,showMenuBar:false,showAlgebraInput:false,errorDialogsActive:false,showKeyboardOnFocus:false,language:'de',country:'AT',appletOnLoad:a=>{api=a;run(box.querySelector('.gg-i').value,25)}},true).inject('ggbox')};document.head.appendChild(s)}
   box.hidden=false;box.querySelector('.gg-i').value=cmd;run(cmd,8)}
-addEventListener('DOMContentLoaded',()=>{mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true})});
+addEventListener('DOMContentLoaded',()=>{/* Impressum von jeder Seite aus erreichbar */
+  if(!document.querySelector('a[href^="impressum.html"]')&&!/impressum\.html$/.test(location.pathname)){const f=document.createElement('p');f.className='fussz';f.innerHTML='<a href="impressum.html">Impressum, Kontakt, Datenschutz</a>';document.body.appendChild(f)}
+  mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true})});
 })();

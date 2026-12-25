@@ -11,7 +11,7 @@ for w in ('400','700'):shutil.copy(V/f'node_modules/@fontsource/b612/files/b612-
 (OUT/'v3').mkdir()
 for f in ['geo/boden.jpg','geo/hoehe.png','geo/lichter.js','out/karte.js','geo/ersatz.jpg']:
     if (V/f).exists():shutil.copy(V/f,OUT/'v3')
-for f in ['v3.js','v3.css','index.html','simulator.html','simulator.js','lern3.js','lern3.css','v3pm.css','extras.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']:
+for f in ['v3.js','v3.css','index.html','simulator.html','simulator.js','lern3.js','lern3.css','v3pm.css','extras.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','impressum.html','lizenzen.txt']:
     if (V/'src'/f).exists():shutil.copy(V/'src'/f,OUT)
 import importlib.util
 u=V/'umbau.py'
