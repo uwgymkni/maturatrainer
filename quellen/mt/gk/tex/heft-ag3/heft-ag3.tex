@@ -1,0 +1,381 @@
+\documentclass[a4paper,11pt,headings=standardclasses,numbers=noenddot]{scrartcl}
+\usepackage[left=24mm,textwidth=128mm,marginparsep=7mm,marginparwidth=38mm,top=26mm,bottom=28mm,headsep=9mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usepackage{unicode-math}
+\usepackage{newunicodechar}\newunicodechar{σ}{\ensuremath{\sigma}}\newunicodechar{μ}{\ensuremath{\mu}}\newunicodechar{≠}{\ensuremath{\neq}}\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\setmathfont{latinmodern-math.otf}
+\usepackage[provide=*,ngerman]{babel}
+\usepackage{xcolor}
+\definecolor{acc}{HTML}{1E4A7A}\definecolor{warn}{HTML}{8E2B23}\definecolor{amb}{HTML}{B8690A}\definecolor{night}{HTML}{0C1220}\definecolor{cy}{HTML}{5CE1E6}\definecolor{am}{HTML}{E08A12}\definecolor{dim}{HTML}{8A97AD}
+\newfontfamily\omtitle[Path=/home/claude/mt/fonts/,UprightFont=space-grotesk-latin-500-normal.ttf,BoldFont=space-grotesk-latin-700-normal.ttf]{SpaceGrotesk}
+\newfontfamily\ommono[Path=/home/claude/mt/fonts/,UprightFont=b612-mono-latin-400-normal.ttf,BoldFont=b612-mono-latin-700-normal.ttf]{B612Mono}
+\newfontfamily\omserif[Path=/home/claude/mt/fonts/,UprightFont=source-serif-4-latin-400-normal.ttf,ItalicFont=source-serif-4-latin-400-italic.ttf]{SourceSerif}
+\usepackage{tikz}\usetikzlibrary{calc}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx,booktabs,array,enumitem,caption,qrcode,needspace,marginnote}
+\newcolumntype{L}{>{\raggedright\arraybackslash\hspace{0pt}}X}\newcolumntype{P}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\usepackage{microtype}
+
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\numberwithin{figure}{section}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 2pt}
+\linespread{1.06}
+\setkomafont{section}{\Large\sffamily\bfseries\color{acc}}
+\setkomafont{subsection}{\large\sffamily\bfseries}
+\setkomafont{descriptionlabel}{\bfseries}
+\RedeclareSectionCommand[beforeskip=-4ex plus -1ex,afterskip=1.6ex]{section}
+\usepackage[headsepline=.4pt]{scrlayer-scrpage}
+\clearpairofpagestyles\automark[section]{section}
+\ihead{\small\sffamily AG 3 · Vektoren}\ohead{\small\sffamily\rightmark}\cfoot{\small\pagemark}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enskip #1}}
+\setkomafont{pageheadfoot}{\normalfont\color{black!70}}
+% Umgebungen: wenige Formen. Definition/Satz mit Linie links, Zusammenfassung grau hinterlegt, alles andere ohne Rahmen.
+\newtheoremstyle{skript}{8pt}{8pt}{}{}{\bfseries}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptbsp}{8pt}{8pt}{}{}{\bfseries\color{acc}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptwarn}{8pt}{8pt}{}{}{\bfseries\color{warn}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{skript}
+\newtheorem{nr}{Nr}[section]
+\newtheorem{defn}[nr]{Definition}\newtheorem{satz}[nr]{Merke}\newtheorem{auf}[nr]{Aufgabe}
+\theoremstyle{skriptbsp}\newtheorem{bsp}[nr]{Beispiel}\newtheorem{weg}[nr]{Durchgerechnet}
+\theoremstyle{skriptwarn}\newtheorem{bem}[nr]{Achtung}\theoremstyle{skript}
+\newcommand{\idee}[1]{\par\smallskip\noindent\colorbox{amb!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{\color{amb!85!black}Idee.} #1}}\par\smallskip}
+\tcolorboxenvironment{defn}{blanker,colback=acc!4,borderline west={1.6pt}{0pt}{acc},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\tcolorboxenvironment{satz}{blanker,colback=amb!6,borderline west={1.6pt}{0pt}{amb},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\newtcolorbox{kurz}{colback=amb!7,colframe=amb!7,arc=0mm,boxsep=2mm,left=2mm,right=2mm,title={Das Wichtigste in Kürze},fonttitle=\sffamily\bfseries,coltitle=amb!80!black,colbacktitle=amb!7,attach title to upper={\par\smallskip},before skip=12pt,after skip=10pt}
+\newcommand{\gkrand}[2]{\marginnote{\raggedright\footnotesize\sffamily\textbf{\color{acc}#1}\par\smallskip\rmfamily\itshape\color{black!70}#2}}
+\newcommand{\warnrand}{\marginnote{\sffamily\bfseries\color{warn}\Large !}}
+\newcommand{\linien}[1]{\par\smallskip\foreach \n in {1,...,#1}{\vspace{6.5mm}\noindent\textcolor{black!25}{\rule{\linewidth}{.4pt}}\par}}
+\setlist{itemsep=2pt,topsep=4pt}
+\begin{document}
+
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[night] (current page.south west) rectangle (current page.north east);
+\begin{scope}[shift={($(current page.north west)+(10.2,-24.2)$)}]
+\draw[cy,dashed,line width=1pt] (0.00,0.00) -- (0.90,0.55);
+\draw[cy,dashed,line width=1pt] (0.90,0.55) -- (1.70,0.90);
+\draw[magenta!70!violet,line width=2.4pt] (1.70,0.90) -- (2.10,1.70);
+\draw[dim!70,line width=1pt] (2.10,1.70) -- (2.90,2.10);
+\draw[dim!70,line width=1pt] (2.90,2.10) -- (3.90,1.75);
+\draw[dim!70,line width=1pt] (3.90,1.75) -- (4.80,1.55);
+\draw[dim!70,line width=1pt] (4.80,1.55) -- (5.50,2.05);
+\draw[dim!70,line width=1pt] (5.50,2.05) -- (5.75,2.90);
+\draw[dim!70,line width=1pt] (5.75,2.90) -- (5.35,3.55);
+\draw[dim!70,line width=1pt] (5.35,3.55) -- (6.00,3.95);
+\draw[dim!70,line width=1pt] (6.00,3.95) -- (6.95,3.40);
+\draw[dim!70,line width=1pt] (6.95,3.40) -- (7.85,3.80);
+\draw[dim!70,line width=1pt] (7.85,3.80) -- (8.50,4.35);
+\draw[dim!70,line width=1pt] (8.50,4.35) -- (8.35,5.00);
+\draw[dim!70,line width=1pt] (8.35,5.00) -- (7.55,5.45);
+\draw[dim!70,line width=1pt] (7.55,5.45) -- (8.60,5.90);
+\fill[cy] (0.00,0.00) circle (3.2pt);
+\fill[cy] (0.90,0.55) circle (3.2pt);
+\fill[am] (1.70,0.90) circle (7pt);
+\fill[dim!80] (2.10,1.70) circle (3.2pt);
+\fill[dim!80] (2.90,2.10) circle (3.2pt);
+\fill[dim!80] (3.90,1.75) circle (3.2pt);
+\fill[dim!80] (4.80,1.55) circle (3.2pt);
+\fill[dim!80] (5.50,2.05) circle (3.2pt);
+\fill[dim!80] (5.75,2.90) circle (3.2pt);
+\fill[dim!80] (5.35,3.55) circle (3.2pt);
+\fill[dim!80] (6.00,3.95) circle (3.2pt);
+\fill[dim!80] (6.95,3.40) circle (3.2pt);
+\fill[dim!80] (7.85,3.80) circle (3.2pt);
+\fill[dim!80] (8.50,4.35) circle (3.2pt);
+\fill[dim!80] (8.35,5.00) circle (3.2pt);
+\fill[dim!80] (7.55,5.45) circle (3.2pt);
+\draw[cy,line width=1.2pt] (8.60,5.90) circle (6pt); \node[cy,font=\ommono\large,anchor=south west] at (8.90,6.00) {SRP};
+\end{scope}
+\node[anchor=north west,text=cy,font=\ommono\Large] at ($(current page.north west)+(2.4,-4.2)$) {MATURATRAINER MATHEMATIK \ \textperiodcentered\ \ LERNHEFT};
+\node[anchor=north west,text=am,font=\omtitle\bfseries\fontsize{110}{110}\selectfont] at ($(current page.north west)+(2.2,-5.2)$) {AG 3};
+\node[anchor=north west,text=white,font=\omtitle\bfseries\fontsize{38}{44}\selectfont,text width=16.5cm,align=left] (T) at ($(current page.north west)+(2.4,-10.6)$) {\hyphenpenalty=10000\exhyphenpenalty=10000 \mbox{Vektoren}};
+\node[anchor=north west,text=white!80,font=\omserif\itshape\fontsize{18}{24}\selectfont,text width=13cm,align=left] at ($(T.south west)+(0,-0.5)$) {Spitze minus Schaft, dann rechnet sich der Rest.};
+\node[anchor=south west,text=white!75,font=\ommono\large] at ($(current page.south west)+(2.4,3.2)$) {Station 3 von 17 \ \textperiodcentered\ \ zum Lesen und Drucken};
+\node[anchor=south west,text=dim,font=\ommono\small] at ($(current page.south west)+(2.4,2.3)$) {OpenMath \textperiodcentered\ Dezember 2026};
+\end{tikzpicture}
+\end{titlepage}
+
+\section*{Worum es geht}In jeder Matura kommen zwei oder drei Vektoraufgaben, meist kurze: Vektor aus zwei Punkten, Pfeil einzeichnen, parallel oder normal prüfen, Punkt auf einer Geraden. Hier probieren Sie jede Regel an einer Abbildung aus.
+
+\emph{Laut Grundkompetenzkatalog:} Vektoren als Zahlentupel und als Pfeile, Rechenoperationen, Geraden in Parameterform, Normalvektoren in $\mathbb{R}^2$.
+
+\begin{tabularx}{\linewidth}{@{}lL@{}}\textbf{\color{acc}AG 3.1} & Vektoren als Zahlentupel verständig einsetzen und im Kontext deuten können\\[3pt]
+\textbf{\color{acc}AG 3.2} & Vektoren geometrisch (als Punkte bzw. Pfeile) deuten und verständig einsetzen können\\[3pt]
+\textbf{\color{acc}AG 3.3} & Definitionen der Rechenoperationen mit Vektoren (Addition, Multiplikation mit einem Skalar, Skalarprodukt) kennen, Rechenoperationen verständig einsetzen und (auch geometrisch) deuten können\\[3pt]
+\textbf{\color{acc}AG 3.4} & Geraden in $\mathbb{R}^2$ durch Parameterdarstellungen und Gleichungen, in $\mathbb{R}^3$ durch Parameterdarstellungen angeben und diese Darstellungen interpretieren können; Lagebeziehungen (zwischen Geraden und zwischen Punkt und Gerade) analysieren, Schnittpunkte ermitteln können\\[3pt]
+\textbf{\color{acc}AG 3.5} & Normalvektoren in $\mathbb{R}^2$ aufstellen, verständig einsetzen und interpretieren können\\[3pt]\end{tabularx}
+\subsection*{Aufbau des Hefts}Jeder Abschnitt gehört zu einer Grundkompetenz, die am Rand steht. Er beginnt mit dem Ziel, erklärt den Stoff mit Definitionen und Beispielen und markiert typische Fehler mit einem Rufzeichen am Rand. Am Ende stehen das Wichtigste in Kürze und Aufgaben, die Lösungen folgen hinten im Heft.
+\renewcommand{\contentsname}{Inhalt}\setcounter{tocdepth}{1}\tableofcontents\clearpage
+\section{Vektoren als Listen im Kontext}
+\emph{Ziel:}\gkrand{AG 3.1}{Vektoren als Zahlentupel verständig einsetzen und im Kontext deuten können} Ein Vektor kann eine Liste sein. Summe und Vielfaches geben wieder eine Liste, das Skalarprodukt eine einzige Zahl.
+
+\noindent\emph{Eine Bäckerei notiert ihre Verkäufe als Listen: Montag $M$, Dienstag $D$, dazu die Preise $P$. Jede Liste ist ein Vektor.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small]
+\node at (0,0) {$M\cdot P=\begin{pmatrix}120\\45\\30\end{pmatrix}\cdot\begin{pmatrix}0{,}5\\1{,}2\\1{,}5\end{pmatrix}$};
+\node[anchor=west] at (2.6,0.60) {Semmel: $120\cdot 0{,}5=60$};
+\node[anchor=west] at (2.6,0.00) {Kipferl: $45\cdot 1{,}2=54$};
+\node[anchor=west] at (2.6,-0.60) {Brezel: $30\cdot 1{,}5=45$};
+\draw[amb] (2.6,-1.25) -- (7,-1.25); \node[anchor=west,text=amb] at (2.6,-1.6) {\textbf{Umsatz: 159 Euro}};
+\end{tikzpicture}\end{center}\caption{Montag $M$, Dienstag $D$ und Preise $P$ einer Bäckerei. $(M+D)\cdot P$ ist der Umsatz beider Tage.}\end{figure}
+
+\begin{defn}[Was die Rechnung bedeutet]\hfill\par\nopagebreak
+\textbf{Summe}\quad komponentenweise addieren, Bedeutung bleibt (z. B. Stück an zwei Tagen)\hfill{\small\color{black!65}Vektor}\nopagebreak\[A+B\]
+\textbf{Vielfaches}\quad jede Komponente mal $k$ (z. B. 10~\% mehr: $1{,}1\cdot A$)\hfill{\small\color{black!65}Vektor}\nopagebreak\[k\cdot A\]
+\textbf{Skalarprodukt}\quad Stück mal Preis, aufsummiert\hfill{\small\color{black!65}Zahl}\nopagebreak\[A\cdot P=a_1p_1+a_2p_2+a_3p_3\]
+\end{defn}
+\begin{bem}[Vektor oder Zahl?]\warnrand Ein Gesamtpreis ist eine Zahl. Wer dort eine Liste hinschreibt, hat nur multipliziert und vergessen zu addieren.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Jede Komponente hat in allen Vektoren derselben Aufgabe dieselbe Bedeutung, zum Beispiel „Anzahl Semmeln“.
+\item Summe und Vielfaches ergeben wieder eine Liste mit derselben Bedeutung.
+\item Stückzahlen mal Preise (Skalarprodukt) ergibt eine einzige Zahl: den Gesamtpreis.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:1}
+Was bedeutet der Ausdruck? $M$ und $D$: verkaufte Stück (Semmel, Kipferl, Brezel) am Montag und Dienstag, $P$: Preise in Euro. Ordnen Sie jedem Ausdruck die passende Bedeutung aus A bis F zu.\par\smallskip
+\begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\begin{tabular}{@{}lc@{}}$\displaystyle M\cdot P$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle M-D$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle (M+D)\cdot P$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle 0{,}9\cdot P$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]\end{tabular}\end{minipage}\hfill\begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\small\begin{tabularx}{\linewidth}{@{}lL@{}}A & Umsatz an beiden Tagen in Euro\\[2pt]
+B & verkaufte Stück je Sorte an beiden Tagen\\[2pt]
+C & Umsatz am Montag in Euro\\[2pt]
+D & Preis einer Semmel, eines Kipferls und einer Brezel zusammen\\[2pt]
+E & um wie viel Stück je Sorte am Montag mehr verkauft wurde\\[2pt]
+F & Preise nach 10~\% Rabatt\\[2pt]\end{tabularx}\end{minipage}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:2}
+Ein Kino verkauft Karten zu 9~€, 11~€ und 14~€. Am Freitag gingen $F=(120\,|\,80\,|\,35)$ Karten weg, am Samstag $S=(150\,|\,95\,|\,60)$. Was bedeutet $F+S$, was $(F+S)\cdot P$ mit $P=(9\,|\,11\,|\,14)$?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:3}
+Die Preise steigen um 5~\%. Geben Sie den Vektor der neuen Preise als Term an.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:4}
+Am Mittwoch wurden $W=(80\,|\,60\,|\,40)$ Stück verkauft, die Preise sind $P=(0{,}5\,|\,1{,}2\,|\,1{,}5)$ in Euro. Berechnen Sie $W\cdot P$ und geben Sie an, was die Zahl bedeutet.\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Punkte und Pfeile}
+\emph{Ziel:}\gkrand{AG 3.2}{Vektoren geometrisch (als Punkte bzw. Pfeile) deuten und verständig einsetzen können} Der Vektor von $A$ nach $B$ ist $B-A$: Spitze minus Schaft. Er sagt, wie weit nach rechts und wie weit nach oben.
+
+\noindent\emph{Eine Drohne fliegt geradlinig von $A$ nach $B$. Der Funkspruch mit dem Kurs soll so kurz wie möglich sein.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\small]
+\draw[black!12] (-1,-1) grid (7,5);
+\draw[black!55,->] (-1,0) -- (7.3,0) node[right,font=\scriptsize] {$x$};
+\draw[black!55,->] (0,-1) -- (0,5.3) node[above,font=\scriptsize] {$y$};
+\node[below,font=\tiny,black!60] at (-1,0) {-1};
+\node[below,font=\tiny,black!60] at (1,0) {1};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (3,0) {3};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (5,0) {5};
+\node[below,font=\tiny,black!60] at (6,0) {6};
+\node[below,font=\tiny,black!60] at (7,0) {7};
+\node[left,font=\tiny,black!60] at (0,-1) {-1};
+\node[left,font=\tiny,black!60] at (0,1) {1};
+\node[left,font=\tiny,black!60] at (0,2) {2};
+\node[left,font=\tiny,black!60] at (0,3) {3};
+\node[left,font=\tiny,black!60] at (0,4) {4};
+\node[left,font=\tiny,black!60] at (0,5) {5};
+\draw[amb,dashed,->,thick] (1,1) -- (5,1) node[midway,below] {$+4$};
+\draw[amb,dashed,->,thick] (5,1) -- (5,4) node[midway,right] {$+3$};
+\draw[acc,->,line width=1.4pt] (1,1) -- (5,4);
+\fill (1,1) circle (2.2pt) node[below left] {$A$}; \fill (5,4) circle (2.2pt) node[above] {$B$};
+\end{tikzpicture}\end{center}\caption{Der Vektor von $A=(1\,|\,1)$ nach $B=(5\,|\,4)$: 4 nach rechts, 3 nach oben, also $\overrightarrow{AB}=(4\,|\,3)$.}\end{figure}
+
+\begin{defn}[Vektor zwischen zwei Punkten]\hfill\par\nopagebreak
+\textbf{von $A$ nach $B$}\quad Spitze minus Schaft: so weit nach rechts, so weit nach oben\nopagebreak\[\overrightarrow{AB}=B-A\]
+\textbf{Gegenvektor}\quad gleich lang, entgegengesetzte Richtung, alle Vorzeichen umgedreht\nopagebreak\[\overrightarrow{BA}=-\overrightarrow{AB}\]
+\textbf{Punkt plus Vektor}\quad Wer bei $P$ startet und $\vec v$ geht, landet bei $Q$.\nopagebreak\[Q=P+\vec v\]
+\end{defn}
+\begin{bem}[Falsche Reihenfolge]\warnrand $A-B$ statt $B-A$ gibt den Gegenvektor. In SRP 17.09.2025, Aufgabe 4, kostete genau das den Punkt.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Vektor von $A$ nach $B$: $\overrightarrow{AB}=B-A$, Spitze minus Schaft.
+\item Ein Pfeil darf überall beginnen. Wer bei $P$ startet und $\vec v$ geht, landet bei $P+\vec v$.
+\item Komponenten ablesen: wie viele Kästchen nach rechts, wie viele nach oben (im Raum auch nach vorne).\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:5}
+Gegeben sind $A=(2\,|\,-1)$ und $B=(-3\,|\,4)$. Berechnen Sie $\overrightarrow{AB}$ und $\overrightarrow{BA}$.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:6}
+Von $P=(1\,|\,2\,|\,0)$ aus geht man um $\vec v=(3\,|\,-1\,|\,4)$. Wo landet man?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 17.09.2025, Aufgabe 4]\label{auf:7}
+In einem Quader $ABCDEFGH$ mit Grundfläche in der $xy$-Ebene gilt $A=(3\,|\,0\,|\,0)$ und $G=(0\,|\,4\,|\,6)$. Geben Sie $\overrightarrow{AG}$ an.\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Rechnen mit Vektoren}
+\emph{Ziel:}\gkrand{AG 3.3}{Definitionen der Rechenoperationen mit Vektoren (Addition, Multiplikation mit einem Skalar, Skalarprodukt) kennen, Rechenoperationen verständig einsetzen und (auch geometrisch) deuten können} Addieren heißt Pfeile aneinanderhängen. Parallel heißt: ein Faktor für alle Komponenten. Normal heißt: Skalarprodukt 0.
+
+\noindent\emph{Ein Boot fährt mit Kurs $\vec a$, die Strömung schiebt es zusätzlich um $\vec b$. Wo landet es? Hintereinander gehängte Pfeile geben die Antwort.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\small]
+\draw[black!12] (-1,-1) grid (6,5);
+\draw[black!55,->] (-1,0) -- (6.3,0) node[right,font=\scriptsize] {$x$};
+\draw[black!55,->] (0,-1) -- (0,5.3) node[above,font=\scriptsize] {$y$};
+\node[below,font=\tiny,black!60] at (-1,0) {-1};
+\node[below,font=\tiny,black!60] at (1,0) {1};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (3,0) {3};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (5,0) {5};
+\node[below,font=\tiny,black!60] at (6,0) {6};
+\node[left,font=\tiny,black!60] at (0,-1) {-1};
+\node[left,font=\tiny,black!60] at (0,1) {1};
+\node[left,font=\tiny,black!60] at (0,2) {2};
+\node[left,font=\tiny,black!60] at (0,3) {3};
+\node[left,font=\tiny,black!60] at (0,4) {4};
+\node[left,font=\tiny,black!60] at (0,5) {5};
+\draw[acc,->,line width=1.3pt] (0,0) -- (3,1) node[midway,below right] {$\vec a$};
+\draw[black!70,->,line width=1.1pt] (3,1) -- (4,3) node[midway,right] {$\vec b$};
+\draw[amb,->,line width=1.5pt] (0,0) -- (4,3) node[midway,above left] {$\vec a+\vec b$};
+\end{tikzpicture}\end{center}\caption{Summe als Aneinanderhängen: $\vec a=(3\,|\,1)$, $\vec b=(1\,|\,2)$, $\vec a+\vec b=(4\,|\,3)$.}\end{figure}
+
+\begin{defn}[Rechenregeln]\hfill\par\nopagebreak
+\textbf{Summe}\quad Pfeile aneinanderhängen\nopagebreak\[\vec a+\vec b=\begin{pmatrix}a_1+b_1\\a_2+b_2\end{pmatrix}\]
+\textbf{Vielfaches}\quad strecken, bei $k<0$ umdrehen\nopagebreak\[k\cdot\vec a=\begin{pmatrix}k\,a_1\\k\,a_2\end{pmatrix}\]
+\textbf{parallel}\quad derselbe Faktor $k$ für alle Komponenten\nopagebreak\[\vec b=k\cdot\vec a\]
+\textbf{Skalarprodukt}\quad positiv: spitzer Winkel, 0: rechter Winkel (normal), negativ: stumpfer\nopagebreak\[\vec a\cdot\vec b=a_1b_1+a_2b_2\]
+\textbf{Länge}\quad Pythagoras: Die Komponenten sind die Katheten, der Pfeil ist die Hypotenuse. Im Raum kommt $a_3^2$ dazu.\nopagebreak\[|\vec a|=\sqrt{a_1^2+a_2^2}\]
+\end{defn}
+\begin{bem}[Parallel nur mit einem Faktor]\warnrand $(-2\,|\,-4\,|\,-6)$ ist nicht parallel zu $(1\,|\,-2\,|\,3)$: erste Komponente Faktor $-2$, zweite Faktor $2$ (SRP 22.09.2026, Aufgabe 3).\end{bem}
+\begin{weg}[Einen Pfeil aus zwei Vektoren einzeichnen]
+In einem Kästchengitter sind $\vec u=(1\,|\,3)$, $\vec v=(3\,|\,2)$ und der Punkt $A=(6\,|\,2)$ gegeben. Zeichnen Sie $\vec w=3\vec u-2\vec v$ ausgehend von $A$ ein.\idee{Erst in Komponenten rechnen, dann den Pfeil an $A$ ansetzen.}\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=4pt]\item $3\vec u=(3\,|\,9)$, $2\vec v=(6\,|\,4)$\hfill{\small\color{black!60}Vielfache}
+\item $\vec w=(3-6\,|\,9-4)=(-3\,|\,5)$\hfill{\small\color{black!60}Differenz}
+\item Spitze bei $A+\vec w=(3\,|\,7)$\hfill{\small\color{black!60}an $A$ abtragen}\end{enumerate}\textbf{Ergebnis.} 3 Kästchen nach links, 5 nach oben, Spitze bei $(3\,|\,7)$ (SRP 13.01.2026, Aufgabe 4).\end{weg}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Addieren heißt Pfeile aneinanderhängen. $k\cdot\vec a$ streckt, ein negatives $k$ dreht die Richtung um.
+\item Parallel: $\vec b=k\cdot\vec a$ mit demselben $k$ für alle Komponenten.
+\item Normal: $\vec a\cdot\vec b=0$. Länge: $|\vec a|=\sqrt{a_1^2+a_2^2\,(+a_3^2)}$.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:8}
+Gegeben sind $\vec a=(2\,|\,-1)$ und $\vec b=(1\,|\,3)$. Berechnen Sie $2\vec a-\vec b$ und $\vec a\cdot\vec b$.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:9}
+Ist $(6\,|\,-3\,|\,9)$ parallel zu $(2\,|\,-1\,|\,3)$? Ist $(1\,|\,2\,|\,0)$ normal zu $(2\,|\,-1\,|\,3)$?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 22.09.2026, Aufgabe 3]\label{auf:10}
+Berechnen Sie die Länge von $\vec a=(1\,|\,-2\,|\,3)$ (auf zwei Dezimalstellen).\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Geraden}
+\emph{Ziel:}\gkrand{AG 3.4}{Geraden in $\mathbb{R}^2$ durch Parameterdarstellungen und Gleichungen, in $\mathbb{R}^3$ durch Parameterdarstellungen angeben und diese Darstellungen interpretieren können; Lagebeziehungen (zwischen Geraden und zwischen Punkt und Gerade) analysieren, Schnittpunkte ermitteln können} Eine Gerade ist ein Startpunkt plus ein Vielfaches der Richtung: $X=P+t\cdot\vec g$. Der Parameter $t$ sagt, wie oft man $\vec g$ geht.
+
+\noindent\emph{Ein Schiff startet im Hafen $P$ und legt pro Stunde den Vektor $\vec g$ zurück. Wo ist es nach $t$ Stunden?}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\small]
+\draw[black!12] (-3,-2) grid (8,5);
+\draw[black!55,->] (-3,0) -- (8.3,0) node[right,font=\scriptsize] {$x$};
+\draw[black!55,->] (0,-2) -- (0,5.3) node[above,font=\scriptsize] {$y$};
+\node[below,font=\tiny,black!60] at (-2,0) {-2};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (6,0) {6};
+\node[below,font=\tiny,black!60] at (8,0) {8};
+\node[left,font=\tiny,black!60] at (0,-2) {-2};
+\node[left,font=\tiny,black!60] at (0,2) {2};
+\node[left,font=\tiny,black!60] at (0,4) {4};
+\clip (-3,-2) rectangle (8,5); \draw[black!60,thick] (-5,-2) -- (9,5);
+\fill[black] (-1,0) circle (2.4pt) node[below right,font=\scriptsize] {$t=-1$};
+\fill[black] (1,1) circle (2.4pt) node[below right,font=\scriptsize] {$t=0$};
+\fill[black] (3,2) circle (2.4pt) node[below right,font=\scriptsize] {$t=1$};
+\fill[amb] (5,3) circle (2.4pt) node[below right,font=\scriptsize] {$t=2$};
+\draw[acc,->,line width=1.4pt] (1,1) -- (3,2) node[midway,above left] {$\vec g$}; \node[above left] at (1,1) {$P$};
+\end{tikzpicture}\end{center}\caption{Punkte $X=P+t\cdot\vec g$ für $t=-1, 0, 1, 2$. Halbe Werte liegen dazwischen.}\end{figure}
+
+\begin{defn}[Lage zweier Geraden prüfen]\hfill\par\nopagebreak
+\textbf{1. Richtungen}\quad Vielfaches oder nicht\nopagebreak\[\vec h=k\cdot\vec g\ ?\]
+\textbf{2a. ja}\quad ja: identisch, nein: parallel\nopagebreak\[P\in h\ ?\]
+\textbf{2b. nein}\quad Lösung: Schnittpunkt; im Raum ohne Lösung: windschief\nopagebreak\[P+t\vec g=Q+s\vec h\]
+\end{defn}
+\begin{bem}[Andere Startpunkte beweisen nichts]\warnrand Verschiedene Startpunkte heißen nicht verschiedene Geraden. Erst einen Punkt von $g$ in $h$ einsetzen (SRP 13.01.2026, Aufgabe 5).\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item $g\colon X=P+t\cdot\vec g$: Startpunkt plus Vielfaches des Richtungsvektors.
+\item Der Parameter sagt, wie oft man $\vec g$ geht: $t=0$ ist $P$, $t=1$ ist $P+\vec g$, negative $t$ gehen zurück.
+\item Lage: Richtungsvektoren parallel? Dann einen Punkt prüfen (identisch oder parallel). Sonst gleichsetzen (Schnittpunkt oder im Raum windschief).\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:11}
+Welche Lage? $g\colon X=(1\,|\,0\,|\,2)+t\cdot(1\,|\,2\,|\,-1)$ Ordnen Sie jeder Geraden $h$ ihre Lage zu $g$ zu.\par\smallskip
+\begin{tabular}{@{}lc@{}}$\displaystyle h\colon X=(3\,|\,4\,|\,0)+s\cdot(-2\,|\,-4\,|\,2)$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle h\colon X=(0\,|\,0\,|\,0)+s\cdot(2\,|\,4\,|\,-2)$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle h\colon X=(1\,|\,0\,|\,2)+s\cdot(0\,|\,1\,|\,0)$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle h\colon X=(0\,|\,0\,|\,5)+s\cdot(1\,|\,0\,|\,0)$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]\end{tabular}\par\smallskip{\small\begin{tabularx}{\linewidth}{@{}lL@{}}A & identisch\\[2pt]
+B & parallel, nicht identisch\\[2pt]
+C & schneidend\\[2pt]
+D & windschief\\[2pt]\end{tabularx}}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:12}
+Stellen Sie die Gerade durch $A=(1\,|\,2\,|\,0)$ und $B=(3\,|\,1\,|\,4)$ auf. Liegt $C=(5\,|\,0\,|\,8)$ darauf?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:13}
+Sind $g\colon X=(0\,|\,1)+t\cdot(2\,|\,1)$ und $h\colon X=(4\,|\,3)+s\cdot(-4\,|\,-2)$ identisch?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 11.05.2026, Aufgabe 2]\label{auf:14}
+Gegeben ist $g\colon X=R+m\cdot\overrightarrow{RS}$. Verlängert man die Strecke $RS$ um zwei Drittel ihrer Länge über $S$ hinaus, erhält man $T$. Geben Sie $m$ für den Punkt $T$ an.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 11.05.2026, Aufgabe 5]\label{auf:15}
+$g\colon y=2x-6$ und $h\colon X=(1\,|\,1)+t\cdot(4\,|\,b)$ sind parallel. Ermitteln Sie $b$.\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Normalvektoren in der Ebene}
+\emph{Ziel:}\gkrand{AG 3.5}{Normalvektoren in $\mathbb{R}^2$ aufstellen, verständig einsetzen und interpretieren können} Kippen: Zu $(a\,|\,b)$ ist $(-b\,|\,a)$ normal. In $ax+by=c$ steht der Normalvektor $(a\,|\,b)$ schon vorne.
+
+\noindent\emph{Eine Straße verläuft quer zum Pfeil $\vec n$. Alle Punkte der Straße erfüllen dieselbe Gleichung.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\small]
+\draw[black!12] (-2,-1) grid (5,5);
+\draw[black!55,->] (-2,0) -- (5.3,0) node[right,font=\scriptsize] {$x$};
+\draw[black!55,->] (0,-1) -- (0,5.3) node[above,font=\scriptsize] {$y$};
+\node[below,font=\tiny,black!60] at (-2,0) {-2};
+\node[below,font=\tiny,black!60] at (-1,0) {-1};
+\node[below,font=\tiny,black!60] at (1,0) {1};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (3,0) {3};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (5,0) {5};
+\node[left,font=\tiny,black!60] at (0,-1) {-1};
+\node[left,font=\tiny,black!60] at (0,1) {1};
+\node[left,font=\tiny,black!60] at (0,2) {2};
+\node[left,font=\tiny,black!60] at (0,3) {3};
+\node[left,font=\tiny,black!60] at (0,4) {4};
+\node[left,font=\tiny,black!60] at (0,5) {5};
+\begin{scope}\clip (-2,-1) rectangle (5,5);
+\draw[black!70,thick] (-1,6) -- (3.5,-3) node[pos=.12,left] {$2x+y=4$};
+\end{scope}
+\draw[acc,->,line width=1.4pt] (1,2) -- (3,3) node[right] {$\vec n=(2\,|\,1)$};
+\draw[amb,->,line width=1.4pt] (1,2) -- (0,4) node[left] {$(-1\,|\,2)$};
+\draw[black!60] (1.3578,2.1789) -- (1.1789,2.5367) -- (0.8211,2.3578);
+\fill (1,2) circle (2.2pt) node[below] {$P$};
+\end{tikzpicture}\end{center}\caption{Gerade durch $P=(1\,|\,2)$ mit Normalvektor $\vec n=(2\,|\,1)$: $2x+y=4$. Der Richtungsvektor $(-1\,|\,2)$ ist $\vec n$ gekippt.}\end{figure}
+
+\begin{defn}[Normalvektorform]\hfill\par\nopagebreak
+\textbf{Gleichung}\quad ausmultipliziert: $n_1x+n_2y=n_1p_1+n_2p_2$\nopagebreak\[\vec n\cdot X=\vec n\cdot P\]
+\textbf{ablesen}\quad Richtungsvektor $(-b\,|\,a)$\nopagebreak\[a x+b y=c\ \Rightarrow\ \vec n=(a\,|\,b)\]
+\textbf{aus Steigung}\quad Richtungsvektor $(1\,|\,k)$\nopagebreak\[y=kx+d\ \Rightarrow\ \vec n=(k\,|\,-1)\]
+\end{defn}
+\begin{bem}[Nur tauschen reicht nicht]\warnrand $(2\,|\,3)$ und $(3\,|\,2)$ sind nicht normal: $6+6=12$. Ohne Vorzeichenwechsel kein rechter Winkel.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Kippen: Zu $(a\,|\,b)$ ist $(-b\,|\,a)$ normal, ebenso $(b\,|\,-a)$. Komponenten tauschen, ein Vorzeichen ändern.
+\item In $a\cdot x+b\cdot y=c$ ist $(a\,|\,b)$ ein Normalvektor der Geraden.
+\item Zu $y=k\cdot x+d$ gehören der Richtungsvektor $(1\,|\,k)$ und der Normalvektor $(k\,|\,-1)$.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:16}
+Geben Sie zwei verschiedene Normalvektoren zu $(3\,|\,-2)$ an.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:17}
+Stellen Sie eine Gleichung der Geraden durch $P=(2\,|\,1)$ mit Normalvektor $(3\,|\,-1)$ auf.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 22.09.2026, Aufgabe 4]\label{auf:18}
+$\vec a=(4\,|\,2)$ und $\vec b=(-4\,|\,b_2)$ stehen normal aufeinander. Geben Sie $b_2$ an.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 08.05.2025, Aufgabe 5]\label{auf:19}
+Die Gerade $g$ geht durch $(-3\,|\,1)$ und $(3\,|\,-3)$. Ein Normalvektor ist $\vec n=(2\,|\,n_2)$. Geben Sie $n_2$ an.\linien{2}\end{auf}
+\clearpage\section{Zusammenfassung}\gkrand{AG 3}{alle Grundkompetenzen dieses Hefts}
+\begin{tabularx}{\linewidth}{@{}P{2.5cm}C{4.4cm}P{2.9cm}L@{}}\toprule \textbf{Begriff} & \textbf{Formel} & \textbf{Bedeutung} & \textbf{Hinweis}\\\midrule
+Verbindungsvektor & $\displaystyle \overrightarrow{AB}=B-A$ & Spitze minus Schaft & \\[8pt]
+Skalarprodukt & $\displaystyle \vec a\cdot\vec b=a_1b_1+a_2b_2$ & Zahl; 0 heißt normal & \\[8pt]
+parallel & $\displaystyle \vec b=k\cdot\vec a$ & ein Faktor für alle & \\[8pt]
+Länge & $\displaystyle |\vec a|=\sqrt{a_1^2+a_2^2}$ &  & \texttt{\small Länge(a)}\\[8pt]
+Gerade & $\displaystyle X=P+t\cdot\vec g$ & $t$: wie oft $\vec g$ & \texttt{\small Gerade(A, B)}\\[8pt]
+Normalvektor & $\displaystyle (a\,|\,b)\perp(-b\,|\,a)$ & kippen & \\[8pt]
+Normalvektorform & $\displaystyle \vec n\cdot X=\vec n\cdot P$ & $ax+by=c$ & \\[8pt]\bottomrule\end{tabularx}
+\paragraph{AG 3.1 Vektoren als Listen im Kontext} Jede Komponente hat in allen Vektoren derselben Aufgabe dieselbe Bedeutung, zum Beispiel „Anzahl Semmeln“. Summe und Vielfaches ergeben wieder eine Liste mit derselben Bedeutung. Stückzahlen mal Preise (Skalarprodukt) ergibt eine einzige Zahl: den Gesamtpreis.
+\paragraph{AG 3.2 Punkte und Pfeile} Vektor von $A$ nach $B$: $\overrightarrow{AB}=B-A$, Spitze minus Schaft. Ein Pfeil darf überall beginnen. Wer bei $P$ startet und $\vec v$ geht, landet bei $P+\vec v$. Komponenten ablesen: wie viele Kästchen nach rechts, wie viele nach oben (im Raum auch nach vorne).
+\paragraph{AG 3.3 Rechnen mit Vektoren} Addieren heißt Pfeile aneinanderhängen. $k\cdot\vec a$ streckt, ein negatives $k$ dreht die Richtung um. Parallel: $\vec b=k\cdot\vec a$ mit demselben $k$ für alle Komponenten. Normal: $\vec a\cdot\vec b=0$. Länge: $|\vec a|=\sqrt{a_1^2+a_2^2\,(+a_3^2)}$.
+\paragraph{AG 3.4 Geraden} $g\colon X=P+t\cdot\vec g$: Startpunkt plus Vielfaches des Richtungsvektors. Der Parameter sagt, wie oft man $\vec g$ geht: $t=0$ ist $P$, $t=1$ ist $P+\vec g$, negative $t$ gehen zurück. Lage: Richtungsvektoren parallel? Dann einen Punkt prüfen (identisch oder parallel). Sonst gleichsetzen (Schnittpunkt oder im Raum windschief).
+\paragraph{AG 3.5 Normalvektoren in der Ebene} Kippen: Zu $(a\,|\,b)$ ist $(-b\,|\,a)$ normal, ebenso $(b\,|\,-a)$. Komponenten tauschen, ein Vorzeichen ändern. In $a\cdot x+b\cdot y=c$ ist $(a\,|\,b)$ ein Normalvektor der Geraden. Zu $y=k\cdot x+d$ gehören der Richtungsvektor $(1\,|\,k)$ und der Normalvektor $(k\,|\,-1)$.
+\clearpage\section*{Lösungen der Aufgaben}\addcontentsline{toc}{section}{Lösungen der Aufgaben}\markright{Lösungen}
+\textbf{Aufgabe \ref{auf:1}}\quad $M\cdot P\to$ C, $M-D\to$ E, $(M+D)\cdot P\to$ A, $0{,}9\cdot P\to$ F\par\smallskip
+\textbf{Aufgabe \ref{auf:2}}\quad $F+S=(270\,|\,175\,|\,95)$ ist die Anzahl der verkauften Karten je Sorte an beiden Tagen. $(F+S)\cdot P=270\cdot 9+175\cdot 11+95\cdot 14=5\,685$ sind die Einnahmen in Euro an beiden Tagen.\par\smallskip
+\textbf{Aufgabe \ref{auf:3}}\quad $1{,}05\cdot P$.\par\smallskip
+\textbf{Aufgabe \ref{auf:4}}\quad $80\cdot 0{,}5+60\cdot 1{,}2+40\cdot 1{,}5=40+72+60=172$. Der Umsatz am Mittwoch beträgt 172~€.\par\smallskip
+\textbf{Aufgabe \ref{auf:5}}\quad $\overrightarrow{AB}=(-5\,|\,5)$, $\overrightarrow{BA}=(5\,|\,-5)$.\par\smallskip
+\textbf{Aufgabe \ref{auf:6}}\quad $P+\vec v=(4\,|\,1\,|\,4)$.\par\smallskip
+\textbf{Aufgabe \ref{auf:7}}\quad $\overrightarrow{AG}=G-A=(0-3\,|\,4-0\,|\,6-0)=(-3\,|\,4\,|\,6)$.\par\smallskip
+\textbf{Aufgabe \ref{auf:8}}\quad $2\vec a-\vec b=(3\,|\,-5)$, $\vec a\cdot\vec b=2-3=-1$.\par\smallskip
+\textbf{Aufgabe \ref{auf:9}}\quad Ja, Faktor 3 in allen Komponenten. Ja, $2-2+0=0$.\par\smallskip
+\textbf{Aufgabe \ref{auf:10}}\quad $|\vec a|=\sqrt{1+4+9}=\sqrt{14}\approx 3{,}74$.\par\smallskip
+\textbf{Aufgabe \ref{auf:11}}\quad $h\colon X=(3\,|\,4\,|\,0)+s\cdot(-2\,|\,-4\,|\,2)\to$ A, $h\colon X=(0\,|\,0\,|\,0)+s\cdot(2\,|\,4\,|\,-2)\to$ B, $h\colon X=(1\,|\,0\,|\,2)+s\cdot(0\,|\,1\,|\,0)\to$ C, $h\colon X=(0\,|\,0\,|\,5)+s\cdot(1\,|\,0\,|\,0)\to$ D\par\smallskip
+\textbf{Aufgabe \ref{auf:12}}\quad $g\colon X=(1\,|\,2\,|\,0)+t\cdot(2\,|\,-1\,|\,4)$. Für $t=2$ ergibt sich $(5\,|\,0\,|\,8)$, $C$ liegt auf $g$.\par\smallskip
+\textbf{Aufgabe \ref{auf:13}}\quad Die Richtungsvektoren sind parallel. $(4\,|\,3)=(0\,|\,1)+2\cdot(2\,|\,1)$ liegt auf $g$. Also identisch.\par\smallskip
+\textbf{Aufgabe \ref{auf:14}}\quad $m=1$ führt genau zu $S$, dazu kommen $\frac{2}{3}$: $m=\frac{5}{3}$.\par\smallskip
+\textbf{Aufgabe \ref{auf:15}}\quad Steigung 2 heißt Richtungsvektor $(1\,|\,2)$. $(4\,|\,b)$ ist das 4-Fache, also $b=8$.\par\smallskip
+\textbf{Aufgabe \ref{auf:16}}\quad Zum Beispiel $(2\,|\,3)$ und $(-4\,|\,-6)$. Jedes Vielfache von $(2\,|\,3)$ außer dem Nullvektor passt.\par\smallskip
+\textbf{Aufgabe \ref{auf:17}}\quad $3x-y=3\cdot 2-1\cdot 1=5$.\par\smallskip
+\textbf{Aufgabe \ref{auf:18}}\quad $4\cdot(-4)+2\cdot b_2=0$, also $b_2=8$.\par\smallskip
+\textbf{Aufgabe \ref{auf:19}}\quad Richtung $(6\,|\,-4)$, gekürzt $(3\,|\,-2)$. Gekippt: $(2\,|\,3)$, also $n_2=3$.\par\smallskip
+\end{document}

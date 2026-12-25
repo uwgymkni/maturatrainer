@@ -11,10 +11,13 @@ const SPRUCH=['Heimvorteil genutzt.','Hier fließt die Mürz in die Mur, ganz oh
 const S={i:gk=>M.KERN.indexOf(gk)};
 /* Flughöhe: für wie viele der 36 Punkte sitzt der Stoff ungefähr?
    Teil 1 (24 Punkte): jede Grundkompetenz zählt so oft, wie sie in den 17 Terminen kam. Teil 2 (12 Punkte): fünf Muster zu gleichen Teilen.
-   Eine geschaffte Station zählt 70 %, jede gelungene Wiederholung 15 % mehr. Eine offene falsche Aufgabe zieht 20 % ab. */
+   Eine bearbeitete Station zählt 30 %. War eine Abschlussaufgabe ohne Blick in die Lösung richtig, sind es 60 %. Jede gelungene Wiederholung bringt 20 % dazu.
+   Teil 2 zählt nur zur Hälfte, bis eine ganze Teil-2-Aufgabe geübt oder eine Probematura abgegeben ist: Fünf Muster zu kennen ist noch keine gelöste Aufgabe. */
 const NEU={'WS 3.4':8,'WS 3.5':8},wt=x=>NEU[x.gk]||x.n||0;
-function kraft(d,gk){if(!(d.gk||{})[gk])return 0;const z=(d.gz||{})[gk],s=z?Math.min(2,(z.s||0)):0,offen=Object.keys(d.wv||{}).some(k=>k.indexOf(gk+':')===0);return Math.max(.3,.7+.15*s-(offen?.2:0))}
-function hoehe(d){const A=M.all(),T1=A.filter(x=>x.g!==M.T2),sum=T1.reduce((s,x)=>s+wt(x),0)||1,t1=T1.reduce((s,x)=>s+wt(x)*kraft(d,x.gk),0)*24/sum,t2=A.filter(x=>x.g===M.T2).reduce((s,x)=>s+kraft(d,x.gk),0)*12/5;return {h:t1+t2,t1,t2}}
+function kraft(d,gk){if(!(d.gk||{})[gk])return 0;const ca=d.ca||{},gut=Object.keys(ca).some(k=>k.indexOf(gk+':')===0&&ca[k].s>=1&&!ca[k].l),z=(d.gz||{})[gk],s=z?Math.min(2,(z.s||0)):0;return Math.min(1,(gut?.6:.3)+.2*s)}
+/* Ganze Teil-2-Aufgabe: in „Üben“ mindestens zwei Teilaufgaben derselben Aufgabe richtig, oder eine abgegebene Probematura */
+function ganzT2(d){if(letzte(d))return true;const n={},r=((d.ue||{}).res)||{};return Object.keys(r).some(k=>{const m=k.match(/^(.+:2[5-8])[a-z]\d*$/);return m&&r[k].p>=1&&(n[m[1]]=(n[m[1]]||0)+1)>=2})}
+function hoehe(d){const A=M.all(),T1=A.filter(x=>x.g!==M.T2),sum=T1.reduce((s,x)=>s+wt(x),0)||1,t1=T1.reduce((s,x)=>s+wt(x)*kraft(d,x.gk),0)*24/sum,halb=!ganzT2(d),t2=A.filter(x=>x.g===M.T2).reduce((s,x)=>s+kraft(d,x.gk),0)*12/5*(halb?.5:1);return {h:t1+t2,t1,t2,halb}}
 const STUFEN=[[17,'Genügend'],[22,'Befriedigend'],[27,'Gut'],[32,'Sehr gut']];
 const note=p=>p>=32?'Sehr gut':p>=27?'Gut':p>=22?'Befriedigend':p>=17?'Genügend':'Nicht genügend';
 /* Lichter und Lage des Flugzeugs */

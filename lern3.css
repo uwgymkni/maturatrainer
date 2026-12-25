@@ -93,3 +93,6 @@ html.beamer .blatt{max-width:1080px}html.beamer .scn-main.side.v3{grid-template-
 html.hell .v3 .auf:not(.ask,.ok,.done){background:var(--creme)}html.hell .v3 .auf:not(.ask,.ok,.done) .auf-k{color:var(--licht2)}html.hell .v3 .auf .chip{background:rgba(5,9,18,.72)}html.hell .v3 .auf .chip:hover{background:#050912}
 html.hell .landung{background:linear-gradient(#0a1329,#0c1736 16%,#0a1328 32%,#050912 72%)}
 html.hell .flz ellipse{fill:#C98A2A}
+/* Aufgabenblatt: Die Bilder sind für Papier gezeichnet. lern.css hellt sie für dunklen Grund auf, auf dem Blatt gilt das nicht. */
+.check .paper :is(.abb,.zul,.zuz) [stroke="#1F2A44"]{stroke:#1F2A44}.check .paper :is(.abb,.zul,.zuz) [fill="#1F2A44"]{fill:#1F2A44}.check .paper .abb [stroke^="rgba(31"]{stroke:rgba(31,42,68,.2)}
+.fmth{margin:10px 0 4px;padding:10px 14px;border-radius:10px;background:#FFF4DC;border:1px solid #E9C67A;color:#5A4410;font-size:15px;line-height:1.4}.blatt.zuord .fmth{background:var(--creme,#2b1d08);border-color:transparent;color:var(--licht2)}

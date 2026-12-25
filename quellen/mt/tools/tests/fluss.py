@@ -1,0 +1,35 @@
+import asyncio
+from playwright.async_api import async_playwright
+U='http://localhost:8765/'
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch();pg=await b.new_page(viewport={'width':1180,'height':820})
+        pg.on('pageerror',lambda e:print('FEHLER',e));pg.on('console',lambda m:m.type=='error' and print('KONSOLE',m.text[:200]))
+        D=lambda q:pg.evaluate("q=>{const d=JSON.parse(localStorage.getItem('maturatrainer.v1')||'{}');return q.split('.').reduce((a,k)=>a&&a[k],d)}",q)
+        await pg.goto(U+'index.html');await pg.wait_for_timeout(1200);await pg.screenshot(path='/tmp/s/start0.png')
+        print('Start:',await pg.evaluate("()=>[...document.querySelectorAll('a,button')].map(a=>a.innerText.replace(/\\s+/g,' ').trim()+' → '+(a.getAttribute('href')||'')).filter(t=>/fliegen/.test(t))"))
+        await pg.goto(U+'grundkompetenzen.html');await pg.wait_for_timeout(900);await pg.screenshot(path='/tmp/s/alle0.png',full_page=True)
+        print('Gebiete:',await pg.evaluate("()=>[...document.querySelectorAll('a')].map(a=>a.innerText.replace(/\\s+/g,' ').trim()+' → '+(a.getAttribute('href')||'')).filter(t=>/[Ww]eiter|[Bb]eginn|[Ss]tart/.test(t)).slice(0,6)"))
+        await pg.goto(U+'grundkompetenzen.html#ws1-1-3-a');await pg.wait_for_timeout(1500)
+        c=pg.locator('.wk.check');n=await c.count();print('Aufgaben',n)
+        await c.nth(0).locator('[data-a=chk]').click();print('leer →',await c.nth(0).locator('.fb').inner_text(),'| geschafft',await D('gk'))
+        await c.nth(0).locator('input').first.fill('220');await c.nth(0).locator('[data-a=chk]').click();await pg.wait_for_timeout(400)
+        print('falsch →',await c.nth(0).locator('.fb').inner_text(),'| geschafft',await D('gk'),'| offen',await D('ue.res'),await D('wv'));await pg.screenshot(path='/tmp/s/falsch.png')
+        await pg.reload();await pg.wait_for_timeout(1200);print('nach Neuladen:',await pg.locator('.wk.check').nth(0).locator('input').first.input_value(),'|',await pg.locator('.wk.check').nth(0).locator('.fb').inner_text())
+        # eigene Aufgabe (nicht SRP) falsch
+        k=await pg.evaluate("()=>{for(const [g,x] of Object.entries(GKDATA))for(const s of x.stations){}return 0}")
+        await pg.goto(U+'grundkompetenzen.html#ag2-3-1-a');await pg.wait_for_timeout(1500);c=pg.locator('.wk.check')
+        await c.nth(0).locator('input').first.fill('4');await c.nth(0).locator('[data-a=chk]').click();await pg.wait_for_timeout(300)
+        print('eigene →',await c.nth(0).locator('.fb').inner_text(),'|',await D('wv'))
+        await pg.goto(U+'probematura.html#ueben');await pg.wait_for_timeout(1500);await pg.screenshot(path='/tmp/s/ueben1.png',full_page=True)
+        print('Üben:',(await pg.inner_text('body'))[:900].replace('\n',' | '))
+        await pg.goto(U+'index.html');await pg.wait_for_timeout(1200);await pg.screenshot(path='/tmp/s/start1.png')
+        print('Start danach:',await pg.evaluate("()=>[...document.querySelectorAll('a,button')].map(a=>a.innerText.replace(/\\s+/g,' ').trim()+' → '+(a.getAttribute('href')||'')).filter(t=>/fliegen/.test(t))"))
+        await pg.goto(U+'grundkompetenzen.html');await pg.wait_for_timeout(900)
+        print('Gebiete danach:',await pg.evaluate("()=>[...document.querySelectorAll('a')].map(a=>a.innerText.replace(/\\s+/g,' ').trim()+' → '+(a.getAttribute('href')||'')).filter(t=>/[Ww]eiter|[Bb]eginn|[Ss]tart/.test(t)).slice(0,6)"))
+        await pg.goto(U+'grundkompetenzen.html#ws1-1-3-a');await pg.wait_for_timeout(1200);c=pg.locator('.wk.check')
+        await c.nth(0).locator('input').first.fill('90');await c.nth(0).locator('[data-a=chk]').click();await pg.wait_for_timeout(300);print('richtig →',await c.nth(0).locator('.fb').inner_text(),'| offen',await D('ue.res'),await D('wv'))
+        await pg.locator('[data-beamer]').first.click();await pg.wait_for_timeout(500);await pg.goto(U+'grundkompetenzen.html#ws1-3-1');await pg.wait_for_timeout(1000);await pg.screenshot(path='/tmp/s/beamer.png')
+        print('Beamer',await pg.evaluate("()=>document.documentElement.className"))
+        await b.close()
+asyncio.run(main())

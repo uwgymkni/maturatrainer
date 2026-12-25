@@ -1,0 +1,296 @@
+\documentclass[a4paper,11pt,headings=standardclasses,numbers=noenddot]{scrartcl}
+\usepackage[left=24mm,textwidth=128mm,marginparsep=7mm,marginparwidth=38mm,top=26mm,bottom=28mm,headsep=9mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usepackage{unicode-math}
+\usepackage{newunicodechar}\newunicodechar{σ}{\ensuremath{\sigma}}\newunicodechar{μ}{\ensuremath{\mu}}\newunicodechar{≠}{\ensuremath{\neq}}\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\setmathfont{latinmodern-math.otf}
+\usepackage[provide=*,ngerman]{babel}
+\usepackage{xcolor}
+\definecolor{acc}{HTML}{1E4A7A}\definecolor{warn}{HTML}{8E2B23}\definecolor{amb}{HTML}{B8690A}\definecolor{night}{HTML}{0C1220}\definecolor{cy}{HTML}{5CE1E6}\definecolor{am}{HTML}{E08A12}\definecolor{dim}{HTML}{8A97AD}
+\newfontfamily\omtitle[Path=/home/claude/mt/fonts/,UprightFont=space-grotesk-latin-500-normal.ttf,BoldFont=space-grotesk-latin-700-normal.ttf]{SpaceGrotesk}
+\newfontfamily\ommono[Path=/home/claude/mt/fonts/,UprightFont=b612-mono-latin-400-normal.ttf,BoldFont=b612-mono-latin-700-normal.ttf]{B612Mono}
+\newfontfamily\omserif[Path=/home/claude/mt/fonts/,UprightFont=source-serif-4-latin-400-normal.ttf,ItalicFont=source-serif-4-latin-400-italic.ttf]{SourceSerif}
+\usepackage{tikz}\usetikzlibrary{calc}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx,booktabs,array,enumitem,caption,qrcode,needspace,marginnote}
+\newcolumntype{L}{>{\raggedright\arraybackslash\hspace{0pt}}X}\newcolumntype{P}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\usepackage{microtype}
+\usepackage{animate}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\numberwithin{figure}{section}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 2pt}
+\linespread{1.06}
+\setkomafont{section}{\Large\sffamily\bfseries\color{acc}}
+\setkomafont{subsection}{\large\sffamily\bfseries}
+\setkomafont{descriptionlabel}{\bfseries}
+\RedeclareSectionCommand[beforeskip=-4ex plus -1ex,afterskip=1.6ex]{section}
+\usepackage[headsepline=.4pt]{scrlayer-scrpage}
+\clearpairofpagestyles\automark[section]{section}
+\ihead{\small\sffamily AG 4 · Trigonometrie}\ohead{\small\sffamily\rightmark}\cfoot{\small\pagemark}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enskip #1}}
+\setkomafont{pageheadfoot}{\normalfont\color{black!70}}
+% Umgebungen: wenige Formen. Definition/Satz mit Linie links, Zusammenfassung grau hinterlegt, alles andere ohne Rahmen.
+\newtheoremstyle{skript}{8pt}{8pt}{}{}{\bfseries}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptbsp}{8pt}{8pt}{}{}{\bfseries\color{acc}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptwarn}{8pt}{8pt}{}{}{\bfseries\color{warn}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{skript}
+\newtheorem{nr}{Nr}[section]
+\newtheorem{defn}[nr]{Definition}\newtheorem{satz}[nr]{Merke}\newtheorem{auf}[nr]{Aufgabe}
+\theoremstyle{skriptbsp}\newtheorem{bsp}[nr]{Beispiel}\newtheorem{weg}[nr]{Durchgerechnet}
+\theoremstyle{skriptwarn}\newtheorem{bem}[nr]{Achtung}\theoremstyle{skript}
+\newcommand{\idee}[1]{\par\smallskip\noindent\colorbox{amb!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{\color{amb!85!black}Idee.} #1}}\par\smallskip}
+\tcolorboxenvironment{defn}{blanker,colback=acc!4,borderline west={1.6pt}{0pt}{acc},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\tcolorboxenvironment{satz}{blanker,colback=amb!6,borderline west={1.6pt}{0pt}{amb},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\newtcolorbox{kurz}{colback=amb!7,colframe=amb!7,arc=0mm,boxsep=2mm,left=2mm,right=2mm,title={Das Wichtigste in Kürze},fonttitle=\sffamily\bfseries,coltitle=amb!80!black,colbacktitle=amb!7,attach title to upper={\par\smallskip},before skip=12pt,after skip=10pt}
+\newcommand{\gkrand}[2]{\marginnote{\raggedright\footnotesize\sffamily\textbf{\color{acc}#1}\par\smallskip\rmfamily\itshape\color{black!70}#2}}
+\newcommand{\warnrand}{\marginnote{\sffamily\bfseries\color{warn}\Large !}}
+\newcommand{\linien}[1]{\par\smallskip\foreach \n in {1,...,#1}{\vspace{6.5mm}\noindent\textcolor{black!25}{\rule{\linewidth}{.4pt}}\par}}
+\setlist{itemsep=2pt,topsep=4pt}
+\begin{document}
+
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[night] (current page.south west) rectangle (current page.north east);
+\begin{scope}[shift={($(current page.north west)+(10.2,-24.2)$)}]
+\draw[cy,dashed,line width=1pt] (0.00,0.00) -- (0.90,0.55);
+\draw[cy,dashed,line width=1pt] (0.90,0.55) -- (1.70,0.90);
+\draw[cy,dashed,line width=1pt] (1.70,0.90) -- (2.10,1.70);
+\draw[magenta!70!violet,line width=2.4pt] (2.10,1.70) -- (2.90,2.10);
+\draw[dim!70,line width=1pt] (2.90,2.10) -- (3.90,1.75);
+\draw[dim!70,line width=1pt] (3.90,1.75) -- (4.80,1.55);
+\draw[dim!70,line width=1pt] (4.80,1.55) -- (5.50,2.05);
+\draw[dim!70,line width=1pt] (5.50,2.05) -- (5.75,2.90);
+\draw[dim!70,line width=1pt] (5.75,2.90) -- (5.35,3.55);
+\draw[dim!70,line width=1pt] (5.35,3.55) -- (6.00,3.95);
+\draw[dim!70,line width=1pt] (6.00,3.95) -- (6.95,3.40);
+\draw[dim!70,line width=1pt] (6.95,3.40) -- (7.85,3.80);
+\draw[dim!70,line width=1pt] (7.85,3.80) -- (8.50,4.35);
+\draw[dim!70,line width=1pt] (8.50,4.35) -- (8.35,5.00);
+\draw[dim!70,line width=1pt] (8.35,5.00) -- (7.55,5.45);
+\draw[dim!70,line width=1pt] (7.55,5.45) -- (8.60,5.90);
+\fill[cy] (0.00,0.00) circle (3.2pt);
+\fill[cy] (0.90,0.55) circle (3.2pt);
+\fill[cy] (1.70,0.90) circle (3.2pt);
+\fill[am] (2.10,1.70) circle (7pt);
+\fill[dim!80] (2.90,2.10) circle (3.2pt);
+\fill[dim!80] (3.90,1.75) circle (3.2pt);
+\fill[dim!80] (4.80,1.55) circle (3.2pt);
+\fill[dim!80] (5.50,2.05) circle (3.2pt);
+\fill[dim!80] (5.75,2.90) circle (3.2pt);
+\fill[dim!80] (5.35,3.55) circle (3.2pt);
+\fill[dim!80] (6.00,3.95) circle (3.2pt);
+\fill[dim!80] (6.95,3.40) circle (3.2pt);
+\fill[dim!80] (7.85,3.80) circle (3.2pt);
+\fill[dim!80] (8.50,4.35) circle (3.2pt);
+\fill[dim!80] (8.35,5.00) circle (3.2pt);
+\fill[dim!80] (7.55,5.45) circle (3.2pt);
+\draw[cy,line width=1.2pt] (8.60,5.90) circle (6pt); \node[cy,font=\ommono\large,anchor=south west] at (8.90,6.00) {SRP};
+\end{scope}
+\node[anchor=north west,text=cy,font=\ommono\Large] at ($(current page.north west)+(2.4,-4.2)$) {MATURATRAINER MATHEMATIK \ \textperiodcentered\ \ LERNHEFT};
+\node[anchor=north west,text=am,font=\omtitle\bfseries\fontsize{110}{110}\selectfont] at ($(current page.north west)+(2.2,-5.2)$) {AG 4};
+\node[anchor=north west,text=white,font=\omtitle\bfseries\fontsize{38}{44}\selectfont,text width=16.5cm,align=left] (T) at ($(current page.north west)+(2.4,-10.6)$) {\hyphenpenalty=10000\exhyphenpenalty=10000 \mbox{Trigonometrie}};
+\node[anchor=north west,text=white!80,font=\omserif\itshape\fontsize{18}{24}\selectfont,text width=13cm,align=left] at ($(T.south west)+(0,-0.5)$) {Erst den rechten Winkel suchen, dann die Seiten benennen.};
+\node[anchor=south west,text=white!75,font=\ommono\large] at ($(current page.south west)+(2.4,3.2)$) {Station 4 von 17 \ \textperiodcentered\ \ mit Animationen};
+\node[anchor=south west,text=dim,font=\ommono\small] at ($(current page.south west)+(2.4,2.3)$) {OpenMath \textperiodcentered\ Dezember 2026};
+\end{tikzpicture}
+\end{titlepage}
+
+\section*{Worum es geht}Trigonometrie kommt in fast jeder Matura vor, in Teil 1 und noch öfter in Teil 2: ein Mast mit Seilen, ein Gang mit Knick, eine Rampe. Immer geht es um rechtwinkelige Dreiecke. Wer weiß, welche Seite gegenüber, welche anliegend und welche die Hypotenuse ist, hat die Aufgabe fast gelöst. Dazu kommt der Einheitskreis für Winkel über 90°.
+
+\emph{Laut Grundkompetenzkatalog:} Sinus, Cosinus und Tangens im rechtwinkeligen Dreieck, Sinus und Cosinus für Winkel über 90° am Einheitskreis.
+
+\begin{tabularx}{\linewidth}{@{}lL@{}}\textbf{\color{acc}AG 4.1} & Definitionen von Sinus, Cosinus und Tangens im rechtwinkeligen Dreieck kennen und zur Auflösung rechtwinkeliger Dreiecke einsetzen können\\[3pt]
+\textbf{\color{acc}AG 4.2} & Definitionen von Sinus und Cosinus für Winkel größer als 90° kennen und einsetzen können\\[3pt]\end{tabularx}
+\subsection*{Aufbau des Hefts}Jeder Abschnitt gehört zu einer Grundkompetenz, die am Rand steht. Er beginnt mit dem Ziel, erklärt den Stoff mit Definitionen und Beispielen und markiert typische Fehler mit einem Rufzeichen am Rand. Am Ende stehen das Wichtigste in Kürze und Aufgaben, die Lösungen folgen hinten im Heft. Die Animationen laufen in Adobe Acrobat Reader am Computer, in Foxit, Okular, PDF-XChange und im PDF-Betrachter von Firefox. Am iPad zeigen sie das Endbild; der QR-Code am Rand führt zur selben Stelle im Trainer.
+\renewcommand{\contentsname}{Inhalt}\setcounter{tocdepth}{1}\tableofcontents\clearpage
+\section{Rechtwinkelige Dreiecke}
+\emph{Ziel:}\gkrand{AG 4.1}{Definitionen von Sinus, Cosinus und Tangens im rechtwinkeligen Dreieck kennen und zur Auflösung rechtwinkeliger Dreiecke einsetzen können} Sie benennen die Seiten bezogen auf einen Winkel, stellen Formeln mit sin, cos und tan auf und lösen sie nach der gesuchten Größe.
+
+\noindent\emph{Die Rampe geht von $A$ hinauf zum Eingang $B$. Eine Rampe für den Rollstuhl soll höchstens 6~\% Steigung haben: auf 100~cm waagrecht höchstens 6~cm hinauf.}\par
+\begin{figure}[h!]\begin{center}\begin{animateinline}[controls={play,step,stop},loop,poster=last,buttonsize=1em]{1}
+\begin{tikzpicture}[font=\small,scale=1]
+\draw[black!50] (4.6,0) -- ++(-0.3,0) -- ++(0,0.3) -- ++(0.3,0);
+\draw[black!60] (0.9,0) arc (0:33.7:0.9); \node at (1.25,0.28) {$\alpha$};
+\draw[black,line width=1.3pt] (0,0) -- (4.6,0) node[midway,below] {Ankathete};
+\draw[black,line width=1.3pt] (4.6,0) -- (4.6,3.07) node[midway,right] {Gegenkathete};
+\draw[black,line width=1.3pt] (0,0) -- (4.6,3.07) node[midway,above left] {Hypotenuse};
+\node[below left] at (0,0) {$A$}; \node[below right] at (4.6,0) {$C$}; \node[above right] at (4.6,3.07) {$B$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,scale=1]
+\draw[black!50] (4.6,0) -- ++(-0.3,0) -- ++(0,0.3) -- ++(0.3,0);
+\draw[black!60] (0.9,0) arc (0:33.7:0.9); \node at (1.25,0.28) {$\alpha$};
+\draw[black,line width=1.3pt] (0,0) -- (4.6,0) node[midway,below] {Ankathete};
+\draw[amb,line width=1.3pt] (4.6,0) -- (4.6,3.07) node[midway,right] {Gegenkathete};
+\draw[black,line width=1.3pt] (0,0) -- (4.6,3.07) node[midway,above left] {Hypotenuse};
+\node[below left] at (0,0) {$A$}; \node[below right] at (4.6,0) {$C$}; \node[above right] at (4.6,3.07) {$B$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,scale=1]
+\draw[black!50] (4.6,0) -- ++(-0.3,0) -- ++(0,0.3) -- ++(0.3,0);
+\draw[black!60] (0.9,0) arc (0:33.7:0.9); \node at (1.25,0.28) {$\alpha$};
+\draw[acc,line width=1.3pt] (0,0) -- (4.6,0) node[midway,below] {Ankathete};
+\draw[amb,line width=1.3pt] (4.6,0) -- (4.6,3.07) node[midway,right] {Gegenkathete};
+\draw[black,line width=1.3pt] (0,0) -- (4.6,3.07) node[midway,above left] {Hypotenuse};
+\node[below left] at (0,0) {$A$}; \node[below right] at (4.6,0) {$C$}; \node[above right] at (4.6,3.07) {$B$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,scale=1]
+\draw[black!50] (4.6,0) -- ++(-0.3,0) -- ++(0,0.3) -- ++(0.3,0);
+\draw[black!60] (0.9,0) arc (0:33.7:0.9); \node at (1.25,0.28) {$\alpha$};
+\draw[acc,line width=1.3pt] (0,0) -- (4.6,0) node[midway,below] {Ankathete};
+\draw[amb,line width=1.3pt] (4.6,0) -- (4.6,3.07) node[midway,right] {Gegenkathete};
+\draw[black!70,line width=1.3pt] (0,0) -- (4.6,3.07) node[midway,above left] {Hypotenuse};
+\node[below left] at (0,0) {$A$}; \node[below right] at (4.6,0) {$C$}; \node[above right] at (4.6,3.07) {$B$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,scale=1]
+\draw[black!50] (4.6,0) -- ++(-0.3,0) -- ++(0,0.3) -- ++(0.3,0);
+\draw[black!60] (0.9,0) arc (0:33.7:0.9); \node at (1.25,0.28) {$\alpha$};
+\draw[acc,line width=1.3pt] (0,0) -- (4.6,0) node[midway,below] {Ankathete};
+\draw[amb,line width=1.3pt] (4.6,0) -- (4.6,3.07) node[midway,right] {Gegenkathete};
+\draw[black!70,line width=1.3pt] (0,0) -- (4.6,3.07) node[midway,above left] {Hypotenuse};
+\node[below left] at (0,0) {$A$}; \node[below right] at (4.6,0) {$C$}; \node[above right] at (4.6,3.07) {$B$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,scale=1]
+\draw[black!50] (4.6,0) -- ++(-0.3,0) -- ++(0,0.3) -- ++(0.3,0);
+\draw[black!60] (0.9,0) arc (0:33.7:0.9); \node at (1.25,0.28) {$\alpha$};
+\draw[acc,line width=1.3pt] (0,0) -- (4.6,0) node[midway,below] {Ankathete};
+\draw[amb,line width=1.3pt] (4.6,0) -- (4.6,3.07) node[midway,right] {Gegenkathete};
+\draw[black!70,line width=1.3pt] (0,0) -- (4.6,3.07) node[midway,above left] {Hypotenuse};
+\node[below left] at (0,0) {$A$}; \node[below right] at (4.6,0) {$C$}; \node[above right] at (4.6,3.07) {$B$};
+\end{tikzpicture}
+\end{animateinline}\end{center}\marginnote{\centering\qrcode[height=2.2cm]{https://uwgymkni.github.io/maturatrainer/grundkompetenzen.html\#ag4-1}\par\smallskip\footnotesize\sffamily interaktiv im Trainer}\caption{Rechtwinkeliges Dreieck mit Winkel $\alpha$: Gegenkathete, Ankathete und Hypotenuse bezogen auf $\alpha$.}\end{figure}
+
+\begin{defn}[Seitenverhältnisse im rechtwinkeligen Dreieck]\hfill\par\nopagebreak
+\textbf{Sinus}\quad Gegenkathete durch Hypotenuse\nopagebreak\[\sin\alpha=\frac{G}{H}\]
+\textbf{Cosinus}\quad Ankathete durch Hypotenuse\nopagebreak\[\cos\alpha=\frac{A}{H}\]
+\textbf{Tangens}\quad Gegenkathete durch Ankathete\nopagebreak\[\tan\alpha=\frac{G}{A}\]
+\textbf{gegeben H, gesucht G}\quad \nopagebreak\[G=H\cdot\sin\alpha\]
+\textbf{gegeben H, gesucht A}\quad \nopagebreak\[A=H\cdot\cos\alpha\]
+\textbf{gegeben A, gesucht G}\quad \nopagebreak\[G=A\cdot\tan\alpha\]
+\textbf{Winkel gesucht}\quad oder $\arcsin$, $\arccos$\hfill{\small\color{black!65}\texttt{\small atan(G/A)}}\nopagebreak\[\alpha=\arctan\tfrac{G}{A}\]
+
+Ein Seitenverhältnis hängt nur vom Winkel ab, nicht von der Größe des Dreiecks. Darum genügen ein Winkel und eine Seite, um die anderen Seiten zu berechnen.
+\end{defn}
+\begin{weg}[Ein Mast, zwei Seile]
+Ein Mast steht im Punkt $T$. Seile führen von $A$ und $B$ zur Spitze $S$. Bei $A$ schließt das Seil mit dem Boden 55° ein, an der Spitze schließt das Seil $BS$ mit dem Mast 23° ein. Welche Strecke $x$ berechnet $\overline{AT}\cdot\tan 55^\circ=x\cdot\cos 23^\circ$?\idee{Die linke Seite ist eine Höhe. Rechts muss also auch die Masthöhe $\overline{TS}$ stehen.}\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=4pt]\item $\overline{AT}\cdot\tan 55^\circ=\overline{TS}$\hfill{\small\color{black!60}Dreieck ATS: G = A · tan}
+\item $\overline{TS}=x\cdot\cos 23^\circ$\hfill{\small\color{black!60}im Dreieck BTS liegt TS am Winkel 23° an}
+\item $x$ ist die Hypotenuse $\overline{BS}$\end{enumerate}\textbf{Ergebnis.} $x=\overline{BS}$, das Seil von $B$ (SRP 13.01.2026, Aufgabe 6).\end{weg}
+\begin{bem}[Seiten nach dem falschen Winkel benannt]\warnrand Gegen- und Ankathete hängen vom Winkel ab. Was für $\alpha$ die Gegenkathete ist, ist für den anderen spitzen Winkel die Ankathete. Markieren Sie zuerst den Winkel, dann die Seiten.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Gegenkathete (G) liegt dem Winkel gegenüber, Ankathete (A) liegt am Winkel, die Hypotenuse (H) gegenüber dem rechten Winkel.
+\item $\sin\alpha=\frac{G}{H}$, $\cos\alpha=\frac{A}{H}$, $\tan\alpha=\frac{G}{A}$.
+\item Bei zwei Dreiecken: die gemeinsame Seite in beiden ausdrücken und gleichsetzen.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:1}
+Eine Leiter ist 5~m lang und lehnt unter 70° zum Boden an einer Wand. Wie hoch reicht sie?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:2}
+Eine Rampe steigt auf 12~m Länge (waagrecht) um 1,5~m. Wie groß ist der Steigungswinkel?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 17.09.2025, Aufgabe 6 (mit Zahlen)]\label{auf:3}
+Ein Objekt bewegt sich 30~m nach Osten, 40~m nach Norden und 20~m nach Osten. Wie groß ist der Winkel $\beta$ zwischen der direkten Verbindung und der Nordrichtung (auf zwei Dezimalstellen, in Grad)?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 22.09.2026, Aufgabe 5 (mit Zahlen)]\label{auf:4}
+Zwei rechtwinkelige Dreiecke haben die Seite $y$ gemeinsam. Oben gilt $\tan\beta=\frac{y}{z}$, unten $\tan\alpha=\frac{y}{x}$. Berechnen Sie $x$ für $z=6$, $\beta=40^\circ$, $\alpha=25^\circ$ (auf zwei Dezimalstellen).\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Einheitskreis}
+\emph{Ziel:}\gkrand{AG 4.2}{Definitionen von Sinus und Cosinus für Winkel größer als 90° kennen und einsetzen können} Sie lesen Sinus und Cosinus am Einheitskreis ab und finden zu einem Winkel den zweiten Winkel mit demselben Sinus oder Cosinus.
+
+\noindent\emph{Ein Riesenrad: Zwei Gondeln sind gleich hoch, aber an verschiedenen Stellen. Welche Winkel gehören dazu?}\par
+\begin{figure}[h!]\begin{center}\begin{animateinline}[controls={play,step,stop},loop,poster=last,buttonsize=1em]{1}
+\begin{tikzpicture}[font=\small,scale=2.1]
+\draw[black!55,->] (-1.25,0) -- (1.3,0) node[right] {$x$}; \draw[black!55,->] (0,-1.2) -- (0,1.3) node[above] {$y$};
+\draw[black!40] (0,0) circle (1); \node[below right,font=\scriptsize] at (1,0) {1};
+\draw[black] (0,0) -- (0.643,0.766); \fill (0.643,0.766) circle (0.9pt) node[above right] {$50^\circ$};
+\draw[black!60] (0.22,0) arc (0:50:0.22);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,scale=2.1]
+\draw[black!55,->] (-1.25,0) -- (1.3,0) node[right] {$x$}; \draw[black!55,->] (0,-1.2) -- (0,1.3) node[above] {$y$};
+\draw[black!40] (0,0) circle (1); \node[below right,font=\scriptsize] at (1,0) {1};
+\draw[black] (0,0) -- (0.643,0.766); \fill (0.643,0.766) circle (0.9pt) node[above right] {$50^\circ$};
+\draw[black!60] (0.22,0) arc (0:50:0.22);
+\draw[amb,line width=1.3pt] (0.643,0) -- (0.643,0.766) node[midway,right,font=\scriptsize] {$\sin$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,scale=2.1]
+\draw[black!55,->] (-1.25,0) -- (1.3,0) node[right] {$x$}; \draw[black!55,->] (0,-1.2) -- (0,1.3) node[above] {$y$};
+\draw[black!40] (0,0) circle (1); \node[below right,font=\scriptsize] at (1,0) {1};
+\draw[black] (0,0) -- (0.643,0.766); \fill (0.643,0.766) circle (0.9pt) node[above right] {$50^\circ$};
+\draw[black!60] (0.22,0) arc (0:50:0.22);
+\draw[amb,line width=1.3pt] (0.643,0) -- (0.643,0.766) node[midway,right,font=\scriptsize] {$\sin$};
+\draw[acc,line width=1.3pt] (0,0) -- (0.643,0) node[midway,below,font=\scriptsize] {$\cos$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,scale=2.1]
+\draw[black!55,->] (-1.25,0) -- (1.3,0) node[right] {$x$}; \draw[black!55,->] (0,-1.2) -- (0,1.3) node[above] {$y$};
+\draw[black!40] (0,0) circle (1); \node[below right,font=\scriptsize] at (1,0) {1};
+\draw[black] (0,0) -- (0.643,0.766); \fill (0.643,0.766) circle (0.9pt) node[above right] {$50^\circ$};
+\draw[black!60] (0.22,0) arc (0:50:0.22);
+\draw[amb,line width=1.3pt] (0.643,0) -- (0.643,0.766) node[midway,right,font=\scriptsize] {$\sin$};
+\draw[acc,line width=1.3pt] (0,0) -- (0.643,0) node[midway,below,font=\scriptsize] {$\cos$};
+\draw[amb,dashed] (0.643,0.766) -- (-0.643,0.766); \draw[black!60] (0,0) -- (-0.643,0.766); \fill[amb] (-0.643,0.766) circle (0.9pt) node[above left] {$130^\circ$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,scale=2.1]
+\draw[black!55,->] (-1.25,0) -- (1.3,0) node[right] {$x$}; \draw[black!55,->] (0,-1.2) -- (0,1.3) node[above] {$y$};
+\draw[black!40] (0,0) circle (1); \node[below right,font=\scriptsize] at (1,0) {1};
+\draw[black] (0,0) -- (0.643,0.766); \fill (0.643,0.766) circle (0.9pt) node[above right] {$50^\circ$};
+\draw[black!60] (0.22,0) arc (0:50:0.22);
+\draw[amb,line width=1.3pt] (0.643,0) -- (0.643,0.766) node[midway,right,font=\scriptsize] {$\sin$};
+\draw[acc,line width=1.3pt] (0,0) -- (0.643,0) node[midway,below,font=\scriptsize] {$\cos$};
+\draw[amb,dashed] (0.643,0.766) -- (-0.643,0.766); \draw[black!60] (0,0) -- (-0.643,0.766); \fill[amb] (-0.643,0.766) circle (0.9pt) node[above left] {$130^\circ$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,scale=2.1]
+\draw[black!55,->] (-1.25,0) -- (1.3,0) node[right] {$x$}; \draw[black!55,->] (0,-1.2) -- (0,1.3) node[above] {$y$};
+\draw[black!40] (0,0) circle (1); \node[below right,font=\scriptsize] at (1,0) {1};
+\draw[black] (0,0) -- (0.643,0.766); \fill (0.643,0.766) circle (0.9pt) node[above right] {$50^\circ$};
+\draw[black!60] (0.22,0) arc (0:50:0.22);
+\draw[amb,line width=1.3pt] (0.643,0) -- (0.643,0.766) node[midway,right,font=\scriptsize] {$\sin$};
+\draw[acc,line width=1.3pt] (0,0) -- (0.643,0) node[midway,below,font=\scriptsize] {$\cos$};
+\draw[amb,dashed] (0.643,0.766) -- (-0.643,0.766); \draw[black!60] (0,0) -- (-0.643,0.766); \fill[amb] (-0.643,0.766) circle (0.9pt) node[above left] {$130^\circ$};
+\end{tikzpicture}
+\end{animateinline}\end{center}\marginnote{\centering\qrcode[height=2.2cm]{https://uwgymkni.github.io/maturatrainer/grundkompetenzen.html\#ag4-2}\par\smallskip\footnotesize\sffamily interaktiv im Trainer}\caption{50° und 130° haben dieselbe Höhe, also denselben Sinus. Die Punkte liegen spiegelbildlich zur $y$-Achse.}\end{figure}
+
+\begin{defn}[Symmetrien am Einheitskreis]\hfill\par\nopagebreak
+\textbf{Spiegeln an der $y$-Achse}\quad $\cos(180^\circ-\alpha)=-\cos\alpha$\nopagebreak\[\sin(180^\circ-\alpha)=\sin\alpha\]
+\textbf{Spiegeln an der $x$-Achse}\quad $\sin(360^\circ-\alpha)=-\sin\alpha$\nopagebreak\[\cos(360^\circ-\alpha)=\cos\alpha\]
+\textbf{Vorzeichen}\quad sin positiv in I und II, cos positiv in I und IV\par\smallskip
+\end{defn}
+\begin{bem}[Taschenrechner gibt nur einen Winkel]\warnrand $\arcsin(0{,}5)$ liefert nur 30°. Den zweiten Winkel 150° muss man selbst am Einheitskreis finden. Die Matura fragt oft genau nach diesem zweiten Winkel (SRP 22.09.2026, Aufgabe 6).\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Auf dem Einheitskreis hat der Punkt zum Winkel $\alpha$ die Koordinaten $(\cos\alpha\,|\,\sin\alpha)$.
+\item Gleicher Sinus (gleiche Höhe): $\alpha$ und $180^\circ-\alpha$.
+\item Gleicher Cosinus (gleiche $x$-Koordinate): $\alpha$ und $360^\circ-\alpha$.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:5}
+Welcher Winkel zwischen 90° und 360° hat denselben Sinus wie 30°?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:6}
+In welchen Quadranten ist der Cosinus negativ?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 22.09.2026, Aufgabe 6]\label{auf:7}
+Für einen Winkel $\alpha$ mit $90^\circ<\alpha<360^\circ$ gilt $\sin\alpha=\sin 73^\circ$. Geben Sie $\alpha$ in Grad an.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 11.05.2026, Aufgabe 6 (mit Zahlen)]\label{auf:8}
+Die Punkte $P$ (Winkel $\beta$) und $Q$ (Winkel $\alpha$) auf dem Einheitskreis liegen symmetrisch zur $x$-Achse. Es gilt $\sin\beta=0{,}6$. Geben Sie $\sin\alpha$ an.\linien{2}\end{auf}
+\clearpage\section{Zusammenfassung}\gkrand{AG 4}{alle Grundkompetenzen dieses Hefts}
+\begin{tabularx}{\linewidth}{@{}P{2.4cm}C{4.2cm}P{3.0cm}L@{}}\toprule \textbf{Begriff} & \textbf{Formel} & \textbf{Bedeutung} & \textbf{Hinweis}\\\midrule
+Sinus & $\displaystyle \sin\alpha=\frac{G}{H}$ & Gegenkathete durch Hypotenuse & \\[8pt]
+Cosinus & $\displaystyle \cos\alpha=\frac{A}{H}$ & Ankathete durch Hypotenuse & \\[8pt]
+Tangens & $\displaystyle \tan\alpha=\frac{G}{A}$ & Steigung & \\[8pt]
+Einheitskreis & $\displaystyle P=(\cos\alpha\,|\,\sin\alpha)$ &  & \\[8pt]
+gleicher Sinus & $\displaystyle \alpha,\ 180^\circ-\alpha$ & gleiche Höhe & \\[8pt]
+gleicher Cosinus & $\displaystyle \alpha,\ 360^\circ-\alpha$ & gleiche $x$-Koordinate & \\[8pt]\bottomrule\end{tabularx}
+\paragraph{AG 4.1 Rechtwinkelige Dreiecke} Gegenkathete (G) liegt dem Winkel gegenüber, Ankathete (A) liegt am Winkel, die Hypotenuse (H) gegenüber dem rechten Winkel. $\sin\alpha=\frac{G}{H}$, $\cos\alpha=\frac{A}{H}$, $\tan\alpha=\frac{G}{A}$. Bei zwei Dreiecken: die gemeinsame Seite in beiden ausdrücken und gleichsetzen.
+\paragraph{AG 4.2 Einheitskreis} Auf dem Einheitskreis hat der Punkt zum Winkel $\alpha$ die Koordinaten $(\cos\alpha\,|\,\sin\alpha)$. Gleicher Sinus (gleiche Höhe): $\alpha$ und $180^\circ-\alpha$. Gleicher Cosinus (gleiche $x$-Koordinate): $\alpha$ und $360^\circ-\alpha$.
+\clearpage\section*{Lösungen der Aufgaben}\addcontentsline{toc}{section}{Lösungen der Aufgaben}\markright{Lösungen}
+\textbf{Aufgabe \ref{auf:1}}\quad $h=5\cdot\sin 70^\circ\approx 4{,}70$ m.\par\smallskip
+\textbf{Aufgabe \ref{auf:2}}\quad $\tan\alpha=\frac{1{,}5}{12}$, $\alpha\approx 7{,}13^\circ$.\par\smallskip
+\textbf{Aufgabe \ref{auf:3}}\quad Insgesamt 50~m nach Osten und 40~m nach Norden. Bezogen auf Norden: $\tan\beta=\frac{50}{40}$, $\beta\approx 51{,}34^\circ$.\par\smallskip
+\textbf{Aufgabe \ref{auf:4}}\quad $y=z\cdot\tan\beta$, $x=\frac{y}{\tan\alpha}=\frac{6\cdot\tan 40^\circ}{\tan 25^\circ}\approx 10{,}80$.\par\smallskip
+\textbf{Aufgabe \ref{auf:5}}\quad 150°.\par\smallskip
+\textbf{Aufgabe \ref{auf:6}}\quad Im II. und III. Quadranten (90° bis 270°).\par\smallskip
+\textbf{Aufgabe \ref{auf:7}}\quad Gleiche Höhe am Einheitskreis: $\alpha=180^\circ-73^\circ=107^\circ$.\par\smallskip
+\textbf{Aufgabe \ref{auf:8}}\quad Spiegeln an der $x$-Achse ändert das Vorzeichen der $y$-Koordinate: $\sin\alpha=-\sin\beta=-0{,}6$.\par\smallskip
+\end{document}

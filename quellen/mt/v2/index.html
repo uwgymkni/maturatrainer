@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maturatrainer Mathematik</title>
+<meta name="claude:search" content="Startseite eines Maturatrainers für Mathematik an der AHS: Teil 1 der Matura als Leiste mit 24 Aufgaben, die zeigt, aus welchen Gebieten die Aufgaben kommen und welcher Stoff schon abgeschlossen ist. Dazu die nächste Station, alle 17 Gebiete nach Häufigkeit, Üben, Probematura und Prüfungstipps.">
+<style>
+:root{--bg:#070B14;--panel:#0C1322;--panel2:#111B30;--line:#1C2638;--line2:#2A3650;--tx:#E6ECF5;--tx2:#AEB9CC;--tx3:#8A97AD;--amber:#FFB547;--cyan:#5CE1E6;--green:#5BD38A;--coral:#FF7A59}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
+a{color:var(--amber);text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px 96px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--tx)}
+nav.main{display:flex}
+.btn{display:inline-flex;align-items:center;border-radius:12px;border:1px solid transparent;cursor:pointer}
+.pri{background:var(--amber);color:#1A1205}.sec{background:transparent;border-color:var(--line2);color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media (max-width:700px){.wrap{padding:0 16px 72px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="v2-lernen.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="index.html" aria-current="page"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#FFB547" stroke-width="2"/><path d="M6 19 L17 13 L28 19" fill="none" stroke="#5CE1E6" stroke-width="2.5" stroke-linecap="round"/><circle cx="17" cy="13" r="2.5" fill="#FFB547"/></svg>Maturatrainer</a>
+<nav class="main" aria-label="Bereiche"><a href="grundkompetenzen.html">Lernen</a><a href="probematura.html#ueben">Üben</a><a href="probematura.html">Probematura</a><a href="allgemeines.html">Prüfungstipps</a></nav>
+</header>
+<main id="app"></main>
+<footer>Maturatrainer von OpenMath für die SRP Mathematik an der AHS. Die Breiten in der Leiste stammen aus den 17 Maturaterminen von Mai 2021 bis September 2026. Ihr Lernstand bleibt auf diesem Gerät gespeichert.</footer>
+</div>
+<script src="gk-index.js"></script>
+<script src="v2.js"></script>
+<script>
+(function(){
+const app=document.getElementById('app'),M=MT2;let d=M.load();d.gk=d.gk||{};d.v2=d.v2||{};
+const DEF='2027-05-10';
+const dateTxt=iso=>{const p=iso.split('-');return (+p[2])+'. '+['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][p[1]-1]+' '+p[0]};
+function pace(){const iso=d.v2.date||DEF,t=new Date(iso+'T08:00:00'),days=Math.ceil((t-new Date())/864e5),open=72-M.doneAll(d);
+  const edit=' <button type="button" class="lnk" id="dbtn">Termin ändern</button><span id="dedit" hidden> <label>Mein Termin: <input type="date" id="dinp" value="'+iso+'"></label></span>';
+  if(days<0)return 'Der eingetragene Termin ('+dateTxt(iso)+') ist vorbei.'+edit;
+  if(open===0)return 'Alle 72 Stationen sind abgeschlossen. Bis zur Matura am '+dateTxt(iso)+' zählt jetzt Übung.'+edit;
+  const perWeek=Math.max(1,Math.ceil(open/Math.max(1,days/7)));
+  return 'Bis zur Mathematik-Matura am '+dateTxt(iso)+' sind es noch '+days+' Tage. Mit '+perWeek+(perWeek===1?' Station':' Stationen')+' pro Woche sind Sie rechtzeitig durch.'+edit}
+function render(){const cov=M.cover(d),nx=M.next(d),any=M.doneAll(d)>0;
+  const z=nx&&nx.s.z&&nx.s.z.indexOf('$')<0?' '+nx.s.z:'';
+  app.innerHTML='<section class="hero"><h1>Die Matura, Stück für Stück</h1><p>So sieht Teil 1 im Schnitt aus: 24 Aufgaben, sortiert nach Gebiet. Je breiter ein Feld, desto öfter kommt das Gebiet. Was Sie abgeschlossen haben, leuchtet.</p>'+
+    M.strip(d,{base:'grundkompetenzen.html',hl:nx?nx.g.code:''})+
+    '<p class="cov"><strong>'+(any?'Stoff für '+M.nf(cov)+' von 24 Aufgaben durch.':'Noch leuchtet nichts. Das ändert sich mit der ersten Station.')+'</strong> '+pace()+'</p>'+
+    (nx?'<div class="nextc"><div><h2>'+(any?'Weiter mit: ':'Los geht es mit: ')+nx.s.t+'</h2><p>'+nx.g.name+', Station '+nx.n+' von '+nx.g.tot+'.'+z+'</p></div><a class="btn pri" href="grundkompetenzen.html#'+M.slug(nx.g.code)+'-'+nx.n+'">Station starten'+M.icon.right+'</a></div>'
+       :'<div class="nextc"><div><h2>Der Stoff sitzt. Jetzt unter Prüfungsbedingungen.</h2><p>Eine ganze Matura am Stück, mit Uhr, Punkten und Note.</p></div><a class="btn pri" href="probematura.html">Zur Probematura'+M.icon.right+'</a></div>')+
+    '</section>'+M.tiles(d,'grundkompetenzen.html')+
+    '<section class="train"><h2>Wenn der Stoff sitzt</h2>'+
+    '<a href="probematura.html#ueben"><strong>Üben'+M.icon.right+'</strong>Einzelne Aufgaben aus 17 echten Maturen, mit Tipp und Lösungsweg. Was nicht geklappt hat, kommt wieder.</a>'+
+    '<a href="probematura.html"><strong>Probematura'+M.icon.right+'</strong>Eine ganze Matura am Stück: mit Hilfe zum Lernen oder im Ernstfall mit Uhr, Punkten und Note.</a>'+
+    '<a href="allgemeines.html"><strong>Prüfungstipps'+M.icon.right+'</strong>Aufgabenformate, Punkte und was zu tun ist, wenn ein Kreuz falsch sitzt.</a></section>';
+  const b=document.getElementById('dbtn');if(b)b.onclick=()=>{document.getElementById('dedit').hidden=false;b.hidden=true;document.getElementById('dinp').focus()};
+  const i=document.getElementById('dinp');if(i)i.onchange=()=>{if(i.value){d.v2.date=i.value;M.save(d);render()}}}
+render();
+window.addEventListener('pageshow',e=>{if(e.persisted){d=M.load();d.gk=d.gk||{};d.v2=d.v2||{};render()}});
+})();
+</script>
+</body>
+</html>

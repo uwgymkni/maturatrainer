@@ -1,0 +1,378 @@
+\documentclass[a4paper,11pt,headings=standardclasses,numbers=noenddot]{scrartcl}
+\usepackage[left=24mm,textwidth=128mm,marginparsep=7mm,marginparwidth=38mm,top=26mm,bottom=28mm,headsep=9mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usepackage{unicode-math}
+\usepackage{newunicodechar}\newunicodechar{σ}{\ensuremath{\sigma}}\newunicodechar{μ}{\ensuremath{\mu}}\newunicodechar{≠}{\ensuremath{\neq}}\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\setmathfont{latinmodern-math.otf}
+\usepackage[provide=*,ngerman]{babel}
+\usepackage{xcolor}
+\definecolor{acc}{HTML}{1E4A7A}\definecolor{warn}{HTML}{8E2B23}\definecolor{amb}{HTML}{B8690A}\definecolor{night}{HTML}{0C1220}\definecolor{cy}{HTML}{5CE1E6}\definecolor{am}{HTML}{E08A12}\definecolor{dim}{HTML}{8A97AD}
+\newfontfamily\omtitle[Path=/home/claude/mt/fonts/,UprightFont=space-grotesk-latin-500-normal.ttf,BoldFont=space-grotesk-latin-700-normal.ttf]{SpaceGrotesk}
+\newfontfamily\ommono[Path=/home/claude/mt/fonts/,UprightFont=b612-mono-latin-400-normal.ttf,BoldFont=b612-mono-latin-700-normal.ttf]{B612Mono}
+\newfontfamily\omserif[Path=/home/claude/mt/fonts/,UprightFont=source-serif-4-latin-400-normal.ttf,ItalicFont=source-serif-4-latin-400-italic.ttf]{SourceSerif}
+\usepackage{tikz}\usetikzlibrary{calc}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx,booktabs,array,enumitem,caption,qrcode,needspace,marginnote}
+\newcolumntype{L}{>{\raggedright\arraybackslash\hspace{0pt}}X}\newcolumntype{P}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\usepackage{microtype}
+
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\numberwithin{figure}{section}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 2pt}
+\linespread{1.06}
+\setkomafont{section}{\Large\sffamily\bfseries\color{acc}}
+\setkomafont{subsection}{\large\sffamily\bfseries}
+\setkomafont{descriptionlabel}{\bfseries}
+\RedeclareSectionCommand[beforeskip=-4ex plus -1ex,afterskip=1.6ex]{section}
+\usepackage[headsepline=.4pt]{scrlayer-scrpage}
+\clearpairofpagestyles\automark[section]{section}
+\ihead{\small\sffamily AG 2 · (Un-)Gleichungen und Gleichungssysteme}\ohead{\small\sffamily\rightmark}\cfoot{\small\pagemark}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enskip #1}}
+\setkomafont{pageheadfoot}{\normalfont\color{black!70}}
+% Umgebungen: wenige Formen. Definition/Satz mit Linie links, Zusammenfassung grau hinterlegt, alles andere ohne Rahmen.
+\newtheoremstyle{skript}{8pt}{8pt}{}{}{\bfseries}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptbsp}{8pt}{8pt}{}{}{\bfseries\color{acc}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptwarn}{8pt}{8pt}{}{}{\bfseries\color{warn}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{skript}
+\newtheorem{nr}{Nr}[section]
+\newtheorem{defn}[nr]{Definition}\newtheorem{satz}[nr]{Merke}\newtheorem{auf}[nr]{Aufgabe}
+\theoremstyle{skriptbsp}\newtheorem{bsp}[nr]{Beispiel}\newtheorem{weg}[nr]{Durchgerechnet}
+\theoremstyle{skriptwarn}\newtheorem{bem}[nr]{Achtung}\theoremstyle{skript}
+\newcommand{\idee}[1]{\par\smallskip\noindent\colorbox{amb!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{\color{amb!85!black}Idee.} #1}}\par\smallskip}
+\tcolorboxenvironment{defn}{blanker,colback=acc!4,borderline west={1.6pt}{0pt}{acc},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\tcolorboxenvironment{satz}{blanker,colback=amb!6,borderline west={1.6pt}{0pt}{amb},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\newtcolorbox{kurz}{colback=amb!7,colframe=amb!7,arc=0mm,boxsep=2mm,left=2mm,right=2mm,title={Das Wichtigste in Kürze},fonttitle=\sffamily\bfseries,coltitle=amb!80!black,colbacktitle=amb!7,attach title to upper={\par\smallskip},before skip=12pt,after skip=10pt}
+\newcommand{\gkrand}[2]{\marginnote{\raggedright\footnotesize\sffamily\textbf{\color{acc}#1}\par\smallskip\rmfamily\itshape\color{black!70}#2}}
+\newcommand{\warnrand}{\marginnote{\sffamily\bfseries\color{warn}\Large !}}
+\newcommand{\linien}[1]{\par\smallskip\foreach \n in {1,...,#1}{\vspace{6.5mm}\noindent\textcolor{black!25}{\rule{\linewidth}{.4pt}}\par}}
+\setlist{itemsep=2pt,topsep=4pt}
+\begin{document}
+
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[night] (current page.south west) rectangle (current page.north east);
+\begin{scope}[shift={($(current page.north west)+(10.2,-24.2)$)}]
+\draw[cy,dashed,line width=1pt] (0.00,0.00) -- (0.90,0.55);
+\draw[magenta!70!violet,line width=2.4pt] (0.90,0.55) -- (1.70,0.90);
+\draw[dim!70,line width=1pt] (1.70,0.90) -- (2.10,1.70);
+\draw[dim!70,line width=1pt] (2.10,1.70) -- (2.90,2.10);
+\draw[dim!70,line width=1pt] (2.90,2.10) -- (3.90,1.75);
+\draw[dim!70,line width=1pt] (3.90,1.75) -- (4.80,1.55);
+\draw[dim!70,line width=1pt] (4.80,1.55) -- (5.50,2.05);
+\draw[dim!70,line width=1pt] (5.50,2.05) -- (5.75,2.90);
+\draw[dim!70,line width=1pt] (5.75,2.90) -- (5.35,3.55);
+\draw[dim!70,line width=1pt] (5.35,3.55) -- (6.00,3.95);
+\draw[dim!70,line width=1pt] (6.00,3.95) -- (6.95,3.40);
+\draw[dim!70,line width=1pt] (6.95,3.40) -- (7.85,3.80);
+\draw[dim!70,line width=1pt] (7.85,3.80) -- (8.50,4.35);
+\draw[dim!70,line width=1pt] (8.50,4.35) -- (8.35,5.00);
+\draw[dim!70,line width=1pt] (8.35,5.00) -- (7.55,5.45);
+\draw[dim!70,line width=1pt] (7.55,5.45) -- (8.60,5.90);
+\fill[cy] (0.00,0.00) circle (3.2pt);
+\fill[am] (0.90,0.55) circle (7pt);
+\fill[dim!80] (1.70,0.90) circle (3.2pt);
+\fill[dim!80] (2.10,1.70) circle (3.2pt);
+\fill[dim!80] (2.90,2.10) circle (3.2pt);
+\fill[dim!80] (3.90,1.75) circle (3.2pt);
+\fill[dim!80] (4.80,1.55) circle (3.2pt);
+\fill[dim!80] (5.50,2.05) circle (3.2pt);
+\fill[dim!80] (5.75,2.90) circle (3.2pt);
+\fill[dim!80] (5.35,3.55) circle (3.2pt);
+\fill[dim!80] (6.00,3.95) circle (3.2pt);
+\fill[dim!80] (6.95,3.40) circle (3.2pt);
+\fill[dim!80] (7.85,3.80) circle (3.2pt);
+\fill[dim!80] (8.50,4.35) circle (3.2pt);
+\fill[dim!80] (8.35,5.00) circle (3.2pt);
+\fill[dim!80] (7.55,5.45) circle (3.2pt);
+\draw[cy,line width=1.2pt] (8.60,5.90) circle (6pt); \node[cy,font=\ommono\large,anchor=south west] at (8.90,6.00) {SRP};
+\end{scope}
+\node[anchor=north west,text=cy,font=\ommono\Large] at ($(current page.north west)+(2.4,-4.2)$) {MATURATRAINER MATHEMATIK \ \textperiodcentered\ \ LERNHEFT};
+\node[anchor=north west,text=am,font=\omtitle\bfseries\fontsize{110}{110}\selectfont] at ($(current page.north west)+(2.2,-5.2)$) {AG 2};
+\node[anchor=north west,text=white,font=\omtitle\bfseries\fontsize{38}{44}\selectfont,text width=16.5cm,align=left] (T) at ($(current page.north west)+(2.4,-10.6)$) {\hyphenpenalty=10000\exhyphenpenalty=10000 (Un-)Gleichungen und Gleichungs\-systeme};
+\node[anchor=north west,text=white!80,font=\omserif\itshape\fontsize{18}{24}\selectfont,text width=13cm,align=left] at ($(T.south west)+(0,-0.5)$) {Erst übersetzen, dann rechnen.};
+\node[anchor=south west,text=white!75,font=\ommono\large] at ($(current page.south west)+(2.4,3.2)$) {Station 2 von 17 \ \textperiodcentered\ \ zum Lesen und Drucken};
+\node[anchor=south west,text=dim,font=\ommono\small] at ($(current page.south west)+(2.4,2.3)$) {OpenMath \textperiodcentered\ Dezember 2026};
+\end{tikzpicture}
+\end{titlepage}
+
+\section*{Worum es geht}In dieser Gruppe ist die Rechnung selten das Problem. Schwierig ist, einen Text in eine Formel zu übersetzen: Was wird mit welchem Faktor multipliziert, was bleibt beim Mischen gleich, wann gibt es keine Lösung? Fast jede Aufgabe lässt sich mit einer Probe prüfen. Setzen Sie eine einfache Zahl ein und rechnen Sie nach.
+
+\emph{Laut Grundkompetenzkatalog:} Terme und Formeln aufstellen und umformen, lineare und quadratische Gleichungen, lineare Ungleichungen, lineare Gleichungssysteme in zwei Variablen, jeweils mit Lösungsfällen.
+
+\begin{tabularx}{\linewidth}{@{}lL@{}}\textbf{\color{acc}AG 2.1} & einfache Terme und Formeln aufstellen, umformen und im Kontext deuten können\\[3pt]
+\textbf{\color{acc}AG 2.2} & lineare Gleichungen aufstellen, interpretieren, umformen/lösen und die Lösung im Kontext deuten können\\[3pt]
+\textbf{\color{acc}AG 2.3} & quadratische Gleichungen in einer Variablen umformen/lösen, über Lösungsfälle Bescheid wissen, Lösungen und Lösungsfälle (auch geometrisch) deuten können\\[3pt]
+\textbf{\color{acc}AG 2.4} & lineare Ungleichungen aufstellen, interpretieren, umformen/lösen, Lösungen (auch geometrisch) deuten können\\[3pt]
+\textbf{\color{acc}AG 2.5} & lineare Gleichungssysteme in zwei Variablen aufstellen, interpretieren, umformen/lösen, über Lösungsfälle Bescheid wissen, Lösungen und Lösungsfälle (auch geometrisch) deuten können\\[3pt]\end{tabularx}
+\subsection*{Aufbau des Hefts}Jeder Abschnitt gehört zu einer Grundkompetenz, die am Rand steht. Er beginnt mit dem Ziel, erklärt den Stoff mit Definitionen und Beispielen und markiert typische Fehler mit einem Rufzeichen am Rand. Am Ende stehen das Wichtigste in Kürze und Aufgaben, die Lösungen folgen hinten im Heft.
+\renewcommand{\contentsname}{Inhalt}\setcounter{tocdepth}{1}\tableofcontents\clearpage
+\section{Formeln aufstellen und umformen}
+\emph{Ziel:}\gkrand{AG 2.1}{einfache Terme und Formeln aufstellen, umformen und im Kontext deuten können} Jede Prozentänderung ist ein Faktor, und Faktoren werden multipliziert.
+
+\noindent\emph{Ein Preis wird reduziert, dann kommt Steuer dazu. Jede Änderung ist ein Faktor, und die Probe mit N = 100 zeigt, ob die Formel stimmt.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small,x=2.4cm]
+\node[circle,draw=acc,thick,minimum size=11mm] (n0) at (0,0) {100}; \node[below,text=acc] at (n0.south) {$N$};
+\node[circle,draw=black!50,thick,minimum size=11mm] (n1) at (1,0) {70};
+\draw[->,thick,black!70] (n0) -- (n1) node[midway,above] {$\cdot 0{,}7$};
+\node[circle,draw=amb,thick,minimum size=11mm] (n2) at (2,0) {84};
+\draw[->,thick,black!70] (n1) -- (n2) node[midway,above] {$\cdot 1{,}2$};
+\node[below,text=amb] at (n2.south) {$P$};
+\end{tikzpicture}\end{center}\caption{Nettopreis $N$ minus 30~\%, dann plus 20~\% Steuer: $P=N\cdot 0{,}7\cdot 1{,}2=0{,}84\cdot N$, zurück $N=\frac{P}{0{,}84}$.}\end{figure}
+
+\begin{defn}[Prozent als Faktor]\hfill\par\nopagebreak
+\textbf{plus $p$ \%}\quad plus 20~\% ist mal 1,2\nopagebreak\[\cdot\left(1+\tfrac{p}{100}\right)\]
+\textbf{minus $p$ \%}\quad minus 30~\% ist mal 0,7\nopagebreak\[\cdot\left(1-\tfrac{p}{100}\right)\]
+\textbf{hintereinander}\quad Faktoren werden multipliziert: insgesamt minus 16~\%, nicht minus 10~\%\nopagebreak\[0{,}7\cdot 1{,}2=0{,}84\]
+\textbf{zurückrechnen}\quad Aus „mal“ wird „durch“.\nopagebreak\[P=0{,}84\cdot N\ \Rightarrow\ N=\frac{P}{0{,}84}\]
+
+Probe mit einer einfachen Zahl wie $N=100$: Kommt das Erwartete heraus, stimmt die Formel.
+\end{defn}
+\begin{bem}[Prozente addieren]\warnrand Minus 30~\% und plus 20~\% ist nicht minus 10~\%. Der Faktor ist $0{,}7\cdot 1{,}2=0{,}84$, also minus 16~\%. Ebenso ist zweimal minus $p$ \% nicht minus $2p$ \%, sondern $\left(1-\frac{p}{100}\right)^2$ (SRP 17.09.2025, Aufgabe 2).\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Prozentänderungen sind Faktoren: minus 30~\% ist mal 0,7, plus 20~\% ist mal 1,2.
+\item Mehrere Änderungen hintereinander werden multipliziert, nicht addiert.
+\item Umformen heißt rückwärts gehen: Aus „mal 0,84“ wird „durch 0,84“. Prüfen Sie mit einer einfachen Zahl.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:1}
+Ein Preis $a$ wird zuerst um 10~\% erhöht und dann um 10~\% gesenkt. Geben Sie den neuen Preis als Term an. Ist er gleich $a$?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:2}
+Ein Taxi verrechnet 3,50~€ Grundgebühr und 1,80~€ pro Kilometer. Stellen Sie eine Formel für den Preis $P$ bei $s$ Kilometern auf und formen Sie nach $s$ um.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 13.01.2026, Aufgabe 2]\label{auf:3}
+Ein Möbelhaus verringert den Nettopreis $N$ einer Küche um 25~\%. Der Verkaufspreis $P$ ist der verringerte Nettopreis plus 20~\% Mehrwertsteuer darauf. Geben Sie eine Formel für $N$ mithilfe von $P$ an.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 17.09.2025, Aufgabe 2 (mit Zahlen)]\label{auf:4}
+Ein Produkt kostet 200~€. Der Preis wird zweimal hintereinander um 10~\% reduziert. Wie viel kostet es danach?\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Lineare Gleichungen}
+\emph{Ziel:}\gkrand{AG 2.2}{lineare Gleichungen aufstellen, interpretieren, umformen/lösen und die Lösung im Kontext deuten können} Bringen Sie die Gleichung auf a · x = b: Ist a ≠ 0, gibt es genau eine Lösung, sonst keine oder unendlich viele.
+
+\noindent\emph{Ihr Konto ändert sich jede Woche um $a$ Euro. Nach wie vielen Wochen $x$ hat es sich um $b$ Euro geändert? Das ist die Gleichung $a\cdot x=b$. Ein negatives $x$ heißt: vor so vielen Wochen.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[x=0.28cm,y=0.28cm,font=\scriptsize]
+\begin{scope}[shift={(0,0)}]
+\draw[black!12] (-6,-5) grid (6,5); \draw[black!55] (-6,0) -- (6,0); \draw[black!55] (0,-5) -- (0,5);
+\draw[black!70,thick] (-6,3) -- (6,3);
+\draw[acc,thick] (-3.33333,-5) -- (3.33333,5);
+\fill[amb] (2,3) circle (5pt);
+\node[below,font=\small] at (0,-5.3) {eine Lösung};
+\end{scope}
+\begin{scope}[shift={(15,0)}]
+\draw[black!12] (-6,-5) grid (6,5); \draw[black!55] (-6,0) -- (6,0); \draw[black!55] (0,-5) -- (0,5);
+\draw[black!70,thick] (-6,3) -- (6,3);
+\draw[acc,thick] (-6,0) -- (6,0);
+\node[below,font=\small] at (0,-5.3) {keine Lösung};
+\end{scope}
+\begin{scope}[shift={(30,0)}]
+\draw[black!12] (-6,-5) grid (6,5); \draw[black!55] (-6,0) -- (6,0); \draw[black!55] (0,-5) -- (0,5);
+\draw[amb,line width=2.2pt] (-6,0) -- (6,0); \draw[acc,dashed,thick] (-6,0) -- (6,0);
+\node[below,font=\small] at (0,-5.3) {unendlich viele};
+\end{scope}
+\end{tikzpicture}\end{center}\caption{Die drei Fälle für $a\cdot x=b$: Schnittpunkt ($a\neq 0$), keine Lösung ($a=0$, $b\neq 0$), unendlich viele ($a=b=0$).}\end{figure}
+
+\begin{defn}[Lösungsfälle von $a\cdot x=b$]\hfill\par\nopagebreak
+\textbf{$a\neq 0$}\quad genau eine Lösung\nopagebreak\[x=\frac{b}{a}\]
+\textbf{$a=0,\ b\neq 0$}\quad falsche Aussage, keine Lösung\nopagebreak\[0=b\]
+\textbf{$a=0,\ b=0$}\quad wahre Aussage, unendlich viele Lösungen\nopagebreak\[0=0\]
+\end{defn}
+\begin{bem}[Durch null dividieren]\warnrand Bei $a\cdot x=15$ darf man nur durch $a$ dividieren, wenn $a\neq 0$ ist. Für $a=0$ steht $0=15$ da, es gibt keine Lösung (SRP 08.05.2025, Aufgabe 3).\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Ziel ist immer die Form $a\cdot x=b$.
+\item $a\neq 0$: genau eine Lösung $x=\frac{b}{a}$.
+\item $a=0$: bei $b\neq 0$ keine Lösung, bei $b=0$ ist jede Zahl eine Lösung.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:5}
+Lösen Sie $3\cdot(x-2)=x+4$.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:6}
+Für welchen Wert von $a$ hat $a\cdot x+2=3\cdot x+2$ unendlich viele Lösungen?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:7}
+Für welchen Wert von $a$ hat die Gleichung $3\cdot x+a=a\cdot x+5$ keine Lösung?\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Quadratische Gleichungen}
+\emph{Ziel:}\gkrand{AG 2.3}{quadratische Gleichungen in einer Variablen umformen/lösen, über Lösungsfälle Bescheid wissen, Lösungen und Lösungsfälle (auch geometrisch) deuten können} Was unter der Wurzel steht, entscheidet: positiv zwei Lösungen, null eine, negativ keine.
+
+\noindent\emph{Ein Seil hängt in Form einer Parabel $y=x^2+px+q$ über dem Fluss. Die $x$-Achse ist die Wasseroberfläche.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[x=0.45cm,y=0.22cm,font=\scriptsize]
+\draw[black!12] (-6,-5) grid (4,10);
+\draw[black!55,->] (-6,0) -- (4.3,0) node[right,font=\scriptsize] {$x$};
+\draw[black!55,->] (0,-5) -- (0,10.3) node[above,font=\scriptsize] {$y$};
+\node[below,font=\tiny,black!60] at (-6,0) {-6};
+\node[below,font=\tiny,black!60] at (-4,0) {-4};
+\node[below,font=\tiny,black!60] at (-2,0) {-2};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[left,font=\tiny,black!60] at (0,-4) {-4};
+\node[left,font=\tiny,black!60] at (0,-2) {-2};
+\node[left,font=\tiny,black!60] at (0,2) {2};
+\node[left,font=\tiny,black!60] at (0,4) {4};
+\node[left,font=\tiny,black!60] at (0,6) {6};
+\node[left,font=\tiny,black!60] at (0,8) {8};
+\node[left,font=\tiny,black!60] at (0,10) {10};
+\clip (-6,-5) rectangle (4,10);
+\draw[acc,thick,domain=-6:4,samples=60] plot (\x,{\x*\x+2*\x+-3});
+\node[acc,anchor=west] at (1.4,2.06) {$q=-3$};
+\draw[amb,thick,domain=-6:4,samples=60] plot (\x,{\x*\x+2*\x+1});
+\node[amb,anchor=west] at (1.4,6.06) {$q=1$};
+\draw[black!60,thick,domain=-6:4,samples=60] plot (\x,{\x*\x+2*\x+3});
+\node[black!60,anchor=west] at (1.4,8.06) {$q=3$};
+\fill[acc] (-3,0) circle (3pt); \fill[acc] (1,0) circle (3pt);
+\fill[amb] (-1,0) circle (3pt);
+\end{tikzpicture}\end{center}\caption{Drei Parabeln $y=x^2+2x+q$ mit $q=-3$, $q=1$, $q=3$: zwei, eine und keine Nullstelle.}\end{figure}
+
+\begin{defn}[Lösungsformeln]\hfill\par\nopagebreak
+\textbf{Normalform}\quad für $x^2+px+q=0$\nopagebreak\[x_{1,2}=-\tfrac{p}{2}\pm\sqrt{\left(\tfrac{p}{2}\right)^2-q}\]
+\textbf{allgemein}\quad für $ax^2+bx+c=0$\nopagebreak\[x_{1,2}=\frac{-b\pm\sqrt{b^2-4ac}}{2a}\]
+\textbf{ohne $x$-Glied}\quad keine Lösung, wenn $\frac{c}{a}<0$\nopagebreak\[a x^2=c\ \Rightarrow\ x^2=\tfrac{c}{a}\]
+\textbf{Technologie}\quad \texttt{\small Löse(x\textasciicircum{}2+2x-3=0)}\par\smallskip
+\end{defn}
+\begin{bem}[Ein Quadrat ist nie negativ]\warnrand Bei $a\cdot x^2+b=0$ und $x^2+a=-b$ mit positiven $a$, $b$ müsste $x^2$ negativ sein. Das geht nicht, also keine reelle Lösung (SRP 17.09.2025, Aufgabe 3). Bei $(x+a)^2=b$ mit $b>0$ gibt es dagegen zwei Lösungen.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Normalform $x^2+p\cdot x+q=0$: $x_{1,2}=-\frac{p}{2}\pm\sqrt{\left(\frac{p}{2}\right)^2-q}$.
+\item Der Ausdruck unter der Wurzel entscheidet: positiv zwei, null eine, negativ keine Lösung.
+\item Geometrisch: Nullstellen der Parabel $y=x^2+p\cdot x+q$.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:8}
+Lösen Sie $x^2-2x-8=0$.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:9}
+Hat $2x^2+8=0$ eine reelle Lösung?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:10}
+Für welchen positiven Wert von $p$ hat $x^2+p\cdot x+16=0$ genau eine reelle Lösung?\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Lineare Ungleichungen}
+\emph{Ziel:}\gkrand{AG 2.4}{lineare Ungleichungen aufstellen, interpretieren, umformen/lösen, Lösungen (auch geometrisch) deuten können} Ungleichungen löst man wie Gleichungen, nur beim Multiplizieren oder Dividieren mit einer negativen Zahl dreht sich das Zeichen.
+
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[x=0.8cm,font=\small]
+\draw[amb,line width=4pt,opacity=.8] (-2,0) -- (6,0);
+\draw[->] (-6.3,0) -- (6.3,0) node[right] {$x$};
+\draw (-6,-.1) -- (-6,.1) node[below=3mm,font=\scriptsize] {-6};
+\draw (-5,-.1) -- (-5,.1) node[below=3mm,font=\scriptsize] {-5};
+\draw (-4,-.1) -- (-4,.1) node[below=3mm,font=\scriptsize] {-4};
+\draw (-3,-.1) -- (-3,.1) node[below=3mm,font=\scriptsize] {-3};
+\draw (-2,-.1) -- (-2,.1) node[below=3mm,font=\scriptsize] {-2};
+\draw (-1,-.1) -- (-1,.1) node[below=3mm,font=\scriptsize] {-1};
+\draw (0,-.1) -- (0,.1) node[below=3mm,font=\scriptsize] {0};
+\draw (1,-.1) -- (1,.1) node[below=3mm,font=\scriptsize] {1};
+\draw (2,-.1) -- (2,.1) node[below=3mm,font=\scriptsize] {2};
+\draw (3,-.1) -- (3,.1) node[below=3mm,font=\scriptsize] {3};
+\draw (4,-.1) -- (4,.1) node[below=3mm,font=\scriptsize] {4};
+\draw (5,-.1) -- (5,.1) node[below=3mm,font=\scriptsize] {5};
+\draw (6,-.1) -- (6,.1) node[below=3mm,font=\scriptsize] {6};
+\filldraw[amb,draw=amb,line width=1.2pt] (-2,0) circle (3.5pt);
+\node[anchor=west] at (-6,1.90) {$-3x+4\le 10$};
+\node[anchor=west] at (-6,1.30) {$-3x\le 6\quad\mid -4$};
+\node[anchor=west] at (-6,0.70) {$x\ge -2\quad\mid :(-3),\ \text{Zeichen dreht sich}$};
+\end{tikzpicture}\end{center}\caption{$-3x+4\leq 10$: Division durch $-3$ dreht das Zeichen, Lösung $x\geq -2$.}\end{figure}
+
+\begin{defn}[Lineare Ungleichungen lösen]\hfill\par\nopagebreak
+\textbf{wie bei Gleichungen}\quad Auf beiden Seiten dasselbe addieren oder abziehen, mit einer positiven Zahl multiplizieren oder dividieren.\nopagebreak\[x+3<5\ \Rightarrow\ x<2\]
+\textbf{Zeichen dreht sich}\quad beim Multiplizieren oder Dividieren mit einer negativen Zahl\nopagebreak\[-3x\le 6\ \Rightarrow\ x\ge -2\]
+\textbf{warum?}\quad Mal $(-1)$ spiegelt die Zahlengerade an 0. Was rechts lag, liegt jetzt links, die Reihenfolge kehrt sich um.\nopagebreak\[2<3,\ \text{aber}\ -2>-3\]
+\textbf{Lösungsmenge}\quad eckige Klammer: Die Grenze gehört dazu ($\le$, $\ge$). Runde Klammer: Sie gehört nicht dazu ($<$, $>$).\nopagebreak\[x\ge -2\ \Leftrightarrow\ L=[-2;\,\infty)\]
+
+Probe mit einer Zahl aus der Lösungsmenge, etwa $x=0$: $-3\cdot 0\le 6$ stimmt.
+\end{defn}
+\begin{bem}[Zeichen nicht umgedreht]\warnrand Aus $-3x\leq 6$ wird $x\geq -2$, nicht $x\leq -2$. Machen Sie die Probe mit einer Zahl: $x=0$ erfüllt $-3\cdot 0\leq 6$, also muss 0 in der Lösungsmenge liegen.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Umformen wie bei Gleichungen.
+\item Beim Multiplizieren oder Dividieren mit einer negativen Zahl dreht sich das Zeichen um.
+\item „mindestens“ heißt $\geq$, „höchstens“ heißt $\leq$, „mehr als“ heißt $>$.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:11}
+Lösen Sie $4-2x>10$.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:12}
+Ein Handytarif kostet 9~€ plus 0,10~€ pro Minute. Wie viele Minuten kann man höchstens telefonieren, wenn man höchstens 20~€ ausgeben will?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:13}
+Ein Kino hat Fixkosten von 1\,200~€ pro Abend und Kosten von 4~€ pro verkaufter Karte. Eine Karte kostet 9~€. Wie viele Karten müssen mindestens verkauft werden, damit ein Gewinn entsteht?\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Lineare Gleichungssysteme}
+\emph{Ziel:}\gkrand{AG 2.5}{lineare Gleichungssysteme in zwei Variablen aufstellen, interpretieren, umformen/lösen, über Lösungsfälle Bescheid wissen, Lösungen und Lösungsfälle (auch geometrisch) deuten können} Zwei Gleichungen sind zwei Geraden: Schnittpunkt heißt eine Lösung, parallel keine, deckungsgleich unendlich viele.
+
+\noindent\emph{Zwei gerade Straßen auf einer Karte, jede ist durch eine Gleichung beschrieben. An der Kreuzung stimmen beide Gleichungen.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[x=0.42cm,y=0.3cm,font=\scriptsize]
+\draw[black!12] (-6,-6) grid (6,8);
+\draw[black!55,->] (-6,0) -- (6.3,0) node[right,font=\scriptsize] {$x$};
+\draw[black!55,->] (0,-6) -- (0,8.3) node[above,font=\scriptsize] {$y$};
+\node[below,font=\tiny,black!60] at (-6,0) {-6};
+\node[below,font=\tiny,black!60] at (-4,0) {-4};
+\node[below,font=\tiny,black!60] at (-2,0) {-2};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (6,0) {6};
+\node[left,font=\tiny,black!60] at (0,-6) {-6};
+\node[left,font=\tiny,black!60] at (0,-4) {-4};
+\node[left,font=\tiny,black!60] at (0,-2) {-2};
+\node[left,font=\tiny,black!60] at (0,2) {2};
+\node[left,font=\tiny,black!60] at (0,4) {4};
+\node[left,font=\tiny,black!60] at (0,6) {6};
+\node[left,font=\tiny,black!60] at (0,8) {8};
+\begin{scope}\clip (-6,-6) rectangle (6,8);
+\draw[acc,thick] (-6,4) -- (6,0) node[pos=.24,above,sloped] {I: $2x+6y=12$};
+\draw[black!70,thick] (-3,-6) -- (5.4,8) node[pos=.85,left] {II: $5x-3y=3$};
+\end{scope}
+\fill[amb] (1.5,1.5) circle (4pt) node[right,xshift=2pt] {$(1{,}5\,|\,1{,}5)$};
+\end{tikzpicture}\end{center}\caption{I: $2x+6y=12$ und II: $5x-3y=3$ schneiden sich in $(1{,}5\,|\,1{,}5)$. Mit $-10x$ statt $2x$ in I wären die Geraden parallel.}\end{figure}
+
+\begin{defn}[Zwei Gleichungen, zwei Variablen]\hfill\par\nopagebreak
+\textbf{Lösung}\quad ein Zahlenpaar $(x\,|\,y)$, das beide Gleichungen erfüllt, im Bild der Schnittpunkt der Geraden\par\smallskip
+\textbf{genau eine}\quad Die Geraden schneiden sich. Die linken Seiten sind keine Vielfachen voneinander.\par\smallskip
+\textbf{keine}\quad Die Geraden sind parallel: linke Seiten Vielfache, die rechten Seiten passen nicht dazu.\par\smallskip
+\textbf{unendlich viele}\quad Die Geraden fallen zusammen: Eine Gleichung ist ein Vielfaches der anderen, rechte Seite inklusive.\par\smallskip
+\textbf{lösen}\quad Eine Gleichung nach einer Variablen umformen und in die andere einsetzen. Mit Technologie: \texttt{\small Löse(\{I, II\}, \{x, y\})}\par\smallskip
+\end{defn}
+\begin{bem}[Nur die linke Seite verglichen]\warnrand Parallel heißt nur: Die linken Seiten sind Vielfache. Unendlich viele Lösungen gibt es erst, wenn auch die rechte Seite mit demselben Faktor passt. Sonst gibt es keine Lösung.\end{bem}
+\begin{weg}[Mischung aufstellen]
+Eine Rösterei mischt $a$ kg Kaffee zu 12~€ pro kg mit $b$ kg zu 20~€ pro kg. Es entstehen 10~kg zu 15~€ pro kg. Wie viel braucht man von jeder Sorte?\idee{Beim Mischen bleiben zwei Dinge gleich: die Masse und der Gesamtpreis.}\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=4pt]\item $a+b=10$\hfill{\small\color{black!60}Kilogramm}
+\item $12\cdot a+20\cdot b=15\cdot 10$\hfill{\small\color{black!60}Euro}
+\item $b=10-a$ einsetzen: $12a+200-20a=150$\hfill{\small\color{black!60}eine Unbekannte weniger}
+\item $8a=50$, $a=6{,}25$\end{enumerate}\textbf{Ergebnis.} $a=6{,}25$ kg und $b=3{,}75$ kg.\end{weg}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Jede Gleichung ist eine Gerade, die Lösung ist der Schnittpunkt.
+\item Parallele Geraden: keine Lösung. Gleiche Geraden: unendlich viele.
+\item Unendlich viele Lösungen heißt: Eine Gleichung ist ein Vielfaches der anderen, auch die rechte Seite.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:14}
+Welcher Lösungsfall? Jedes System besteht aus zwei Gleichungen in $x$ und $y$. Ordnen Sie jedem Gleichungssystem seine Lösungsmenge zu.\par\smallskip
+\begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\begin{tabular}{@{}lc@{}}$\displaystyle x+y=3,\ x-y=-1$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle x+y=3,\ x-y=1$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle 2x+4y=6,\ x+2y=5$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle 2x+4y=6,\ x+2y=3$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]\end{tabular}\end{minipage}\hfill\begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\small\begin{tabularx}{\linewidth}{@{}lL@{}}A & genau eine Lösung: $(1\,|\,2)$\\[2pt]
+B & genau eine Lösung: $(2\,|\,1)$\\[2pt]
+C & keine Lösung\\[2pt]
+D & unendlich viele Lösungen\\[2pt]\end{tabularx}\end{minipage}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:15}
+Lösen Sie $2x+y=7$ und $x-y=2$.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:16}
+Für welches $c$ hat $x+2y=4$, $3x+6y=c$ unendlich viele Lösungen?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 13.01.2026, Aufgabe 3]\label{auf:17}
+Das System $a\cdot x+4y=8$, $7x-2y=c$ hat unendlich viele Lösungen. Geben Sie $a$ und $c$ an.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 22.09.2026, Aufgabe 1 (mit Zahlen)]\label{auf:18}
+Es sollen 10 Liter Saft mit 87~g/L entstehen, gemischt aus Saft mit 54~g/L und Saft mit 136~g/L. Wie viele Liter vom Saft mit 54~g/L braucht man (auf zwei Dezimalstellen)?\linien{2}\end{auf}
+\clearpage\section{Zusammenfassung}\gkrand{AG 2}{alle Grundkompetenzen dieses Hefts}
+\begin{tabularx}{\linewidth}{@{}P{2.5cm}C{4.6cm}P{3.0cm}L@{}}\toprule \textbf{Thema} & \textbf{Formel} & \textbf{Bedeutung} & \textbf{Hinweis}\\\midrule
+Prozent & $\displaystyle \pm p\,\%\ \Rightarrow\ \cdot\left(1\pm\tfrac{p}{100}\right)$ & Faktoren multiplizieren & \\[8pt]
+linear & $\displaystyle a x=b$ & $a=0$: keine oder unendlich viele & \\[8pt]
+quadratisch & $\displaystyle x=-\tfrac{p}{2}\pm\sqrt{\left(\tfrac{p}{2}\right)^2-q}$ & Wurzel negativ: keine Lösung & \texttt{\small Löse}\\[8pt]
+Ungleichung & $\displaystyle -3x\le 6\ \Rightarrow\ x\ge -2$ & negativ: Zeichen dreht sich & \\[8pt]
+Gleichungssystem & $\displaystyle \text{I},\ \text{II}$ & Schnittpunkt zweier Geraden & \texttt{\small Löse}\\[8pt]
+unendlich viele & $\displaystyle \text{II}=k\cdot\text{I}$ & auch rechte Seite & \\[8pt]\bottomrule\end{tabularx}
+\paragraph{AG 2.1 Formeln aufstellen und umformen} Prozentänderungen sind Faktoren: minus 30~\% ist mal 0,7, plus 20~\% ist mal 1,2. Mehrere Änderungen hintereinander werden multipliziert, nicht addiert. Umformen heißt rückwärts gehen: Aus „mal 0,84“ wird „durch 0,84“. Prüfen Sie mit einer einfachen Zahl.
+\paragraph{AG 2.2 Lineare Gleichungen} Ziel ist immer die Form $a\cdot x=b$. $a\neq 0$: genau eine Lösung $x=\frac{b}{a}$. $a=0$: bei $b\neq 0$ keine Lösung, bei $b=0$ ist jede Zahl eine Lösung.
+\paragraph{AG 2.3 Quadratische Gleichungen} Normalform $x^2+p\cdot x+q=0$: $x_{1,2}=-\frac{p}{2}\pm\sqrt{\left(\frac{p}{2}\right)^2-q}$. Der Ausdruck unter der Wurzel entscheidet: positiv zwei, null eine, negativ keine Lösung. Geometrisch: Nullstellen der Parabel $y=x^2+p\cdot x+q$.
+\paragraph{AG 2.4 Lineare Ungleichungen} Umformen wie bei Gleichungen. Beim Multiplizieren oder Dividieren mit einer negativen Zahl dreht sich das Zeichen um. „mindestens“ heißt $\geq$, „höchstens“ heißt $\leq$, „mehr als“ heißt $>$.
+\paragraph{AG 2.5 Lineare Gleichungssysteme} Jede Gleichung ist eine Gerade, die Lösung ist der Schnittpunkt. Parallele Geraden: keine Lösung. Gleiche Geraden: unendlich viele. Unendlich viele Lösungen heißt: Eine Gleichung ist ein Vielfaches der anderen, auch die rechte Seite.
+\clearpage\section*{Lösungen der Aufgaben}\addcontentsline{toc}{section}{Lösungen der Aufgaben}\markright{Lösungen}
+\textbf{Aufgabe \ref{auf:1}}\quad $a\cdot 1{,}1\cdot 0{,}9=0{,}99\cdot a$. Er ist um 1~\% kleiner als $a$.\par\smallskip
+\textbf{Aufgabe \ref{auf:2}}\quad $P=3{,}5+1{,}8\cdot s$, also $s=\frac{P-3{,}5}{1{,}8}$.\par\smallskip
+\textbf{Aufgabe \ref{auf:3}}\quad $P=N\cdot 0{,}75\cdot 1{,}2=0{,}9\cdot N$, also $N=\frac{P}{0{,}9}$. Probe: $N=100$ ergibt $P=90$.\par\smallskip
+\textbf{Aufgabe \ref{auf:4}}\quad $200\cdot 0{,}9^2=162$. Nicht 160: Die zweite Reduktion bezieht sich auf 180~€.\par\smallskip
+\textbf{Aufgabe \ref{auf:5}}\quad $3x-6=x+4$, $2x=10$, $x=5$.\par\smallskip
+\textbf{Aufgabe \ref{auf:6}}\quad $(a-3)\cdot x=0$. Für $a=3$ ist jede Zahl Lösung.\par\smallskip
+\textbf{Aufgabe \ref{auf:7}}\quad $(3-a)\cdot x=5-a$. Für $a=3$ steht $0=2$ da, keine Lösung.\par\smallskip
+\textbf{Aufgabe \ref{auf:8}}\quad $x=1\pm\sqrt{1+8}=1\pm 3$, also $x_1=4$, $x_2=-2$.\par\smallskip
+\textbf{Aufgabe \ref{auf:9}}\quad Nein, $x^2=-4$ ist unmöglich.\par\smallskip
+\textbf{Aufgabe \ref{auf:10}}\quad $\left(\frac{p}{2}\right)^2-16=0$, also $\frac{p}{2}=4$ und $p=8$. Dann ist $(x+4)^2=0$. (Auch $p=-8$ passt, gefragt ist der positive Wert.)\par\smallskip
+\textbf{Aufgabe \ref{auf:11}}\quad $-2x>6$, $x<-3$.\par\smallskip
+\textbf{Aufgabe \ref{auf:12}}\quad $9+0{,}1\cdot m\leq 20$, $m\leq 110$.\par\smallskip
+\textbf{Aufgabe \ref{auf:13}}\quad $9n>1\,200+4n$, $5n>1\,200$, $n>240$. Mindestens 241 Karten.\par\smallskip
+\textbf{Aufgabe \ref{auf:14}}\quad $x+y=3,\ x-y=-1\to$ A, $x+y=3,\ x-y=1\to$ B, $2x+4y=6,\ x+2y=5\to$ C, $2x+4y=6,\ x+2y=3\to$ D\par\smallskip
+\textbf{Aufgabe \ref{auf:15}}\quad Addieren: $3x=9$, $x=3$, $y=1$.\par\smallskip
+\textbf{Aufgabe \ref{auf:16}}\quad II ist das 3-Fache von I, also $c=12$.\par\smallskip
+\textbf{Aufgabe \ref{auf:17}}\quad II mal $-2$: $-14x+4y=-2c$. Vergleich mit I: $a=-14$ und $-2c=8$, also $c=-4$.\par\smallskip
+\textbf{Aufgabe \ref{auf:18}}\quad $a+b=10$ und $54a+136b=870$. Einsetzen: $54a+1\,360-136a=870$, $82a=490$, $a\approx 5{,}98$ Liter.\par\smallskip
+\end{document}

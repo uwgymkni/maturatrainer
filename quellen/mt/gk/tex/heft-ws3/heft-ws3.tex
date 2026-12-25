@@ -1,0 +1,479 @@
+\documentclass[a4paper,11pt,headings=standardclasses,numbers=noenddot]{scrartcl}
+\usepackage[left=24mm,textwidth=128mm,marginparsep=7mm,marginparwidth=38mm,top=26mm,bottom=28mm,headsep=9mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usepackage{unicode-math}
+\usepackage{newunicodechar}\newunicodechar{σ}{\ensuremath{\sigma}}\newunicodechar{μ}{\ensuremath{\mu}}\newunicodechar{≠}{\ensuremath{\neq}}\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\setmathfont{latinmodern-math.otf}
+\usepackage[provide=*,ngerman]{babel}
+\usepackage{xcolor}
+\definecolor{acc}{HTML}{1E4A7A}\definecolor{warn}{HTML}{8E2B23}\definecolor{amb}{HTML}{B8690A}\definecolor{night}{HTML}{0C1220}\definecolor{cy}{HTML}{5CE1E6}\definecolor{am}{HTML}{E08A12}\definecolor{dim}{HTML}{8A97AD}
+\newfontfamily\omtitle[Path=/home/claude/mt/fonts/,UprightFont=space-grotesk-latin-500-normal.ttf,BoldFont=space-grotesk-latin-700-normal.ttf]{SpaceGrotesk}
+\newfontfamily\ommono[Path=/home/claude/mt/fonts/,UprightFont=b612-mono-latin-400-normal.ttf,BoldFont=b612-mono-latin-700-normal.ttf]{B612Mono}
+\newfontfamily\omserif[Path=/home/claude/mt/fonts/,UprightFont=source-serif-4-latin-400-normal.ttf,ItalicFont=source-serif-4-latin-400-italic.ttf]{SourceSerif}
+\usepackage{tikz}\usetikzlibrary{calc}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx,booktabs,array,enumitem,caption,qrcode,needspace,marginnote}
+\newcolumntype{L}{>{\raggedright\arraybackslash\hspace{0pt}}X}\newcolumntype{P}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\usepackage{microtype}
+
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\numberwithin{figure}{section}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 2pt}
+\linespread{1.06}
+\setkomafont{section}{\Large\sffamily\bfseries\color{acc}}
+\setkomafont{subsection}{\large\sffamily\bfseries}
+\setkomafont{descriptionlabel}{\bfseries}
+\RedeclareSectionCommand[beforeskip=-4ex plus -1ex,afterskip=1.6ex]{section}
+\usepackage[headsepline=.4pt]{scrlayer-scrpage}
+\clearpairofpagestyles\automark[section]{section}
+\ihead{\small\sffamily WS 3 · Wahrscheinlichkeitsverteilungen}\ohead{\small\sffamily\rightmark}\cfoot{\small\pagemark}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enskip #1}}
+\setkomafont{pageheadfoot}{\normalfont\color{black!70}}
+% Umgebungen: wenige Formen. Definition/Satz mit Linie links, Zusammenfassung grau hinterlegt, alles andere ohne Rahmen.
+\newtheoremstyle{skript}{8pt}{8pt}{}{}{\bfseries}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptbsp}{8pt}{8pt}{}{}{\bfseries\color{acc}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptwarn}{8pt}{8pt}{}{}{\bfseries\color{warn}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{skript}
+\newtheorem{nr}{Nr}[section]
+\newtheorem{defn}[nr]{Definition}\newtheorem{satz}[nr]{Merke}\newtheorem{auf}[nr]{Aufgabe}
+\theoremstyle{skriptbsp}\newtheorem{bsp}[nr]{Beispiel}\newtheorem{weg}[nr]{Durchgerechnet}
+\theoremstyle{skriptwarn}\newtheorem{bem}[nr]{Achtung}\theoremstyle{skript}
+\newcommand{\idee}[1]{\par\smallskip\noindent\colorbox{amb!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{\color{amb!85!black}Idee.} #1}}\par\smallskip}
+\tcolorboxenvironment{defn}{blanker,colback=acc!4,borderline west={1.6pt}{0pt}{acc},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\tcolorboxenvironment{satz}{blanker,colback=amb!6,borderline west={1.6pt}{0pt}{amb},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\newtcolorbox{kurz}{colback=amb!7,colframe=amb!7,arc=0mm,boxsep=2mm,left=2mm,right=2mm,title={Das Wichtigste in Kürze},fonttitle=\sffamily\bfseries,coltitle=amb!80!black,colbacktitle=amb!7,attach title to upper={\par\smallskip},before skip=12pt,after skip=10pt}
+\newcommand{\gkrand}[2]{\marginnote{\raggedright\footnotesize\sffamily\textbf{\color{acc}#1}\par\smallskip\rmfamily\itshape\color{black!70}#2}}
+\newcommand{\warnrand}{\marginnote{\sffamily\bfseries\color{warn}\Large !}}
+\newcommand{\linien}[1]{\par\smallskip\foreach \n in {1,...,#1}{\vspace{6.5mm}\noindent\textcolor{black!25}{\rule{\linewidth}{.4pt}}\par}}
+\setlist{itemsep=2pt,topsep=4pt}
+\begin{document}
+
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[night] (current page.south west) rectangle (current page.north east);
+\begin{scope}[shift={($(current page.north west)+(10.2,-24.2)$)}]
+\draw[cy,dashed,line width=1pt] (0.00,0.00) -- (0.90,0.55);
+\draw[cy,dashed,line width=1pt] (0.90,0.55) -- (1.70,0.90);
+\draw[cy,dashed,line width=1pt] (1.70,0.90) -- (2.10,1.70);
+\draw[cy,dashed,line width=1pt] (2.10,1.70) -- (2.90,2.10);
+\draw[cy,dashed,line width=1pt] (2.90,2.10) -- (3.90,1.75);
+\draw[cy,dashed,line width=1pt] (3.90,1.75) -- (4.80,1.55);
+\draw[cy,dashed,line width=1pt] (4.80,1.55) -- (5.50,2.05);
+\draw[cy,dashed,line width=1pt] (5.50,2.05) -- (5.75,2.90);
+\draw[cy,dashed,line width=1pt] (5.75,2.90) -- (5.35,3.55);
+\draw[cy,dashed,line width=1pt] (5.35,3.55) -- (6.00,3.95);
+\draw[cy,dashed,line width=1pt] (6.00,3.95) -- (6.95,3.40);
+\draw[cy,dashed,line width=1pt] (6.95,3.40) -- (7.85,3.80);
+\draw[cy,dashed,line width=1pt] (7.85,3.80) -- (8.50,4.35);
+\draw[cy,dashed,line width=1pt] (8.50,4.35) -- (8.35,5.00);
+\draw[cy,dashed,line width=1pt] (8.35,5.00) -- (7.55,5.45);
+\draw[cy,dashed,line width=1pt] (7.55,5.45) -- (8.60,5.90);
+\fill[cy] (0.00,0.00) circle (3.2pt);
+\fill[cy] (0.90,0.55) circle (3.2pt);
+\fill[cy] (1.70,0.90) circle (3.2pt);
+\fill[cy] (2.10,1.70) circle (3.2pt);
+\fill[cy] (2.90,2.10) circle (3.2pt);
+\fill[cy] (3.90,1.75) circle (3.2pt);
+\fill[cy] (4.80,1.55) circle (3.2pt);
+\fill[cy] (5.50,2.05) circle (3.2pt);
+\fill[cy] (5.75,2.90) circle (3.2pt);
+\fill[cy] (5.35,3.55) circle (3.2pt);
+\fill[cy] (6.00,3.95) circle (3.2pt);
+\fill[cy] (6.95,3.40) circle (3.2pt);
+\fill[cy] (7.85,3.80) circle (3.2pt);
+\fill[cy] (8.50,4.35) circle (3.2pt);
+\fill[cy] (8.35,5.00) circle (3.2pt);
+\fill[cy] (7.55,5.45) circle (3.2pt);
+\fill[am] (8.60,5.90) circle (7pt);
+\end{scope}
+\node[anchor=north west,text=cy,font=\ommono\Large] at ($(current page.north west)+(2.4,-4.2)$) {MATURATRAINER MATHEMATIK \ \textperiodcentered\ \ LERNHEFT};
+\node[anchor=north west,text=am,font=\omtitle\bfseries\fontsize{110}{110}\selectfont] at ($(current page.north west)+(2.2,-5.2)$) {WS 3};
+\node[anchor=north west,text=white,font=\omtitle\bfseries\fontsize{38}{44}\selectfont,text width=16.5cm,align=left] (T) at ($(current page.north west)+(2.4,-10.6)$) {\hyphenpenalty=10000\exhyphenpenalty=10000 \mbox{Wahrscheinlichkeits-}\\\mbox{verteilungen}};
+\node[anchor=north west,text=white!80,font=\omserif\itshape\fontsize{18}{24}\selectfont,text width=13cm,align=left] at ($(T.south west)+(0,-0.5)$) {Ein Zufall ist unberechenbar. Viele Zufälle zusammen haben eine Form.};
+\node[anchor=south west,text=white!75,font=\ommono\large] at ($(current page.south west)+(2.4,3.2)$) {Station 17 von 17 \ \textperiodcentered\ \ zum Lesen und Drucken};
+\node[anchor=south west,text=dim,font=\ommono\small] at ($(current page.south west)+(2.4,2.3)$) {OpenMath \textperiodcentered\ Dezember 2026};
+\end{tikzpicture}
+\end{titlepage}
+
+\section*{Worum es geht}Eine Zufallsvariable ordnet jedem Ausgang eines Zufallsversuchs eine Zahl zu: einen Gewinn, eine Anzahl, eine Füllmenge. Ihre Verteilung sagt, wie wahrscheinlich welcher Wert ist. Die Matura verlangt zwei Verteilungen: die Binomialverteilung für Anzahlen und ab 2027 die Normalverteilung für Messgrößen. Dazu kommen Erwartungswert und Standardabweichung als die zwei Zahlen, die eine Verteilung zusammenfassen.
+
+\emph{Laut Grundkompetenzkatalog:} Zufallsvariable, Erwartungswert und Standardabweichung, die Binomialverteilung als Modell und ab dem Haupttermin 2027 die Normalverteilung mit Wahrscheinlichkeiten als Flächen, Quantilen und symmetrischen Intervallen.
+
+\begin{tabularx}{\linewidth}{@{}lL@{}}\textbf{\color{acc}WS 3.1} & die Begriffe Zufallsvariable, (Wahrscheinlichkeits-)Verteilung, Erwartungswert und Standardabweichung verständig deuten und einsetzen können\\[3pt]
+\textbf{\color{acc}WS 3.2} & Binomialverteilung als Modell einer diskreten Verteilung kennen – Erwartungswert sowie Varianz/Standardabweichung binomialverteilter Zufallsgrößen ermitteln können, Wahrscheinlichkeitsverteilung binomialverteilter Zufallsgrößen angeben können, Arbeiten mit der Binomialverteilung in anwendungsorientierten Bereichen\\[3pt]
+\textbf{\color{acc}WS 3.3} & Situationen erkennen und beschreiben können, in denen mit Binomialverteilung modelliert werden kann\\[3pt]
+\textbf{\color{acc}WS 3.4} & die Normalverteilung kennen und anwenden; Wahrscheinlichkeiten als Flächeninhalte unter dem Graphen der Dichtefunktion deuten und anwenden\\[3pt]
+\textbf{\color{acc}WS 3.5} & Wahrscheinlichkeiten, Quantile und um den Erwartungswert symmetrische Intervalle einer normalverteilten Zufallsvariablen interpretieren und mit Technologieeinsatz ermitteln\\[3pt]\end{tabularx}
+\subsection*{Aufbau des Hefts}Jeder Abschnitt gehört zu einer Grundkompetenz, die am Rand steht. Er beginnt mit dem Ziel, erklärt den Stoff mit Definitionen und Beispielen und markiert typische Fehler mit einem Rufzeichen am Rand. Am Ende stehen das Wichtigste in Kürze und Aufgaben, die Lösungen folgen hinten im Heft.
+\renewcommand{\contentsname}{Inhalt}\setcounter{tocdepth}{1}\tableofcontents\clearpage
+\section{Zufallsvariable und Erwartungswert}
+\emph{Ziel:}\gkrand{WS 3.1}{die Begriffe Zufallsvariable, (Wahrscheinlichkeits-)Verteilung, Erwartungswert und Standardabweichung verständig deuten und einsetzen können} Der Erwartungswert ist der Durchschnitt auf lange Sicht: jeder Wert mal seiner Wahrscheinlichkeit, alles addiert.
+
+\noindent\emph{Ein Glücksrad hat sechs gleich große Felder. Fünf bringen 1~€, eines kostet 5~€. Lohnt sich das?}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small]
+\fill[acc!8] (1.70,2.20) -- ++(90:1.45) arc[start angle=90,end angle=30,radius=1.45] -- cycle; \draw[black!45] (1.70,2.20) -- ++(90:1.45);
+\node[font=\footnotesize\bfseries] at ($(1.70,2.20)+(60:0.90)$) {$+1$\,€};
+\fill[acc!8] (1.70,2.20) -- ++(30:1.45) arc[start angle=30,end angle=-30,radius=1.45] -- cycle; \draw[black!45] (1.70,2.20) -- ++(30:1.45);
+\node[font=\footnotesize\bfseries] at ($(1.70,2.20)+(0:0.90)$) {$+1$\,€};
+\fill[acc!8] (1.70,2.20) -- ++(-30:1.45) arc[start angle=-30,end angle=-90,radius=1.45] -- cycle; \draw[black!45] (1.70,2.20) -- ++(-30:1.45);
+\node[font=\footnotesize\bfseries] at ($(1.70,2.20)+(-60:0.90)$) {$+1$\,€};
+\fill[acc!8] (1.70,2.20) -- ++(-90:1.45) arc[start angle=-90,end angle=-150,radius=1.45] -- cycle; \draw[black!45] (1.70,2.20) -- ++(-90:1.45);
+\node[font=\footnotesize\bfseries] at ($(1.70,2.20)+(-120:0.90)$) {$+1$\,€};
+\fill[acc!8] (1.70,2.20) -- ++(-150:1.45) arc[start angle=-150,end angle=-210,radius=1.45] -- cycle; \draw[black!45] (1.70,2.20) -- ++(-150:1.45);
+\node[font=\footnotesize\bfseries] at ($(1.70,2.20)+(-180:0.90)$) {$+1$\,€};
+\fill[black!30] (1.70,2.20) -- ++(-210:1.45) arc[start angle=-210,end angle=-270,radius=1.45] -- cycle; \draw[black!45] (1.70,2.20) -- ++(-210:1.45);
+\node[font=\footnotesize\bfseries] at ($(1.70,2.20)+(-240:0.90)$) {$-5$\,€};
+\draw[black!60,line width=.8pt] (1.70,2.20) circle (1.45); \fill[amb] (1.55,3.93) -- (1.85,3.93) -- (1.70,3.60) -- cycle;
+\draw[black!10] (4.000,0.321) -- (10.200,0.321); \node[left,font=\scriptsize] at (4.000,0.321) {$-5$};
+\draw[black!10] (4.000,0.927) -- (10.200,0.927); \node[left,font=\scriptsize] at (4.000,0.927) {$-4$};
+\draw[black!10] (4.000,1.533) -- (10.200,1.533); \node[left,font=\scriptsize] at (4.000,1.533) {$-3$};
+\draw[black!10] (4.000,2.139) -- (10.200,2.139); \node[left,font=\scriptsize] at (4.000,2.139) {$-2$};
+\draw[black!10] (4.000,2.745) -- (10.200,2.745); \node[left,font=\scriptsize] at (4.000,2.745) {$-1$};
+\draw[black!10] (4.000,3.352) -- (10.200,3.352); \node[left,font=\scriptsize] at (4.000,3.352) {$0$};
+\draw[black!10] (4.000,3.958) -- (10.200,3.958); \node[left,font=\scriptsize] at (4.000,3.958) {$1$};
+\node[below,font=\scriptsize] at (5.033,0.200) {$100$};
+\node[below,font=\scriptsize] at (6.067,0.200) {$200$};
+\node[below,font=\scriptsize] at (7.100,0.200) {$300$};
+\node[below,font=\scriptsize] at (8.133,0.200) {$400$};
+\node[below,font=\scriptsize] at (9.167,0.200) {$500$};
+\node[below,font=\scriptsize] at (10.200,0.200) {$600$};
+\draw[->] (4.000,0.200) -- (10.400,0.200) node[right,font=\footnotesize] {$n$}; \draw[->] (4.000,0.200) -- (4.000,4.350) node[right,font=\footnotesize] {Durchschnitt in €};
+\draw[acc,dashed,thick] (4.000,3.352) -- (10.200,3.352) node[above left,font=\footnotesize] {$E(X)=0$};
+\draw[amb!90!black,line width=1pt] (4.010,3.958) -- (4.021,3.958) -- (4.031,2.745) -- (4.041,3.048) -- (4.052,3.230) -- (4.062,3.352) -- (4.072,3.438) -- (4.083,3.503) -- (4.093,3.554) -- (4.103,3.594) -- (4.114,3.627) -- (4.124,3.655) -- (4.134,3.678) -- (4.145,3.698) -- (4.155,3.715) -- (4.165,3.730) -- (4.176,3.530) -- (4.186,3.352) -- (4.196,3.383) -- (4.207,3.412) -- (4.217,3.438) -- (4.227,3.462) -- (4.238,3.483) -- (4.248,3.503) -- (4.258,3.521) -- (4.269,3.538) -- (4.279,3.554) -- (4.289,3.568) -- (4.300,3.581) -- (4.310,3.473) -- (4.320,3.488) -- (4.331,3.503) -- (4.341,3.517) -- (4.351,3.530) -- (4.362,3.542) -- (4.372,3.554) -- (4.382,3.466) -- (4.393,3.383) -- (4.403,3.305) -- (4.413,3.321) -- (4.424,3.337) -- (4.465,3.392) -- (4.506,3.290) -- (4.548,3.203) -- (4.589,3.192) -- (4.630,3.242) -- (4.672,3.230) -- (4.713,3.272) -- (4.754,3.310) -- (4.796,3.344) -- (4.837,3.329) -- (4.878,3.316) -- (4.920,3.304) -- (4.961,3.293) -- (5.002,3.320) -- (5.044,3.346) -- (5.085,3.334) -- (5.126,3.290) -- (5.168,3.314) -- (5.209,3.243) -- (5.250,3.266) -- (5.292,3.259) -- (5.333,3.281) -- (5.374,3.301) -- (5.416,3.267) -- (5.457,3.287) -- (5.498,3.306) -- (5.540,3.274) -- (5.581,3.292) -- (5.622,3.286) -- (5.664,3.280) -- (5.705,3.274) -- (5.746,3.269) -- (5.788,3.264) -- (5.829,3.239) -- (5.870,3.234) -- (5.912,3.250) -- (5.953,3.226) -- (5.994,3.242) -- (6.036,3.238) -- (6.077,3.252) -- (6.118,3.248) -- (6.160,3.262) -- (6.201,3.258) -- (6.242,3.254) -- (6.284,3.234) -- (6.325,3.246) -- (6.366,3.227) -- (6.408,3.224) -- (6.449,3.236) -- (6.490,3.218) -- (6.532,3.215) -- (6.573,3.227) -- (6.614,3.239) -- (6.656,3.250) -- (6.697,3.261) -- (6.738,3.258) -- (6.780,3.268) -- (6.821,3.278) -- (6.862,3.288) -- (6.904,3.285) -- (6.945,3.281) -- (6.986,3.278) -- (7.028,3.263) -- (7.069,3.272) -- (7.110,3.281) -- (7.152,3.254) -- (7.193,3.240) -- (7.234,3.249) -- (7.276,3.258) -- (7.317,3.267) -- (7.358,3.275) -- (7.400,3.261) -- (7.441,3.259) -- (7.482,3.267) -- (7.524,3.264) -- (7.565,3.251) -- (7.606,3.239) -- (7.648,3.247) -- (7.689,3.245) -- (7.730,3.252) -- (7.772,3.250) -- (7.813,3.248) -- (7.854,3.246) -- (7.896,3.244) -- (7.937,3.251) -- (7.978,3.259) -- (8.020,3.266) -- (8.061,3.273) -- (8.102,3.280) -- (8.144,3.287) -- (8.185,3.275) -- (8.226,3.273) -- (8.268,3.271) -- (8.309,3.260) -- (8.350,3.267) -- (8.392,3.273) -- (8.433,3.279) -- (8.474,3.269) -- (8.516,3.275) -- (8.557,3.281) -- (8.598,3.288) -- (8.640,3.269) -- (8.681,3.267) -- (8.722,3.273) -- (8.764,3.279) -- (8.805,3.277) -- (8.846,3.283) -- (8.888,3.281) -- (8.929,3.279) -- (8.970,3.277) -- (9.012,3.275) -- (9.053,3.266) -- (9.094,3.272) -- (9.136,3.277) -- (9.177,3.283) -- (9.218,3.281) -- (9.260,3.279) -- (9.301,3.277) -- (9.342,3.282) -- (9.384,3.288) -- (9.425,3.286) -- (9.466,3.277) -- (9.508,3.282) -- (9.549,3.280) -- (9.590,3.285) -- (9.632,3.284) -- (9.673,3.289) -- (9.714,3.293) -- (9.756,3.298) -- (9.797,3.296) -- (9.838,3.288) -- (9.880,3.280) -- (9.921,3.279) -- (9.962,3.277) -- (10.004,3.282) -- (10.045,3.286) -- (10.086,3.291) -- (10.128,3.289) -- (10.169,3.288) -- (10.200,3.285);
+\node[anchor=north east,fill=white,draw=black!20,inner sep=3pt,font=\footnotesize] at (10.200,1.170) {$n=600$: Durchschnitt $-0{,}11$\,€};
+\end{tikzpicture}\end{center}\caption{Durchschnittlicher Gewinn nach $n$ Drehungen. Er nähert sich dem Erwartungswert $E(X)=0$.}\end{figure}
+
+\begin{defn}[Zufallsvariable und ihre Kennzahlen]\hfill\par\nopagebreak
+\textbf{Verteilung}\quad Tabelle aller Werte und ihrer Wahrscheinlichkeiten\nopagebreak\[P(X=x_1)+P(X=x_2)+\ldots+P(X=x_n)=1\]
+\textbf{Erwartungswert}\quad Durchschnitt auf lange Sicht\nopagebreak\[\mu=E(X)=\sum x_i\cdot P(X=x_i)\]
+\textbf{Varianz}\quad mittlere quadratische Abweichung\nopagebreak\[V(X)=\sum (x_i-\mu)^2\cdot P(X=x_i)\]
+\textbf{Standardabweichung}\quad typische Abweichung von $\mu$, gleiche Einheit wie $X$\nopagebreak\[\sigma=\sqrt{V(X)}\]
+\end{defn}
+\begin{bem}[Erwartungswert ist kein wahrscheinlichster Wert]\warnrand Beim Glücksrad ist $E(X)=0$, obwohl man nie 0~€ gewinnt. Der Erwartungswert ist ein Durchschnitt, kein Ergebnis eines einzelnen Versuchs.\end{bem}
+\begin{weg}[Zwei Drehungen am Glücksrad]
+Fünf von sechs gleich großen Feldern bringen 1~€, eines kostet 5~€. Das Rad wird zweimal gedreht, $X$ ist der gesamte Gewinn. Welche Werte kann $X$ annehmen, und wie groß ist $E(X)$?\idee{Alle Kombinationen der zwei Drehungen durchgehen. Für den Erwartungswert reicht eine Drehung: Bei zwei unabhängigen Drehungen verdoppelt er sich.}\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=4pt]\item weiß, weiß: $1+1=2$\hfill{\small\color{black!60}zweimal 1~€}
+\item einmal grau: $1-5=-4$
+\item zweimal grau: $-5-5=-10$
+\item eine Drehung: $\frac{5}{6}\cdot 1+\frac{1}{6}\cdot(-5)=0$
+\item zwei Drehungen: $E(X)=2\cdot 0=0$\end{enumerate}\textbf{Ergebnis.} Die möglichen Werte sind $\{-10;\,-4;\,2\}$, und $E(X)=0$ (SRP 13.01.2026, Aufgabe 23).\end{weg}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Eine Zufallsvariable $X$ ordnet jedem Ausgang eine Zahl zu. Ihre Verteilung listet alle Werte mit ihren Wahrscheinlichkeiten, die zusammen 1 ergeben.
+\item $E(X)=x_1\cdot P(X=x_1)+\ldots+x_n\cdot P(X=x_n)$ ist der Durchschnitt auf lange Sicht und muss kein möglicher Wert sein.
+\item Die Standardabweichung $\sigma$ misst, wie stark die Werte typischerweise um $E(X)$ streuen.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:1}
+Bei einem Spiel gewinnt man mit Wahrscheinlichkeit 0,1 genau 20~€, mit 0,3 genau 2~€ und sonst nichts. Der Einsatz beträgt 3~€. Berechnen Sie den erwarteten Reingewinn.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:2}
+Ein fairer Würfel wird geworfen, $X$ ist die Augenzahl. Geben Sie $E(X)$ an und erklären Sie, warum dieser Wert nie gewürfelt wird.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 22.09.2026, Aufgabe 23]\label{auf:3}
+Bei einem Glücksspiel zahlt man $a$ Euro Einsatz. Die Auszahlung $X$ beträgt 0~€ mit Wahrscheinlichkeit 0,5, 5~€ mit 0,4 und 25~€ mit 0,1. Der Erwartungswert des Reingewinns ist $-0{,}5$ €. Ermitteln Sie $a$.\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Die Binomialverteilung}
+\emph{Ziel:}\gkrand{WS 3.2}{Binomialverteilung als Modell einer diskreten Verteilung kennen – Erwartungswert sowie Varianz/Standardabweichung binomialverteilter Zufallsgrößen ermitteln können, Wahrscheinlichkeitsverteilung binomialverteilter Zufallsgrößen angeben können, Arbeiten mit der Binomialverteilung in anwendungsorientierten Bereichen} Binomial heißt: n gleiche Versuche, gezählt werden die Treffer, und am häufigsten landet man in der Nähe von n · p.
+
+\noindent\emph{Am Galtonbrett fällt eine Kugel durch Reihen von Nägeln und geht an jedem Nagel mit Wahrscheinlichkeit $p$ nach rechts.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small]
+\fill[black!55] (4.800,6.200) circle (1.6pt);
+\fill[black!55] (4.325,5.680) circle (1.6pt);
+\fill[black!55] (5.275,5.680) circle (1.6pt);
+\fill[black!55] (3.850,5.160) circle (1.6pt);
+\fill[black!55] (4.800,5.160) circle (1.6pt);
+\fill[black!55] (5.750,5.160) circle (1.6pt);
+\fill[black!55] (3.375,4.640) circle (1.6pt);
+\fill[black!55] (4.325,4.640) circle (1.6pt);
+\fill[black!55] (5.275,4.640) circle (1.6pt);
+\fill[black!55] (6.225,4.640) circle (1.6pt);
+\fill[black!55] (2.900,4.120) circle (1.6pt);
+\fill[black!55] (3.850,4.120) circle (1.6pt);
+\fill[black!55] (4.800,4.120) circle (1.6pt);
+\fill[black!55] (5.750,4.120) circle (1.6pt);
+\fill[black!55] (6.700,4.120) circle (1.6pt);
+\fill[black!55] (2.425,3.600) circle (1.6pt);
+\fill[black!55] (3.375,3.600) circle (1.6pt);
+\fill[black!55] (4.325,3.600) circle (1.6pt);
+\fill[black!55] (5.275,3.600) circle (1.6pt);
+\fill[black!55] (6.225,3.600) circle (1.6pt);
+\fill[black!55] (7.175,3.600) circle (1.6pt);
+\draw[magenta!70!violet,line width=1.2pt] (4.800,6.650) -- (4.800,6.320) -- (5.275,5.800) -- (4.800,5.280) -- (5.275,4.760) -- (4.800,4.240) -- (4.325,3.720) -- (3.850,2.750);
+\fill[amb] (3.850,2.750) circle (3pt);
+\draw[black!30] (1.475,0.000) -- (1.475,2.800);
+\draw[black!30] (2.425,0.000) -- (2.425,2.800);
+\draw[black!30] (3.375,0.000) -- (3.375,2.800);
+\draw[black!30] (4.325,0.000) -- (4.325,2.800);
+\draw[black!30] (5.275,0.000) -- (5.275,2.800);
+\draw[black!30] (6.225,0.000) -- (6.225,2.800);
+\draw[black!30] (7.175,0.000) -- (7.175,2.800);
+\draw[black!30] (8.125,0.000) -- (8.125,2.800);
+\draw (1.380,0) -- (8.220,0);
+\fill[acc!35] (1.608,0) rectangle (2.292,0.116); \node[above,font=\scriptsize] at (1.950,0.116) {$0{,}016$};
+\node[below,font=\scriptsize] at (1.950,0) {$0$};
+\fill[acc!35] (2.558,0) rectangle (3.242,0.694); \node[above,font=\scriptsize] at (2.900,0.694) {$0{,}094$};
+\node[below,font=\scriptsize] at (2.900,0) {$1$};
+\fill[acc!35] (3.508,0) rectangle (4.192,1.736); \node[above,font=\scriptsize] at (3.850,1.736) {$0{,}234$};
+\node[below,font=\scriptsize] at (3.850,0) {$2$};
+\fill[acc!35] (4.458,0) rectangle (5.142,2.315); \node[above,font=\scriptsize] at (4.800,2.315) {$0{,}312$};
+\node[below,font=\scriptsize] at (4.800,0) {$3$};
+\fill[acc!35] (5.408,0) rectangle (6.092,1.736); \node[above,font=\scriptsize] at (5.750,1.736) {$0{,}234$};
+\node[below,font=\scriptsize] at (5.750,0) {$4$};
+\fill[acc!35] (6.358,0) rectangle (7.042,0.694); \node[above,font=\scriptsize] at (6.700,0.694) {$0{,}094$};
+\node[below,font=\scriptsize] at (6.700,0) {$5$};
+\fill[acc!35] (7.308,0) rectangle (7.992,0.116); \node[above,font=\scriptsize] at (7.650,0.116) {$0{,}016$};
+\node[below,font=\scriptsize] at (7.650,0) {$6$};
+\node[anchor=west,font=\footnotesize,align=left] at (8.505,1.300) {Fach $k$ =\\Anzahl der\\Rechtsschritte};
+\node[anchor=west,font=\footnotesize,align=left,text=magenta!70!violet] at (8.505,4.600) {ein Weg mit\\zwei Rechtsschritten\\von $\binom{6}{2}=15$};
+\end{tikzpicture}\end{center}\caption{Galtonbrett mit sechs Reihen und $p=0{,}5$. Unten die Wahrscheinlichkeiten der Binomialverteilung, ein markierter Weg mit zwei Rechtsschritten.}\end{figure}
+
+\begin{defn}[Binomialverteilung mit $n$ und $p$]\hfill\par\nopagebreak
+\textbf{Wahrscheinlichkeit}\quad Anzahl der Wege mal Wahrscheinlichkeit eines Weges\nopagebreak\[P(X=k)=\binom{n}{k}\cdot p^k\cdot(1-p)^{n-k}\]
+\textbf{Erwartungswert}\quad so viele Treffer im Schnitt\nopagebreak\[E(X)=n\cdot p\]
+\textbf{Standardabweichung}\quad typische Abweichung davon\nopagebreak\[\sigma=\sqrt{n\cdot p\cdot(1-p)}\]
+\textbf{mindestens einer}\quad Gegenereignis: keiner\nopagebreak\[P(X\ge 1)=1-(1-p)^n\]
+\textbf{GeoGebra}\quad false: genau $k$, true: höchstens $k$\nopagebreak\[\texttt{Binomial}(n,\,p,\,k,\,\text{false})\ \text{bzw.}\ \text{true}\]
+\end{defn}
+\begin{bem}[Grenzen genau lesen]\warnrand „Höchstens 3“ heißt $X\le 3$, „weniger als 3“ heißt $X\le 2$, „mindestens 3“ heißt $X\ge 3=1-P(X\le 2)$. Bei Anzahlen macht ein Wert an der Grenze den Unterschied.\end{bem}
+\begin{weg}[Mindestens ein Gewinn]
+Bei einem Rubbellos gewinnt man mit Wahrscheinlichkeit 15~\%. Jemand kauft 10 Lose. Wie wahrscheinlich ist mindestens ein Gewinn?\idee{„Mindestens einer“ hat viele Fälle, das Gegenereignis „keiner“ nur einen.}\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=4pt]\item $P(X=0)=0{,}85^{10}=0{,}1969\ldots$\hfill{\small\color{black!60}zehnmal Niete}
+\item $P(X\ge 1)=1-0{,}1969\ldots=0{,}803\ldots$\hfill{\small\color{black!60}Gegenereignis}\end{enumerate}\textbf{Ergebnis.} Rund 80,3~\%. Mit GeoGebra: \texttt{\small 1 - Binomial(10, 0.15, 0, false)}.\end{weg}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item $P(X=k)=\binom{n}{k}\cdot p^k\cdot(1-p)^{n-k}$: Anzahl der Wege mal Wahrscheinlichkeit eines Weges.
+\item $E(X)=n\cdot p$, $\sigma=\sqrt{n\cdot p\cdot(1-p)}$.
+\item „Mindestens einer“ rechnet man über das Gegenereignis: $1-(1-p)^n$. Bei $\le$ und $<$ genau auf die Grenze achten.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:4}
+Brettspiel (SRP 13.01.2026, Aufgabe 22) Lisa gewinnt jede von $n$ Partien unabhängig mit Wahrscheinlichkeit 0,6. Ordnen Sie jeder Wahrscheinlichkeit das Ereignis aus A bis F zu.\par\smallskip
+\begin{tabular}{@{}lc@{}}$\displaystyle 1-0{,}6^n$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle 1-0{,}4^n$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle n\cdot 0{,}6^{n-1}\cdot 0{,}4+0{,}6^n$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle 0{,}4^n$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]\end{tabular}\par\smallskip{\small\begin{tabularx}{\linewidth}{@{}lL@{}}A & Lisa gewinnt alle Partien.\\[2pt]
+B & Lisa verliert alle Partien.\\[2pt]
+C & Lisa gewinnt mindestens 1 Partie.\\[2pt]
+D & Lisa verliert höchstens 1 Partie.\\[2pt]
+E & Lisa gewinnt höchstens 1 Partie.\\[2pt]
+F & Lisa verliert mindestens 1 Partie.\\[2pt]\end{tabularx}}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:5}
+Ein Würfel wird 10-mal geworfen. Berechnen Sie die Wahrscheinlichkeit für genau zwei Sechser.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:6}
+$X$ ist binomialverteilt mit $n=50$ und $p=0{,}2$. Berechnen Sie $E(X)$ und $\sigma$.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:7}
+Erklären Sie den Unterschied zwischen $P(X\le 3)$ und $P(X<3)$ bei einer binomialverteilten Zufallsvariablen.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:8}
+$X$ ist binomialverteilt mit $n=50$ und $p=0{,}2$. Geben Sie den Erwartungswert und die Standardabweichung an.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 17.09.2025, Aufgabe 24]\label{auf:9}
+2~\% aller Elektrobauteile sind nicht funktionstüchtig. Es werden 100 Stück zufällig entnommen. Berechnen Sie die Wahrscheinlichkeit, dass höchstens 4 davon nicht funktionstüchtig sind.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 11.05.2026, Aufgabe 24]\label{auf:10}
+Die Abbildung zeigt die Wahrscheinlichkeitsverteilung einer binomialverteilten Zufallsvariablen $X$ mit $n=40$ und $p$. Kreuzen Sie die beiden zutreffenden Aussagen an.\par\smallskip{\centering \includegraphics[width=0.86\linewidth]{/home/claude/mt/gk/tex/abb/2026-05-lern-24-0.pdf}\par}\par\smallskip\emph{2 Antworten sind richtig.}\begin{itemize}[label={\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{.7em}\hspace{.7em}}},leftmargin=1.8em]\item $E(X)=20$\item $1-P(X\le 17)<0{,}5$\item $p<0{,}5$\item $P(9\le X\le 27)=1$\item $P(X>40)=0$\end{itemize}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Wann ist etwas binomialverteilt?}
+\emph{Ziel:}\gkrand{WS 3.3}{Situationen erkennen und beschreiben können, in denen mit Binomialverteilung modelliert werden kann} Passt das Modell, entscheiden nur noch die Grenzen: „mehr als 5“ beginnt bei 6, „höchstens 5“ endet bei 5.
+
+\noindent\emph{Immer dieselbe Lage: eine feste Anzahl gleicher Versuche, jeder gelingt oder nicht.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small]
+\fill[acc!7] (4.012,0) rectangle (6.388,4.200); \node[font=\scriptsize,text=acc] at (5.200,4.000) {$\mu\pm\sigma$};
+\draw[black!10] (0,0.706) -- (10.400,0.706); \node[left,font=\scriptsize] at (0,0.706) {$0{,}02$};
+\draw[black!10] (0,1.412) -- (10.400,1.412); \node[left,font=\scriptsize] at (0,1.412) {$0{,}04$};
+\draw[black!10] (0,2.118) -- (10.400,2.118); \node[left,font=\scriptsize] at (0,2.118) {$0{,}06$};
+\fill[acc!40] (0.130,0) rectangle (0.365,0.003);
+\node[below,font=\scriptsize] at (0.248,0) {$168$};
+\fill[acc!40] (0.440,0) rectangle (0.675,0.006);
+\fill[acc!40] (0.749,0) rectangle (0.984,0.013);
+\fill[acc!40] (1.059,0) rectangle (1.294,0.025);
+\fill[acc!40] (1.368,0) rectangle (1.603,0.049);
+\node[below,font=\scriptsize] at (1.486,0) {$172$};
+\fill[acc!40] (1.678,0) rectangle (1.913,0.091);
+\fill[acc!40] (1.987,0) rectangle (2.222,0.162);
+\fill[acc!40] (2.297,0) rectangle (2.532,0.278);
+\fill[acc!40] (2.606,0) rectangle (2.841,0.453);
+\node[below,font=\scriptsize] at (2.724,0) {$176$};
+\fill[acc!40] (2.916,0) rectangle (3.151,0.707);
+\fill[acc!40] (3.225,0) rectangle (3.460,1.050);
+\fill[acc!40] (3.535,0) rectangle (3.770,1.485);
+\fill[acc!40] (3.844,0) rectangle (4.080,1.992);
+\node[below,font=\scriptsize] at (3.962,0) {$180$};
+\fill[acc!40] (4.154,0) rectangle (4.389,2.531);
+\fill[acc!40] (4.463,0) rectangle (4.699,3.039);
+\fill[acc!40] (4.773,0) rectangle (5.008,3.437);
+\fill[acc!40] (5.082,0) rectangle (5.318,3.652);
+\node[below,font=\scriptsize] at (5.200,0) {$184$};
+\fill[acc!40] (5.392,0) rectangle (5.627,3.632);
+\fill[acc!40] (5.701,0) rectangle (5.937,3.369);
+\fill[acc!40] (6.011,0) rectangle (6.246,2.900);
+\fill[acc!40] (6.320,0) rectangle (6.556,2.306);
+\node[below,font=\scriptsize] at (6.438,0) {$188$};
+\fill[acc!40] (6.630,0) rectangle (6.865,1.684);
+\fill[acc!40] (6.940,0) rectangle (7.175,1.121);
+\fill[amb] (7.249,0) rectangle (7.484,0.675);
+\fill[amb] (7.559,0) rectangle (7.794,0.364);
+\node[below,font=\scriptsize] at (7.676,0) {$192$};
+\fill[amb] (7.868,0) rectangle (8.103,0.173);
+\fill[amb] (8.178,0) rectangle (8.413,0.072);
+\fill[amb] (8.487,0) rectangle (8.722,0.025);
+\fill[amb] (8.797,0) rectangle (9.032,0.007);
+\node[below,font=\scriptsize] at (8.914,0) {$196$};
+\fill[amb] (9.106,0) rectangle (9.341,0.002);
+\fill[amb] (9.416,0) rectangle (9.651,0.000);
+\fill[amb] (9.725,0) rectangle (9.960,0.000);
+\fill[amb] (10.035,0) rectangle (10.270,0.000);
+\node[below,font=\scriptsize] at (10.152,0) {$200$};
+\draw (0,0) -- (10.400,0); \draw[acc,dashed] (5.200,0) -- (5.200,4.200);
+\node[anchor=north west,fill=white,draw=black!20,inner sep=4pt,align=left,font=\footnotesize] at (0.248,4.150) {$n=200,\ p=0{,}92$\\$\mu=184,\ \sigma\approx 3{,}84$\\{\color{amb!85!black}$P(X\ge 191)\approx 3{,}7\,\%$}};
+\node[below=12pt,font=\footnotesize] at (5.200,0) {Anzahl der Erscheinenden};
+\end{tikzpicture}\end{center}\caption{Überbuchung: 200 Tickets, jeder Fluggast erscheint mit 92~\%. Die Wahrscheinlichkeit für mehr als 190 Erscheinende ist der rechte Rand, rund 3,7~\%.}\end{figure}
+
+\begin{satz}[Bedingungen für ein Binomialmodell]\hfill\par\nopagebreak
+\textbf{feste Anzahl}\quad $n$ Versuche, die Zahl steht vorher fest\par\smallskip
+\textbf{zwei Ausgänge}\quad jeder Versuch endet mit Treffer oder Niete\par\smallskip
+\textbf{gleiches p}\quad $P(\text{Treffer})=p$ bei jedem Versuch: mit Zurücklegen oder große Grundgesamtheit\par\smallskip
+\textbf{unabhängig}\quad kein Versuch beeinflusst einen anderen\par\smallskip
+\textbf{gezählt wird}\quad nicht die Reihenfolge\nopagebreak\[X=\text{Anzahl der Treffer}\]
+\end{satz}
+\begin{bem}[Ohne Zurücklegen]\warnrand Werden aus 20 Karten 5 ohne Zurücklegen gezogen, ändert sich $p$ nach jedem Zug. Die Anzahl der Herzkarten ist dann nicht binomialverteilt. Bei 10\,000 Werkstücken und 50 Stichproben ist der Unterschied dagegen so klein, dass das Modell gut passt.\end{bem}
+\begin{weg}[Überbuchung]
+Eine Fluglinie verkauft 200 Tickets für 190 Plätze. Jeder Fluggast erscheint unabhängig mit Wahrscheinlichkeit 0,92. Wie wahrscheinlich ist es, dass jemand keinen Platz bekommt?\idee{Zu wenige Plätze gibt es, wenn mehr als 190 Personen erscheinen. Das ist das Gegenereignis von „höchstens 190“.}\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=4pt]\item $X$ … Anzahl der Erscheinenden, $n=200$, $p=0{,}92$\hfill{\small\color{black!60}binomial: unabhängig, erscheint oder nicht}
+\item $E(X)=184$, $\sigma\approx 3{,}84$\hfill{\small\color{black!60}190 liegt gut eine Standardabweichung über dem Erwartungswert}
+\item $P(X\ge 191)=1-P(X\le 190)$\hfill{\small\color{black!60}Gegenereignis}
+\item $1-$ \texttt{\small Binomial(200, 0.92, 190, true)} $\approx 1-0{,}9626$\hfill{\small\color{black!60}GeoGebra}\end{enumerate}\textbf{Ergebnis.} Rund 3,7~\%. In etwa einem von 27 Flügen muss jemand umgebucht werden.\end{weg}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Binomialverteilt ist die Anzahl der Treffer bei $n$ unabhängigen Versuchen mit je zwei Ausgängen und gleichbleibendem $p$.
+\item Ziehen ohne Zurücklegen aus einer kleinen Menge verletzt „gleichbleibendes $p$“.
+\item Wer $n$ und $p$ kennt, weiß, womit zu rechnen ist ($\mu\pm\sigma$) und was auffällig wäre.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:11}
+Aus einer Klasse mit 12 Mädchen und 10 Buben werden 5 Personen ausgelost. $X$ ist die Anzahl der Mädchen. Ist $X$ binomialverteilt?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:12}
+Ein Multiple-Choice-Test hat 20 Fragen mit je vier Antworten, eine davon richtig. Jemand rät bei jeder Frage. Begründen Sie, warum die Anzahl der richtigen Antworten binomialverteilt ist, und geben Sie $n$ und $p$ an.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:13}
+Ein Multiple-Choice-Test hat 20 Fragen mit je vier Antwortmöglichkeiten, genau eine ist richtig. Jemand kreuzt bei jeder Frage zufällig an. Begründen Sie, warum die Anzahl der richtigen Antworten als binomialverteilt angenommen werden kann.\linien{3}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Die Normalverteilung}
+\emph{Ziel:}\gkrand{WS 3.4}{die Normalverteilung kennen und anwenden; Wahrscheinlichkeiten als Flächeninhalte unter dem Graphen der Dichtefunktion deuten und anwenden} Bei Messgrößen ist Wahrscheinlichkeit eine Fläche: μ verschiebt die Glocke, σ macht sie breiter und niedriger.
+
+\noindent\emph{Eine Abfüllanlage füllt Flaschen mit rund 500~ml. Die Füllmenge schwankt von Flasche zu Flasche ein wenig.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small]
+\draw[black!10] (0.172,0) -- (0.172,4.000); \node[below,font=\scriptsize] at (0.172,0) {$475$};
+\draw[black!10] (1.034,0) -- (1.034,4.000); \node[below,font=\scriptsize] at (1.034,0) {$480$};
+\draw[black!10] (1.897,0) -- (1.897,4.000); \node[below,font=\scriptsize] at (1.897,0) {$485$};
+\draw[black!10] (2.759,0) -- (2.759,4.000); \node[below,font=\scriptsize] at (2.759,0) {$490$};
+\draw[black!10] (3.621,0) -- (3.621,4.000); \node[below,font=\scriptsize] at (3.621,0) {$495$};
+\draw[black!10] (4.483,0) -- (4.483,4.000); \node[below,font=\scriptsize] at (4.483,0) {$500$};
+\draw[black!10] (5.345,0) -- (5.345,4.000); \node[below,font=\scriptsize] at (5.345,0) {$505$};
+\draw[black!10] (6.207,0) -- (6.207,4.000); \node[below,font=\scriptsize] at (6.207,0) {$510$};
+\draw[black!10] (7.069,0) -- (7.069,4.000); \node[below,font=\scriptsize] at (7.069,0) {$515$};
+\draw[black!10] (7.931,0) -- (7.931,4.000); \node[below,font=\scriptsize] at (7.931,0) {$520$};
+\draw[black!10] (8.793,0) -- (8.793,4.000); \node[below,font=\scriptsize] at (8.793,0) {$525$};
+\draw[black!10] (9.655,0) -- (9.655,4.000); \node[below,font=\scriptsize] at (9.655,0) {$530$};
+\fill[amb!45] (0.000,0) -- (0.000,0.000) -- (0.056,0.000) -- (0.112,0.000) -- (0.168,0.000) -- (0.224,0.000) -- (0.280,0.000) -- (0.336,0.000) -- (0.392,0.000) -- (0.448,0.000) -- (0.504,0.000) -- (0.560,0.000) -- (0.616,0.000) -- (0.672,0.000) -- (0.728,0.000) -- (0.784,0.000) -- (0.841,0.000) -- (0.897,0.000) -- (0.953,0.000) -- (1.009,0.000) -- (1.065,0.000) -- (1.121,0.000) -- (1.177,0.000) -- (1.233,0.000) -- (1.289,0.000) -- (1.345,0.000) -- (1.401,0.000) -- (1.457,0.000) -- (1.513,0.000) -- (1.569,0.000) -- (1.625,0.000) -- (1.681,0.000) -- (1.737,0.000) -- (1.793,0.000) -- (1.849,0.000) -- (1.905,0.000) -- (1.961,0.000) -- (2.017,0.000) -- (2.073,0.000) -- (2.129,0.000) -- (2.185,0.000) -- (2.241,0.001) -- (2.297,0.001) -- (2.353,0.001) -- (2.409,0.002) -- (2.466,0.002) -- (2.522,0.003) -- (2.578,0.004) -- (2.634,0.005) -- (2.690,0.007) -- (2.746,0.009) -- (2.802,0.012) -- (2.858,0.015) -- (2.914,0.020) -- (2.970,0.025) -- (3.026,0.032) -- (3.082,0.040) -- (3.138,0.050) -- (3.194,0.062) -- (3.250,0.076) -- (3.306,0.093) -- (3.362,0.113) -- (3.418,0.137) -- (3.474,0.164) -- (3.530,0.196) -- (3.586,0.232) -- (3.642,0.274) -- (3.698,0.320) -- (3.754,0.372) -- (3.810,0.429) -- (3.866,0.492) -- (3.922,0.560) -- (3.978,0.634) -- (4.034,0.713) -- (4.091,0.796) -- (4.147,0.883) -- (4.203,0.974) -- (4.259,1.066) -- (4.315,1.159) -- (4.371,1.253) -- (4.427,1.345) -- (4.483,1.434) -- (4.483,0) -- cycle;
+\draw[acc,line width=1.3pt] (0.000,0.000) -- (0.063,0.000) -- (0.125,0.000) -- (0.187,0.000) -- (0.250,0.000) -- (0.312,0.000) -- (0.375,0.000) -- (0.438,0.000) -- (0.500,0.000) -- (0.562,0.000) -- (0.625,0.000) -- (0.688,0.000) -- (0.750,0.000) -- (0.812,0.000) -- (0.875,0.000) -- (0.938,0.000) -- (1.000,0.000) -- (1.063,0.000) -- (1.125,0.000) -- (1.187,0.000) -- (1.250,0.000) -- (1.313,0.000) -- (1.375,0.000) -- (1.437,0.000) -- (1.500,0.000) -- (1.562,0.000) -- (1.625,0.000) -- (1.688,0.000) -- (1.750,0.000) -- (1.812,0.000) -- (1.875,0.000) -- (1.938,0.000) -- (2.000,0.000) -- (2.062,0.000) -- (2.125,0.000) -- (2.188,0.000) -- (2.250,0.001) -- (2.313,0.001) -- (2.375,0.001) -- (2.437,0.002) -- (2.500,0.003) -- (2.563,0.004) -- (2.625,0.005) -- (2.687,0.007) -- (2.750,0.009) -- (2.812,0.012) -- (2.875,0.016) -- (2.938,0.022) -- (3.000,0.028) -- (3.062,0.037) -- (3.125,0.047) -- (3.188,0.060) -- (3.250,0.076) -- (3.312,0.095) -- (3.375,0.118) -- (3.438,0.146) -- (3.500,0.178) -- (3.563,0.216) -- (3.625,0.260) -- (3.687,0.311) -- (3.750,0.368) -- (3.813,0.431) -- (3.875,0.502) -- (3.937,0.580) -- (4.000,0.664) -- (4.062,0.754) -- (4.125,0.849) -- (4.188,0.949) -- (4.250,1.052) -- (4.312,1.156) -- (4.375,1.260) -- (4.438,1.362) -- (4.500,1.461) -- (4.562,1.553) -- (4.625,1.639) -- (4.688,1.714) -- (4.750,1.779) -- (4.813,1.831) -- (4.875,1.869) -- (4.937,1.892) -- (5.000,1.900) -- (5.063,1.892) -- (5.125,1.869) -- (5.187,1.831) -- (5.250,1.779) -- (5.312,1.714) -- (5.375,1.639) -- (5.438,1.553) -- (5.500,1.461) -- (5.562,1.362) -- (5.625,1.260) -- (5.688,1.156) -- (5.750,1.052) -- (5.812,0.949) -- (5.875,0.849) -- (5.938,0.754) -- (6.000,0.664) -- (6.063,0.580) -- (6.125,0.502) -- (6.187,0.431) -- (6.250,0.368) -- (6.313,0.311) -- (6.375,0.260) -- (6.437,0.216) -- (6.500,0.178) -- (6.562,0.146) -- (6.625,0.118) -- (6.688,0.095) -- (6.750,0.076) -- (6.813,0.060) -- (6.875,0.047) -- (6.937,0.037) -- (7.000,0.028) -- (7.062,0.022) -- (7.125,0.016) -- (7.188,0.012) -- (7.250,0.009) -- (7.313,0.007) -- (7.375,0.005) -- (7.438,0.004) -- (7.500,0.003) -- (7.562,0.002) -- (7.625,0.001) -- (7.687,0.001) -- (7.750,0.001) -- (7.812,0.000) -- (7.875,0.000) -- (7.938,0.000) -- (8.000,0.000) -- (8.063,0.000) -- (8.125,0.000) -- (8.187,0.000) -- (8.250,0.000) -- (8.312,0.000) -- (8.375,0.000) -- (8.438,0.000) -- (8.500,0.000) -- (8.563,0.000) -- (8.625,0.000) -- (8.688,0.000) -- (8.750,0.000) -- (8.812,0.000) -- (8.875,0.000) -- (8.937,0.000) -- (9.000,0.000) -- (9.062,0.000) -- (9.125,0.000) -- (9.188,0.000) -- (9.250,0.000) -- (9.313,0.000) -- (9.375,0.000) -- (9.437,0.000) -- (9.500,0.000) -- (9.562,0.000) -- (9.625,0.000) -- (9.688,0.000) -- (9.750,0.000) -- (9.813,0.000) -- (9.875,0.000) -- (9.938,0.000) -- (10.000,0.000);
+\draw (0,0) -- (10.000,0); \draw[amb!85!black,thick] (4.483,0) -- (4.483,3.280) node[above,font=\footnotesize] {$500$};
+\fill[magenta!70!violet] (4.310,1.152) circle (2.2pt);
+\fill[magenta!70!violet] (5.690,1.152) circle (2.2pt);
+\draw[magenta!70!violet,thick,|-|] (5.000,0.852) -- node[below,font=\footnotesize] {$\sigma$} (5.690,0.852);
+\draw[black!50,dashed] (5.000,0) -- (5.000,1.900) node[above,font=\footnotesize] {$\mu$};
+\node[anchor=north east,fill=white,draw=black!20,inner sep=4pt,align=left,font=\footnotesize] at (10.000,4.000) {$\mu=503$, $\sigma=4$\\{\color{amb!85!black}$P(X<500)\approx 22{,}7\,\%$}\\Wendestellen bei $\mu\pm\sigma$};
+\node[below=12pt,font=\footnotesize] at (5.000,0) {Füllmenge in ml};
+\end{tikzpicture}\end{center}\caption{Füllmenge mit $\mu=503$ ml und $\sigma=4$ ml. Die markierte Fläche ist $P(X<500)\approx 22{,}7\,\%$.}\end{figure}
+
+\begin{defn}[Normalverteilung mit $\mu$ und $\sigma$]\hfill\par\nopagebreak
+\textbf{Wahrscheinlichkeit}\quad Fläche unter der Glockenkurve\nopagebreak\[P(a\le X\le b)=\int_a^b f(x)\,\mathrm{d}x\]
+\textbf{Gesamtfläche}\quad irgendein Wert tritt sicher ein\nopagebreak\[\int_{-\infty}^{\infty} f(x)\,\mathrm{d}x=1\]
+\textbf{einzelner Wert}\quad anders als bei Anzahlen\nopagebreak\[P(X=a)=0,\quad P(X\le a)=P(X<a)\]
+\textbf{Lage und Breite}\quad größeres $\sigma$: breiter und niedriger\nopagebreak\[\text{Gipfel bei }\mu,\ \text{Wendestellen bei }\mu\pm\sigma\]
+\textbf{Dichte}\quad steht im Formelheft\nopagebreak\[f(x)=\frac{1}{\sigma\sqrt{2\pi}}\,\mathrm{e}^{-\frac{(x-\mu)^2}{2\sigma^2}}\]
+\end{defn}
+\begin{bem}[Ein Funktionswert der Dichte ist keine Wahrscheinlichkeit]\warnrand $f(\mu)$ ist die Höhe des Gipfels, nicht $P(X=\mu)$, und kann bei kleinem $\sigma$ sogar größer als 1 sein. Wahrscheinlichkeiten sind nur Flächen.\end{bem}
+\begin{bem}[Breiter heißt niedriger]\warnrand Größeres $\sigma$ macht die Glocke breiter. Weil die Fläche 1 bleiben muss, wird sie dabei niedriger. „Größeres $\sigma$, höherer Gipfel“ ist genau verkehrt.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Bei stetigen Zufallsvariablen ist eine Wahrscheinlichkeit eine Fläche unter der Dichtefunktion. Die Gesamtfläche ist 1, ein einzelner Wert hat Wahrscheinlichkeit 0.
+\item $\mu$ verschiebt die Glocke, $\sigma$ macht sie breiter und dafür niedriger. Wendestellen bei $\mu\pm\sigma$.
+\item Die Kurve ist symmetrisch um $\mu$: $P(X\le\mu)=0{,}5$.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:14}
+$X$ ist normalverteilt mit $\mu=50$. Geben Sie $P(X\le 50)$ an und begründen Sie.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:15}
+Zwei Normalverteilungen haben dasselbe $\mu$, die zweite hat das doppelte $\sigma$. Beschreiben Sie, wie sich ihr Graph vom ersten unterscheidet.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP ab 2027]\label{auf:16}
+Die Körpergröße in einer Gruppe ist normalverteilt mit $\mu=180$ cm. 15,9~\% der Personen sind höchstens 173~cm groß. Wie viel Prozent sind zwischen 173~cm und 187~cm groß?\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Intervalle und Quantile}
+\emph{Ziel:}\gkrand{WS 3.5}{Wahrscheinlichkeiten, Quantile und um den Erwartungswert symmetrische Intervalle einer normalverteilten Zufallsvariablen interpretieren und mit Technologieeinsatz ermitteln} Technologie liefert entweder die Fläche zu einer Grenze oder die Grenze zu einer Fläche, und symmetrisch heißt: links und rechts bleibt gleich viel draußen.
+
+\noindent\emph{Wie ungewöhnlich ist ein Wert? Die Standardabweichung ist dafür der Maßstab.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small]
+\draw[black!10] (0.000,0) -- (0.000,4.000); \node[below,font=\scriptsize] at (0.000,0) {$487$};
+\draw[black!10] (1.250,0) -- (1.250,4.000); \node[below,font=\scriptsize] at (1.250,0) {$491$};
+\draw[black!10] (2.500,0) -- (2.500,4.000); \node[below,font=\scriptsize] at (2.500,0) {$495$};
+\draw[black!10] (3.750,0) -- (3.750,4.000); \node[below,font=\scriptsize] at (3.750,0) {$499$};
+\draw[black!10] (5.000,0) -- (5.000,4.000); \node[below,font=\scriptsize] at (5.000,0) {$503$};
+\draw[black!10] (6.250,0) -- (6.250,4.000); \node[below,font=\scriptsize] at (6.250,0) {$507$};
+\draw[black!10] (7.500,0) -- (7.500,4.000); \node[below,font=\scriptsize] at (7.500,0) {$511$};
+\draw[black!10] (8.750,0) -- (8.750,4.000); \node[below,font=\scriptsize] at (8.750,0) {$515$};
+\draw[black!10] (10.000,0) -- (10.000,4.000); \node[below,font=\scriptsize] at (10.000,0) {$519$};
+\fill[warn!25] (0.000,0) -- (0.000,0.001) -- (0.043,0.001) -- (0.085,0.002) -- (0.128,0.002) -- (0.170,0.002) -- (0.213,0.002) -- (0.255,0.003) -- (0.298,0.003) -- (0.340,0.003) -- (0.383,0.004) -- (0.425,0.004) -- (0.468,0.005) -- (0.510,0.006) -- (0.553,0.006) -- (0.595,0.007) -- (0.638,0.008) -- (0.680,0.009) -- (0.723,0.010) -- (0.765,0.012) -- (0.808,0.013) -- (0.850,0.015) -- (0.893,0.016) -- (0.935,0.018) -- (0.978,0.020) -- (1.020,0.023) -- (1.063,0.025) -- (1.105,0.028) -- (1.148,0.031) -- (1.190,0.035) -- (1.233,0.039) -- (1.275,0.043) -- (1.318,0.047) -- (1.360,0.052) -- (1.403,0.058) -- (1.445,0.064) -- (1.488,0.070) -- (1.530,0.077) -- (1.573,0.085) -- (1.615,0.093) -- (1.658,0.102) -- (1.700,0.111) -- (1.743,0.122) -- (1.785,0.133) -- (1.828,0.145) -- (1.870,0.158) -- (1.913,0.172) -- (1.955,0.187) -- (1.998,0.203) -- (2.040,0.220) -- (2.083,0.238) -- (2.125,0.258) -- (2.168,0.278) -- (2.210,0.300) -- (2.253,0.324) -- (2.295,0.349) -- (2.338,0.375) -- (2.380,0.403) -- (2.423,0.433) -- (2.465,0.464) -- (2.508,0.497) -- (2.550,0.531) -- (2.550,0) -- cycle;
+\fill[warn!25] (7.450,0) -- (7.450,0.531) -- (7.492,0.497) -- (7.535,0.464) -- (7.577,0.433) -- (7.620,0.403) -- (7.662,0.375) -- (7.705,0.349) -- (7.747,0.324) -- (7.790,0.300) -- (7.832,0.278) -- (7.875,0.258) -- (7.917,0.238) -- (7.960,0.220) -- (8.002,0.203) -- (8.045,0.187) -- (8.087,0.172) -- (8.130,0.158) -- (8.172,0.145) -- (8.215,0.133) -- (8.257,0.122) -- (8.300,0.111) -- (8.342,0.102) -- (8.385,0.093) -- (8.427,0.085) -- (8.470,0.077) -- (8.512,0.070) -- (8.555,0.064) -- (8.597,0.058) -- (8.640,0.052) -- (8.682,0.047) -- (8.725,0.043) -- (8.767,0.039) -- (8.810,0.035) -- (8.852,0.031) -- (8.895,0.028) -- (8.937,0.025) -- (8.980,0.023) -- (9.022,0.020) -- (9.065,0.018) -- (9.107,0.016) -- (9.150,0.015) -- (9.192,0.013) -- (9.235,0.012) -- (9.277,0.010) -- (9.320,0.009) -- (9.362,0.008) -- (9.405,0.007) -- (9.447,0.006) -- (9.490,0.006) -- (9.532,0.005) -- (9.575,0.004) -- (9.617,0.004) -- (9.660,0.003) -- (9.702,0.003) -- (9.745,0.003) -- (9.787,0.002) -- (9.830,0.002) -- (9.872,0.002) -- (9.915,0.002) -- (9.957,0.001) -- (10.000,0.001) -- (10.000,0) -- cycle;
+\fill[amb!45] (2.550,0) -- (2.550,0.531) -- (2.599,0.573) -- (2.648,0.618) -- (2.697,0.664) -- (2.746,0.714) -- (2.795,0.765) -- (2.844,0.819) -- (2.893,0.876) -- (2.942,0.935) -- (2.991,0.997) -- (3.040,1.061) -- (3.089,1.127) -- (3.138,1.196) -- (3.187,1.267) -- (3.236,1.340) -- (3.285,1.415) -- (3.334,1.492) -- (3.383,1.571) -- (3.432,1.651) -- (3.481,1.733) -- (3.530,1.816) -- (3.579,1.901) -- (3.628,1.986) -- (3.677,2.071) -- (3.726,2.158) -- (3.775,2.244) -- (3.824,2.330) -- (3.873,2.416) -- (3.922,2.500) -- (3.971,2.584) -- (4.020,2.667) -- (4.069,2.748) -- (4.118,2.828) -- (4.167,2.905) -- (4.216,2.979) -- (4.265,3.051) -- (4.314,3.120) -- (4.363,3.185) -- (4.412,3.247) -- (4.461,3.305) -- (4.510,3.359) -- (4.559,3.408) -- (4.608,3.453) -- (4.657,3.493) -- (4.706,3.528) -- (4.755,3.558) -- (4.804,3.582) -- (4.853,3.602) -- (4.902,3.616) -- (4.951,3.624) -- (5.000,3.627) -- (5.049,3.624) -- (5.098,3.616) -- (5.147,3.602) -- (5.196,3.582) -- (5.245,3.558) -- (5.294,3.528) -- (5.343,3.493) -- (5.392,3.453) -- (5.441,3.408) -- (5.490,3.359) -- (5.539,3.305) -- (5.588,3.247) -- (5.637,3.185) -- (5.686,3.120) -- (5.735,3.051) -- (5.784,2.979) -- (5.833,2.905) -- (5.882,2.828) -- (5.931,2.748) -- (5.980,2.667) -- (6.029,2.584) -- (6.078,2.500) -- (6.127,2.416) -- (6.176,2.330) -- (6.225,2.244) -- (6.274,2.158) -- (6.323,2.071) -- (6.372,1.986) -- (6.421,1.901) -- (6.470,1.816) -- (6.519,1.733) -- (6.568,1.651) -- (6.617,1.571) -- (6.666,1.492) -- (6.715,1.415) -- (6.764,1.340) -- (6.813,1.267) -- (6.862,1.196) -- (6.911,1.127) -- (6.960,1.061) -- (7.009,0.997) -- (7.058,0.935) -- (7.107,0.876) -- (7.156,0.819) -- (7.205,0.765) -- (7.254,0.714) -- (7.303,0.664) -- (7.352,0.618) -- (7.401,0.573) -- (7.450,0.531) -- (7.450,0) -- cycle;
+\draw[acc,line width=1.3pt] (0.000,0.001) -- (0.062,0.001) -- (0.125,0.002) -- (0.188,0.002) -- (0.250,0.003) -- (0.312,0.003) -- (0.375,0.004) -- (0.437,0.005) -- (0.500,0.006) -- (0.563,0.007) -- (0.625,0.008) -- (0.687,0.009) -- (0.750,0.011) -- (0.813,0.013) -- (0.875,0.016) -- (0.938,0.018) -- (1.000,0.022) -- (1.062,0.025) -- (1.125,0.030) -- (1.188,0.035) -- (1.250,0.040) -- (1.312,0.047) -- (1.375,0.054) -- (1.438,0.062) -- (1.500,0.072) -- (1.562,0.083) -- (1.625,0.095) -- (1.687,0.108) -- (1.750,0.123) -- (1.813,0.140) -- (1.875,0.159) -- (1.937,0.180) -- (2.000,0.204) -- (2.063,0.229) -- (2.125,0.258) -- (2.188,0.289) -- (2.250,0.322) -- (2.312,0.360) -- (2.375,0.400) -- (2.438,0.444) -- (2.500,0.491) -- (2.562,0.542) -- (2.625,0.597) -- (2.688,0.655) -- (2.750,0.718) -- (2.812,0.784) -- (2.875,0.855) -- (2.937,0.930) -- (3.000,1.008) -- (3.063,1.091) -- (3.125,1.177) -- (3.187,1.268) -- (3.250,1.361) -- (3.313,1.458) -- (3.375,1.558) -- (3.438,1.660) -- (3.500,1.765) -- (3.562,1.872) -- (3.625,1.980) -- (3.688,2.090) -- (3.750,2.200) -- (3.812,2.310) -- (3.875,2.419) -- (3.938,2.527) -- (4.000,2.634) -- (4.062,2.738) -- (4.125,2.839) -- (4.187,2.936) -- (4.250,3.029) -- (4.313,3.118) -- (4.375,3.201) -- (4.437,3.278) -- (4.500,3.348) -- (4.563,3.411) -- (4.625,3.467) -- (4.688,3.515) -- (4.750,3.555) -- (4.812,3.586) -- (4.875,3.609) -- (4.938,3.622) -- (5.000,3.627) -- (5.062,3.622) -- (5.125,3.609) -- (5.188,3.586) -- (5.250,3.555) -- (5.312,3.515) -- (5.375,3.467) -- (5.437,3.411) -- (5.500,3.348) -- (5.563,3.278) -- (5.625,3.201) -- (5.687,3.118) -- (5.750,3.029) -- (5.813,2.936) -- (5.875,2.839) -- (5.938,2.738) -- (6.000,2.634) -- (6.062,2.527) -- (6.125,2.419) -- (6.188,2.310) -- (6.250,2.200) -- (6.312,2.090) -- (6.375,1.980) -- (6.438,1.872) -- (6.500,1.765) -- (6.562,1.660) -- (6.625,1.558) -- (6.687,1.458) -- (6.750,1.361) -- (6.813,1.268) -- (6.875,1.177) -- (6.937,1.091) -- (7.000,1.008) -- (7.063,0.930) -- (7.125,0.855) -- (7.188,0.784) -- (7.250,0.718) -- (7.312,0.655) -- (7.375,0.597) -- (7.438,0.542) -- (7.500,0.491) -- (7.562,0.444) -- (7.625,0.400) -- (7.688,0.360) -- (7.750,0.322) -- (7.812,0.289) -- (7.875,0.258) -- (7.937,0.229) -- (8.000,0.204) -- (8.062,0.180) -- (8.125,0.159) -- (8.188,0.140) -- (8.250,0.123) -- (8.313,0.108) -- (8.375,0.095) -- (8.438,0.083) -- (8.500,0.072) -- (8.562,0.062) -- (8.625,0.054) -- (8.687,0.047) -- (8.750,0.040) -- (8.813,0.035) -- (8.875,0.030) -- (8.938,0.025) -- (9.000,0.022) -- (9.062,0.018) -- (9.125,0.016) -- (9.187,0.013) -- (9.250,0.011) -- (9.312,0.009) -- (9.375,0.008) -- (9.438,0.007) -- (9.500,0.006) -- (9.563,0.005) -- (9.625,0.004) -- (9.688,0.003) -- (9.750,0.003) -- (9.812,0.002) -- (9.875,0.002) -- (9.937,0.001) -- (10.000,0.001); \draw (0,0) -- (10.000,0);
+\draw[amb!85!black,thick] (2.550,0) -- (2.550,3.520) node[above,font=\footnotesize] {$\mu-c=495{,}16$};
+\draw[amb!85!black,thick] (7.450,0) -- (7.450,3.520) node[above,font=\footnotesize] {$\mu+c=510{,}84$};
+\node[font=\footnotesize\bfseries] at (5.000,1.632) {$95\,\%$};
+\node[font=\footnotesize,text=warn] at (1.000,0.550) {$2{,}5\,\%$}; \node[font=\footnotesize,text=warn] at (9.000,0.550) {$2{,}5\,\%$};
+\node[below=12pt,font=\footnotesize] at (5.000,0) {Füllmenge in ml, $\mu=503$, $\sigma=4$};
+\end{tikzpicture}\end{center}\caption{Um $\mu=503$ symmetrisches Intervall mit 95~\%: An jedem Rand bleiben 2,5~\%.}\end{figure}
+
+\begin{defn}[Rechnen mit der Normalverteilung]\hfill\par\nopagebreak
+\textbf{σ-Regeln}\quad für $k=1,\,2,\,3$\nopagebreak\[P(\mu-k\sigma\le X\le\mu+k\sigma)\approx 68{,}3\,\%,\ 95{,}4\,\%,\ 99{,}7\,\%\]
+\textbf{höchstens}\quad GeoGebra\nopagebreak\[P(X\le b)=\texttt{Normal}(\mu,\sigma,b)\]
+\textbf{zwischen}\quad \nopagebreak\[P(a\le X\le b)=\texttt{Normal}(\mu,\sigma,b)-\texttt{Normal}(\mu,\sigma,a)\]
+\textbf{Quantil}\quad unter $x_q$ liegt der Anteil $q$\nopagebreak\[P(X\le x_q)=q\ \Rightarrow\ x_q=\texttt{InversNormal}(\mu,\sigma,q)\]
+\textbf{Prognoseintervall}\quad an jedem Rand $\frac{1-\gamma}{2}$\nopagebreak\[[\mu-c;\,\mu+c]\ \text{mit}\ P=\gamma:\ \mu+c=\texttt{InversNormal}\big(\mu,\sigma,\tfrac{1+\gamma}{2}\big)\]
+\end{defn}
+\begin{bem}[Symmetrisch heißt: beide Ränder]\warnrand Für ein symmetrisches 95-\%-Intervall sucht man nicht $P(X\le b)=0{,}95$, sondern $P(X\le b)=0{,}975$. Sonst fehlen links 2,5~\%, und das Intervall ist nicht symmetrisch.\end{bem}
+\begin{bsp}[Deutung im Kontext]
+\emph{Im Kontext:} „Rund 4~\% der abgefüllten Flaschen enthalten mehr als 510~ml.“\par
+\emph{Zu wenig:} „$P(X>510)=0{,}04$.“ Im Kontext nennt man, wer oder was gemeint ist, die Bedingung mit Einheit und den Anteil in Worten oder Prozent.\end{bsp}
+\begin{weg}[Unterfüllt?]
+Die Füllmenge ist normalverteilt mit $\mu=503$ ml und $\sigma=4$ ml. Wie viel Prozent der Flaschen enthalten weniger als 500~ml?\idee{„Weniger als 500“ ist die Fläche links von 500. Bei stetigen Größen ist $<$ dasselbe wie $\le$.}\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=4pt]\item $P(X<500)=$ \texttt{\small Normal(503, 4, 500)}\hfill{\small\color{black!60}GeoGebra, Wahrscheinlichkeitsrechner oder CAS}
+\item $\approx 0{,}2266$
+\item Plausibilität: 500 liegt $\frac{3}{4}\sigma$ unter $\mu$\hfill{\small\color{black!60}weniger als die Hälfte, mehr als 16~\%}\end{enumerate}\textbf{Ergebnis.} Rund 22,7~\% der Flaschen sind unterfüllt. Für die Firma ein Grund, $\mu$ höher einzustellen oder $\sigma$ zu senken.\end{weg}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item σ-Regeln: In $\mu\pm\sigma$ liegen rund 68~\%, in $\mu\pm 2\sigma$ rund 95~\%, in $\mu\pm 3\sigma$ rund 99,7~\%.
+\item Quantil: der Wert $x$, unter dem ein bestimmter Anteil liegt, $P(X\le x)=q$. GeoGebra: \texttt{\small InversNormal(μ, σ, q)}.
+\item Symmetrisches Intervall (Prognoseintervall) mit Wahrscheinlichkeit $\gamma$: An jedem Rand bleibt $\frac{1-\gamma}{2}$ übrig.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:17}
+Die Füllmenge ist normalverteilt mit $\mu=503$ ml, $\sigma=4$ ml. Berechnen Sie $P(X>510)$ und deuten Sie das Ergebnis.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:18}
+Bestimmen Sie für dieselbe Anlage das um $\mu$ symmetrische Intervall, in dem 95~\% der Füllmengen liegen.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP ab 2027]\label{auf:19}
+Die Körpergröße ist normalverteilt mit $\mu=166$ cm und $\sigma=6$ cm. Ermitteln Sie die Größe, unter der 80~\% der Personen liegen.\linien{2}\end{auf}
+\clearpage\section{Zusammenfassung}\gkrand{WS 3}{alle Grundkompetenzen dieses Hefts}
+\begin{tabularx}{\linewidth}{@{}P{2.6cm}C{4.4cm}P{2.8cm}L@{}}\toprule \textbf{Begriff} & \textbf{Formel} & \textbf{Bedeutung} & \textbf{Hinweis}\\\midrule
+Erwartungswert & $\displaystyle E(X)=\sum x_i\cdot P(X=x_i)$ & Schnitt auf lange Sicht & \\[8pt]
+Binomial & $\displaystyle \binom{n}{k}p^k(1-p)^{n-k}$ & Wege mal Weg & $E=np$, $\sigma=\sqrt{np(1-p)}$\\[8pt]
+mindestens 1 & $\displaystyle 1-(1-p)^n$ & Gegenereignis & \\[8pt]
+Normalverteilung & $\displaystyle P(a\le X\le b)=\text{Fläche}$ & $P(X=a)=0$ & ab 2027\\[8pt]
+σ-Regeln & $\displaystyle 68\,\%,\ 95\,\%,\ 99{,}7\,\%$ & $\mu\pm\sigma,\ 2\sigma,\ 3\sigma$ & \\[8pt]
+Quantil & $\displaystyle P(X\le x_q)=q$ & \texttt{\small InversNormal} & \\[8pt]\bottomrule\end{tabularx}
+\paragraph{WS 3.1 Zufallsvariable und Erwartungswert} Eine Zufallsvariable $X$ ordnet jedem Ausgang eine Zahl zu. Ihre Verteilung listet alle Werte mit ihren Wahrscheinlichkeiten, die zusammen 1 ergeben. $E(X)=x_1\cdot P(X=x_1)+\ldots+x_n\cdot P(X=x_n)$ ist der Durchschnitt auf lange Sicht und muss kein möglicher Wert sein. Die Standardabweichung $\sigma$ misst, wie stark die Werte typischerweise um $E(X)$ streuen.
+\paragraph{WS 3.2 Die Binomialverteilung} $P(X=k)=\binom{n}{k}\cdot p^k\cdot(1-p)^{n-k}$: Anzahl der Wege mal Wahrscheinlichkeit eines Weges. $E(X)=n\cdot p$, $\sigma=\sqrt{n\cdot p\cdot(1-p)}$. „Mindestens einer“ rechnet man über das Gegenereignis: $1-(1-p)^n$. Bei $\le$ und $<$ genau auf die Grenze achten.
+\paragraph{WS 3.3 Wann ist etwas binomialverteilt?} Binomialverteilt ist die Anzahl der Treffer bei $n$ unabhängigen Versuchen mit je zwei Ausgängen und gleichbleibendem $p$. Ziehen ohne Zurücklegen aus einer kleinen Menge verletzt „gleichbleibendes $p$“. Wer $n$ und $p$ kennt, weiß, womit zu rechnen ist ($\mu\pm\sigma$) und was auffällig wäre.
+\paragraph{WS 3.4 Die Normalverteilung} Bei stetigen Zufallsvariablen ist eine Wahrscheinlichkeit eine Fläche unter der Dichtefunktion. Die Gesamtfläche ist 1, ein einzelner Wert hat Wahrscheinlichkeit 0. $\mu$ verschiebt die Glocke, $\sigma$ macht sie breiter und dafür niedriger. Wendestellen bei $\mu\pm\sigma$. Die Kurve ist symmetrisch um $\mu$: $P(X\le\mu)=0{,}5$.
+\paragraph{WS 3.5 Intervalle und Quantile} σ-Regeln: In $\mu\pm\sigma$ liegen rund 68~\%, in $\mu\pm 2\sigma$ rund 95~\%, in $\mu\pm 3\sigma$ rund 99,7~\%. Quantil: der Wert $x$, unter dem ein bestimmter Anteil liegt, $P(X\le x)=q$. GeoGebra: \texttt{\small InversNormal(μ, σ, q)}. Symmetrisches Intervall (Prognoseintervall) mit Wahrscheinlichkeit $\gamma$: An jedem Rand bleibt $\frac{1-\gamma}{2}$ übrig.
+\clearpage\section*{Lösungen der Aufgaben}\addcontentsline{toc}{section}{Lösungen der Aufgaben}\markright{Lösungen}
+\textbf{Aufgabe \ref{auf:1}}\quad $E(\text{Auszahlung})=20\cdot 0{,}1+2\cdot 0{,}3=2{,}6$ €. Reingewinn im Schnitt $2{,}6-3=-0{,}4$ €.\par\smallskip
+\textbf{Aufgabe \ref{auf:2}}\quad $E(X)=\frac{1+2+\ldots+6}{6}=3{,}5$. Der Erwartungswert ist ein Durchschnitt über viele Würfe, kein einzelnes Ergebnis.\par\smallskip
+\textbf{Aufgabe \ref{auf:3}}\quad $E(X)=0\cdot 0{,}5+5\cdot 0{,}4+25\cdot 0{,}1=4{,}5$. Erwarteter Reingewinn $4{,}5-a=-0{,}5$, also $a=5$ €.\par\smallskip
+\textbf{Aufgabe \ref{auf:4}}\quad $1-0{,}6^n\to$ F, $1-0{,}4^n\to$ C, $n\cdot 0{,}6^{n-1}\cdot 0{,}4+0{,}6^n\to$ D, $0{,}4^n\to$ B\par\smallskip
+\textbf{Aufgabe \ref{auf:5}}\quad $\binom{10}{2}\cdot\left(\frac{1}{6}\right)^2\cdot\left(\frac{5}{6}\right)^8=45\cdot\frac{1}{36}\cdot 0{,}2326\approx 0{,}291$.\par\smallskip
+\textbf{Aufgabe \ref{auf:6}}\quad $E(X)=10$, $\sigma=\sqrt{50\cdot 0{,}2\cdot 0{,}8}=\sqrt{8}\approx 2{,}83$.\par\smallskip
+\textbf{Aufgabe \ref{auf:7}}\quad Sie unterscheiden sich um $P(X=3)$. Bei diskreten Verteilungen gehört die Grenze bei $\le$ dazu, bei $<$ nicht.\par\smallskip
+\textbf{Aufgabe \ref{auf:8}}\quad $E(X)=50\cdot 0{,}2=10$, $\sigma=\sqrt{50\cdot 0{,}2\cdot 0{,}8}=\sqrt{8}\approx 2{,}83$.\par\smallskip
+\textbf{Aufgabe \ref{auf:9}}\quad $X$ ist binomialverteilt mit $n=100$ und $p=0{,}02$. $P(X\le 4)\approx 0{,}949$, also rund 94,9~\%. GeoGebra: \texttt{\small Binomial(100, 0.02, 4, true)}.\par\smallskip
+\textbf{Aufgabe \ref{auf:10}}\quad Der höchste Stab liegt links von 20, also ist $n\cdot p<20$ und $p<0{,}5$. Mehr als 40 Treffer sind bei 40 Versuchen unmöglich: $P(X>40)=0$.\par\smallskip
+\textbf{Aufgabe \ref{auf:11}}\quad Nein. Ohne Zurücklegen ändert sich die Wahrscheinlichkeit von Zug zu Zug, bei 22 Personen deutlich.\par\smallskip
+\textbf{Aufgabe \ref{auf:12}}\quad 20 voneinander unabhängige Fragen, jede richtig oder falsch, jedes Mal mit $p=0{,}25$. Also $n=20$, $p=0{,}25$.\par\smallskip
+\textbf{Aufgabe \ref{auf:13}}\quad Es gibt 20 Fragen (feste Anzahl), jede wird richtig oder falsch beantwortet, die Wahrscheinlichkeit für richtig ist bei jeder Frage 0,25, und die Fragen werden unabhängig voneinander geraten.\par\smallskip
+\textbf{Aufgabe \ref{auf:14}}\quad 0,5, weil die Glockenkurve symmetrisch um $\mu$ ist und die Gesamtfläche 1 beträgt.\par\smallskip
+\textbf{Aufgabe \ref{auf:15}}\quad Doppelt so breit, halb so hoch, gleicher Gipfelort. Die Wendestellen liegen doppelt so weit von $\mu$ entfernt.\par\smallskip
+\textbf{Aufgabe \ref{auf:16}}\quad 173 und 187 liegen gleich weit von $\mu=180$ entfernt. Wegen der Symmetrie sind auch 15,9~\% mindestens 187~cm groß. Dazwischen liegen $100-2\cdot 15{,}9=68{,}2$ Prozent.\par\smallskip
+\textbf{Aufgabe \ref{auf:17}}\quad $1-$ \texttt{\small Normal(503, 4, 510)} $\approx 0{,}040$. Rund 4~\% der Flaschen enthalten mehr als 510~ml.\par\smallskip
+\textbf{Aufgabe \ref{auf:18}}\quad Rechts bleiben 2,5~\%: \texttt{\small InversNormal(503, 4, 0.975)} $\approx 510{,}84$. Links $503-7{,}84=495{,}16$. Intervall $[495{,}16;\,510{,}84]$ ml.\par\smallskip
+\textbf{Aufgabe \ref{auf:19}}\quad \texttt{\small InversNormal(166, 6, 0.8)} $\approx 171{,}05$ cm. 80~\% der Personen sind kleiner als rund 171~cm.\par\smallskip
+\end{document}

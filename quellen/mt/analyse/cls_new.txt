@@ -1,0 +1,408 @@
+2021-05 1 AG 1 OM Rationale Zahlen
+2021-05 2 AG 2 KH Kleidungsstück
+2021-05 3 AG 2 OM Schulsportwoche
+2021-05 4 AG 3 OM Parameterdarstellung von Geraden
+2021-05 5 AG 2 OM Quadrat
+2021-05 6 AG 4 OM Rampe
+2021-05 7 FA 1 KH Ideales Gas
+2021-05 8 FA 1 OM Funktionstypen
+2021-05 9 FA 2 OM Direkte Proportionalität
+2021-05 10 FA 4 OM Quadratische Funktionen
+2021-05 11 FA 5 OM Halbwertszeiten von Zerfallsprozessen
+2021-05 12 FA 5 OM Funktionsterm
+2021-05 13 AN 1 OM Diät
+2021-05 14 AN 1 KH Änderungsraten einer Polynomfunktion
+2021-05 15 AN 1 OM Karpfen
+2021-05 16 AN 4 OM Bestimmtes Integral
+2021-05 17 AN 3 OM Funktionseigenschaften
+2021-05 18 AN 4 OM Wasserzufluss
+2021-05 19 WS 1 OM Aufnahmetest
+2021-05 20 WS 1 KH Gehälter
+2021-05 21 WS 2 KH Münzwurf
+2021-05 22 WS 3 OM Wahrscheinlichkeiten einer Zufallsvariab
+2021-05 23 WS 3 KH Rauchverhalten
+2021-05 24 WS 4 KH Korkender Wein
+2021-09 1 AG 1 KH Differenz zwischen zwei natürlichen Zahl
+2021-09 2 AG 2 KH Quadratische Gleichung
+2021-09 3 AG 3 KH Körpergröße
+2021-09 4 AG 3 OM Würfel und Vektor
+2021-09 5 AG 3 KH Vektoren
+2021-09 6 AG 4 OM Winkel und Seiten von rechtwinkeligen Dr
+2021-09 7 FA 1 OM Trikots
+2021-09 8 FA 4 OM Erlösfunktion
+2021-09 9 FA 2 OM Längenausdehnung einer Brücke
+2021-09 10 FA 4 OM Zwei quadratische Funktionen
+2021-09 11 FA 5 KH Medikament
+2021-09 12 FA 5 OM Halbwertszeit
+2021-09 13 AN 1 OM Abkühlung
+2021-09 14 AN 1 KH Differenzengleichung
+2021-09 15 AN 3 OM Ableitungsfunktion und Stammfunktion
+2021-09 16 AN 3 OM Ableitungen
+2021-09 17 AN 4 KH Benzinverbrauch bei der Fahrt auf einer 
+2021-09 18 AN 4 OM Aussagen über bestimmte Integrale
+2021-09 19 WS 1 OM Ergebnisse einer Mathematikschularbeit
+2021-09 20 WS 2 OM Veränderung von Zahlen
+2021-09 21 WS 2 KH Zweistufiges Zufallsexperiment
+2021-09 22 WS 1 OM Auswahlmöglichkeiten
+2021-09 23 WS 3 OM Kurzsichtigkeit
+2021-09 24 WS 3 OM Binomialverteilte Zufallsvariable
+2022-01 1 AG 1 OM Zahlendarstellungen
+2022-01 2 AG 2 KH Bremsvorgang
+2022-01 3 AG 2 OM Parameter einer quadratischen Gleichung
+2022-01 4 AG 2 OM Gleichungssystem
+2022-01 5 AG 3 OM Punkt auf einer Geraden
+2022-01 6 AG 4 OM Treppe
+2022-01 7 FA 1 OM Wertepaare
+2022-01 8 FA 1 OM Schnittpunkte einer Geraden mit der x-Ac
+2022-01 9 FA 1 OM Flächeninhalt von Rechtecken
+2022-01 10 FA 4 KH Grad einer Polynomfunktion
+2022-01 11 FA 5 KH Körperliche Leistungsfähigkeit
+2022-01 12 FA 5 OM Bevölkerungszahl
+2022-01 13 AN 3 OM Intervallgrenze
+2022-01 14 AN 3 OM Traubensaft
+2022-01 15 AN 3 OM Zeit-Geschwindigkeit-Funktion
+2022-01 16 AN 3 OM Monotonie- und Krümmungsverhalten
+2022-01 17 AN 4 KH Bestimmtes Integral
+2022-01 18 AN 4 OM Zufluss und Abfluss
+2022-01 19 WS 2 OM Vokabeltest
+2022-01 20 WS 2 OM Ergänzung von Werten
+2022-01 21 WS 2 OM Feuerwehreinsatz
+2022-01 22 WS 2 KH Sektoren eines Glücksrads
+2022-01 23 WS 3 KH Gewinnspiel
+2022-01 24 WS 3 OM Approximation durch die Normalverteilung
+2022-05 1 AG 1 OM Werte von Termen
+2022-05 2 AG 2 KH Quadratische Gleichung
+2022-05 3 AG 3 OM Punkt einer Geraden
+2022-05 4 AG 3 OM Normalvektoren
+2022-05 5 AG 4 OM Berechnungen am Dreieck
+2022-05 6 AG 4 OM Intervalle
+2022-05 7 FA 1 OM Eigenschaften reeller Funktionen
+2022-05 8 FA 2 OM Lineare Funktion
+2022-05 9 FA 3 OM Indirekte Proportionalität
+2022-05 10 FA 3 KH Ungerade Funktion
+2022-05 11 FA 5 OM Halbwertszeit
+2022-05 12 FA 6 OM Töne
+2022-05 13 AN 1 OM Körpermasse eines Babys
+2022-05 14 AN 1 OM Mittlere Geschwindigkeit
+2022-05 15 AN 2 OM Regeln des Differenzierens
+2022-05 16 AN 3 OM Stammfunktion
+2022-05 17 AN 3 OM Polynomfunktion dritten Grades
+2022-05 18 AN 4 OM Gartenteich
+2022-05 19 WS 1 OM Vermögensverteilung
+2022-05 20 WS 1 KH Durchschnittseinkommen
+2022-05 21 WS 2 KH Neugeborene
+2022-05 22 WS 2 KH Sportwettbewerb
+2022-05 23 WS 3 OM Wahrscheinlichkeitsverteilung einer Zufa
+2022-05 24 WS 3 OM Binomialverteilte Zufallsvariable
+2022-09 1 AG 1 OM Zahlenmengen
+2022-09 2 AG 2 OM Museumsbesuche
+2022-09 3 AG 2 OM Schulwechsel
+2022-09 4 AG 3 OM Punkte und Vektoren
+2022-09 5 AG 3 OM Vektoren im Rechteck
+2022-09 6 AG 3 OM Normale Geraden
+2022-09 7 FA 1 OM Zentripetalkraft
+2022-09 8 FA 1 OM Funktionsgraphen
+2022-09 9 FA 4 OM Erlös und Gewinn
+2022-09 10 FA 2 OM Abfüllmaschinen
+2022-09 11 FA 5 KH Grippeerkrankungen
+2022-09 12 FA 6 OM Eigenschaften einer Sinusfunktion
+2022-09 13 AN 1 KH Relative Änderung einer Polynomfunktion
+2022-09 14 AN 1 OM Rückgang einer Population
+2022-09 15 AN 2 OM Erste Ableitung
+2022-09 16 AN 3 OM Ableitungs- und Stammfunktion
+2022-09 17 AN 3 OM Ableitungsfunktion einer Polynomfunktion
+2022-09 18 AN 4 KH Pilzsporen
+2022-09 19 WS 1 KH Geschwindigkeitskontrolle
+2022-09 20 WS 1 KH Schularbeitspunkte
+2022-09 21 WS 1 OM Median und arithmetisches Mittel
+2022-09 22 WS 2 OM Weihnachtsgeschenke
+2022-09 23 WS 3 OM Binomialkoeffizienten
+2022-09 24 WS 3 OM Erwartungswerte und Standardabweichungen
+2023-01 1 AG 1 KH Summe und Produkt zweier Zahlen
+2023-01 2 AG 2 KH Reines Wasser
+2023-01 3 AG 3 KH Vermietung
+2023-01 4 AG 3 OM Teilungspunkt einer Rechteckseite
+2023-01 5 AG 3 OM Zwei Geraden im Raum
+2023-01 6 AG 4 OM Viereck
+2023-01 7 FA 1 KH Behälter
+2023-01 8 FA 1 OM Funktionseigenschaften
+2023-01 9 FA 3 KH Fallender Ball
+2023-01 10 FA 4 KH Kosten eines Betriebs
+2023-01 11 FA 5 KH Baumhöhe
+2023-01 12 FA 6 OM Graph einer Sinusfunktion
+2023-01 13 AN 1 KH Bevölkerungsentwicklung
+2023-01 14 AN 1 KH Treibstoffverbrauch
+2023-01 15 AN 2 OM Ableitungsregeln
+2023-01 16 AN 3 KH Überholvorgang
+2023-01 17 AN 3 OM Zweite Ableitung
+2023-01 18 AN 4 OM Bestimmte Integrale
+2023-01 19 WS 1 KH Kursbesuche
+2023-01 20 WS 2 KH Erfolg und Misserfolg
+2023-01 21 WS 2 KH Münzwurf
+2023-01 22 WS 3 OM Binomialkoeffizient
+2023-01 23 WS 3 KH Wahrscheinlichkeitsverteilung
+2023-01 24 WS 3 KH Glücksrad
+2023-05 1 AG 1 OM Zahlen und Zahlenmengen
+2023-05 2 AG 2 OM Flugtickets
+2023-05 3 AG 2 KH Smoothie
+2023-05 4 AG 3 OM Grafische Darstellung von Vektoren
+2023-05 5 AG 3 OM Geradengleichungen
+2023-05 6 AG 4 OM Dreieck
+2023-05 7 FA 4 OM Graph einer Polynomfunktion
+2023-05 8 FA 2 KH Länge einer Kerze
+2023-05 9 FA 4 OM Parameter einer quadratischen Funktion
+2023-05 10 FA 4 OM Nullstellen, Extremstellen und Wendestel
+2023-05 11 FA 5 KH Jahreszinssatz
+2023-05 12 FA 6 OM Windrad
+2023-05 13 AN 1 OM Tangentensteigung
+2023-05 14 AN 1 KH Radfahrerin
+2023-05 15 AN 3 OM Produktionskosten
+2023-05 16 AN 3 OM Ableitungsfunktion
+2023-05 17 AN 3 OM Punkte auf einem Graphen
+2023-05 18 AN 4 OM Flächeninhalt
+2023-05 19 WS 1 OM Monatsgehälter
+2023-05 20 WS 2 OM Zufallsversuch
+2023-05 21 WS 2 KH Kartenspiel
+2023-05 22 WS 2 OM Bit-Kombinationen
+2023-05 23 WS 3 KH Glücksrad
+2023-05 24 WS 3 OM Binomialverteilung
+2023-09 1 AG 1 OM Ganze Zahlen und irrationale Zahlen
+2023-09 2 AG 2 OM Taxifahrt
+2023-09 3 AG 2 OM Apfelsaft und Orangensaft
+2023-09 4 AG 3 OM Quader
+2023-09 5 AG 3 KH Vektor und Gerade
+2023-09 6 AG 4 OM Dreieck
+2023-09 7 FA 5 OM Exponentialfunktionen
+2023-09 8 FA 1 OM Beschleunigung
+2023-09 9 FA 3 KH Quadratische Funktion
+2023-09 10 FA 4 OM Anzahl der Nullstellen einer Polynomfunk
+2023-09 11 FA 5 OM Verdoppelungszeit
+2023-09 12 FA 6 KH Periodenlänge
+2023-09 13 AN 1 OM Bitcoin
+2023-09 14 AN 1 KH Mittlere Geschwindigkeit
+2023-09 15 AN 2 KH Stammfunktion einer Sinusfunktion
+2023-09 16 AN 4 OM Wert eines bestimmten Integrals
+2023-09 17 AN 3 OM Eigenschaften einer Polynomfunktion
+2023-09 18 AN 4 OM Integral und Flächeninhalt
+2023-09 19 WS 1 OM Datenliste
+2023-09 20 WS 1 OM Geburtenzahl
+2023-09 21 WS 2 OM Glücksspiel
+2023-09 22 WS 2 KH Eissalon
+2023-09 23 WS 2 OM Wahrscheinlichkeit eines Ereignisses
+2023-09 24 WS 3 OM Qualitätssicherung
+2024-01 1 AG 1 KH Lineare Gleichung
+2024-01 2 AG 2 OM Spenden
+2024-01 3 AG 2 KH Kraft und Beschleunigung
+2024-01 4 AG 3 OM Position eines Schiffes
+2024-01 5 AG 3 OM Paralleler Vektor
+2024-01 6 AG 4 OM Segelboot
+2024-01 7 FA 4 OM Monotonie- und Krümmungsverhalten einer 
+2024-01 8 FA 2 OM Swimmingpool
+2024-01 9 FA 4 OM Graph einer quadratischen Funktion
+2024-01 10 FA 4 OM Anzahl von Nullstellen, Extremstellen un
+2024-01 11 FA 5 KH Aufrufe eines Videos
+2024-01 12 FA 6 OM Sinusfunktionen
+2024-01 13 AN 1 OM Staffelmarathon
+2024-01 14 AN 1 OM Graph und Sekante
+2024-01 15 AN 1 KH Luftdruck
+2024-01 16 AN 3 OM Graph einer Ableitungsfunktion
+2024-01 17 AN 3 OM Polynomfunktion dritten Grades
+2024-01 18 AN 4 KH Grenzkosten und Gesamtkosten
+2024-01 19 WS 1 OM Stängel-Blatt-Diagramm
+2024-01 20 WS 1 OM Vorzeichen statistischer Kennzahlen
+2024-01 21 WS 2 OM Kopf oder Zahl
+2024-01 22 WS 2 OM Kugeln
+2024-01 23 WS 3 OM Elfmetertraining
+2024-01 24 WS 3 KH Therapie
+2024-05 1 AG 1 OM Vergleich zweier Mengen
+2024-05 2 AG 2 OM Äpfel und Marillen
+2024-05 3 AG 2 OM Gleichungssystem
+2024-05 4 AG 3 OM Vektoren
+2024-05 5 AG 3 OM Parameterdarstellung einer Geraden
+2024-05 6 AG 4 OM Einheitskreis
+2024-05 7 FA 1 OM Beschleunigung
+2024-05 8 FA 2 OM Rennrad
+2024-05 9 FA 3 OM Potenzfunktion
+2024-05 10 FA 1 OM Befüllen eines Wasserbeckens
+2024-05 11 FA 5 OM Halbwertszeit
+2024-05 12 FA 6 OM Sinusfunktion
+2024-05 13 AN 1 OM CO2-Emissionen
+2024-05 14 AN 1 OM Bewegung eines Radfahrers
+2024-05 15 AN 1 OM Fallschirmsprung
+2024-05 16 AN 3 OM Funktion und Stammfunktion
+2024-05 17 AN 3 OM Eigenschaften von quadratischen Funktion
+2024-05 18 AN 4 KH Flächeninhalt zwischen zwei Funktionsgra
+2024-05 19 WS 1 OM Vergleich zweier Diagramme
+2024-05 20 WS 1 KH Arithmetisches Mittel
+2024-05 21 WS 1 OM Lösungszeiten für Sudoku
+2024-05 22 WS 2 OM Ziehen von Kugeln
+2024-05 23 WS 3 OM Wahrscheinlichkeitsverteilung
+2024-05 24 WS 3 KH Computerspiel
+2024-09 1 AG 1 OM Wissen über Zahlenmengen
+2024-09 2 AG 2 OM Kugelvolumen
+2024-09 3 AG 2 KH Sprachreise
+2024-09 4 AG 3 OM Vektoren in ℝ3
+2024-09 5 AG 3 OM Wegbeschreibung
+2024-09 6 AG 4 OM Sinus und Cosinus
+2024-09 7 FA 4 OM Gewinn
+2024-09 8 FA 2 OM Parameter einer linearen Funktion
+2024-09 9 FA 2 KH Wassermenge in einem Swimmingpool
+2024-09 10 FA 5 KH Sauerstoff
+2024-09 11 FA 5 KH Gammastrahlung
+2024-09 12 FA 6 OM Periodenlängen
+2024-09 13 AN 1 OM Preisunterschied
+2024-09 14 AN 1 OM Differenzen- und Differenzialquotient
+2024-09 15 AN 3 OM Funktionswerte einer Stammfunktion
+2024-09 16 AN 3 OM Ableitungen zweier Funktionen
+2024-09 17 AN 4 OM Bestimmtes Integral
+2024-09 18 AN 4 OM Geometrische Deutung der Summenregel
+2024-09 19 WS 1 OM Mailadressen
+2024-09 20 WS 1 OM Statistische Kennzahlen
+2024-09 21 WS 1 OM Fußballmannschaft
+2024-09 22 WS 2 OM Kugeln in einem Gefäß
+2024-09 23 WS 3 OM Erwartungswerte und Standardabweichungen
+2024-09 24 WS 3 OM Experiment
+2025-01 1 AG 1 OM Zahlenmengen
+2025-01 2 AG 2 OM Kasten kippen
+2025-01 3 AG 3 OM Vektoren im Drehzylinder
+2025-01 4 AG 3 OM Koordinaten zweier Punkte
+2025-01 5 AG 3 OM Geradengleichungen
+2025-01 6 AG 4 KH Hochstein
+2025-01 7 FA 1 OM Leistung von Windkraftanlagen
+2025-01 8 FA 1 OM Eigenschaften von Funktionen
+2025-01 9 FA 2 OM Eigenschaften linearer Funktionen
+2025-01 10 FA 4 OM Nullstellen und Extremstellen von Polyno
+2025-01 11 FA 5 KH Anzahl an Brutpaaren
+2025-01 12 FA 6 OM Parameter einer Winkelfunktion
+2025-01 13 AN 1 KH Kontostand
+2025-01 14 AN 1 OM Differenzenquotient
+2025-01 15 AN 2 KH Differenzieren
+2025-01 16 AN 3 OM Ableitungsfunktion und Stammfunktion
+2025-01 17 AN 3 OM Ableitungsfunktion
+2025-01 18 AN 3 OM Zeichnen eines Funktionsgraphen
+2025-01 19 WS 1 KH Produktbeurteilung
+2025-01 20 WS 1 OM Statistische Kennzahlen
+2025-01 21 WS 1 OM Pizzatemperatur
+2025-01 22 WS 2 KH Lieblingslied
+2025-01 23 WS 3 KH Wahrscheinlichkeitsverteilung
+2025-01 24 WS 3 KH Medikament
+2025-05 1 AG 1 OM Terme
+2025-05 2 AG 1 OM Definitionsmenge
+2025-05 3 AG 2 OM Gleichung mit Parameter
+2025-05 4 AG 3 OM Punkte auf einer Geraden
+2025-05 5 AG 3 OM Normalvektor einer Geraden
+2025-05 6 AG 4 OM Gang
+2025-05 7 FA 1 OM Lohnsteuer
+2025-05 8 FA 2 OM Lineare Funktion
+2025-05 9 FA 1 OM Zuordnungen
+2025-05 10 FA 4 KH Argument einer quadratischen Funktion
+2025-05 11 FA 5 OM Exponentialfunktion
+2025-05 12 FA 6 OM Allgemeine Sinusfunktionen
+2025-05 13 AN 2 OM Regeln des Differenzierens
+2025-05 14 AN 3 OM Geschwindigkeit und Beschleunigung
+2025-05 15 AN 3 OM Polynomfunktion dritten Grades
+2025-05 16 AN 4 OM Abschätzung eines bestimmten Integrals
+2025-05 17 AN 4 OM Bestimmtes Integral
+2025-05 18 AN 4 KH Beschleunigungsphase
+2025-05 19 WS 1 OM Geschwister
+2025-05 20 WS 1 OM Tageshöchsttemperaturen
+2025-05 21 WS 1 OM Arithmetisches Mittel
+2025-05 22 WS 2 OM Würfel
+2025-05 23 WS 3 OM Wahrscheinlichkeitsverteilung einer Zufa
+2025-05 24 WS 3 KH Versuchsreihe
+2025-09 1 AG 1 OM Definitionsmengen von Termen
+2025-09 2 AG 2 OM Preisreduktion
+2025-09 3 AG 2 OM Quadratische Gleichungen
+2025-09 4 AG 3 OM Quader
+2025-09 5 AG 3 OM Einzeichnen eines Vektors
+2025-09 6 AG 4 OM Bewegung eines Objekts
+2025-09 7 FA 1 OM Temperaturverlauf
+2025-09 8 FA 2 OM Umfang eines Rechtecks
+2025-09 9 FA 2 OM Direkte Proportionalität
+2025-09 10 FA 1 OM Höhe eines Körpers über dem Boden
+2025-09 11 FA 3 OM Potenzfunktion
+2025-09 12 FA 4 OM Polynomfunktion vom Grad n
+2025-09 13 AN 1 OM Wassertank
+2025-09 14 AN 1 OM Zurückgelegter Weg
+2025-09 15 AN 2 OM Ableitungsfunktionen
+2025-09 16 AN 3 OM Funktion und Stammfunktion
+2025-09 17 AN 3 OM Größter Funktionswert in einem Intervall
+2025-09 18 AN 4 OM Bestimmtes Integral
+2025-09 19 WS 1 OM Studium
+2025-09 20 WS 1 OM Diagramme
+2025-09 21 WS 1 OM Median
+2025-09 22 WS 1 OM Wahlpflichtgegenstände
+2025-09 23 WS 3 KH Erwartungswert
+2025-09 24 WS 3 KH Elektrobauteile
+2026-01 1 AG 1 OM Zahlenmengen
+2026-01 2 AG 2 OM Küchenaktion
+2026-01 3 AG 2 OM Lineares Gleichungssystem mit unendlich 
+2026-01 4 AG 3 OM Vektoren in der Ebene
+2026-01 5 AG 3 KH Lagebeziehung von Geraden
+2026-01 6 AG 4 OM Sendemast
+2026-01 7 FA 1 OM Längenausdehnung
+2026-01 8 FA 4 OM Kostenfunktion
+2026-01 9 FA 2 OM Erdgas
+2026-01 10 FA 1 OM Weintank
+2026-01 11 FA 5 OM Wirkstoff
+2026-01 12 FA 6 OM Sinusfunktion
+2026-01 13 AN 1 OM Differenzen- und Differenzialquotient
+2026-01 14 AN 1 OM Temperaturverlauf
+2026-01 15 AN 3 OM Stammfunktion
+2026-01 16 AN 3 OM Ableitungen
+2026-01 17 AN 4 OM Abschätzung eines bestimmten Integrals
+2026-01 18 AN 4 KH Zurückgelegter Weg
+2026-01 19 WS 1 OM Körpergröße
+2026-01 20 WS 1 OM Statistische Kennzahlen
+2026-01 21 WS 1 OM Vogelzählung
+2026-01 22 WS 3 OM Brettspiel
+2026-01 23 WS 3 OM Glücksrad
+2026-01 24 WS 3 OM Wahrscheinlichkeitsverteilungen
+2026-05 1 AG 1 OM Zahlen und deren Eigenschaften
+2026-05 2 AG 3 OM Punkt auf einer Geraden
+2026-05 3 AG 2 OM Fruchtsäfte
+2026-05 4 AG 3 OM Addition von Vektoren
+2026-05 5 AG 3 OM Parallele Geraden
+2026-05 6 AG 4 OM Sinuswert eines Winkels
+2026-05 7 FA 4 KH Orangensaft
+2026-05 8 FA 1 OM Geschwindigkeit eines Körpers
+2026-05 9 FA 2 OM Lineare Funktion
+2026-05 10 FA 3 OM Potenzfunktion
+2026-05 11 FA 3 OM Indirekte Proportionalität
+2026-05 12 FA 5 KH Bakterienpopulation
+2026-05 13 AN 1 OM Radfahren
+2026-05 14 AN 1 OM Differenzen- und Differenzialquotient
+2026-05 15 AN 1 OM Autofahrt
+2026-05 16 AN 3 OM Rennwagen
+2026-05 17 AN 4 OM Näherung eines bestimmten Integrals
+2026-05 18 AN 4 OM Bestimmtes Integral
+2026-05 19 WS 1 OM Gartenprodukte
+2026-05 20 WS 1 KH Falsche Alarme
+2026-05 21 WS 1 OM Änderung einer Datenliste
+2026-05 22 WS 1 OM Wahlumfrage
+2026-05 23 WS 2 KH Spielwürfel
+2026-05 24 WS 3 OM Binomialverteilung
+2026-09 1 AG 2 OM Orangensaft
+2026-09 2 AG 3 OM Spiegeln
+2026-09 3 AG 3 OM Vektoren im Raum
+2026-09 4 AG 3 OM Normalvektor
+2026-09 5 AG 4 OM Dreiecke
+2026-09 6 AG 4 OM Sinus im Einheitskreis
+2026-09 7 FA 1 OM Eigenschaften von Funktionen
+2026-09 8 FA 2 KH Lineare Funktion
+2026-09 9 FA 3 OM Potenzfunktionen
+2026-09 10 FA 5 OM Bakterienkulturen
+2026-09 11 FA 5 KH Kapital
+2026-09 12 FA 5 OM Halbwertszeit
+2026-09 13 AN 1 OM Absolute und relative Änderung
+2026-09 14 AN 1 KH Wassertemperatur
+2026-09 15 AN 3 OM Wert einer Stammfunktion
+2026-09 16 AN 3 OM Zusammenhang zwischen Funktion und Ablei
+2026-09 17 AN 3 OM Verlauf von Graphen
+2026-09 18 AN 4 OM Baumwachstum
+2026-09 19 WS 1 OM Wahl
+2026-09 20 WS 1 KH Statistische Kennzahlen
+2026-09 21 WS 2 OM Ereignis und Gegenereignis
+2026-09 22 WS 2 KH Lotterie
+2026-09 23 WS 3 KH Glücksspiel
+2026-09 24 WS 3 OM Farbfehlsichtigkeit

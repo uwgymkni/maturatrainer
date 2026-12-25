@@ -1,0 +1,479 @@
+\documentclass[a4paper,11pt,headings=standardclasses,numbers=noenddot]{scrartcl}
+\usepackage[left=24mm,textwidth=128mm,marginparsep=7mm,marginparwidth=38mm,top=26mm,bottom=28mm,headsep=9mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usepackage{unicode-math}
+\usepackage{newunicodechar}\newunicodechar{σ}{\ensuremath{\sigma}}\newunicodechar{μ}{\ensuremath{\mu}}\newunicodechar{≠}{\ensuremath{\neq}}\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\setmathfont{latinmodern-math.otf}
+\usepackage[provide=*,ngerman]{babel}
+\usepackage{xcolor}
+\definecolor{acc}{HTML}{1E4A7A}\definecolor{warn}{HTML}{8E2B23}\definecolor{amb}{HTML}{B8690A}\definecolor{night}{HTML}{0C1220}\definecolor{cy}{HTML}{5CE1E6}\definecolor{am}{HTML}{E08A12}\definecolor{dim}{HTML}{8A97AD}
+\newfontfamily\omtitle[Path=/home/claude/mt/fonts/,UprightFont=space-grotesk-latin-500-normal.ttf,BoldFont=space-grotesk-latin-700-normal.ttf]{SpaceGrotesk}
+\newfontfamily\ommono[Path=/home/claude/mt/fonts/,UprightFont=b612-mono-latin-400-normal.ttf,BoldFont=b612-mono-latin-700-normal.ttf]{B612Mono}
+\newfontfamily\omserif[Path=/home/claude/mt/fonts/,UprightFont=source-serif-4-latin-400-normal.ttf,ItalicFont=source-serif-4-latin-400-italic.ttf]{SourceSerif}
+\usepackage{tikz}\usetikzlibrary{calc}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx,booktabs,array,enumitem,caption,qrcode,needspace,marginnote}
+\newcolumntype{L}{>{\raggedright\arraybackslash\hspace{0pt}}X}\newcolumntype{P}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\usepackage{microtype}
+
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\numberwithin{figure}{section}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 2pt}
+\linespread{1.06}
+\setkomafont{section}{\Large\sffamily\bfseries\color{acc}}
+\setkomafont{subsection}{\large\sffamily\bfseries}
+\setkomafont{descriptionlabel}{\bfseries}
+\RedeclareSectionCommand[beforeskip=-4ex plus -1ex,afterskip=1.6ex]{section}
+\usepackage[headsepline=.4pt]{scrlayer-scrpage}
+\clearpairofpagestyles\automark[section]{section}
+\ihead{\small\sffamily FA 1 · Funktionsbegriff}\ohead{\small\sffamily\rightmark}\cfoot{\small\pagemark}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enskip #1}}
+\setkomafont{pageheadfoot}{\normalfont\color{black!70}}
+% Umgebungen: wenige Formen. Definition/Satz mit Linie links, Zusammenfassung grau hinterlegt, alles andere ohne Rahmen.
+\newtheoremstyle{skript}{8pt}{8pt}{}{}{\bfseries}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptbsp}{8pt}{8pt}{}{}{\bfseries\color{acc}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptwarn}{8pt}{8pt}{}{}{\bfseries\color{warn}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{skript}
+\newtheorem{nr}{Nr}[section]
+\newtheorem{defn}[nr]{Definition}\newtheorem{satz}[nr]{Merke}\newtheorem{auf}[nr]{Aufgabe}
+\theoremstyle{skriptbsp}\newtheorem{bsp}[nr]{Beispiel}\newtheorem{weg}[nr]{Durchgerechnet}
+\theoremstyle{skriptwarn}\newtheorem{bem}[nr]{Achtung}\theoremstyle{skript}
+\newcommand{\idee}[1]{\par\smallskip\noindent\colorbox{amb!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{\color{amb!85!black}Idee.} #1}}\par\smallskip}
+\tcolorboxenvironment{defn}{blanker,colback=acc!4,borderline west={1.6pt}{0pt}{acc},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\tcolorboxenvironment{satz}{blanker,colback=amb!6,borderline west={1.6pt}{0pt}{amb},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\newtcolorbox{kurz}{colback=amb!7,colframe=amb!7,arc=0mm,boxsep=2mm,left=2mm,right=2mm,title={Das Wichtigste in Kürze},fonttitle=\sffamily\bfseries,coltitle=amb!80!black,colbacktitle=amb!7,attach title to upper={\par\smallskip},before skip=12pt,after skip=10pt}
+\newcommand{\gkrand}[2]{\marginnote{\raggedright\footnotesize\sffamily\textbf{\color{acc}#1}\par\smallskip\rmfamily\itshape\color{black!70}#2}}
+\newcommand{\warnrand}{\marginnote{\sffamily\bfseries\color{warn}\Large !}}
+\newcommand{\linien}[1]{\par\smallskip\foreach \n in {1,...,#1}{\vspace{6.5mm}\noindent\textcolor{black!25}{\rule{\linewidth}{.4pt}}\par}}
+\setlist{itemsep=2pt,topsep=4pt}
+\begin{document}
+
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[night] (current page.south west) rectangle (current page.north east);
+\begin{scope}[shift={($(current page.north west)+(10.2,-24.2)$)}]
+\draw[cy,dashed,line width=1pt] (0.00,0.00) -- (0.90,0.55);
+\draw[cy,dashed,line width=1pt] (0.90,0.55) -- (1.70,0.90);
+\draw[cy,dashed,line width=1pt] (1.70,0.90) -- (2.10,1.70);
+\draw[cy,dashed,line width=1pt] (2.10,1.70) -- (2.90,2.10);
+\draw[magenta!70!violet,line width=2.4pt] (2.90,2.10) -- (3.90,1.75);
+\draw[dim!70,line width=1pt] (3.90,1.75) -- (4.80,1.55);
+\draw[dim!70,line width=1pt] (4.80,1.55) -- (5.50,2.05);
+\draw[dim!70,line width=1pt] (5.50,2.05) -- (5.75,2.90);
+\draw[dim!70,line width=1pt] (5.75,2.90) -- (5.35,3.55);
+\draw[dim!70,line width=1pt] (5.35,3.55) -- (6.00,3.95);
+\draw[dim!70,line width=1pt] (6.00,3.95) -- (6.95,3.40);
+\draw[dim!70,line width=1pt] (6.95,3.40) -- (7.85,3.80);
+\draw[dim!70,line width=1pt] (7.85,3.80) -- (8.50,4.35);
+\draw[dim!70,line width=1pt] (8.50,4.35) -- (8.35,5.00);
+\draw[dim!70,line width=1pt] (8.35,5.00) -- (7.55,5.45);
+\draw[dim!70,line width=1pt] (7.55,5.45) -- (8.60,5.90);
+\fill[cy] (0.00,0.00) circle (3.2pt);
+\fill[cy] (0.90,0.55) circle (3.2pt);
+\fill[cy] (1.70,0.90) circle (3.2pt);
+\fill[cy] (2.10,1.70) circle (3.2pt);
+\fill[am] (2.90,2.10) circle (7pt);
+\fill[dim!80] (3.90,1.75) circle (3.2pt);
+\fill[dim!80] (4.80,1.55) circle (3.2pt);
+\fill[dim!80] (5.50,2.05) circle (3.2pt);
+\fill[dim!80] (5.75,2.90) circle (3.2pt);
+\fill[dim!80] (5.35,3.55) circle (3.2pt);
+\fill[dim!80] (6.00,3.95) circle (3.2pt);
+\fill[dim!80] (6.95,3.40) circle (3.2pt);
+\fill[dim!80] (7.85,3.80) circle (3.2pt);
+\fill[dim!80] (8.50,4.35) circle (3.2pt);
+\fill[dim!80] (8.35,5.00) circle (3.2pt);
+\fill[dim!80] (7.55,5.45) circle (3.2pt);
+\draw[cy,line width=1.2pt] (8.60,5.90) circle (6pt); \node[cy,font=\ommono\large,anchor=south west] at (8.90,6.00) {SRP};
+\end{scope}
+\node[anchor=north west,text=cy,font=\ommono\Large] at ($(current page.north west)+(2.4,-4.2)$) {MATURATRAINER MATHEMATIK \ \textperiodcentered\ \ LERNHEFT};
+\node[anchor=north west,text=am,font=\omtitle\bfseries\fontsize{110}{110}\selectfont] at ($(current page.north west)+(2.2,-5.2)$) {FA 1};
+\node[anchor=north west,text=white,font=\omtitle\bfseries\fontsize{38}{44}\selectfont,text width=16.5cm,align=left] (T) at ($(current page.north west)+(2.4,-10.6)$) {\hyphenpenalty=10000\exhyphenpenalty=10000 \mbox{Funktionsbegriff}};
+\node[anchor=north west,text=white!80,font=\omserif\itshape\fontsize{18}{24}\selectfont,text width=13cm,align=left] at ($(T.south west)+(0,-0.5)$) {Jedem x genau ein y.};
+\node[anchor=south west,text=white!75,font=\ommono\large] at ($(current page.south west)+(2.4,3.2)$) {Station 5 von 17 \ \textperiodcentered\ \ zum Lesen und Drucken};
+\node[anchor=south west,text=dim,font=\ommono\small] at ($(current page.south west)+(2.4,2.3)$) {OpenMath \textperiodcentered\ Dezember 2026};
+\end{tikzpicture}
+\end{titlepage}
+
+\section*{Worum es geht}FA 1 ist die Grundlage aller anderen Funktionsgruppen. Gefragt wird, ob ein Zusammenhang überhaupt eine Funktion ist, wie man Werte abliest, welche Eigenschaften ein Graph hat und wo sich zwei Graphen schneiden. Vieles davon steckt in Teil-2-Aufgaben, wenn ein Graph im Kontext gedeutet werden soll.
+
+\emph{Laut Grundkompetenzkatalog:} Funktionen erkennen und darstellen, Werte ermitteln, Eigenschaften (Monotonie, Extrema, Wendepunkte, Periodizität, Symmetrie, Asymptoten, Achsenschnitte), Schnittpunkte, Modelle, Funktionen mit mehreren Veränderlichen, Überblick über Funktionstypen.
+
+\begin{tabularx}{\linewidth}{@{}lL@{}}\textbf{\color{acc}FA 1.1} & für gegebene Zusammenhänge entscheiden können, ob man sie als Funktionen betrachten kann\\[3pt]
+\textbf{\color{acc}FA 1.2} & Formeln als Darstellung von Funktionen interpretieren und dem Funktionstyp zuordnen können\\[3pt]
+\textbf{\color{acc}FA 1.3} & zwischen tabellarischen und grafischen Darstellungen funktionaler Zusammenhänge wechseln können\\[3pt]
+\textbf{\color{acc}FA 1.4} & aus Tabellen, Graphen und Gleichungen von Funktionen Werte(paare) ermitteln und im Kontext deuten können\\[3pt]
+\textbf{\color{acc}FA 1.5} & Eigenschaften von Funktionen erkennen, benennen, im Kontext deuten und zum Erstellen von Funktionsgraphen einsetzen können: Monotonie(wechsel), lokale Extrema, Wendepunkte, Periodizität, Achsensymmetrie, asymptotisches Verhalten, Schnittpunkte mit den Achsen\\[3pt]
+\textbf{\color{acc}FA 1.6} & Schnittpunkte zweier Funktionsgraphen grafisch und rechnerisch ermitteln und im Kontext interpretieren können\\[3pt]
+\textbf{\color{acc}FA 1.7} & Funktionen als mathematische Modelle verstehen und damit verständig arbeiten können\\[3pt]
+\textbf{\color{acc}FA 1.8} & durch Gleichungen (Formeln) gegebene Funktionen mit mehreren Veränderlichen im Kontext deuten können, Funktionswerte ermitteln können\\[3pt]
+\textbf{\color{acc}FA 1.9} & einen Überblick über die wichtigsten (unten angeführten) Typen mathematischer Funktionen geben, ihre Eigenschaften vergleichen können\\[3pt]\end{tabularx}
+\subsection*{Aufbau des Hefts}Jeder Abschnitt gehört zu einer Grundkompetenz, die am Rand steht. Er beginnt mit dem Ziel, erklärt den Stoff mit Definitionen und Beispielen und markiert typische Fehler mit einem Rufzeichen am Rand. Am Ende stehen das Wichtigste in Kürze und Aufgaben, die Lösungen folgen hinten im Heft.
+\renewcommand{\contentsname}{Inhalt}\setcounter{tocdepth}{1}\tableofcontents\clearpage
+\section{Ist das eine Funktion?}
+\emph{Ziel:}\gkrand{FA 1.1}{für gegebene Zusammenhänge entscheiden können, ob man sie als Funktionen betrachten kann} Sie prüfen, ob jedem Argument genau ein Wert zugeordnet ist, und begründen es am Graphen.
+
+\noindent\emph{Zu jedem Zeitpunkt gehört genau eine Temperatur. Prüfen Sie mit der senkrechten Linie, ob auch hier zu jedem $x$ genau ein $y$ gehört.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small,x=0.5cm,y=0.5cm]
+\begin{scope}[shift={(0,0)}]\draw[black!12] (-4,-3) grid (4,3); \draw[black!55] (-4,0) -- (4,0) (0,-3) -- (0,3);
+\draw[acc,thick,domain=-4:4,samples=60] plot (\x,{0.15*\x*\x*\x-0.8*\x});
+\draw[amb,thick] (1,-3) -- (1,3);
+\fill[amb] (1,-0.65) circle (3pt);
+\end{scope}
+\begin{scope}[shift={(10,0)}]\draw[black!12] (-4,-3) grid (4,3); \draw[black!55] (-4,0) -- (4,0) (0,-3) -- (0,3);
+\draw[acc,thick] (0,0) circle (2);
+\draw[amb,thick] (1,-3) -- (1,3);
+\fill[warn] (1,1.732) circle (3pt) (1,-1.732) circle (3pt);
+\end{scope}
+\end{tikzpicture}\end{center}\caption{Links ein Funktionsgraph, rechts ein Kreis: Die senkrechte Linie trifft den Kreis zweimal.}\end{figure}
+
+\begin{defn}[Funktion]\hfill\par\nopagebreak
+\textbf{Definition}\quad Eine Funktion ordnet jedem Argument $x$ aus der Definitionsmenge genau einen Funktionswert $f(x)$ zu.\par\smallskip
+\textbf{am Graphen}\quad Jede senkrechte Gerade trifft den Graphen höchstens einmal.\par\smallskip
+\textbf{umgekehrt}\quad Ist der Graph streng monoton, ist auch $x$ eine Funktion von $y$.\par\smallskip
+\end{defn}
+\begin{bsp}[Deutung im Kontext]
+\emph{Im Kontext:} „Die Temperatur steigt im ganzen Intervall streng. Jede Temperatur wird daher zu genau einem Zeitpunkt erreicht, also ist auch die Zeit eine Funktion der Temperatur.“\par
+\emph{Zu wenig:} „Weil es ein Graph ist.“ Gefragt ist, warum jeder Temperatur genau ein Zeitpunkt zugeordnet ist (SRP 17.09.2025, Aufgabe 7).\end{bsp}
+\begin{bem}[Gleichung heißt nicht Funktion]\warnrand $x^2+y^2=4$ beschreibt einen Kreis. Zu $x=0$ gehören $y=2$ und $y=-2$, also zwei Werte. Das ist eine Gleichung, aber keine Funktion $y=f(x)$.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Funktion: Jedem $x$ ist genau ein $y$ zugeordnet.
+\item Am Graphen: Jede senkrechte Gerade trifft ihn höchstens einmal.
+\item Umkehrung: Auch $x$ in Abhängigkeit von $y$ ist eine Funktion, wenn der Graph streng monoton ist.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:1}
+Ist der Kreis $x^2+y^2=4$ der Graph einer Funktion $x\mapsto y$?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:2}
+Ein Ball wird senkrecht nach oben geworfen und fällt wieder zurück. Ergänzen Sie den Text.\par\smallskip Die Höhe ist [\,eine\,/\,keine\,] Funktion der Zeit, denn zu jedem Zeitpunkt gehört [\,genau eine Höhe\,/\,mehr als eine Höhe\,]. Die Zeit ist [\,eine\,/\,keine\,] Funktion der Höhe, denn die meisten Höhen werden [\,genau einmal\,/\,zweimal\,/\,nie\,] erreicht.\par\smallskip{\small\emph{Streichen Sie das Falsche weg.}}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Formel und Funktionstyp}
+\emph{Ziel:}\gkrand{FA 1.2}{Formeln als Darstellung von Funktionen interpretieren und dem Funktionstyp zuordnen können} Sie erkennen an einer Formel, um welchen Funktionstyp es sich in Abhängigkeit von einer gewählten Variablen handelt.
+
+\begin{defn}[Wo steht die Variable?]\hfill\par\nopagebreak
+\textbf{als Faktor}\quad linear, direkt proportional. Beispiel: $V=\frac{1}{3}r^2\pi\cdot h$ als Funktion von $h$\nopagebreak\[y=c\cdot x\]
+\textbf{mit fester Hochzahl}\quad Potenzfunktion. Beispiel: $A=\pi\cdot r^2$ als Funktion von $r$\nopagebreak\[y=c\cdot x^z\]
+\textbf{im Nenner}\quad indirekt proportional. Beispiel: Dauer $D=\frac{V}{v}$ bei fester Menge $V$\nopagebreak\[y=\frac{c}{x}\]
+\textbf{in der Hochzahl}\quad exponentiell. Beispiel: $K=K_0\cdot 1{,}02^n$ als Funktion von $n$\nopagebreak\[y=c\cdot a^x\]
+
+Alle anderen Größen gelten dabei als fest. Dieselbe Formel kann je nach gewählter Variable einen anderen Typ ergeben.
+\end{defn}
+\begin{bem}[Die Formel sieht quadratisch aus]\warnrand In $V=\frac{1}{3}r^2\pi h$ steht ein Quadrat. Als Funktion von $h$ ist $V$ trotzdem linear, denn $r$ ist dann fest. Es zählt nur, wo die gewählte Variable steht.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Entscheidend ist, wo die Variable steht: als Faktor (linear), im Nenner (indirekt proportional), als Hochzahl (exponentiell).
+\item Alle anderen Größen gelten als fest.
+\item Dieselbe Formel kann je nach Variable verschiedene Typen ergeben.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:3}
+Welcher Typ? $V=\frac{1}{3}\cdot r^2\cdot\pi\cdot h$ (Kegel) und $K=K_0\cdot 1{,}02^n$ (Kapital). Ordnen Sie jeder Zuordnung den Funktionstyp zu.\par\smallskip
+\begin{tabular}{@{}lc@{}}$\displaystyle h\mapsto V(h)$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle r\mapsto V(r)$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle n\mapsto K(n)$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle h\mapsto r(h)\ \text{bei festem}\ V$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]\end{tabular}\par\smallskip{\small\begin{tabularx}{\linewidth}{@{}lL@{}}A & linear (direkt proportional)\\[2pt]
+B & Potenzfunktion mit Hochzahl 2\\[2pt]
+C & exponentiell\\[2pt]
+D & Potenzfunktion mit Hochzahl $-\frac{1}{2}$\\[2pt]\end{tabularx}}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:4}
+$A=\pi\cdot r^2$. Welcher Typ ist $r\mapsto A(r)$?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:5}
+Für den Bremsweg gilt näherungsweise $s=\frac{v^2}{2\cdot a}$ mit der Geschwindigkeit $v$ und der Bremsverzögerung $a$. Welcher Zusammenhang besteht zwischen $a$ und $s$, wenn $v$ fest ist?\par\smallskip\emph{Eine Antwort ist richtig.}\begin{itemize}[label={\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{.7em}\hspace{.7em}}},leftmargin=1.8em]\item linear, aber nicht direkt proportional\item quadratisch\item direkt proportional\item indirekt proportional\item exponentiell\end{itemize}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Tabelle und Graph}
+\emph{Ziel:}\gkrand{FA 1.3}{zwischen tabellarischen und grafischen Darstellungen funktionaler Zusammenhänge wechseln können} Sie zeichnen aus einer Tabelle einen Graphen und lesen aus einem Graphen eine Tabelle ab.
+
+\noindent\emph{Eine Sonnenblume wird jede Woche gemessen. Aus der Tabelle wird ein Graph.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small,x=1cm,y=0.03cm]
+\draw[black!12,ystep=10] (0,0) grid (4.5,120);
+\draw[black!55] (0,0) -- (4.6,0) node[right,font=\scriptsize] {Woche}; \draw[black!55] (0,0) -- (0,125) node[above,font=\scriptsize] {cm};
+\node[below,font=\scriptsize] at (0,0) {0};
+\node[below,font=\scriptsize] at (1,0) {1};
+\node[below,font=\scriptsize] at (2,0) {2};
+\node[below,font=\scriptsize] at (3,0) {3};
+\node[below,font=\scriptsize] at (4,0) {4};
+\node[left,font=\scriptsize] at (0,20) {20};
+\node[left,font=\scriptsize] at (0,40) {40};
+\node[left,font=\scriptsize] at (0,60) {60};
+\node[left,font=\scriptsize] at (0,80) {80};
+\node[left,font=\scriptsize] at (0,100) {100};
+\node[left,font=\scriptsize] at (0,120) {120};
+\draw[acc,thick] (0,20) -- (1,35) -- (2,55) -- (3,80) -- (4,110);
+\fill[amb] (0,20) circle (2.6pt); \fill[amb] (1,35) circle (2.6pt); \fill[amb] (2,55) circle (2.6pt); \fill[amb] (3,80) circle (2.6pt); \fill[amb] (4,110) circle (2.6pt);
+\node[anchor=west,font=\small] at (5.4,60) {\begin{tabular}{cc}\toprule Woche & Höhe in cm\\\midrule 0 & 20\\1 & 35\\2 & 55\\3 & 80\\4 & 110\\\bottomrule\end{tabular}};
+\end{tikzpicture}\end{center}\caption{Höhe einer Sonnenblume in cm. Verbunden wird, weil die Pflanze auch zwischen den Messungen wächst.}\end{figure}
+
+\begin{defn}[Zwischen Tabelle und Graph wechseln]\hfill\par\nopagebreak
+\textbf{Tabelle → Graph}\quad Jede Zeile ist ein Punkt $(x\,|\,y)$. Achsen beschriften, Einheiten dazuschreiben, die Einteilung so wählen, dass alle Werte Platz haben.\par\smallskip
+\textbf{verbinden?}\quad Nur wenn die Größe auch zwischen den Messungen Werte hat (Höhe, Temperatur). Anzahlen bleiben einzelne Punkte.\par\smallskip
+\textbf{Graph → Tabelle}\quad Von $x$ senkrecht zum Graphen, dann waagrecht zur $y$-Achse. Vorher die Einteilung der Achse lesen.\par\smallskip
+\end{defn}
+\begin{bem}[Maßstab übersehen]\warnrand Wenn auf der $y$-Achse ein Kästchen 5 Einheiten bedeutet, ist ein Wert drei Kästchen hoch 15, nicht 3. Lesen Sie zuerst die Beschriftung der Achsen.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Achsen beschriften und eine passende Einteilung wählen.
+\item Punkte einzeichnen, nur verbinden, wenn der Zusammenhang stetig ist.
+\item Beim Ablesen den Maßstab beider Achsen prüfen.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:6}
+Ein Graph geht durch $(0\,|\,2)$, $(1\,|\,3)$, $(2\,|\,6)$, $(3\,|\,11)$. Ergänzen Sie die Tabelle für $x=4$, wenn die Differenzen um je 2 wachsen.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:7}
+Ein Graph geht durch $(0\,|\,4)$, $(2\,|\,8)$ und $(4\,|\,16)$. Auf der $y$-Achse entspricht ein Kästchen 2 Einheiten. Wie viele Kästchen hoch liegt der Punkt bei $x=4$?\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Werte ermitteln und deuten}
+\emph{Ziel:}\gkrand{FA 1.4}{aus Tabellen, Graphen und Gleichungen von Funktionen Werte(paare) ermitteln und im Kontext deuten können} Sie lesen Funktionswerte und Argumente ab, berechnen sie aus der Gleichung und sagen, was sie im Kontext bedeuten.
+
+\noindent\emph{Die Temperatur an einem Sommertag, $t$ in Stunden ab Mitternacht.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small,x=0.42cm,y=0.18cm]
+\draw[black!12,xstep=3,ystep=4] (0,0) grid (24,24);
+\draw[black!55] (0,0) -- (24.6,0) node[right,font=\scriptsize] {$t$ in h}; \draw[black!55] (0,0) -- (0,25.5) node[above,font=\scriptsize] {$T$ in °C};
+\node[below,font=\scriptsize] at (0,0) {0};
+\node[below,font=\scriptsize] at (3,0) {3};
+\node[below,font=\scriptsize] at (6,0) {6};
+\node[below,font=\scriptsize] at (9,0) {9};
+\node[below,font=\scriptsize] at (12,0) {12};
+\node[below,font=\scriptsize] at (15,0) {15};
+\node[below,font=\scriptsize] at (18,0) {18};
+\node[below,font=\scriptsize] at (21,0) {21};
+\node[below,font=\scriptsize] at (24,0) {24};
+\node[left,font=\scriptsize] at (0,4) {4};
+\node[left,font=\scriptsize] at (0,8) {8};
+\node[left,font=\scriptsize] at (0,12) {12};
+\node[left,font=\scriptsize] at (0,16) {16};
+\node[left,font=\scriptsize] at (0,20) {20};
+\node[left,font=\scriptsize] at (0,24) {24};
+\draw[acc,thick] (0.00,6.343) -- (0.25,5.985) -- (0.50,5.653) -- (0.75,5.348) -- (1.00,5.072) -- (1.25,4.825) -- (1.50,4.609) -- (1.75,4.425) -- (2.00,4.273) -- (2.25,4.154) -- (2.50,4.068) -- (2.75,4.017) -- (3.00,4.000) -- (3.25,4.017) -- (3.50,4.068) -- (3.75,4.154) -- (4.00,4.273) -- (4.25,4.425) -- (4.50,4.609) -- (4.75,4.825) -- (5.00,5.072) -- (5.25,5.348) -- (5.50,5.653) -- (5.75,5.985) -- (6.00,6.343) -- (6.25,6.725) -- (6.50,7.130) -- (6.75,7.555) -- (7.00,8.000) -- (7.25,8.462) -- (7.50,8.939) -- (7.75,9.428) -- (8.00,9.929) -- (8.25,10.439) -- (8.50,10.956) -- (8.75,11.477) -- (9.00,12.000) -- (9.25,12.523) -- (9.50,13.044) -- (9.75,13.561) -- (10.00,14.071) -- (10.25,14.572) -- (10.50,15.061) -- (10.75,15.538) -- (11.00,16.000) -- (11.25,16.445) -- (11.50,16.870) -- (11.75,17.275) -- (12.00,17.657) -- (12.25,18.015) -- (12.50,18.347) -- (12.75,18.652) -- (13.00,18.928) -- (13.25,19.175) -- (13.50,19.391) -- (13.75,19.575) -- (14.00,19.727) -- (14.25,19.846) -- (14.50,19.932) -- (14.75,19.983) -- (15.00,20.000) -- (15.25,19.983) -- (15.50,19.932) -- (15.75,19.846) -- (16.00,19.727) -- (16.25,19.575) -- (16.50,19.391) -- (16.75,19.175) -- (17.00,18.928) -- (17.25,18.652) -- (17.50,18.347) -- (17.75,18.015) -- (18.00,17.657) -- (18.25,17.275) -- (18.50,16.870) -- (18.75,16.445) -- (19.00,16.000) -- (19.25,15.538) -- (19.50,15.061) -- (19.75,14.572) -- (20.00,14.071) -- (20.25,13.561) -- (20.50,13.044) -- (20.75,12.523) -- (21.00,12.000) -- (21.25,11.477) -- (21.50,10.956) -- (21.75,10.439) -- (22.00,9.929) -- (22.25,9.428) -- (22.50,8.939) -- (22.75,8.462) -- (23.00,8.000) -- (23.25,7.555) -- (23.50,7.130) -- (23.75,6.725) -- (24.00,6.343);
+\draw[amb,dashed,thick] (12,0) -- (12,17.657) -- (0,17.657); \fill[amb] (12,17.657) circle (2.6pt) node[above left,font=\scriptsize] {$T(12)\approx 17{,}7$};
+\draw[amb,dashed,thick] (0,16) -- (24,16); \fill[amb] (11,16) circle (2.6pt) (19,16) circle (2.6pt); \draw[amb,densely dotted] (11,16) -- (11,0) node[below=7pt,font=\scriptsize] {$\approx 11$} (19,16) -- (19,0) node[below=7pt,font=\scriptsize] {$\approx 19$};
+\end{tikzpicture}\end{center}\caption{Funktionswert ablesen: $T(12)\approx 17{,}7$. Argument suchen: $T(t)=16$ bei $t\approx 11$ und $t\approx 19$.}\end{figure}
+
+\begin{defn}[Wert oder Argument?]\hfill\par\nopagebreak
+\textbf{Funktionswert}\quad Das Argument ist gegeben. Von $x=a$ senkrecht zum Graphen, dann ablesen. Es gibt genau einen Wert.\nopagebreak\[f(a)=\,?\]
+\textbf{Argument}\quad Der Wert ist gegeben. Von $y=w$ waagrecht zum Graphen. Es kann keine, eine oder mehrere Lösungen geben.\nopagebreak\[f(x)=w\ \Rightarrow\ x=\,?\]
+\textbf{deuten}\quad „Drei Stunden nach Beginn hat es 18~°C.“ Mit Einheiten und ohne Fachwörter.\nopagebreak\[T(3)=18\]
+\end{defn}
+\begin{bem}[Nur eine Lösung genannt]\warnrand Bei „Wann hat es 16~°C?“ trifft die waagrechte Linie den Graphen oft zweimal. Wer nur den ersten Schnittpunkt nennt, verliert den Punkt.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item $f(a)$: Wert bei $x=a$. Die Frage „Wann ist $f(x)=w$?“ sucht das Argument.
+\item Im Kontext immer mit Einheit antworten.
+\item Abgelesene Werte sind ungefähr. Die Matura gibt dafür meist einen Toleranzbereich.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:8}
+$T(t)$ ist die Temperatur in °C nach $t$ Stunden. Deuten Sie $T(3)=18$.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 08.05.2025, Aufgabe 7 (mit Zahlen)]\label{auf:9}
+Bis 11\,000~€ Einkommen gibt es keine Lohnsteuer. Von 11\,000~€ bis 18\,000~€ sind es 20~\% des Betrags über 11\,000~€. Wie viel Lohnsteuer fällt bei 15\,000~€ an?\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Eigenschaften von Funktionen}
+\emph{Ziel:}\gkrand{FA 1.5}{Eigenschaften von Funktionen erkennen, benennen, im Kontext deuten und zum Erstellen von Funktionsgraphen einsetzen können: Monotonie(wechsel), lokale Extrema, Wendepunkte, Periodizität, Achsensymmetrie, asymptotisches Verhalten, Schnittpunkte mit den Achsen} Sie lesen Monotonie, Extrem- und Wendepunkte, Achsenschnitte und Asymptoten am Graphen ab und deuten sie im Kontext.
+
+\noindent\emph{Die Temperatur an einem Wintertag, $t$ in Stunden ab Mitternacht, $T(t)$ in °C.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small,x=0.36cm,y=0.3cm]
+\draw[black!12,xstep=3,ystep=2] (0,-6) grid (24,8); \draw[black!55,->] (0,0) -- (25,0) node[right,font=\scriptsize] {$t$ in h}; \draw[black!55,->] (0,-6) -- (0,8.8) node[above,font=\scriptsize] {$T(t)$ in °C};
+\node[below,font=\tiny,fill=white,inner sep=1pt,yshift=-2pt] at (6,0) {6};
+\node[below,font=\tiny,fill=white,inner sep=1pt,yshift=-2pt] at (12,0) {12};
+\node[below,font=\tiny,fill=white,inner sep=1pt,yshift=-2pt] at (18,0) {18};
+\node[below,font=\tiny,fill=white,inner sep=1pt,yshift=-2pt] at (24,0) {24};
+\node[left,font=\tiny] at (0,-4) {$-4$};
+\node[left,font=\tiny] at (0,0) {$0$};
+\node[left,font=\tiny] at (0,4) {$4$};
+\node[left,font=\tiny] at (0,8) {$8$};
+\draw[acc,thick] (0.00,-1.492) -- (0.20,-1.800) -- (0.40,-2.098) -- (0.60,-2.387) -- (0.80,-2.664) -- (1.00,-2.929) -- (1.20,-3.182) -- (1.40,-3.420) -- (1.60,-3.645) -- (1.80,-3.854) -- (2.00,-4.048) -- (2.20,-4.224) -- (2.40,-4.384) -- (2.60,-4.527) -- (2.80,-4.651) -- (3.00,-4.757) -- (3.20,-4.844) -- (3.40,-4.912) -- (3.60,-4.961) -- (3.80,-4.990) -- (4.00,-5.000) -- (4.20,-4.990) -- (4.40,-4.961) -- (4.60,-4.912) -- (4.80,-4.844) -- (5.00,-4.757) -- (5.20,-4.651) -- (5.40,-4.527) -- (5.60,-4.384) -- (5.80,-4.224) -- (6.00,-4.048) -- (6.20,-3.854) -- (6.40,-3.645) -- (6.60,-3.420) -- (6.80,-3.182) -- (7.00,-2.929) -- (7.20,-2.664) -- (7.40,-2.387) -- (7.60,-2.098) -- (7.80,-1.800) -- (8.00,-1.492) -- (8.20,-1.177) -- (8.40,-0.854) -- (8.60,-0.525) -- (8.80,-0.192) -- (9.00,0.146) -- (9.20,0.487) -- (9.40,0.829) -- (9.60,1.171) -- (9.80,1.513) -- (10.00,1.854) -- (10.20,2.192) -- (10.40,2.525) -- (10.60,2.854) -- (10.80,3.177) -- (11.00,3.492) -- (11.20,3.800) -- (11.40,4.098) -- (11.60,4.387) -- (11.80,4.664) -- (12.00,4.929) -- (12.20,5.182) -- (12.40,5.420) -- (12.60,5.645) -- (12.80,5.854) -- (13.00,6.048) -- (13.20,6.224) -- (13.40,6.384) -- (13.60,6.527) -- (13.80,6.651) -- (14.00,6.757) -- (14.20,6.844) -- (14.40,6.912) -- (14.60,6.961) -- (14.80,6.990) -- (15.00,7.000) -- (15.20,6.990) -- (15.40,6.961) -- (15.60,6.912) -- (15.80,6.844) -- (16.00,6.757) -- (16.20,6.651) -- (16.40,6.527) -- (16.60,6.384) -- (16.80,6.224) -- (17.00,6.048) -- (17.20,5.854) -- (17.40,5.645) -- (17.60,5.420) -- (17.80,5.182) -- (18.00,4.929) -- (18.20,4.664) -- (18.40,4.387) -- (18.60,4.098) -- (18.80,3.800) -- (19.00,3.492) -- (19.20,3.177) -- (19.40,2.854) -- (19.60,2.525) -- (19.80,2.192) -- (20.00,1.854) -- (20.20,1.513) -- (20.40,1.171) -- (20.60,0.829) -- (20.80,0.487) -- (21.00,0.146) -- (21.20,-0.192) -- (21.40,-0.525) -- (21.60,-0.854) -- (21.80,-1.177) -- (22.00,-1.492) -- (22.20,-1.800) -- (22.40,-2.098) -- (22.60,-2.387) -- (22.80,-2.664) -- (23.00,-2.929) -- (23.20,-3.182) -- (23.40,-3.420) -- (23.60,-3.645) -- (23.80,-3.854) -- (24.00,-4.048);
+\fill[amb] (15,7) circle (3pt) node[above,font=\scriptsize] {Hochpunkt $(15\,|\,7)$}; \fill[amb] (4,-5) circle (3pt) node[below,font=\scriptsize] {Tiefpunkt $(4\,|\,{-5})$};
+\fill[black!70] (9.5,1) circle (3pt) node[right,font=\scriptsize,xshift=2pt] {W} (20.5,1) circle (3pt) node[right,font=\scriptsize,xshift=2pt] {W};
+\draw[acc,fill=white,thick] (8.914,0) circle (2.6pt) (21.086,0) circle (2.6pt);
+\end{tikzpicture}\end{center}\caption{Tiefpunkt um 4 Uhr, Hochpunkt um 15 Uhr. Dazwischen steigt die Temperatur, sonst fällt sie. W sind Wendepunkte, die weißen Kreise Nullstellen.}\end{figure}
+
+\begin{defn}[Eigenschaften am Graphen]\hfill\par\nopagebreak
+\textbf{streng monoton steigend}\quad größeres Argument, größerer Wert; fallend umgekehrt\nopagebreak\[x_1<x_2\ \Rightarrow\ f(x_1)<f(x_2)\]
+\textbf{lokales Maximum}\quad Hier wechselt der Graph von steigend zu fallend. In der Nähe ist kein Wert größer.\par\smallskip
+\textbf{Wendestelle}\quad Hier wechselt die Krümmung. Die Steigung ist dort am größten oder am kleinsten.\par\smallskip
+\textbf{Nullstelle}\quad Der Graph schneidet oder berührt die $x$-Achse.\nopagebreak\[f(x)=0\]
+\textbf{Asymptote}\quad eine Gerade, der sich der Graph immer weiter nähert\par\smallskip
+\end{defn}
+\begin{bem}[Steigung und Wert verwechselt]\warnrand „Die Funktion ist am größten“ und „sie steigt am stärksten“ sind zwei verschiedene Stellen: das Maximum und der Wendepunkt.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Streng monoton steigend: größeres $x$, größerer Wert. Wo die Monotonie wechselt, liegt ein lokales Extremum.
+\item Wendepunkt: Hier wechselt die Krümmung, die Steigung ist dort am größten oder kleinsten.
+\item Achsensymmetrie zur $y$-Achse: $f(-x)=f(x)$. Asymptote: Der Graph nähert sich einer Geraden beliebig an.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:10}
+Ein Wasserstand steigt bis 14 Uhr und fällt dann. Was ist 14 Uhr für die Funktion?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 03.05.2022, Aufgabe 7]\label{auf:11}
+Ordnen Sie jeder Eigenschaft der Funktion $f$ die passende Aussage zu.\par\smallskip \begin{tabular}{@{}lc@{}}$f(x)=f(-x)$ für alle $x$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]$f(x+m)=f(x)$ für ein $m>0$ und alle $x$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]aus $x_1<x_2$ folgt $f(x_1)>f(x_2)$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]$f(x)\neq 0$ für alle $x$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]\end{tabular}\par\smallskip {\small\begin{tabularx}{\linewidth}{@{}lL@{}}\textbf{A} & $f$ ist periodisch.\\[2pt]\textbf{B} & Der Graph schneidet die $x$-Achse nicht.\\[2pt]\textbf{C} & Der Graph ist symmetrisch zur senkrechten Achse.\\[2pt]\textbf{D} & $f$ ist streng monoton steigend.\\[2pt]\textbf{E} & $f$ ist streng monoton fallend.\\[2pt]\textbf{F} & Der Graph geht durch den Ursprung.\\[2pt]\end{tabularx}}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Schnittpunkte}
+\emph{Ziel:}\gkrand{FA 1.6}{Schnittpunkte zweier Funktionsgraphen grafisch und rechnerisch ermitteln und im Kontext interpretieren können} Sie bestimmen Schnittpunkte durch Gleichsetzen oder mit Technologie und deuten sie.
+
+\noindent\emph{Handytarif A: Grundgebühr plus 0,05~€ pro Minute. Tarif B: keine Grundgebühr, dafür 0,09~€ pro Minute.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small,x=0.014cm,y=0.1cm]
+\draw[black!12,xstep=100,ystep=10] (0,0) grid (500,50);
+\draw[black!55,->] (0,0) -- (520,0) node[right] {$t$}; \draw[black!55,->] (0,0) -- (0,53);
+\node[below,font=\tiny] at (100,0) {100};
+\node[below,font=\tiny] at (200,0) {200};
+\node[below,font=\tiny] at (300,0) {300};
+\node[below,font=\tiny] at (400,0) {400};
+\node[below,font=\tiny] at (500,0) {500};
+\node[left,font=\tiny] at (0,10) {10};
+\node[left,font=\tiny] at (0,20) {20};
+\node[left,font=\tiny] at (0,30) {30};
+\node[left,font=\tiny] at (0,40) {40};
+\node[left,font=\tiny] at (0,50) {50};
+\draw[acc,thick] (0,10) -- (500,35) node[right] {A}; \draw[black!70,thick] (0,0) -- (500,45) node[right] {B};
+\fill[amb] (250,22.5) circle (3pt) node[above left] {$(250\,|\,22{,}5)$};
+\end{tikzpicture}\end{center}\caption{Tarif A: $10+0{,}05t$, Tarif B: $0{,}09t$. Schnittpunkt bei $t=250$ min, 22,50~€.}\end{figure}
+
+\begin{defn}[Schnittpunkte bestimmen]\hfill\par\nopagebreak
+\textbf{zwei Graphen}\quad Gleichsetzen und nach $x$ lösen. Die $y$-Koordinate durch Einsetzen in $f$ oder $g$.\nopagebreak\[f(x)=g(x)\]
+\textbf{mit der $x$-Achse}\quad Nullstellen\nopagebreak\[f(x)=0\]
+\textbf{mit der $y$-Achse}\quad im Kontext oft Anfangswert oder Grundgebühr\nopagebreak\[f(0)\]
+\textbf{Technologie}\quad GeoGebra liefert den Schnittpunkt direkt.\nopagebreak\[\text{Schneide}(f,\,g)\]
+\textbf{im Kontext}\quad Links und rechts vom Schnittpunkt ist jeweils ein anderes Angebot günstiger, im Schnittpunkt kosten beide gleich viel.\par\smallskip
+\end{defn}
+\begin{bem}[Nur die x-Koordinate]\warnrand Gefragt ist oft der Schnittpunkt, also beide Koordinaten. $t=250$ allein ist erst die halbe Antwort, dazu gehört der Wert $22{,}50$ €.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Gleichsetzen: $f(x)=g(x)$. Die Lösungen sind die $x$-Koordinaten der Schnittpunkte.
+\item $y$-Koordinate: in $f$ oder $g$ einsetzen.
+\item Im Kontext: Ab hier ist das eine Angebot günstiger, bis hier das andere.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:12}
+Tarif A: 10~€ plus 0,05~€ pro Minute, Tarif B: 0,09~€ pro Minute. Ab wann ist A günstiger?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:13}
+Tarif A kostet 12~€ plus 0,04~€ pro Minute, Tarif B 0,10~€ pro Minute. Ab wie vielen Minuten ist A günstiger?\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Funktionen als Modelle}
+\emph{Ziel:}\gkrand{FA 1.7}{Funktionen als mathematische Modelle verstehen und damit verständig arbeiten können} Sie wissen, dass ein Modell nur in einem Bereich gilt, und beurteilen Aussagen über die Wirklichkeit mit einem Modell.
+
+\noindent\emph{Ein Pflaster enthält 75~mg Wirkstoff und gibt pro Tag 3~mg ab.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small,x=0.3cm,y=0.04cm]
+\fill[warn!8] (25,-30) rectangle (35,80);
+\draw[black!12,xstep=5,ystep=10] (0,-30) grid (35,80); \draw[black!55] (0,0) -- (35.8,0) node[right,font=\scriptsize] {$t$ in Tagen}; \draw[black!55] (0,-30) -- (0,83) node[above,font=\scriptsize] {$M$ in mg};
+\node[below,font=\scriptsize] at (5,0) {5};
+\node[below,font=\scriptsize] at (10,0) {10};
+\node[below,font=\scriptsize] at (15,0) {15};
+\node[below,font=\scriptsize] at (20,0) {20};
+\node[below,font=\scriptsize] at (25,0) {25};
+\node[below,font=\scriptsize] at (30,0) {30};
+\node[below,font=\scriptsize] at (35,0) {35};
+\node[left,font=\scriptsize] at (0,-20) {-20};
+\node[left,font=\scriptsize] at (0,0) {0};
+\node[left,font=\scriptsize] at (0,20) {20};
+\node[left,font=\scriptsize] at (0,40) {40};
+\node[left,font=\scriptsize] at (0,60) {60};
+\node[left,font=\scriptsize] at (0,80) {80};
+\draw[acc,very thick] (0,75) -- (25,0);
+\draw[warn,thick,dashed] (25,0) -- (35,-30); \node[warn,font=\scriptsize,align=center,fill=warn!8,inner sep=1pt] at (30,62) {Modell\\gilt nicht};
+\fill[warn] (30,-15) circle (2.6pt) node[left,font=\scriptsize] {$M(30)=-15$};
+\end{tikzpicture}\end{center}\caption{Modell $M(t)=75-3t$. Es gilt nur für $0\le t\le 25$, danach wäre die Menge negativ.}\end{figure}
+
+\begin{defn}[Funktionen als Modelle]\hfill\par\nopagebreak
+\textbf{Modell}\quad Eine Funktion beschreibt einen Zusammenhang aus der Wirklichkeit vereinfacht.\par\smallskip
+\textbf{Gültigkeitsbereich}\quad Das Modell gilt nur, solange die Werte Sinn ergeben: keine negativen Mengen, keine Zeit vor dem Start.\nopagebreak\[0\le t\le 25\]
+\textbf{Parameter deuten}\quad 75~mg zu Beginn, pro Tag 3~mg weniger\nopagebreak\[M(t)=75-3\cdot t\]
+\textbf{Kosten und Erlös}\quad $K(0)$ sind die Fixkosten. Gewinn gibt es, wo der Erlös über den Kosten liegt.\nopagebreak\[G(x)=E(x)-K(x)\]
+\end{defn}
+\begin{bsp}[Deutung im Kontext]
+\emph{Im Kontext:} „Das Modell liefert für 30 Tage eine negative Menge. Es gilt also nur, solange noch Wirkstoff vorhanden ist.“\par
+\emph{Zu wenig:} „Das Modell ist falsch.“ Jedes Modell hat einen Gültigkeitsbereich. Gefragt ist, wo er endet und warum.\end{bsp}
+\begin{bem}[Das Modell rechnet einfach weiter]\warnrand Für $t=30$ liefert $M(t)=75-3t$ den Wert $-15$. Eine negative Menge gibt es nicht. Nach 25 Tagen ist das Pflaster leer, dort gilt das Modell nicht mehr.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Ein Modell beschreibt die Wirklichkeit vereinfacht.
+\item Es hat einen Gültigkeitsbereich: Mengen sind nicht negativ, Zeiten haben einen Anfang.
+\item Bei Kosten: $K(0)$ sind die Fixkosten, die Steigung sind die Kosten pro zusätzlicher Einheit.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:14}
+Eine Kostenfunktion ist $K(x)=0{,}01x^2+5x+800$. Was bedeutet 800?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 18.09.2024, Aufgabe 7]\label{auf:15}
+Die Abbildung zeigt die Kostenfunktion $K$ und die Erlösfunktion $E$ für ein Produkt. Ab $x_1$ Mengeneinheiten gibt es erstmals Gewinn, bei $x_2$ ist der Gewinn am größten. Lesen Sie beide Werte ab.\par\smallskip{\centering \includegraphics[width=0.86\linewidth]{/home/claude/mt/gk/tex/abb/2024-09-lern-7-0.pdf}\par}\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Mehrere Veränderliche}
+\emph{Ziel:}\gkrand{FA 1.8}{durch Gleichungen (Formeln) gegebene Funktionen mit mehreren Veränderlichen im Kontext deuten können, Funktionswerte ermitteln können} Sie deuten Formeln mit mehreren Größen und sagen, wie sich eine Größe ändert, wenn sich eine andere ändert.
+
+\noindent\emph{Ein Zylinder hat das Volumen $V=\pi\cdot r^2\cdot h$. Was passiert, wenn man Radius und Höhe ändert?}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small]
+\draw[black!60,thick] (-0.50,1.20) -- (-0.50,0) arc[start angle=180,end angle=360,x radius=0.50,y radius=0.14] -- (0.50,1.20); \draw[black!60,thick] (0.00,1.20) ellipse[x radius=0.50,y radius=0.14];
+\node[below=6pt] at (0,-.2) {vorher: $V$};
+\draw[acc,thick] (3.00,0.60) -- (3.00,0) arc[start angle=180,end angle=360,x radius=1.00,y radius=0.28] -- (5.00,0.60); \draw[acc,thick] (4.00,0.60) ellipse[x radius=1.00,y radius=0.28];\node[below=6pt] at (4,-.3) {Radius $\cdot 2$, Höhe $\cdot\frac{1}{2}$};
+\node[amb!80!black,font=\bfseries] at (4,1.35) {$V\cdot 2^2\cdot\frac{1}{2}=2\,V$};
+\end{tikzpicture}\end{center}\caption{Doppelter Radius und halbe Höhe: Das Volumen verdoppelt sich, weil der Radius im Quadrat steht.}\end{figure}
+
+\begin{defn}[Formeln mit mehreren Größen]\hfill\par\nopagebreak
+\textbf{eine Größe ändern}\quad Alle anderen Größen festhalten. Dann ist die Formel eine Funktion einer Variablen.\par\smallskip
+\textbf{Faktor und Hochzahl}\quad Der Faktor bekommt die Hochzahl der Größe: $2^2=4$, $3^2=9$.\nopagebreak\[r\to 2r\ \Rightarrow\ V\to 2^2\cdot V=4V\]
+\textbf{mehrere zugleich}\quad Die Faktoren werden multipliziert: $4\cdot\frac{1}{2}=2$.\nopagebreak\[r\to 2r,\ h\to\tfrac{h}{2}\ \Rightarrow\ V\to 2V\]
+\textbf{im Nenner}\quad doppeltes $v$, halbe Dauer\nopagebreak\[D=\frac{V}{v}\]
+\end{defn}
+\begin{bem}[Faktor ohne Hochzahl]\warnrand Verdreifacht man $r$ in $V=\pi r^2 h$, wird $V$ nicht verdreifacht. $r$ steht im Quadrat, also wird $V$ mit $3^2=9$ multipliziert.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Alle Größen außer einer festhalten, dann wird daraus eine Funktion einer Variablen.
+\item Doppeltes $r$ in $\pi r^2 h$: vierfaches Volumen. Doppeltes $h$: doppeltes Volumen.
+\item Steht eine Größe im Nenner, wirkt sie umgekehrt.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:16}
+$M=2\pi r h$. Wie ändert sich $M$, wenn $r$ verdoppelt und $h$ halbiert wird?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 10.01.2025, Aufgabe 7 (Ausschnitt)]\label{auf:17}
+Für die Leistung einer Windkraftanlage gilt $P=\frac{\varrho}{2}\cdot r^2\cdot\pi\cdot v^3$. Um welchen Faktor ändert sich $P$, wenn die Windgeschwindigkeit von 6~m/s auf 18~m/s steigt und alles andere gleich bleibt?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:18}
+Für das Volumen eines Zylinders gilt $V=\pi\cdot r^2\cdot h$. Der Radius wird halbiert, die Höhe verdreifacht. Um welchen Faktor ändert sich $V$?\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Überblick über Funktionstypen}
+\emph{Ziel:}\gkrand{FA 1.9}{einen Überblick über die wichtigsten (unten angeführten) Typen mathematischer Funktionen geben, ihre Eigenschaften vergleichen können} Sie ordnen typische Eigenschaften den Funktionstypen zu.
+
+\begin{defn}[Funktionstypen im Überblick]\hfill\par\nopagebreak
+\textbf{linear}\quad pro Schritt gleich viel dazu: $f(x+1)=f(x)+k$\nopagebreak\[f(x)=k\cdot x+d\]
+\textbf{exponentiell}\quad pro Schritt mal denselben Faktor: $f(x+1)=f(x)\cdot a$\nopagebreak\[f(x)=c\cdot a^x\]
+\textbf{Potenz}\quad gerade Hochzahl: symmetrisch zur $y$-Achse\nopagebreak\[f(x)=a\cdot x^z+b\]
+\textbf{indirekt proportional}\quad die Achsen sind Asymptoten\nopagebreak\[f(x)=\frac{a}{x}\]
+\textbf{Polynom}\quad höchstens $n$ Nullstellen und höchstens $n-1$ Extremstellen\nopagebreak\[f(x)=a_n x^n+\ldots+a_0\]
+\textbf{Sinus}\quad periodisch mit $p=\frac{2\pi}{b}$\nopagebreak\[f(x)=a\cdot\sin(b\cdot x)\]
+\end{defn}
+\begin{bem}[Wachstum ist nicht gleich Wachstum]\warnrand Linear und exponentiell steigen beide. Linear kommt pro Schritt derselbe Betrag dazu, exponentiell wird mit demselben Faktor multipliziert. Auf lange Sicht überholt jede Exponentialfunktion mit $a>1$ jede lineare Funktion.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Linear: pro Schritt gleich viel dazu. Exponentiell: pro Schritt mit demselben Faktor.
+\item Sinus: periodisch. Potenzen $x^2$, $x^4$: symmetrisch zur $y$-Achse.
+\item Indirekt proportional $\frac{a}{x}$: Asymptoten an beiden Achsen.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:19}
+Eigenschaft und Typ Vier Eigenschaften, die für alle Funktionen eines Typs gelten. Ordnen Sie jeder Eigenschaft den passenden Typ zu.\par\smallskip
+\begin{tabular}{@{}lc@{}}$\displaystyle \text{pro Schritt gleiche absolute Änderung}$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle \text{pro Schritt gleiche relative Änderung}$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle \text{periodisch}$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle \text{symmetrisch zur senkrechten Achse}$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]\end{tabular}\par\smallskip{\small\begin{tabularx}{\linewidth}{@{}lL@{}}A & $f(x)=a\cdot\sin(b\cdot x)$\\[2pt]
+B & $f(x)=a\cdot x^3$\\[2pt]
+C & $f(x)=a\cdot x^2+c$\\[2pt]
+D & $f(x)=c\cdot a^x$\\[2pt]
+E & $f(x)=k\cdot x+d$\\[2pt]
+F & $f(x)=\frac{a}{x}$\\[2pt]\end{tabularx}}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:20}
+Welcher Typ wächst langfristig schneller: $x^{10}$ oder $1{,}1^x$?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 10.01.2025, Aufgabe 8]\label{auf:21}
+Gegeben sind $a>1$ und $x,h\in\mathbb{R}$. Ordnen Sie jeder Funktion die Gleichung zu, die für alle $x$ und $h$ gilt.\par\smallskip \begin{tabular}{@{}lc@{}}$f(x)=x+a$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]$f(x)=a^x$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]$f(x)=a\cdot x$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]$f(x)=a$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]\end{tabular}\par\smallskip {\small\begin{tabularx}{\linewidth}{@{}lL@{}}\textbf{A} & $f(x+h)=f(x)$\\[2pt]\textbf{B} & $f(x+h)=f(x)+h$\\[2pt]\textbf{C} & $f(x+h)=f(x)\cdot h$\\[2pt]\textbf{D} & $f(x+h)=f(x)+a$\\[2pt]\textbf{E} & $f(x+h)=f(x)+a\cdot h$\\[2pt]\textbf{F} & $f(x+h)=f(x)\cdot a^h$\\[2pt]\end{tabularx}}\end{auf}
+\clearpage\section{Zusammenfassung}\gkrand{FA 1}{alle Grundkompetenzen dieses Hefts}
+\begin{tabularx}{\linewidth}{@{}P{2.4cm}C{4.2cm}P{3.0cm}L@{}}\toprule \textbf{Begriff} & \textbf{Merkmal} & \textbf{Bedeutung} & \textbf{Hinweis}\\\midrule
+Funktion & $\displaystyle x\mapsto f(x)$ & genau ein Wert & senkrechte Linie\\[8pt]
+Extremum & $\displaystyle \text{Monotoniewechsel}$ & Hoch- oder Tiefpunkt & \\[8pt]
+Wendepunkt & $\displaystyle \text{Krümmungswechsel}$ & stärkste Änderung & \\[8pt]
+Schnittpunkt & $\displaystyle f(x)=g(x)$ & gleich groß & \texttt{\small Schneide(f, g)}\\[8pt]
+Symmetrie & $\displaystyle f(-x)=f(x)$ & zur $y$-Achse & \\[8pt]\bottomrule\end{tabularx}
+\paragraph{FA 1.1 Ist das eine Funktion?} Funktion: Jedem $x$ ist genau ein $y$ zugeordnet. Am Graphen: Jede senkrechte Gerade trifft ihn höchstens einmal. Umkehrung: Auch $x$ in Abhängigkeit von $y$ ist eine Funktion, wenn der Graph streng monoton ist.
+\paragraph{FA 1.2 Formel und Funktionstyp} Entscheidend ist, wo die Variable steht: als Faktor (linear), im Nenner (indirekt proportional), als Hochzahl (exponentiell). Alle anderen Größen gelten als fest. Dieselbe Formel kann je nach Variable verschiedene Typen ergeben.
+\paragraph{FA 1.3 Tabelle und Graph} Achsen beschriften und eine passende Einteilung wählen. Punkte einzeichnen, nur verbinden, wenn der Zusammenhang stetig ist. Beim Ablesen den Maßstab beider Achsen prüfen.
+\paragraph{FA 1.4 Werte ermitteln und deuten} $f(a)$: Wert bei $x=a$. Die Frage „Wann ist $f(x)=w$?“ sucht das Argument. Im Kontext immer mit Einheit antworten. Abgelesene Werte sind ungefähr. Die Matura gibt dafür meist einen Toleranzbereich.
+\paragraph{FA 1.5 Eigenschaften von Funktionen} Streng monoton steigend: größeres $x$, größerer Wert. Wo die Monotonie wechselt, liegt ein lokales Extremum. Wendepunkt: Hier wechselt die Krümmung, die Steigung ist dort am größten oder kleinsten. Achsensymmetrie zur $y$-Achse: $f(-x)=f(x)$. Asymptote: Der Graph nähert sich einer Geraden beliebig an.
+\paragraph{FA 1.6 Schnittpunkte} Gleichsetzen: $f(x)=g(x)$. Die Lösungen sind die $x$-Koordinaten der Schnittpunkte. $y$-Koordinate: in $f$ oder $g$ einsetzen. Im Kontext: Ab hier ist das eine Angebot günstiger, bis hier das andere.
+\paragraph{FA 1.7 Funktionen als Modelle} Ein Modell beschreibt die Wirklichkeit vereinfacht. Es hat einen Gültigkeitsbereich: Mengen sind nicht negativ, Zeiten haben einen Anfang. Bei Kosten: $K(0)$ sind die Fixkosten, die Steigung sind die Kosten pro zusätzlicher Einheit.
+\paragraph{FA 1.8 Mehrere Veränderliche} Alle Größen außer einer festhalten, dann wird daraus eine Funktion einer Variablen. Doppeltes $r$ in $\pi r^2 h$: vierfaches Volumen. Doppeltes $h$: doppeltes Volumen. Steht eine Größe im Nenner, wirkt sie umgekehrt.
+\paragraph{FA 1.9 Überblick über Funktionstypen} Linear: pro Schritt gleich viel dazu. Exponentiell: pro Schritt mit demselben Faktor. Sinus: periodisch. Potenzen $x^2$, $x^4$: symmetrisch zur $y$-Achse. Indirekt proportional $\frac{a}{x}$: Asymptoten an beiden Achsen.
+\clearpage\section*{Lösungen der Aufgaben}\addcontentsline{toc}{section}{Lösungen der Aufgaben}\markright{Lösungen}
+\textbf{Aufgabe \ref{auf:1}}\quad Nein, zu $x=0$ gehören $y=2$ und $y=-2$.\par\smallskip
+\textbf{Aufgabe \ref{auf:2}}\quad Die Höhe ist eine Funktion der Zeit: Zu jedem Zeitpunkt hat der Ball genau eine Höhe. Die Zeit ist keine Funktion der Höhe: Jede Höhe unter dem höchsten Punkt wird zweimal erreicht, einmal beim Steigen und einmal beim Fallen.\par\smallskip
+\textbf{Aufgabe \ref{auf:3}}\quad $h\mapsto V(h)\to$ A, $r\mapsto V(r)\to$ B, $n\mapsto K(n)\to$ C, $h\mapsto r(h)\ \text{bei festem}\ V\to$ D\par\smallskip
+\textbf{Aufgabe \ref{auf:4}}\quad Potenzfunktion (quadratisch).\par\smallskip
+\textbf{Aufgabe \ref{auf:5}}\quad Indirekt proportional: $a$ steht im Nenner, $s=\frac{v^2}{2}\cdot\frac{1}{a}$. Doppelte Bremsverzögerung, halber Bremsweg.\par\smallskip
+\textbf{Aufgabe \ref{auf:6}}\quad Differenzen 1, 3, 5, als nächste 7: $f(4)=18$.\par\smallskip
+\textbf{Aufgabe \ref{auf:7}}\quad $16:2=8$ Kästchen.\par\smallskip
+\textbf{Aufgabe \ref{auf:8}}\quad Drei Stunden nach Beobachtungsbeginn beträgt die Temperatur 18~°C.\par\smallskip
+\textbf{Aufgabe \ref{auf:9}}\quad 20~\% von 4\,000~€ sind 800~€.\par\smallskip
+\textbf{Aufgabe \ref{auf:10}}\quad Die Stelle eines lokalen Maximums.\par\smallskip
+\textbf{Aufgabe \ref{auf:11}}\quad $f(x)=f(-x)$: symmetrisch zur senkrechten Achse. $f(x+m)=f(x)$: periodisch. Größeres $x$, kleinerer Wert: streng monoton fallend. $f(x)\neq 0$: kein Schnittpunkt mit der $x$-Achse.\par\smallskip
+\textbf{Aufgabe \ref{auf:12}}\quad $10+0{,}05t=0{,}09t$, $t=250$. Ab 250 Minuten.\par\smallskip
+\textbf{Aufgabe \ref{auf:13}}\quad $12+0{,}04t=0{,}1t$, $0{,}06t=12$, $t=200$. Ab 200 Minuten ist A günstiger (genau bei 200 kosten beide 20~€).\par\smallskip
+\textbf{Aufgabe \ref{auf:14}}\quad Fixkosten von 800~€: Kosten, die ohne Produktion anfallen.\par\smallskip
+\textbf{Aufgabe \ref{auf:15}}\quad $x_1\approx 100$, $x_2\approx 250$. Gewinn gibt es, solange $E$ über $K$ liegt. Der Gewinn ist der senkrechte Abstand der Graphen, am größten dort, wo beide gleich steil verlaufen.\par\smallskip
+\textbf{Aufgabe \ref{auf:16}}\quad Gar nicht: $2r\cdot\frac{h}{2}=r h$.\par\smallskip
+\textbf{Aufgabe \ref{auf:17}}\quad $v$ wird verdreifacht und steht in der dritten Potenz: $3^3=27$.\par\smallskip
+\textbf{Aufgabe \ref{auf:18}}\quad $\left(\frac{1}{2}\right)^2\cdot 3=\frac{3}{4}$. Das Volumen sinkt auf 75~\%.\par\smallskip
+\textbf{Aufgabe \ref{auf:19}}\quad pro Schritt gleiche absolute Änderung $\to$ E, pro Schritt gleiche relative Änderung $\to$ D, periodisch $\to$ A, symmetrisch zur senkrechten Achse $\to$ C\par\smallskip
+\textbf{Aufgabe \ref{auf:20}}\quad $1{,}1^x$. Jede Exponentialfunktion mit Faktor über 1 überholt irgendwann jede Potenz.\par\smallskip
+\textbf{Aufgabe \ref{auf:21}}\quad $x+a$: $f(x+h)=f(x)+h$. $a^x$: $f(x+h)=f(x)\cdot a^h$. $a\cdot x$: $f(x+h)=f(x)+a\cdot h$. Die Konstante $a$: $f(x+h)=f(x)$.\par\smallskip
+\end{document}

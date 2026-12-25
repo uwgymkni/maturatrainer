@@ -1,0 +1,1000 @@
+\documentclass[a4paper,11pt,headings=standardclasses,numbers=noenddot]{scrartcl}
+\usepackage[left=24mm,textwidth=128mm,marginparsep=7mm,marginparwidth=38mm,top=26mm,bottom=28mm,headsep=9mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usepackage{unicode-math}
+\usepackage{newunicodechar}\newunicodechar{σ}{\ensuremath{\sigma}}\newunicodechar{μ}{\ensuremath{\mu}}\newunicodechar{≠}{\ensuremath{\neq}}\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\setmathfont{latinmodern-math.otf}
+\usepackage[provide=*,ngerman]{babel}
+\usepackage{xcolor}
+\definecolor{acc}{HTML}{1E4A7A}\definecolor{warn}{HTML}{8E2B23}\definecolor{amb}{HTML}{B8690A}\definecolor{night}{HTML}{0C1220}\definecolor{cy}{HTML}{5CE1E6}\definecolor{am}{HTML}{E08A12}\definecolor{dim}{HTML}{8A97AD}
+\newfontfamily\omtitle[Path=/home/claude/mt/fonts/,UprightFont=space-grotesk-latin-500-normal.ttf,BoldFont=space-grotesk-latin-700-normal.ttf]{SpaceGrotesk}
+\newfontfamily\ommono[Path=/home/claude/mt/fonts/,UprightFont=b612-mono-latin-400-normal.ttf,BoldFont=b612-mono-latin-700-normal.ttf]{B612Mono}
+\newfontfamily\omserif[Path=/home/claude/mt/fonts/,UprightFont=source-serif-4-latin-400-normal.ttf,ItalicFont=source-serif-4-latin-400-italic.ttf]{SourceSerif}
+\usepackage{tikz}\usetikzlibrary{calc}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx,booktabs,array,enumitem,caption,qrcode,needspace,marginnote}
+\newcolumntype{L}{>{\raggedright\arraybackslash\hspace{0pt}}X}\newcolumntype{P}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\usepackage{microtype}
+\usepackage{animate}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\numberwithin{figure}{section}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 2pt}
+\linespread{1.06}
+\setkomafont{section}{\Large\sffamily\bfseries\color{acc}}
+\setkomafont{subsection}{\large\sffamily\bfseries}
+\setkomafont{descriptionlabel}{\bfseries}
+\RedeclareSectionCommand[beforeskip=-4ex plus -1ex,afterskip=1.6ex]{section}
+\usepackage[headsepline=.4pt]{scrlayer-scrpage}
+\clearpairofpagestyles\automark[section]{section}
+\ihead{\small\sffamily FA 6 · Sinusfunktion, Cosinusfunktion}\ohead{\small\sffamily\rightmark}\cfoot{\small\pagemark}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enskip #1}}
+\setkomafont{pageheadfoot}{\normalfont\color{black!70}}
+% Umgebungen: wenige Formen. Definition/Satz mit Linie links, Zusammenfassung grau hinterlegt, alles andere ohne Rahmen.
+\newtheoremstyle{skript}{8pt}{8pt}{}{}{\bfseries}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptbsp}{8pt}{8pt}{}{}{\bfseries\color{acc}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptwarn}{8pt}{8pt}{}{}{\bfseries\color{warn}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{skript}
+\newtheorem{nr}{Nr}[section]
+\newtheorem{defn}[nr]{Definition}\newtheorem{satz}[nr]{Merke}\newtheorem{auf}[nr]{Aufgabe}
+\theoremstyle{skriptbsp}\newtheorem{bsp}[nr]{Beispiel}\newtheorem{weg}[nr]{Durchgerechnet}
+\theoremstyle{skriptwarn}\newtheorem{bem}[nr]{Achtung}\theoremstyle{skript}
+\newcommand{\idee}[1]{\par\smallskip\noindent\colorbox{amb!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{\color{amb!85!black}Idee.} #1}}\par\smallskip}
+\tcolorboxenvironment{defn}{blanker,colback=acc!4,borderline west={1.6pt}{0pt}{acc},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\tcolorboxenvironment{satz}{blanker,colback=amb!6,borderline west={1.6pt}{0pt}{amb},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\newtcolorbox{kurz}{colback=amb!7,colframe=amb!7,arc=0mm,boxsep=2mm,left=2mm,right=2mm,title={Das Wichtigste in Kürze},fonttitle=\sffamily\bfseries,coltitle=amb!80!black,colbacktitle=amb!7,attach title to upper={\par\smallskip},before skip=12pt,after skip=10pt}
+\newcommand{\gkrand}[2]{\marginnote{\raggedright\footnotesize\sffamily\textbf{\color{acc}#1}\par\smallskip\rmfamily\itshape\color{black!70}#2}}
+\newcommand{\warnrand}{\marginnote{\sffamily\bfseries\color{warn}\Large !}}
+\newcommand{\linien}[1]{\par\smallskip\foreach \n in {1,...,#1}{\vspace{6.5mm}\noindent\textcolor{black!25}{\rule{\linewidth}{.4pt}}\par}}
+\setlist{itemsep=2pt,topsep=4pt}
+\begin{document}
+
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[night] (current page.south west) rectangle (current page.north east);
+\begin{scope}[shift={($(current page.north west)+(10.2,-24.2)$)}]
+\draw[cy,dashed,line width=1pt] (0.00,0.00) -- (0.90,0.55);
+\draw[cy,dashed,line width=1pt] (0.90,0.55) -- (1.70,0.90);
+\draw[cy,dashed,line width=1pt] (1.70,0.90) -- (2.10,1.70);
+\draw[cy,dashed,line width=1pt] (2.10,1.70) -- (2.90,2.10);
+\draw[cy,dashed,line width=1pt] (2.90,2.10) -- (3.90,1.75);
+\draw[cy,dashed,line width=1pt] (3.90,1.75) -- (4.80,1.55);
+\draw[cy,dashed,line width=1pt] (4.80,1.55) -- (5.50,2.05);
+\draw[cy,dashed,line width=1pt] (5.50,2.05) -- (5.75,2.90);
+\draw[cy,dashed,line width=1pt] (5.75,2.90) -- (5.35,3.55);
+\draw[magenta!70!violet,line width=2.4pt] (5.35,3.55) -- (6.00,3.95);
+\draw[dim!70,line width=1pt] (6.00,3.95) -- (6.95,3.40);
+\draw[dim!70,line width=1pt] (6.95,3.40) -- (7.85,3.80);
+\draw[dim!70,line width=1pt] (7.85,3.80) -- (8.50,4.35);
+\draw[dim!70,line width=1pt] (8.50,4.35) -- (8.35,5.00);
+\draw[dim!70,line width=1pt] (8.35,5.00) -- (7.55,5.45);
+\draw[dim!70,line width=1pt] (7.55,5.45) -- (8.60,5.90);
+\fill[cy] (0.00,0.00) circle (3.2pt);
+\fill[cy] (0.90,0.55) circle (3.2pt);
+\fill[cy] (1.70,0.90) circle (3.2pt);
+\fill[cy] (2.10,1.70) circle (3.2pt);
+\fill[cy] (2.90,2.10) circle (3.2pt);
+\fill[cy] (3.90,1.75) circle (3.2pt);
+\fill[cy] (4.80,1.55) circle (3.2pt);
+\fill[cy] (5.50,2.05) circle (3.2pt);
+\fill[cy] (5.75,2.90) circle (3.2pt);
+\fill[am] (5.35,3.55) circle (7pt);
+\fill[dim!80] (6.00,3.95) circle (3.2pt);
+\fill[dim!80] (6.95,3.40) circle (3.2pt);
+\fill[dim!80] (7.85,3.80) circle (3.2pt);
+\fill[dim!80] (8.50,4.35) circle (3.2pt);
+\fill[dim!80] (8.35,5.00) circle (3.2pt);
+\fill[dim!80] (7.55,5.45) circle (3.2pt);
+\draw[cy,line width=1.2pt] (8.60,5.90) circle (6pt); \node[cy,font=\ommono\large,anchor=south west] at (8.90,6.00) {SRP};
+\end{scope}
+\node[anchor=north west,text=cy,font=\ommono\Large] at ($(current page.north west)+(2.4,-4.2)$) {MATURATRAINER MATHEMATIK \ \textperiodcentered\ \ LERNHEFT};
+\node[anchor=north west,text=am,font=\omtitle\bfseries\fontsize{110}{110}\selectfont] at ($(current page.north west)+(2.2,-5.2)$) {FA 6};
+\node[anchor=north west,text=white,font=\omtitle\bfseries\fontsize{38}{44}\selectfont,text width=16.5cm,align=left] (T) at ($(current page.north west)+(2.4,-10.6)$) {\hyphenpenalty=10000\exhyphenpenalty=10000 Sinusfunktion, Cosinus\-funktion};
+\node[anchor=north west,text=white!80,font=\omserif\itshape\fontsize{18}{24}\selectfont,text width=13cm,align=left] at ($(T.south west)+(0,-0.5)$) {Höhe a, Tempo b.};
+\node[anchor=south west,text=white!75,font=\ommono\large] at ($(current page.south west)+(2.4,3.2)$) {Station 10 von 17 \ \textperiodcentered\ \ mit Animationen};
+\node[anchor=south west,text=dim,font=\ommono\small] at ($(current page.south west)+(2.4,2.3)$) {OpenMath \textperiodcentered\ Dezember 2026};
+\end{tikzpicture}
+\end{titlepage}
+
+\section*{Worum es geht}Die Matura verwendet $f(x)=a\cdot\sin(b\cdot x)$. $a$ ist die Amplitude, $b$ legt fest, wie schnell sich die Schwingung wiederholt. Fast alle Aufgaben fragen nach einem dieser beiden Parameter, nach der Periodenlänge $\frac{2\pi}{b}$ oder nach einem Funktionswert an einer besonderen Stelle der Periode.
+
+\emph{Laut Grundkompetenzkatalog:} Allgemeine Sinusfunktion $a\cdot\sin(b\cdot x)$ erkennen, Werte ermitteln, Wirkung von $a$ und $b$, Periodizität, $\cos(x)=\sin\left(x+\frac{\pi}{2}\right)$, Ableitungen von sin und cos.
+
+\begin{tabularx}{\linewidth}{@{}lL@{}}\textbf{\color{acc}FA 6.1} & grafisch oder durch eine Gleichung (Formel) gegebene Zusammenhänge der Art $f(x)=a\cdot\sin(b\cdot x)$ als allgemeine Sinusfunktion erkennen bzw. betrachten können; zwischen diesen Darstellungsformen wechseln können\\[3pt]
+\textbf{\color{acc}FA 6.2} & aus Graphen und Gleichungen von allgemeinen Sinusfunktionen Werte(paare) ermitteln und im Kontext deuten können\\[3pt]
+\textbf{\color{acc}FA 6.3} & die Wirkung der Parameter $a$ und $b$ kennen und die Parameter im Kontext deuten können\\[3pt]
+\textbf{\color{acc}FA 6.4} & Periodizität als charakteristische Eigenschaft kennen und im Kontext deuten können\\[3pt]
+\textbf{\color{acc}FA 6.5} & wissen, dass $\cos(x)=\sin\left(x+\frac{\pi}{2}\right)$\\[3pt]
+\textbf{\color{acc}FA 6.6} & wissen, dass gilt: $[\sin(x)]^\prime=\cos(x)$, $[\cos(x)]^\prime=-\sin(x)$\\[3pt]\end{tabularx}
+\subsection*{Aufbau des Hefts}Jeder Abschnitt gehört zu einer Grundkompetenz, die am Rand steht. Er beginnt mit dem Ziel, erklärt den Stoff mit Definitionen und Beispielen und markiert typische Fehler mit einem Rufzeichen am Rand. Am Ende stehen das Wichtigste in Kürze und Aufgaben, die Lösungen folgen hinten im Heft. Die Animationen laufen in Adobe Acrobat Reader am Computer, in Foxit, Okular, PDF-XChange und im PDF-Betrachter von Firefox. Am iPad zeigen sie das Endbild; der QR-Code am Rand führt zur selben Stelle im Trainer.
+\renewcommand{\contentsname}{Inhalt}\setcounter{tocdepth}{1}\tableofcontents\clearpage
+\section{Allgemeine Sinusfunktion erkennen}
+\emph{Ziel:}\gkrand{FA 6.1}{grafisch oder durch eine Gleichung (Formel) gegebene Zusammenhänge der Art $f(x)=a\cdot\sin(b\cdot x)$ als allgemeine Sinusfunktion erkennen bzw. betrachten können; zwischen diesen Darstellungsformen wechseln können} Sie lesen $a$ und $b$ aus einem Graphen ab und zeichnen den Graphen zu gegebenen Parametern.
+
+\noindent\emph{Ein reiner Ton ist eine Sinusschwingung $f(x)=a\cdot\sin(b\cdot x)$.}\par
+\begin{figure}[h!]\begin{center}\begin{animateinline}[controls={play,step,stop},loop,poster=last,buttonsize=1em]{1}
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.7cm]
+\draw[black!12] (0,-2.3) grid[xstep=0.785398,ystep=1] (6.3,2.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-2.4) -- (0,2.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-2) {-2};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\node[left,font=\scriptsize] at (0,2) {2};
+\draw[black!45,dashed,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.7cm]
+\draw[black!12] (0,-2.3) grid[xstep=0.785398,ystep=1] (6.3,2.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-2.4) -- (0,2.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-2) {-2};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\node[left,font=\scriptsize] at (0,2) {2};
+\draw[black!45,dashed,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,thick,domain=0:6.2832,samples=160] plot (\x,{2*sin(2*\x r)}) node[above right,font=\scriptsize] {$2\sin(2x)$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.7cm]
+\draw[black!12] (0,-2.3) grid[xstep=0.785398,ystep=1] (6.3,2.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-2.4) -- (0,2.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-2) {-2};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\node[left,font=\scriptsize] at (0,2) {2};
+\draw[black!45,dashed,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,thick,domain=0:6.2832,samples=160] plot (\x,{2*sin(2*\x r)}) node[above right,font=\scriptsize] {$2\sin(2x)$};
+\draw[amb,thick] (0,-2.15) -- (0,-2.3) -- (3.1416,-2.3) -- (3.1416,-2.15); \node[amb,below,font=\scriptsize] at (1.5708,-2.3) {Periode $\pi$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.7cm]
+\draw[black!12] (0,-2.3) grid[xstep=0.785398,ystep=1] (6.3,2.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-2.4) -- (0,2.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-2) {-2};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\node[left,font=\scriptsize] at (0,2) {2};
+\draw[black!45,dashed,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,thick,domain=0:6.2832,samples=160] plot (\x,{2*sin(2*\x r)}) node[above right,font=\scriptsize] {$2\sin(2x)$};
+\draw[amb,thick] (0,-2.15) -- (0,-2.3) -- (3.1416,-2.3) -- (3.1416,-2.15); \node[amb,below,font=\scriptsize] at (1.5708,-2.3) {Periode $\pi$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.7cm]
+\draw[black!12] (0,-2.3) grid[xstep=0.785398,ystep=1] (6.3,2.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-2.4) -- (0,2.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-2) {-2};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\node[left,font=\scriptsize] at (0,2) {2};
+\draw[black!45,dashed,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,thick,domain=0:6.2832,samples=160] plot (\x,{2*sin(2*\x r)}) node[above right,font=\scriptsize] {$2\sin(2x)$};
+\draw[amb,thick] (0,-2.15) -- (0,-2.3) -- (3.1416,-2.3) -- (3.1416,-2.15); \node[amb,below,font=\scriptsize] at (1.5708,-2.3) {Periode $\pi$};
+\end{tikzpicture}
+\end{animateinline}\end{center}\marginnote{\centering\qrcode[height=2.2cm]{https://uwgymkni.github.io/maturatrainer/grundkompetenzen.html\#fa6-1}\par\smallskip\footnotesize\sffamily interaktiv im Trainer}\caption{$\sin(x)$ und $2\cdot\sin(2x)$: doppelte Höhe, halbe Periodenlänge.}\end{figure}
+
+\begin{defn}[Sinusfunktion $f(x)=a\cdot\sin(b\cdot x)$]\hfill\par\nopagebreak
+\textbf{Bogenmaß}\quad Der Winkel wird als Länge des Bogens am Einheitskreis gemessen. Ein ganzer Umlauf ist $2\pi$ lang.\nopagebreak\[360^\circ=2\pi,\quad 180^\circ=\pi,\quad 90^\circ=\tfrac{\pi}{2}\]
+\textbf{Amplitude $a$}\quad größter Ausschlag nach oben und nach unten\nopagebreak\[-a\le f(x)\le a\]
+\textbf{Periodenlänge}\quad $\sin$ wiederholt sich nach $2\pi$. Bei $\sin(b\cdot x)$ ist das erreicht, wenn $b\cdot x=2\pi$, also bei $x=\frac{2\pi}{b}$.\nopagebreak\[p=\frac{2\pi}{b}\]
+\textbf{Viertel der Periode}\quad bei $a>0$ und $b>0$\nopagebreak\[f\!\left(\tfrac{p}{4}\right)=a,\quad f\!\left(\tfrac{p}{2}\right)=0,\quad f\!\left(\tfrac{3p}{4}\right)=-a\]
+
+Taschenrechner und GeoGebra im Bogenmaß rechnen lassen.
+\end{defn}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item $a$: höchster Wert des Graphen.
+\item Periodenlänge $p$ ablesen, dann $b=\frac{2\pi}{p}$.
+\item Der Graph geht durch den Ursprung und steigt dort, wenn $a>0$ und $b>0$.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:1}
+Ein Sinusgraph hat Maximum 3 und wiederholt sich nach $\pi$. Geben Sie die Gleichung an.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:2}
+Der Graph von $f(x)=a\cdot\sin(b\cdot x)$ hat den größten Wert 3 und die erste positive Nullstelle bei $x=\frac{\pi}{2}$. Geben Sie $a$ und $b$ an.\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Werte ermitteln}
+\emph{Ziel:}\gkrand{FA 6.2}{aus Graphen und Gleichungen von allgemeinen Sinusfunktionen Werte(paare) ermitteln und im Kontext deuten können} Sie berechnen Funktionswerte, besonders an Vierteln der Periode, ohne $b$ zu kennen.
+
+\noindent\emph{$f(x)=a\cdot\sin(b\cdot x)$: Die markierten Punkte liegen bei Vierteln der Periode.}\par
+\begin{figure}[h!]\begin{center}\begin{animateinline}[controls={play,step,stop},loop,poster=last,buttonsize=1em]{1}
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.7cm]
+\draw[black!12] (0,-2.3) grid[xstep=0.785398,ystep=1] (6.3,2.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-2.4) -- (0,2.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-2) {-2};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\node[left,font=\scriptsize] at (0,2) {2};
+\draw[acc,thick,domain=0:6.2832,samples=160] plot (\x,{2*sin(\x r)}) node[above right,font=\scriptsize] {$2\sin(x)$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.7cm]
+\draw[black!12] (0,-2.3) grid[xstep=0.785398,ystep=1] (6.3,2.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-2.4) -- (0,2.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-2) {-2};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\node[left,font=\scriptsize] at (0,2) {2};
+\draw[acc,thick,domain=0:6.2832,samples=160] plot (\x,{2*sin(\x r)}) node[above right,font=\scriptsize] {$2\sin(x)$};
+\fill[amb] (1.5708,2) circle (2.6pt) node[above,font=\scriptsize,text=amb!80!black] {$\frac{p}{4}:\ 2$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.7cm]
+\draw[black!12] (0,-2.3) grid[xstep=0.785398,ystep=1] (6.3,2.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-2.4) -- (0,2.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-2) {-2};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\node[left,font=\scriptsize] at (0,2) {2};
+\draw[acc,thick,domain=0:6.2832,samples=160] plot (\x,{2*sin(\x r)}) node[above right,font=\scriptsize] {$2\sin(x)$};
+\fill[amb] (1.5708,2) circle (2.6pt) node[above,font=\scriptsize,text=amb!80!black] {$\frac{p}{4}:\ 2$};
+\fill[amb] (3.1416,0) circle (2.6pt) node[above,font=\scriptsize,text=amb!80!black] {$\frac{p}{2}:\ 0$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.7cm]
+\draw[black!12] (0,-2.3) grid[xstep=0.785398,ystep=1] (6.3,2.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-2.4) -- (0,2.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-2) {-2};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\node[left,font=\scriptsize] at (0,2) {2};
+\draw[acc,thick,domain=0:6.2832,samples=160] plot (\x,{2*sin(\x r)}) node[above right,font=\scriptsize] {$2\sin(x)$};
+\fill[amb] (1.5708,2) circle (2.6pt) node[above,font=\scriptsize,text=amb!80!black] {$\frac{p}{4}:\ 2$};
+\fill[amb] (3.1416,0) circle (2.6pt) node[above,font=\scriptsize,text=amb!80!black] {$\frac{p}{2}:\ 0$};
+\fill[amb] (4.7124,-2) circle (2.6pt) node[below,font=\scriptsize,text=amb!80!black] {$\frac{3p}{4}:\ -2$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.7cm]
+\draw[black!12] (0,-2.3) grid[xstep=0.785398,ystep=1] (6.3,2.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-2.4) -- (0,2.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-2) {-2};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\node[left,font=\scriptsize] at (0,2) {2};
+\draw[acc,thick,domain=0:6.2832,samples=160] plot (\x,{2*sin(\x r)}) node[above right,font=\scriptsize] {$2\sin(x)$};
+\fill[amb] (1.5708,2) circle (2.6pt) node[above,font=\scriptsize,text=amb!80!black] {$\frac{p}{4}:\ 2$};
+\fill[amb] (3.1416,0) circle (2.6pt) node[above,font=\scriptsize,text=amb!80!black] {$\frac{p}{2}:\ 0$};
+\fill[amb] (4.7124,-2) circle (2.6pt) node[below,font=\scriptsize,text=amb!80!black] {$\frac{3p}{4}:\ -2$};
+\fill[amb] (6.2832,0) circle (2.6pt) node[above,font=\scriptsize,text=amb!80!black] {$p:\ 0$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.7cm]
+\draw[black!12] (0,-2.3) grid[xstep=0.785398,ystep=1] (6.3,2.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-2.4) -- (0,2.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-2) {-2};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\node[left,font=\scriptsize] at (0,2) {2};
+\draw[acc,thick,domain=0:6.2832,samples=160] plot (\x,{2*sin(\x r)}) node[above right,font=\scriptsize] {$2\sin(x)$};
+\fill[amb] (1.5708,2) circle (2.6pt) node[above,font=\scriptsize,text=amb!80!black] {$\frac{p}{4}:\ 2$};
+\fill[amb] (3.1416,0) circle (2.6pt) node[above,font=\scriptsize,text=amb!80!black] {$\frac{p}{2}:\ 0$};
+\fill[amb] (4.7124,-2) circle (2.6pt) node[below,font=\scriptsize,text=amb!80!black] {$\frac{3p}{4}:\ -2$};
+\fill[amb] (6.2832,0) circle (2.6pt) node[above,font=\scriptsize,text=amb!80!black] {$p:\ 0$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.7cm]
+\draw[black!12] (0,-2.3) grid[xstep=0.785398,ystep=1] (6.3,2.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-2.4) -- (0,2.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-2) {-2};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\node[left,font=\scriptsize] at (0,2) {2};
+\draw[acc,thick,domain=0:6.2832,samples=160] plot (\x,{2*sin(\x r)}) node[above right,font=\scriptsize] {$2\sin(x)$};
+\fill[amb] (1.5708,2) circle (2.6pt) node[above,font=\scriptsize,text=amb!80!black] {$\frac{p}{4}:\ 2$};
+\fill[amb] (3.1416,0) circle (2.6pt) node[above,font=\scriptsize,text=amb!80!black] {$\frac{p}{2}:\ 0$};
+\fill[amb] (4.7124,-2) circle (2.6pt) node[below,font=\scriptsize,text=amb!80!black] {$\frac{3p}{4}:\ -2$};
+\fill[amb] (6.2832,0) circle (2.6pt) node[above,font=\scriptsize,text=amb!80!black] {$p:\ 0$};
+\end{tikzpicture}
+\end{animateinline}\end{center}\marginnote{\centering\qrcode[height=2.2cm]{https://uwgymkni.github.io/maturatrainer/grundkompetenzen.html\#fa6-2}\par\smallskip\footnotesize\sffamily interaktiv im Trainer}\caption{$2\sin(x)$ mit den Werten bei einem Viertel, der Hälfte, drei Vierteln und einer ganzen Periode.}\end{figure}
+
+\begin{defn}[Werte ohne $b$ berechnen]\hfill\par\nopagebreak
+\textbf{der Trick}\quad Für $x=\frac{3p}{4}$ ist $b\cdot x=\frac{3}{4}\cdot 2\pi=\frac{3\pi}{2}$. Dazu muss man $b$ nicht kennen.\nopagebreak\[b\cdot p=2\pi\]
+\textbf{Viertelwerte}\quad bei $\frac{p}{4}$, $\frac{p}{2}$, $\frac{3p}{4}$ und $p$\nopagebreak\[a,\ 0,\ -a,\ 0\]
+\textbf{Taschenrechner}\quad im Bogenmaß (RAD) rechnen\par\smallskip
+\textbf{im Kontext}\quad $a$ ist die größte Auslenkung, $p$ die Dauer einer Schwingung\par\smallskip
+
+gilt für $f(x)=a\cdot\sin(b\cdot x)$ mit $a>0$ und $b>0$
+\end{defn}
+\begin{bem}[Taschenrechner im Gradmodus]\warnrand $\sin(\pi)$ ergibt im Gradmodus etwa $0{,}055$ statt 0. Bei Sinusfunktionen ist $x$ im Bogenmaß. Stellen Sie den Rechner auf RAD.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Nach $\frac{1}{4}$ der Periode: Maximum $a$. Nach $\frac{1}{2}$: null. Nach $\frac{3}{4}$: Minimum $-a$.
+\item Taschenrechner im Bogenmaß rechnen lassen.
+\item Im Kontext: $a$ ist die größte Auslenkung, die Periode die Dauer einer Schwingung.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:3}
+$f(x)=4\cdot\sin(b\cdot x)$ mit Periode $T$. Berechnen Sie $f\!\left(\frac{T}{4}\right)$.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 13.01.2026, Aufgabe 12]\label{auf:4}
+$f(x)=5\cdot\sin(b\cdot x)$ mit $b>0$ und Periodenlänge $T$. Ermitteln Sie $f\!\left(\frac{3T}{4}\right)$.\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Wirkung von a und b}
+\emph{Ziel:}\gkrand{FA 6.3}{die Wirkung der Parameter $a$ und $b$ kennen und die Parameter im Kontext deuten können} Sie vergleichen zwei Sinusgraphen und entscheiden, welche Parameter größer sind.
+
+\noindent\emph{Zwei Sinusfunktionen: $f(x)=a\cdot\sin(b\cdot x)$ und fest $g(x)=2\cdot\sin(x)$.}\par
+\begin{figure}[h!]\begin{center}\begin{animateinline}[controls={play,step,stop},loop,poster=last,buttonsize=1em]{1}
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.55cm]
+\draw[black!12] (0,-3.3) grid[xstep=0.785398,ystep=1] (6.3,3.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-3.4) -- (0,3.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-3) {-3};
+\node[left,font=\scriptsize] at (0,-2) {-2};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\node[left,font=\scriptsize] at (0,2) {2};
+\node[left,font=\scriptsize] at (0,3) {3};
+\draw[black!60,dashed,thick,domain=0:6.2832,samples=120] plot (\x,{2*sin(\x r)}) node[right,font=\scriptsize] {$g$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.55cm]
+\draw[black!12] (0,-3.3) grid[xstep=0.785398,ystep=1] (6.3,3.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-3.4) -- (0,3.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-3) {-3};
+\node[left,font=\scriptsize] at (0,-2) {-2};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\node[left,font=\scriptsize] at (0,2) {2};
+\node[left,font=\scriptsize] at (0,3) {3};
+\draw[black!60,dashed,thick,domain=0:6.2832,samples=120] plot (\x,{2*sin(\x r)}) node[right,font=\scriptsize] {$g$};
+\draw[acc,thick,domain=0:6.2832,samples=200] plot (\x,{3*sin(2*\x r)}) node[above right,font=\scriptsize] {$f$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.55cm]
+\draw[black!12] (0,-3.3) grid[xstep=0.785398,ystep=1] (6.3,3.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-3.4) -- (0,3.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-3) {-3};
+\node[left,font=\scriptsize] at (0,-2) {-2};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\node[left,font=\scriptsize] at (0,2) {2};
+\node[left,font=\scriptsize] at (0,3) {3};
+\draw[black!60,dashed,thick,domain=0:6.2832,samples=120] plot (\x,{2*sin(\x r)}) node[right,font=\scriptsize] {$g$};
+\draw[acc,thick,domain=0:6.2832,samples=200] plot (\x,{3*sin(2*\x r)}) node[above right,font=\scriptsize] {$f$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.55cm]
+\draw[black!12] (0,-3.3) grid[xstep=0.785398,ystep=1] (6.3,3.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-3.4) -- (0,3.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-3) {-3};
+\node[left,font=\scriptsize] at (0,-2) {-2};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\node[left,font=\scriptsize] at (0,2) {2};
+\node[left,font=\scriptsize] at (0,3) {3};
+\draw[black!60,dashed,thick,domain=0:6.2832,samples=120] plot (\x,{2*sin(\x r)}) node[right,font=\scriptsize] {$g$};
+\draw[acc,thick,domain=0:6.2832,samples=200] plot (\x,{3*sin(2*\x r)}) node[above right,font=\scriptsize] {$f$};
+\end{tikzpicture}
+\end{animateinline}\end{center}\marginnote{\centering\qrcode[height=2.2cm]{https://uwgymkni.github.io/maturatrainer/grundkompetenzen.html\#fa6-3}\par\smallskip\footnotesize\sffamily interaktiv im Trainer}\caption{$g(x)=2\sin(x)$ gestrichelt, $f(x)=3\sin(2x)$: höher und schneller, also $a>c$ und $b>d$.}\end{figure}
+
+\begin{defn}[Zwei Sinusgraphen vergleichen]\hfill\par\nopagebreak
+\textbf{Höhe}\quad Wer höher ausschlägt, hat das größere $a$.\par\smallskip
+\textbf{Nullstellen}\quad Mehr Nullstellen auf derselben Strecke bedeuten ein größeres $b$. Gleiche Nullstellen bedeuten gleiches $b$.\par\smallskip
+\textbf{Periode}\quad größeres $b$, kürzere Periode\nopagebreak\[p=\frac{2\pi}{b}\]
+\textbf{getrennt}\quad $a$ ändert die Nullstellen nicht, $b$ ändert die Höhe nicht.\par\smallskip
+\end{defn}
+\begin{bem}[Großes b, lange Periode?]\warnrand Umgekehrt: Je größer $b$, desto kürzer die Periode $\frac{2\pi}{b}$. Zählen Sie im Zweifel die Nullstellen in einem Bereich (SRP 08.05.2025, Aufgabe 12).\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Größeres $a$: höhere Ausschläge.
+\item Größeres $b$: mehr Schwingungen auf derselben Strecke, kürzere Periode.
+\item Gleiche Nullstellen bedeuten gleiches $b$.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:5}
+$f(x)=2\sin(3x)$ und $g(x)=3\sin(2x)$. Welche Funktion schlägt höher aus, welche schwingt schneller?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 08.05.2025, Aufgabe 12]\label{auf:6}
+Vier Graphenpaare: $f(x)=a\cdot\sin(b\cdot x)$ ist durchgezogen, $g(x)=c\cdot\sin(d\cdot x)$ gestrichelt, alle Parameter sind positiv. Ordnen Sie jedem Paar die passenden Bedingungen zu.\par\smallskip \begin{minipage}{0.48\linewidth}\centering \includegraphics[width=0.94\linewidth]{/home/claude/mt/gk/tex/abb/2025-05-lern-12-0.pdf}\par 1: \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\end{minipage}\hfill \begin{minipage}{0.48\linewidth}\centering \includegraphics[width=0.94\linewidth]{/home/claude/mt/gk/tex/abb/2025-05-lern-12-1.pdf}\par 2: \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\end{minipage}\par\medskip \begin{minipage}{0.48\linewidth}\centering \includegraphics[width=0.94\linewidth]{/home/claude/mt/gk/tex/abb/2025-05-lern-12-2.pdf}\par 3: \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\end{minipage}\hfill \begin{minipage}{0.48\linewidth}\centering \includegraphics[width=0.94\linewidth]{/home/claude/mt/gk/tex/abb/2025-05-lern-12-3.pdf}\par 4: \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\end{minipage}\par\medskip \smallskip {\small\begin{tabularx}{\linewidth}{@{}lL@{}}\textbf{A} & $a>c,\ b<d$\\[2pt]\textbf{B} & $a<c,\ b=d$\\[2pt]\textbf{C} & $a<c,\ b<d$\\[2pt]\textbf{D} & $a=c,\ b>d$\\[2pt]\textbf{E} & $a>c,\ b>d$\\[2pt]\textbf{F} & $a<c,\ b>d$\\[2pt]\end{tabularx}}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:7}
+Geben Sie die Periodenlänge von $f(x)=3\cdot\sin(4x)$ an (auf zwei Dezimalstellen).\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Periodizität}
+\emph{Ziel:}\gkrand{FA 6.4}{Periodizität als charakteristische Eigenschaft kennen und im Kontext deuten können} Sie nutzen, dass sich der Graph nach einer Periode wiederholt, und deuten die Periode im Kontext.
+
+\noindent\emph{Ein Riesenrad dreht sich gleichmäßig. $f(t)$ ist die Höhe der Gondel über der Nabe in Metern, $t$ in Minuten.}\par
+\begin{figure}[h!]\begin{center}\begin{animateinline}[controls={play,step,stop},loop,poster=last,buttonsize=1em]{1}
+\begin{tikzpicture}[font=\small]
+\draw[black!60,thick] (0,0) circle (1.5); \foreach \a in {0,45,...,315} \draw[black!30] (0,0) -- (\a:1.5);
+\draw[black!50,thick] (0,0) -- (-.6,-2) (0,0) -- (.6,-2); \fill[amb] (90:1.5) +(-.15,-.1) rectangle +(.15,.12);
+\begin{scope}[shift={(2.6,0)},x=0.17cm,y=0.15cm]
+\draw[black!12,xstep=3,ystep=5] (0,-10) grid (30,10); \draw[black!55] (0,0) -- (31,0) node[right,font=\scriptsize] {$t$ in min} (0,-10) -- (0,11);
+\node[below,font=\scriptsize] at (6,0) {6};
+\node[below,font=\scriptsize] at (12,0) {12};
+\node[below,font=\scriptsize] at (18,0) {18};
+\node[below,font=\scriptsize] at (24,0) {24};
+\node[below,font=\scriptsize] at (30,0) {30};
+\node[left,font=\scriptsize] at (0,-10) {-10};
+\node[left,font=\scriptsize] at (0,10) {10};
+\draw[acc,thick] (0.00,0.000) -- (0.25,1.305) -- (0.50,2.588) -- (0.75,3.827) -- (1.00,5.000) -- (1.25,6.088) -- (1.50,7.071) -- (1.75,7.934) -- (2.00,8.660) -- (2.25,9.239) -- (2.50,9.659) -- (2.75,9.914) -- (3.00,10.000) -- (3.25,9.914) -- (3.50,9.659) -- (3.75,9.239) -- (4.00,8.660) -- (4.25,7.934) -- (4.50,7.071) -- (4.75,6.088) -- (5.00,5.000) -- (5.25,3.827) -- (5.50,2.588) -- (5.75,1.305) -- (6.00,0.000) -- (6.25,-1.305) -- (6.50,-2.588) -- (6.75,-3.827) -- (7.00,-5.000) -- (7.25,-6.088) -- (7.50,-7.071) -- (7.75,-7.934) -- (8.00,-8.660) -- (8.25,-9.239) -- (8.50,-9.659) -- (8.75,-9.914) -- (9.00,-10.000) -- (9.25,-9.914) -- (9.50,-9.659) -- (9.75,-9.239) -- (10.00,-8.660) -- (10.25,-7.934) -- (10.50,-7.071) -- (10.75,-6.088) -- (11.00,-5.000) -- (11.25,-3.827) -- (11.50,-2.588) -- (11.75,-1.305) -- (12.00,-0.000) -- (12.25,1.305) -- (12.50,2.588) -- (12.75,3.827) -- (13.00,5.000) -- (13.25,6.088) -- (13.50,7.071) -- (13.75,7.934) -- (14.00,8.660) -- (14.25,9.239) -- (14.50,9.659) -- (14.75,9.914) -- (15.00,10.000) -- (15.25,9.914) -- (15.50,9.659) -- (15.75,9.239) -- (16.00,8.660) -- (16.25,7.934) -- (16.50,7.071) -- (16.75,6.088) -- (17.00,5.000) -- (17.25,3.827) -- (17.50,2.588) -- (17.75,1.305) -- (18.00,0.000) -- (18.25,-1.305) -- (18.50,-2.588) -- (18.75,-3.827) -- (19.00,-5.000) -- (19.25,-6.088) -- (19.50,-7.071) -- (19.75,-7.934) -- (20.00,-8.660) -- (20.25,-9.239) -- (20.50,-9.659) -- (20.75,-9.914) -- (21.00,-10.000) -- (21.25,-9.914) -- (21.50,-9.659) -- (21.75,-9.239) -- (22.00,-8.660) -- (22.25,-7.934) -- (22.50,-7.071) -- (22.75,-6.088) -- (23.00,-5.000) -- (23.25,-3.827) -- (23.50,-2.588) -- (23.75,-1.305) -- (24.00,-0.000) -- (24.25,1.305) -- (24.50,2.588) -- (24.75,3.827) -- (25.00,5.000) -- (25.25,6.088) -- (25.50,7.071) -- (25.75,7.934) -- (26.00,8.660) -- (26.25,9.239) -- (26.50,9.659) -- (26.75,9.914) -- (27.00,10.000) -- (27.25,9.914) -- (27.50,9.659) -- (27.75,9.239) -- (28.00,8.660) -- (28.25,7.934) -- (28.50,7.071) -- (28.75,6.088) -- (29.00,5.000) -- (29.25,3.827) -- (29.50,2.588) -- (29.75,1.305) -- (30.00,0.000);
+\end{scope}\draw[amb,densely dotted] (0,1.5) -- (3.1,1.5);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small]
+\draw[black!60,thick] (0,0) circle (1.5); \foreach \a in {0,45,...,315} \draw[black!30] (0,0) -- (\a:1.5);
+\draw[black!50,thick] (0,0) -- (-.6,-2) (0,0) -- (.6,-2); \fill[amb] (90:1.5) +(-.15,-.1) rectangle +(.15,.12);
+\begin{scope}[shift={(2.6,0)},x=0.17cm,y=0.15cm]
+\draw[black!12,xstep=3,ystep=5] (0,-10) grid (30,10); \draw[black!55] (0,0) -- (31,0) node[right,font=\scriptsize] {$t$ in min} (0,-10) -- (0,11);
+\node[below,font=\scriptsize] at (6,0) {6};
+\node[below,font=\scriptsize] at (12,0) {12};
+\node[below,font=\scriptsize] at (18,0) {18};
+\node[below,font=\scriptsize] at (24,0) {24};
+\node[below,font=\scriptsize] at (30,0) {30};
+\node[left,font=\scriptsize] at (0,-10) {-10};
+\node[left,font=\scriptsize] at (0,10) {10};
+\draw[acc,thick] (0.00,0.000) -- (0.25,1.305) -- (0.50,2.588) -- (0.75,3.827) -- (1.00,5.000) -- (1.25,6.088) -- (1.50,7.071) -- (1.75,7.934) -- (2.00,8.660) -- (2.25,9.239) -- (2.50,9.659) -- (2.75,9.914) -- (3.00,10.000) -- (3.25,9.914) -- (3.50,9.659) -- (3.75,9.239) -- (4.00,8.660) -- (4.25,7.934) -- (4.50,7.071) -- (4.75,6.088) -- (5.00,5.000) -- (5.25,3.827) -- (5.50,2.588) -- (5.75,1.305) -- (6.00,0.000) -- (6.25,-1.305) -- (6.50,-2.588) -- (6.75,-3.827) -- (7.00,-5.000) -- (7.25,-6.088) -- (7.50,-7.071) -- (7.75,-7.934) -- (8.00,-8.660) -- (8.25,-9.239) -- (8.50,-9.659) -- (8.75,-9.914) -- (9.00,-10.000) -- (9.25,-9.914) -- (9.50,-9.659) -- (9.75,-9.239) -- (10.00,-8.660) -- (10.25,-7.934) -- (10.50,-7.071) -- (10.75,-6.088) -- (11.00,-5.000) -- (11.25,-3.827) -- (11.50,-2.588) -- (11.75,-1.305) -- (12.00,-0.000) -- (12.25,1.305) -- (12.50,2.588) -- (12.75,3.827) -- (13.00,5.000) -- (13.25,6.088) -- (13.50,7.071) -- (13.75,7.934) -- (14.00,8.660) -- (14.25,9.239) -- (14.50,9.659) -- (14.75,9.914) -- (15.00,10.000) -- (15.25,9.914) -- (15.50,9.659) -- (15.75,9.239) -- (16.00,8.660) -- (16.25,7.934) -- (16.50,7.071) -- (16.75,6.088) -- (17.00,5.000) -- (17.25,3.827) -- (17.50,2.588) -- (17.75,1.305) -- (18.00,0.000) -- (18.25,-1.305) -- (18.50,-2.588) -- (18.75,-3.827) -- (19.00,-5.000) -- (19.25,-6.088) -- (19.50,-7.071) -- (19.75,-7.934) -- (20.00,-8.660) -- (20.25,-9.239) -- (20.50,-9.659) -- (20.75,-9.914) -- (21.00,-10.000) -- (21.25,-9.914) -- (21.50,-9.659) -- (21.75,-9.239) -- (22.00,-8.660) -- (22.25,-7.934) -- (22.50,-7.071) -- (22.75,-6.088) -- (23.00,-5.000) -- (23.25,-3.827) -- (23.50,-2.588) -- (23.75,-1.305) -- (24.00,-0.000) -- (24.25,1.305) -- (24.50,2.588) -- (24.75,3.827) -- (25.00,5.000) -- (25.25,6.088) -- (25.50,7.071) -- (25.75,7.934) -- (26.00,8.660) -- (26.25,9.239) -- (26.50,9.659) -- (26.75,9.914) -- (27.00,10.000) -- (27.25,9.914) -- (27.50,9.659) -- (27.75,9.239) -- (28.00,8.660) -- (28.25,7.934) -- (28.50,7.071) -- (28.75,6.088) -- (29.00,5.000) -- (29.25,3.827) -- (29.50,2.588) -- (29.75,1.305) -- (30.00,0.000);
+\fill[amb] (3,10) circle (2.6pt) node[above,font=\scriptsize] {3};
+\end{scope}\draw[amb,densely dotted] (0,1.5) -- (3.1,1.5);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small]
+\draw[black!60,thick] (0,0) circle (1.5); \foreach \a in {0,45,...,315} \draw[black!30] (0,0) -- (\a:1.5);
+\draw[black!50,thick] (0,0) -- (-.6,-2) (0,0) -- (.6,-2); \fill[amb] (90:1.5) +(-.15,-.1) rectangle +(.15,.12);
+\begin{scope}[shift={(2.6,0)},x=0.17cm,y=0.15cm]
+\draw[black!12,xstep=3,ystep=5] (0,-10) grid (30,10); \draw[black!55] (0,0) -- (31,0) node[right,font=\scriptsize] {$t$ in min} (0,-10) -- (0,11);
+\node[below,font=\scriptsize] at (6,0) {6};
+\node[below,font=\scriptsize] at (12,0) {12};
+\node[below,font=\scriptsize] at (18,0) {18};
+\node[below,font=\scriptsize] at (24,0) {24};
+\node[below,font=\scriptsize] at (30,0) {30};
+\node[left,font=\scriptsize] at (0,-10) {-10};
+\node[left,font=\scriptsize] at (0,10) {10};
+\draw[acc,thick] (0.00,0.000) -- (0.25,1.305) -- (0.50,2.588) -- (0.75,3.827) -- (1.00,5.000) -- (1.25,6.088) -- (1.50,7.071) -- (1.75,7.934) -- (2.00,8.660) -- (2.25,9.239) -- (2.50,9.659) -- (2.75,9.914) -- (3.00,10.000) -- (3.25,9.914) -- (3.50,9.659) -- (3.75,9.239) -- (4.00,8.660) -- (4.25,7.934) -- (4.50,7.071) -- (4.75,6.088) -- (5.00,5.000) -- (5.25,3.827) -- (5.50,2.588) -- (5.75,1.305) -- (6.00,0.000) -- (6.25,-1.305) -- (6.50,-2.588) -- (6.75,-3.827) -- (7.00,-5.000) -- (7.25,-6.088) -- (7.50,-7.071) -- (7.75,-7.934) -- (8.00,-8.660) -- (8.25,-9.239) -- (8.50,-9.659) -- (8.75,-9.914) -- (9.00,-10.000) -- (9.25,-9.914) -- (9.50,-9.659) -- (9.75,-9.239) -- (10.00,-8.660) -- (10.25,-7.934) -- (10.50,-7.071) -- (10.75,-6.088) -- (11.00,-5.000) -- (11.25,-3.827) -- (11.50,-2.588) -- (11.75,-1.305) -- (12.00,-0.000) -- (12.25,1.305) -- (12.50,2.588) -- (12.75,3.827) -- (13.00,5.000) -- (13.25,6.088) -- (13.50,7.071) -- (13.75,7.934) -- (14.00,8.660) -- (14.25,9.239) -- (14.50,9.659) -- (14.75,9.914) -- (15.00,10.000) -- (15.25,9.914) -- (15.50,9.659) -- (15.75,9.239) -- (16.00,8.660) -- (16.25,7.934) -- (16.50,7.071) -- (16.75,6.088) -- (17.00,5.000) -- (17.25,3.827) -- (17.50,2.588) -- (17.75,1.305) -- (18.00,0.000) -- (18.25,-1.305) -- (18.50,-2.588) -- (18.75,-3.827) -- (19.00,-5.000) -- (19.25,-6.088) -- (19.50,-7.071) -- (19.75,-7.934) -- (20.00,-8.660) -- (20.25,-9.239) -- (20.50,-9.659) -- (20.75,-9.914) -- (21.00,-10.000) -- (21.25,-9.914) -- (21.50,-9.659) -- (21.75,-9.239) -- (22.00,-8.660) -- (22.25,-7.934) -- (22.50,-7.071) -- (22.75,-6.088) -- (23.00,-5.000) -- (23.25,-3.827) -- (23.50,-2.588) -- (23.75,-1.305) -- (24.00,-0.000) -- (24.25,1.305) -- (24.50,2.588) -- (24.75,3.827) -- (25.00,5.000) -- (25.25,6.088) -- (25.50,7.071) -- (25.75,7.934) -- (26.00,8.660) -- (26.25,9.239) -- (26.50,9.659) -- (26.75,9.914) -- (27.00,10.000) -- (27.25,9.914) -- (27.50,9.659) -- (27.75,9.239) -- (28.00,8.660) -- (28.25,7.934) -- (28.50,7.071) -- (28.75,6.088) -- (29.00,5.000) -- (29.25,3.827) -- (29.50,2.588) -- (29.75,1.305) -- (30.00,0.000);
+\fill[amb] (3,10) circle (2.6pt) node[above,font=\scriptsize] {3};
+\draw[amb,thick] (15,10) circle (2.6pt) node[above,font=\scriptsize] {15}; \draw[amb,thick] (3,-11.5) -- (3,-12.3) -- (15,-12.3) -- (15,-11.5); \node[amb!80!black,below,font=\scriptsize] at (9,-12.3) {$T=12$ min};
+\end{scope}\draw[amb,densely dotted] (0,1.5) -- (3.1,1.5);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small]
+\draw[black!60,thick] (0,0) circle (1.5); \foreach \a in {0,45,...,315} \draw[black!30] (0,0) -- (\a:1.5);
+\draw[black!50,thick] (0,0) -- (-.6,-2) (0,0) -- (.6,-2); \fill[amb] (90:1.5) +(-.15,-.1) rectangle +(.15,.12);
+\begin{scope}[shift={(2.6,0)},x=0.17cm,y=0.15cm]
+\draw[black!12,xstep=3,ystep=5] (0,-10) grid (30,10); \draw[black!55] (0,0) -- (31,0) node[right,font=\scriptsize] {$t$ in min} (0,-10) -- (0,11);
+\node[below,font=\scriptsize] at (6,0) {6};
+\node[below,font=\scriptsize] at (12,0) {12};
+\node[below,font=\scriptsize] at (18,0) {18};
+\node[below,font=\scriptsize] at (24,0) {24};
+\node[below,font=\scriptsize] at (30,0) {30};
+\node[left,font=\scriptsize] at (0,-10) {-10};
+\node[left,font=\scriptsize] at (0,10) {10};
+\draw[acc,thick] (0.00,0.000) -- (0.25,1.305) -- (0.50,2.588) -- (0.75,3.827) -- (1.00,5.000) -- (1.25,6.088) -- (1.50,7.071) -- (1.75,7.934) -- (2.00,8.660) -- (2.25,9.239) -- (2.50,9.659) -- (2.75,9.914) -- (3.00,10.000) -- (3.25,9.914) -- (3.50,9.659) -- (3.75,9.239) -- (4.00,8.660) -- (4.25,7.934) -- (4.50,7.071) -- (4.75,6.088) -- (5.00,5.000) -- (5.25,3.827) -- (5.50,2.588) -- (5.75,1.305) -- (6.00,0.000) -- (6.25,-1.305) -- (6.50,-2.588) -- (6.75,-3.827) -- (7.00,-5.000) -- (7.25,-6.088) -- (7.50,-7.071) -- (7.75,-7.934) -- (8.00,-8.660) -- (8.25,-9.239) -- (8.50,-9.659) -- (8.75,-9.914) -- (9.00,-10.000) -- (9.25,-9.914) -- (9.50,-9.659) -- (9.75,-9.239) -- (10.00,-8.660) -- (10.25,-7.934) -- (10.50,-7.071) -- (10.75,-6.088) -- (11.00,-5.000) -- (11.25,-3.827) -- (11.50,-2.588) -- (11.75,-1.305) -- (12.00,-0.000) -- (12.25,1.305) -- (12.50,2.588) -- (12.75,3.827) -- (13.00,5.000) -- (13.25,6.088) -- (13.50,7.071) -- (13.75,7.934) -- (14.00,8.660) -- (14.25,9.239) -- (14.50,9.659) -- (14.75,9.914) -- (15.00,10.000) -- (15.25,9.914) -- (15.50,9.659) -- (15.75,9.239) -- (16.00,8.660) -- (16.25,7.934) -- (16.50,7.071) -- (16.75,6.088) -- (17.00,5.000) -- (17.25,3.827) -- (17.50,2.588) -- (17.75,1.305) -- (18.00,0.000) -- (18.25,-1.305) -- (18.50,-2.588) -- (18.75,-3.827) -- (19.00,-5.000) -- (19.25,-6.088) -- (19.50,-7.071) -- (19.75,-7.934) -- (20.00,-8.660) -- (20.25,-9.239) -- (20.50,-9.659) -- (20.75,-9.914) -- (21.00,-10.000) -- (21.25,-9.914) -- (21.50,-9.659) -- (21.75,-9.239) -- (22.00,-8.660) -- (22.25,-7.934) -- (22.50,-7.071) -- (22.75,-6.088) -- (23.00,-5.000) -- (23.25,-3.827) -- (23.50,-2.588) -- (23.75,-1.305) -- (24.00,-0.000) -- (24.25,1.305) -- (24.50,2.588) -- (24.75,3.827) -- (25.00,5.000) -- (25.25,6.088) -- (25.50,7.071) -- (25.75,7.934) -- (26.00,8.660) -- (26.25,9.239) -- (26.50,9.659) -- (26.75,9.914) -- (27.00,10.000) -- (27.25,9.914) -- (27.50,9.659) -- (27.75,9.239) -- (28.00,8.660) -- (28.25,7.934) -- (28.50,7.071) -- (28.75,6.088) -- (29.00,5.000) -- (29.25,3.827) -- (29.50,2.588) -- (29.75,1.305) -- (30.00,0.000);
+\fill[amb] (3,10) circle (2.6pt) node[above,font=\scriptsize] {3};
+\draw[amb,thick] (15,10) circle (2.6pt) node[above,font=\scriptsize] {15}; \draw[amb,thick] (3,-11.5) -- (3,-12.3) -- (15,-12.3) -- (15,-11.5); \node[amb!80!black,below,font=\scriptsize] at (9,-12.3) {$T=12$ min};
+\end{scope}\draw[amb,densely dotted] (0,1.5) -- (3.1,1.5);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small]
+\draw[black!60,thick] (0,0) circle (1.5); \foreach \a in {0,45,...,315} \draw[black!30] (0,0) -- (\a:1.5);
+\draw[black!50,thick] (0,0) -- (-.6,-2) (0,0) -- (.6,-2); \fill[amb] (90:1.5) +(-.15,-.1) rectangle +(.15,.12);
+\begin{scope}[shift={(2.6,0)},x=0.17cm,y=0.15cm]
+\draw[black!12,xstep=3,ystep=5] (0,-10) grid (30,10); \draw[black!55] (0,0) -- (31,0) node[right,font=\scriptsize] {$t$ in min} (0,-10) -- (0,11);
+\node[below,font=\scriptsize] at (6,0) {6};
+\node[below,font=\scriptsize] at (12,0) {12};
+\node[below,font=\scriptsize] at (18,0) {18};
+\node[below,font=\scriptsize] at (24,0) {24};
+\node[below,font=\scriptsize] at (30,0) {30};
+\node[left,font=\scriptsize] at (0,-10) {-10};
+\node[left,font=\scriptsize] at (0,10) {10};
+\draw[acc,thick] (0.00,0.000) -- (0.25,1.305) -- (0.50,2.588) -- (0.75,3.827) -- (1.00,5.000) -- (1.25,6.088) -- (1.50,7.071) -- (1.75,7.934) -- (2.00,8.660) -- (2.25,9.239) -- (2.50,9.659) -- (2.75,9.914) -- (3.00,10.000) -- (3.25,9.914) -- (3.50,9.659) -- (3.75,9.239) -- (4.00,8.660) -- (4.25,7.934) -- (4.50,7.071) -- (4.75,6.088) -- (5.00,5.000) -- (5.25,3.827) -- (5.50,2.588) -- (5.75,1.305) -- (6.00,0.000) -- (6.25,-1.305) -- (6.50,-2.588) -- (6.75,-3.827) -- (7.00,-5.000) -- (7.25,-6.088) -- (7.50,-7.071) -- (7.75,-7.934) -- (8.00,-8.660) -- (8.25,-9.239) -- (8.50,-9.659) -- (8.75,-9.914) -- (9.00,-10.000) -- (9.25,-9.914) -- (9.50,-9.659) -- (9.75,-9.239) -- (10.00,-8.660) -- (10.25,-7.934) -- (10.50,-7.071) -- (10.75,-6.088) -- (11.00,-5.000) -- (11.25,-3.827) -- (11.50,-2.588) -- (11.75,-1.305) -- (12.00,-0.000) -- (12.25,1.305) -- (12.50,2.588) -- (12.75,3.827) -- (13.00,5.000) -- (13.25,6.088) -- (13.50,7.071) -- (13.75,7.934) -- (14.00,8.660) -- (14.25,9.239) -- (14.50,9.659) -- (14.75,9.914) -- (15.00,10.000) -- (15.25,9.914) -- (15.50,9.659) -- (15.75,9.239) -- (16.00,8.660) -- (16.25,7.934) -- (16.50,7.071) -- (16.75,6.088) -- (17.00,5.000) -- (17.25,3.827) -- (17.50,2.588) -- (17.75,1.305) -- (18.00,0.000) -- (18.25,-1.305) -- (18.50,-2.588) -- (18.75,-3.827) -- (19.00,-5.000) -- (19.25,-6.088) -- (19.50,-7.071) -- (19.75,-7.934) -- (20.00,-8.660) -- (20.25,-9.239) -- (20.50,-9.659) -- (20.75,-9.914) -- (21.00,-10.000) -- (21.25,-9.914) -- (21.50,-9.659) -- (21.75,-9.239) -- (22.00,-8.660) -- (22.25,-7.934) -- (22.50,-7.071) -- (22.75,-6.088) -- (23.00,-5.000) -- (23.25,-3.827) -- (23.50,-2.588) -- (23.75,-1.305) -- (24.00,-0.000) -- (24.25,1.305) -- (24.50,2.588) -- (24.75,3.827) -- (25.00,5.000) -- (25.25,6.088) -- (25.50,7.071) -- (25.75,7.934) -- (26.00,8.660) -- (26.25,9.239) -- (26.50,9.659) -- (26.75,9.914) -- (27.00,10.000) -- (27.25,9.914) -- (27.50,9.659) -- (27.75,9.239) -- (28.00,8.660) -- (28.25,7.934) -- (28.50,7.071) -- (28.75,6.088) -- (29.00,5.000) -- (29.25,3.827) -- (29.50,2.588) -- (29.75,1.305) -- (30.00,0.000);
+\fill[amb] (3,10) circle (2.6pt) node[above,font=\scriptsize] {3};
+\draw[amb,thick] (15,10) circle (2.6pt) node[above,font=\scriptsize] {15}; \draw[amb,thick] (3,-11.5) -- (3,-12.3) -- (15,-12.3) -- (15,-11.5); \node[amb!80!black,below,font=\scriptsize] at (9,-12.3) {$T=12$ min};
+\end{scope}\draw[amb,densely dotted] (0,1.5) -- (3.1,1.5);
+\end{tikzpicture}
+\end{animateinline}\end{center}\marginnote{\centering\qrcode[height=2.2cm]{https://uwgymkni.github.io/maturatrainer/grundkompetenzen.html\#fa6-4}\par\smallskip\footnotesize\sffamily interaktiv im Trainer}\caption{Nach 3~min ist die Gondel ganz oben, nach 15~min wieder: Die Periode ist 12~min.}\end{figure}
+
+\begin{defn}[Periodizität]\hfill\par\nopagebreak
+\textbf{Definition}\quad Nach der Periode $p$ wiederholen sich alle Werte, für jedes $x$.\nopagebreak\[f(x+p)=f(x)\]
+\textbf{Sinus}\quad Periode gegeben, $b$ gesucht: $2\pi$ durch die Periode\nopagebreak\[p=\frac{2\pi}{b}\quad\Leftrightarrow\quad b=\frac{2\pi}{p}\]
+\textbf{im Kontext}\quad Dauer einer Umdrehung, eines Tages, einer Schwingung. Danach ist alles wie vorher.\par\smallskip
+\end{defn}
+\begin{bsp}[Deutung im Kontext]
+\emph{Im Kontext:} „Nach 12 Minuten ist die Gondel wieder in derselben Höhe und bewegt sich in dieselbe Richtung.“\par
+\emph{Zu wenig:} „Die Funktion ist periodisch.“ Im Kontext gehört dazu, was sich wiederholt und nach welcher Zeit.\end{bsp}
+\begin{bem}[Gleiche Höhe ist noch keine Periode]\warnrand Auf dem Weg nach oben und auf dem Weg nach unten kommt die Gondel durch dieselbe Höhe. Eine Periode ist erst vorbei, wenn Höhe und Richtung wieder gleich sind.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item $f(x+p)=f(x)$ für alle $x$.
+\item Bei $\sin(b\cdot x)$ ist $p=\frac{2\pi}{b}$.
+\item Im Kontext: Dauer einer Schwingung, eines Tages, eines Umlaufs.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:8}
+Ein Riesenrad braucht 12 Minuten für eine Runde. Welches $b$ passt, wenn $t$ in Minuten gemessen wird?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 19.09.2023, Aufgabe 12]\label{auf:9}
+Die Funktion $f(x)=\sin\left(\frac{\pi}{c}\cdot x\right)$ mit $c>0$ hat die Periodenlänge $\frac{3}{2}$. Ermitteln Sie $c$.\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Cosinus als verschobener Sinus}
+\emph{Ziel:}\gkrand{FA 6.5}{wissen, dass $\cos(x)=\sin\left(x+\frac{\pi}{2}\right)$} Sie erkennen den Cosinusgraphen als den um $\frac{\pi}{2}$ nach links verschobenen Sinusgraphen.
+
+\noindent\emph{Gestrichelt ist der Cosinus.}\par
+\begin{figure}[h!]\begin{center}\begin{animateinline}[controls={play,step,stop},loop,poster=last,buttonsize=1em]{1}
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.7cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,dashed,thick,domain=0:6.2832,samples=120] plot (\x,{cos(\x r)}) node[right,font=\scriptsize] {$\cos x$};
+\draw[acc,thick,domain=0:6.2832,samples=160] plot (\x,{sin((\x+0.00000) r)}); \node[acc,font=\scriptsize,above] at (4.2,1.1) {$\sin(x)$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.7cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,dashed,thick,domain=0:6.2832,samples=120] plot (\x,{cos(\x r)}) node[right,font=\scriptsize] {$\cos x$};
+\draw[acc,thick,domain=0:6.2832,samples=160] plot (\x,{sin((\x+0.78540) r)}); \node[acc,font=\scriptsize,above] at (4.2,1.1) {$\sin(x+\frac{\pi}{4})$};
+\draw[amb,thick,->] (1.5708,1.25) -- (0.7854,1.25);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.7cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,dashed,thick,domain=0:6.2832,samples=120] plot (\x,{cos(\x r)}) node[right,font=\scriptsize] {$\cos x$};
+\draw[acc,thick,domain=0:6.2832,samples=160] plot (\x,{sin((\x+1.57080) r)}); \node[acc,font=\scriptsize,above] at (4.2,1.1) {$\sin(x+\frac{\pi}{2})$};
+\draw[amb,thick,->] (1.5708,1.25) -- (0.0000,1.25);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.7cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,dashed,thick,domain=0:6.2832,samples=120] plot (\x,{cos(\x r)}) node[right,font=\scriptsize] {$\cos x$};
+\draw[acc,thick,domain=0:6.2832,samples=160] plot (\x,{sin((\x+1.57080) r)}); \node[acc,font=\scriptsize,above] at (4.2,1.1) {$\sin(x+\frac{\pi}{2})$};
+\draw[amb,thick,->] (1.5708,1.25) -- (0.0000,1.25);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=0.7cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,dashed,thick,domain=0:6.2832,samples=120] plot (\x,{cos(\x r)}) node[right,font=\scriptsize] {$\cos x$};
+\draw[acc,thick,domain=0:6.2832,samples=160] plot (\x,{sin((\x+1.57080) r)}); \node[acc,font=\scriptsize,above] at (4.2,1.1) {$\sin(x+\frac{\pi}{2})$};
+\draw[amb,thick,->] (1.5708,1.25) -- (0.0000,1.25);
+\end{tikzpicture}
+\end{animateinline}\end{center}\marginnote{\centering\qrcode[height=2.2cm]{https://uwgymkni.github.io/maturatrainer/grundkompetenzen.html\#fa6-5}\par\smallskip\footnotesize\sffamily interaktiv im Trainer}\caption{Um $\frac{\pi}{2}$ nach links verschoben liegt der Sinus genau auf dem Cosinus.}\end{figure}
+
+\begin{defn}[Cosinus und Sinus]\hfill\par\nopagebreak
+\textbf{Verschiebung}\quad Der Cosinus ist der Sinus, um $\frac{\pi}{2}$ nach links verschoben.\nopagebreak\[\cos(x)=\sin\left(x+\tfrac{\pi}{2}\right)\]
+\textbf{Startwert}\quad Der Cosinus beginnt im Maximum, der Sinus bei null.\nopagebreak\[\cos(0)=1,\quad\sin(0)=0\]
+\textbf{Richtung}\quad Plus in der Klammer verschiebt nach links, minus nach rechts.\nopagebreak\[f(x+c)\]
+\textbf{halbe Periode}\quad um $\pi$ verschoben: an der $x$-Achse gespiegelt\nopagebreak\[\sin(x+\pi)=-\sin(x)\]
+\end{defn}
+\begin{bem}[Plus heißt nach links]\warnrand $\sin\left(x+\frac{\pi}{2}\right)$ ist nach links verschoben, nicht nach rechts. Probe bei $x=0$: $\sin\left(\frac{\pi}{2}\right)=1=\cos(0)$.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item $\cos(x)=\sin\left(x+\frac{\pi}{2}\right)$: Verschiebung um $\frac{\pi}{2}$ nach links.
+\item Der Cosinus beginnt bei $x=0$ im Maximum.
+\item Ein Plus in der Klammer verschiebt nach links.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:10}
+Welcher Wert hat $\cos(0)$, welchen $\sin\left(\frac{\pi}{2}\right)$?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:11}
+Der Graph von $\sin(x)$ wird nach \textbf{rechts} verschoben, bis er zum ersten Mal auf dem Graphen von $\cos(x)$ liegt. Um wie viel wird er verschoben (auf zwei Dezimalstellen)?\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Ableitungen}
+\emph{Ziel:}\gkrand{FA 6.6}{wissen, dass gilt: $[\sin(x)]^\prime=\cos(x)$, $[\cos(x)]^\prime=-\sin(x)$} Sie leiten sin und cos ab und deuten das am Graphen.
+
+\noindent\emph{Die Tangente fährt den Graphen entlang. Ihre Steigung wird als Punkt mitgezeichnet.}\par
+\begin{figure}[h!]\begin{center}\begin{animateinline}[controls={play,step,stop},loop,poster=last,buttonsize=1em]{4}
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[black!40,dashed] (0.0000,0.0000) -- (0.0000,1.0000);
+\draw[amb,line width=1.3pt] (-0.4199,-0.4199) -- (0.4199,0.4199);
+\fill[amb] (0.0000,0.0000) circle (2.4pt); \fill[acc] (0.0000,1.0000) circle (2.4pt);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,line width=1.3pt,domain=0:0.3927,samples=100] plot (\x,{cos(\x r)});
+\draw[black!40,dashed] (0.3927,0.3827) -- (0.3927,0.9239);
+\draw[amb,line width=1.3pt] (-0.0406,-0.0176) -- (0.8260,0.7830);
+\fill[amb] (0.3927,0.3827) circle (2.4pt); \fill[acc] (0.3927,0.9239) circle (2.4pt);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,line width=1.3pt,domain=0:0.7854,samples=100] plot (\x,{cos(\x r)});
+\draw[black!40,dashed] (0.7854,0.7071) -- (0.7854,0.7071);
+\draw[amb,line width=1.3pt] (0.3134,0.3734) -- (1.2574,1.0408);
+\fill[amb] (0.7854,0.7071) circle (2.4pt); \fill[acc] (0.7854,0.7071) circle (2.4pt);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,line width=1.3pt,domain=0:1.1781,samples=100] plot (\x,{cos(\x r)});
+\draw[black!40,dashed] (1.1781,0.9239) -- (1.1781,0.3827);
+\draw[amb,line width=1.3pt] (0.6548,0.7236) -- (1.7013,1.1241);
+\fill[amb] (1.1781,0.9239) circle (2.4pt); \fill[acc] (1.1781,0.3827) circle (2.4pt);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,line width=1.3pt,domain=0:1.5708,samples=100] plot (\x,{cos(\x r)});
+\draw[black!40,dashed] (1.5708,1.0000) -- (1.5708,0.0000);
+\draw[amb,line width=1.3pt] (1.0208,1.0000) -- (2.1208,1.0000);
+\fill[amb] (1.5708,1.0000) circle (2.4pt); \fill[acc] (1.5708,0.0000) circle (2.4pt);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,line width=1.3pt,domain=0:1.9635,samples=100] plot (\x,{cos(\x r)});
+\draw[black!40,dashed] (1.9635,0.9239) -- (1.9635,-0.3827);
+\draw[amb,line width=1.3pt] (1.4402,1.1241) -- (2.4867,0.7236);
+\fill[amb] (1.9635,0.9239) circle (2.4pt); \fill[acc] (1.9635,-0.3827) circle (2.4pt);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,line width=1.3pt,domain=0:2.3562,samples=100] plot (\x,{cos(\x r)});
+\draw[black!40,dashed] (2.3562,0.7071) -- (2.3562,-0.7071);
+\draw[amb,line width=1.3pt] (1.8842,1.0408) -- (2.8282,0.3734);
+\fill[amb] (2.3562,0.7071) circle (2.4pt); \fill[acc] (2.3562,-0.7071) circle (2.4pt);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,line width=1.3pt,domain=0:2.7489,samples=100] plot (\x,{cos(\x r)});
+\draw[black!40,dashed] (2.7489,0.3827) -- (2.7489,-0.9239);
+\draw[amb,line width=1.3pt] (2.3156,0.7830) -- (3.1822,-0.0176);
+\fill[amb] (2.7489,0.3827) circle (2.4pt); \fill[acc] (2.7489,-0.9239) circle (2.4pt);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,line width=1.3pt,domain=0:3.1416,samples=100] plot (\x,{cos(\x r)});
+\draw[black!40,dashed] (3.1416,0.0000) -- (3.1416,-1.0000);
+\draw[amb,line width=1.3pt] (2.7217,0.4199) -- (3.5615,-0.4199);
+\fill[amb] (3.1416,0.0000) circle (2.4pt); \fill[acc] (3.1416,-1.0000) circle (2.4pt);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,line width=1.3pt,domain=0:3.5343,samples=100] plot (\x,{cos(\x r)});
+\draw[black!40,dashed] (3.5343,-0.3827) -- (3.5343,-0.9239);
+\draw[amb,line width=1.3pt] (3.1010,0.0176) -- (3.9676,-0.7830);
+\fill[amb] (3.5343,-0.3827) circle (2.4pt); \fill[acc] (3.5343,-0.9239) circle (2.4pt);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,line width=1.3pt,domain=0:3.9270,samples=100] plot (\x,{cos(\x r)});
+\draw[black!40,dashed] (3.9270,-0.7071) -- (3.9270,-0.7071);
+\draw[amb,line width=1.3pt] (3.4550,-0.3734) -- (4.3990,-1.0408);
+\fill[amb] (3.9270,-0.7071) circle (2.4pt); \fill[acc] (3.9270,-0.7071) circle (2.4pt);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,line width=1.3pt,domain=0:4.3197,samples=100] plot (\x,{cos(\x r)});
+\draw[black!40,dashed] (4.3197,-0.9239) -- (4.3197,-0.3827);
+\draw[amb,line width=1.3pt] (3.7964,-0.7236) -- (4.8429,-1.1241);
+\fill[amb] (4.3197,-0.9239) circle (2.4pt); \fill[acc] (4.3197,-0.3827) circle (2.4pt);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,line width=1.3pt,domain=0:4.7124,samples=100] plot (\x,{cos(\x r)});
+\draw[black!40,dashed] (4.7124,-1.0000) -- (4.7124,-0.0000);
+\draw[amb,line width=1.3pt] (4.1624,-1.0000) -- (5.2624,-1.0000);
+\fill[amb] (4.7124,-1.0000) circle (2.4pt); \fill[acc] (4.7124,-0.0000) circle (2.4pt);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,line width=1.3pt,domain=0:5.1051,samples=100] plot (\x,{cos(\x r)});
+\draw[black!40,dashed] (5.1051,-0.9239) -- (5.1051,0.3827);
+\draw[amb,line width=1.3pt] (4.5818,-1.1241) -- (5.6283,-0.7236);
+\fill[amb] (5.1051,-0.9239) circle (2.4pt); \fill[acc] (5.1051,0.3827) circle (2.4pt);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,line width=1.3pt,domain=0:5.4978,samples=100] plot (\x,{cos(\x r)});
+\draw[black!40,dashed] (5.4978,-0.7071) -- (5.4978,0.7071);
+\draw[amb,line width=1.3pt] (5.0258,-1.0408) -- (5.9698,-0.3734);
+\fill[amb] (5.4978,-0.7071) circle (2.4pt); \fill[acc] (5.4978,0.7071) circle (2.4pt);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,line width=1.3pt,domain=0:5.8905,samples=100] plot (\x,{cos(\x r)});
+\draw[black!40,dashed] (5.8905,-0.3827) -- (5.8905,0.9239);
+\draw[amb,line width=1.3pt] (5.4572,-0.7830) -- (6.3238,0.0176);
+\fill[amb] (5.8905,-0.3827) circle (2.4pt); \fill[acc] (5.8905,0.9239) circle (2.4pt);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,line width=1.3pt,domain=0:6.2832,samples=100] plot (\x,{cos(\x r)});
+\node[acc,font=\scriptsize,right] at (6.2832,1) {$\cos x$};
+\draw[black!40,dashed] (6.2832,-0.0000) -- (6.2832,1.0000);
+\draw[amb,line width=1.3pt] (5.8633,-0.4199) -- (6.7030,0.4199);
+\fill[amb] (6.2832,-0.0000) circle (2.4pt); \fill[acc] (6.2832,1.0000) circle (2.4pt);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,line width=1.3pt,domain=0:6.2832,samples=100] plot (\x,{cos(\x r)});
+\node[acc,font=\scriptsize,right] at (6.2832,1) {$\cos x$};
+\draw[black!40,dashed] (6.2832,-0.0000) -- (6.2832,1.0000);
+\draw[amb,line width=1.3pt] (5.8633,-0.4199) -- (6.7030,0.4199);
+\fill[amb] (6.2832,-0.0000) circle (2.4pt); \fill[acc] (6.2832,1.0000) circle (2.4pt);
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1.3cm,y=1.1cm]
+\draw[black!12] (0,-1.3) grid[xstep=0.785398,ystep=1] (6.3,1.3);
+\draw[black!55,->] (-0.2,0) -- (6.6,0) node[right] {$x$}; \draw[black!55,->] (0,-1.4) -- (0,1.6);
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac{\pi}{2}$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
+\node[below,font=\scriptsize] at (4.7124,0) {$\frac{3\pi}{2}$};
+\node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\draw[black!60,thick,domain=0:6.2832,samples=120] plot (\x,{sin(\x r)}) node[right,font=\scriptsize] {$\sin x$};
+\draw[acc,line width=1.3pt,domain=0:6.2832,samples=100] plot (\x,{cos(\x r)});
+\node[acc,font=\scriptsize,right] at (6.2832,1) {$\cos x$};
+\draw[black!40,dashed] (6.2832,-0.0000) -- (6.2832,1.0000);
+\draw[amb,line width=1.3pt] (5.8633,-0.4199) -- (6.7030,0.4199);
+\fill[amb] (6.2832,-0.0000) circle (2.4pt); \fill[acc] (6.2832,1.0000) circle (2.4pt);
+\end{tikzpicture}
+\end{animateinline}\end{center}\marginnote{\centering\qrcode[height=2.2cm]{https://uwgymkni.github.io/maturatrainer/grundkompetenzen.html\#fa6-6}\par\smallskip\footnotesize\sffamily interaktiv im Trainer}\caption{Die Steigungen der Tangenten an $\sin$ ergeben Punkt für Punkt den Graphen von $\cos$.}\end{figure}
+
+\begin{defn}[Ableitungen]\hfill\par\nopagebreak
+\textbf{Sinus}\quad Wo $\sin$ am steilsten steigt ($x=0$), ist $\cos$ am größten.\nopagebreak\[(\sin x)'=\cos x\]
+\textbf{Cosinus}\quad \nopagebreak\[(\cos x)'=-\sin x\]
+\textbf{mit Faktoren}\quad $a$ bleibt stehen, $b$ kommt als innerer Faktor dazu (AN 2).\nopagebreak\[\big(a\cdot\sin(b\cdot x)\big)'=a\cdot b\cdot\cos(b\cdot x)\]
+\end{defn}
+\begin{bem}[Das Minus beim Cosinus]\warnrand $(\cos x)^\prime=-\sin x$, mit Minus. Am Graphen sieht man es: Gleich nach 0 fällt der Cosinus, seine Steigung ist negativ. $\sin x$ ist dort aber positiv.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item $(\sin x)^\prime=\cos x$, $(\cos x)^\prime=-\sin x$.
+\item Wo $\sin$ am steilsten steigt ($x=0$), ist $\cos$ maximal.
+\item Mit Faktor: $(a\cdot\sin(bx))^\prime=a\cdot b\cdot\cos(bx)$.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:12}
+Leiten Sie $f(x)=3\sin(2x)$ ab.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:13}
+Berechnen Sie die Steigung von $f(x)=3\cdot\sin(2x)$ an der Stelle $x=0$.\linien{2}\end{auf}
+\clearpage\section{Zusammenfassung}\gkrand{FA 6}{alle Grundkompetenzen dieses Hefts}
+\begin{tabularx}{\linewidth}{@{}P{2.4cm}C{4.2cm}P{3.0cm}L@{}}\toprule \textbf{Begriff} & \textbf{Formel} & \textbf{Bedeutung} & \textbf{Hinweis}\\\midrule
+Sinusfunktion & $\displaystyle f(x)=a\cdot\sin(b\cdot x)$ & $a$ Höhe, $b$ Tempo & \\[8pt]
+Periode & $\displaystyle p=\frac{2\pi}{b}$ & größeres $b$, kürzer & \\[8pt]
+Viertel & $\displaystyle f\left(\tfrac{p}{4}\right)=a,\ f\left(\tfrac{3p}{4}\right)=-a$ &  & \\[8pt]
+Cosinus & $\displaystyle \cos x=\sin\left(x+\tfrac{\pi}{2}\right)$ & nach links verschoben & \\[8pt]
+Ableitung & $\displaystyle (\sin x)'=\cos x,\ (\cos x)'=-\sin x$ &  & Bogenmaß\\[8pt]\bottomrule\end{tabularx}
+\paragraph{FA 6.1 Allgemeine Sinusfunktion erkennen} $a$: höchster Wert des Graphen. Periodenlänge $p$ ablesen, dann $b=\frac{2\pi}{p}$. Der Graph geht durch den Ursprung und steigt dort, wenn $a>0$ und $b>0$.
+\paragraph{FA 6.2 Werte ermitteln} Nach $\frac{1}{4}$ der Periode: Maximum $a$. Nach $\frac{1}{2}$: null. Nach $\frac{3}{4}$: Minimum $-a$. Taschenrechner im Bogenmaß rechnen lassen. Im Kontext: $a$ ist die größte Auslenkung, die Periode die Dauer einer Schwingung.
+\paragraph{FA 6.3 Wirkung von a und b} Größeres $a$: höhere Ausschläge. Größeres $b$: mehr Schwingungen auf derselben Strecke, kürzere Periode. Gleiche Nullstellen bedeuten gleiches $b$.
+\paragraph{FA 6.4 Periodizität} $f(x+p)=f(x)$ für alle $x$. Bei $\sin(b\cdot x)$ ist $p=\frac{2\pi}{b}$. Im Kontext: Dauer einer Schwingung, eines Tages, eines Umlaufs.
+\paragraph{FA 6.5 Cosinus als verschobener Sinus} $\cos(x)=\sin\left(x+\frac{\pi}{2}\right)$: Verschiebung um $\frac{\pi}{2}$ nach links. Der Cosinus beginnt bei $x=0$ im Maximum. Ein Plus in der Klammer verschiebt nach links.
+\paragraph{FA 6.6 Ableitungen} $(\sin x)^\prime=\cos x$, $(\cos x)^\prime=-\sin x$. Wo $\sin$ am steilsten steigt ($x=0$), ist $\cos$ maximal. Mit Faktor: $(a\cdot\sin(bx))^\prime=a\cdot b\cdot\cos(bx)$.
+\clearpage\section*{Lösungen der Aufgaben}\addcontentsline{toc}{section}{Lösungen der Aufgaben}\markright{Lösungen}
+\textbf{Aufgabe \ref{auf:1}}\quad $f(x)=3\cdot\sin(2x)$.\par\smallskip
+\textbf{Aufgabe \ref{auf:2}}\quad Höchster Wert: $a=3$. Die erste positive Nullstelle liegt bei einer halben Periode: $\frac{p}{2}=\frac{\pi}{2}$, also $p=\pi$ und $b=\frac{2\pi}{\pi}=2$.\par\smallskip
+\textbf{Aufgabe \ref{auf:3}}\quad $4\cdot\sin\left(\frac{\pi}{2}\right)=4$.\par\smallskip
+\textbf{Aufgabe \ref{auf:4}}\quad $b\cdot T=2\pi$, also $b\cdot\frac{3T}{4}=\frac{3\pi}{2}$ und $5\cdot\sin\left(\frac{3\pi}{2}\right)=-5$.\par\smallskip
+\textbf{Aufgabe \ref{auf:5}}\quad $g$ schlägt höher aus, $f$ schwingt schneller.\par\smallskip
+\textbf{Aufgabe \ref{auf:6}}\quad 1: $a<c$, $b=d$ (gleiche Nullstellen). 2: $a>c$, $b>d$. 3: $a>c$, $b<d$. 4: $a<c$, $b<d$. Die Höhe zeigt, wer das größere $a$ bzw. $c$ hat, mehr Nullstellen im gleichen Bereich bedeuten den größeren Faktor vor $x$.\par\smallskip
+\textbf{Aufgabe \ref{auf:7}}\quad $p=\frac{2\pi}{4}=\frac{\pi}{2}\approx 1{,}57$.\par\smallskip
+\textbf{Aufgabe \ref{auf:8}}\quad $b=\frac{2\pi}{12}=\frac{\pi}{6}$.\par\smallskip
+\textbf{Aufgabe \ref{auf:9}}\quad Mit $b=\frac{\pi}{c}$ ist die Periode $\frac{2\pi}{b}=2c$. Aus $2c=\frac{3}{2}$ folgt $c=\frac{3}{4}$.\par\smallskip
+\textbf{Aufgabe \ref{auf:10}}\quad Beide sind 1.\par\smallskip
+\textbf{Aufgabe \ref{auf:11}}\quad Nach links wären es $\frac{\pi}{2}$. Nach rechts ergänzt man auf eine ganze Periode: $2\pi-\frac{\pi}{2}=\frac{3\pi}{2}\approx 4{,}71$.\par\smallskip
+\textbf{Aufgabe \ref{auf:12}}\quad $f^\prime(x)=6\cos(2x)$.\par\smallskip
+\textbf{Aufgabe \ref{auf:13}}\quad $f^\prime(x)=6\cdot\cos(2x)$, $f^\prime(0)=6$.\par\smallskip
+\end{document}

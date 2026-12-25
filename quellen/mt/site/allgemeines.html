@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing · Maturatrainer Mathematik</title>
+<meta name="claude:search" content="Briefing-Seite eines Maturatrainers für Mathematik an der AHS: Ablauf und Notenrechner mit Best-of-Wertung, alle Antwortformate zum Ausprobieren, wie man falsch Angekreuztes korrigiert, wie die Korrektur bewertet und wie man Rechenwege händisch und mit GeoGebra dokumentiert. Sechs Stationen mit Checkliste im Cockpit-Design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=B612+Mono:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070B14;--panel:#0C1322;--panel2:#111B30;--line:#1C2638;--line2:#2A3650;--tx:#E6ECF5;--tx2:#AEB9CC;--tx3:#8A97AD;--amber:#FFB547;--cyan:#5CE1E6;--green:#5BD38A;--coral:#FF7A59;--disp:#03060B;--paper:#F6F4EE;--ink:#1F2A44;--pen:#1F4FBF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--amber);text-decoration:none}
+.sg{font-family:'Space Grotesk',sans-serif}.b6{font-family:'B612 Mono',monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px 96px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;min-height:76px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--tx);font:700 19px 'Space Grotesk',sans-serif}
+nav.main{display:flex;gap:28px;flex-wrap:wrap;font-size:15px}nav.main a{color:var(--tx2)}nav.main a[aria-current]{color:var(--tx)}
+.intro{padding:56px 0 40px;max-width:760px}
+.intro h1{margin:0;font:700 56px/1.04 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.intro p{margin:20px 0 0;font-size:18px;color:var(--tx2)}
+.layout{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+aside{flex:0 0 280px;position:sticky;top:24px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+aside h2{margin:0 0 4px;font:500 13px 'B612 Mono',monospace;color:var(--tx3)}
+.checklist{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.checklist a{display:flex;align-items:center;gap:12px;padding:10px 10px;border-radius:12px;color:var(--tx2);font-size:15px;min-height:44px}
+.checklist a:hover{background:var(--panel2);color:var(--tx)}
+.checklist a.active{background:var(--panel2);color:var(--tx)}
+.tick{flex:0 0 20px;height:20px;border-radius:5px;border:1.5px solid #4A5874;display:flex;align-items:center;justify-content:center}
+.tick.on{background:var(--green);border-color:var(--green)}
+.progress{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--tx3)}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);transition:width .4s}
+main{flex:1 1 600px;min-width:0;display:flex;flex-direction:column;gap:32px}
+.chap{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:40px;scroll-margin-top:24px}
+.chap .no{font:13px 'B612 Mono',monospace;color:var(--cyan)}
+.chap h2{margin:6px 0 12px;font:700 34px/1.15 'Space Grotesk',sans-serif}
+.chap .lead{margin:0 0 28px;color:var(--tx2);font-size:17px;max-width:680px}
+.chap h3{margin:32px 0 12px;font:700 21px 'Space Grotesk',sans-serif}
+.chap p{max-width:700px}
+.done-row{display:flex;justify-content:flex-end;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:12px;font:600 16px Inter,sans-serif;border:1px solid transparent;cursor:pointer;transition:background-color .15s,border-color .15s}
+.btn.pri{background:var(--amber);color:#1A1205}.btn.pri:hover{background:#FFC46B}
+.btn.sec{background:transparent;border-color:var(--line2);color:var(--tx);font-weight:500}.btn.sec:hover{border-color:#3C4B6B}
+.btn.ok{background:#06120B;border-color:#173A25;color:var(--green)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:14px;background:var(--bg);border:1px solid var(--line);margin-bottom:20px}
+.seg button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--tx2);font:500 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--panel2);border-color:rgba(255,181,71,.5);color:var(--tx)}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px}
+.key{border-radius:16px;padding:18px 22px;background:linear-gradient(100deg,rgba(92,225,230,.14),rgba(255,181,71,.14));border:1px solid rgba(92,225,230,.3);font-size:17px;font-weight:500;margin:20px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+/* Zeitleiste */
+.timeline{display:flex;height:56px;border-radius:12px;overflow:hidden;border:1px solid var(--line2);margin:8px 0 8px}
+.timeline div{display:flex;align-items:center;justify-content:center;font:12px 'B612 Mono',monospace;color:#05080F;transition:flex-grow .2s;min-width:0;overflow:hidden;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--amber);height:32px}
+label.sl{display:block;font-size:14px;color:var(--tx2);margin-top:14px}
+label.sl b{color:var(--tx);font-family:'B612 Mono',monospace;font-weight:400;float:right}
+.score{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.score .big{font:700 64px/1 'Space Grotesk',sans-serif}
+.t2cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.t2cards div{padding:12px;border-radius:12px;border:1px solid var(--line2);text-align:center;transition:opacity .2s}
+.t2cards div.drop{opacity:.35;text-decoration:line-through}
+/* Formate */
+.task{background:var(--paper);color:var(--ink);border-radius:14px;padding:24px 28px;font-size:15px;line-height:1.55}
+.task .hd{font-weight:600;margin-bottom:6px}
+.task .ast{font-weight:600;margin-top:12px}
+.opt{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(31,42,68,.12);cursor:pointer}
+.cb{flex:0 0 26px;height:26px;border:1.5px solid var(--ink);border-radius:3px;background:#fff;position:relative;cursor:pointer;padding:0}
+.cb svg{position:absolute;inset:0}
+.gap{display:inline-block;min-width:60px;border-bottom:1.5px solid var(--ink);text-align:center;font-weight:600;padding:0 6px}
+.gapcols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.zu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.zu select{font:600 16px Inter,sans-serif;padding:6px 8px;border-radius:6px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);min-height:40px}
+.inp{font:16px 'B612 Mono',monospace;padding:8px 10px;border-radius:8px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);width:150px;min-height:44px}
+.fb{margin-top:14px;font-size:15px;font-weight:500;min-height:24px}
+.fb.ok{color:#0E7A43}.fb.no{color:#B4321B}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.frac>span:last-child{padding:0 3px}
+.rule{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.rule:last-child{border-bottom:0}
+.rule .ico{flex:0 0 36px;height:36px;border-radius:10px;background:var(--panel2);display:flex;align-items:center;justify-content:center;color:var(--cyan)}
+/* Arbeitspapier */
+.paper{background:#FDFDFB;background-image:linear-gradient(rgba(70,110,170,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(70,110,170,.16) 1px,transparent 1px);background-size:22px 22px;border-radius:6px;color:var(--pen);font:600 25px/1.3 Caveat,cursive;padding:22px 26px;min-height:260px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.paper .lbl{display:inline-block;border:2px solid var(--pen);border-radius:6px;padding:0 8px;margin-bottom:6px}
+.paper .r{color:#B4321B}
+.ggb{background:#fff;color:#333;border-radius:10px;overflow:hidden;font:15px/1.4 Inter,sans-serif;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.ggb .bar2{background:#F2F2F2;border-bottom:1px solid #DDD;padding:8px 12px;font-size:13px;color:#666;display:flex;gap:12px}
+.ggb .ln{display:flex;border-bottom:1px solid #EEE}
+.ggb .ln .n{flex:0 0 36px;background:#F7F7F7;color:#999;text-align:center;padding:10px 0;font-size:13px}
+.ggb .ln .c{padding:8px 12px;flex:1}
+.ggb .out{color:#6557D2;font-family:'B612 Mono',monospace;font-size:14px}
+.lvl{display:flex;gap:8px;margin:12px 0 16px;flex-wrap:wrap}
+.lvl button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--tx2);font:500 14px Inter,sans-serif;cursor:pointer}
+.lvl button[aria-pressed="true"]{border-color:var(--amber);color:var(--tx);background:var(--panel2)}
+.verdict{margin-top:16px;padding:14px 18px;border-radius:12px;font-size:15px}
+.verdict.v0{background:#1C0D09;border:1px solid #5A2414;color:#FFB4A0}
+.verdict.v1{background:#1A1206;border:1px solid #4A3410;color:#FFD08A}
+.verdict.v2{background:#06120B;border:1px solid #173A25;color:#9BE7B7}
+/* Korrektor */
+.case{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.pts{display:flex;gap:8px;margin-top:12px}
+.pts button{min-width:64px;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--tx);font:16px 'B612 Mono',monospace;cursor:pointer}
+.pts button.right{border-color:var(--green);background:#06120B;color:var(--green)}
+.pts button.wrong{border-color:#5A2414;background:#1C0D09;color:#FFB4A0}
+.check{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:16px}
+.check input{width:24px;height:24px;accent-color:var(--green)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media (max-width:900px){aside{position:static;flex:1 1 100%}.case{grid-template-columns:1fr}}
+@media (max-width:700px){.wrap{padding:0 16px 72px}.chap{padding:24px}.intro h1{font-size:40px}.t2cards{grid-template-columns:repeat(2,1fr)}.gapcols,.zu{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="index.html"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#FFB547" stroke-width="2"/><path d="M6 19 L17 13 L28 19" fill="none" stroke="#5CE1E6" stroke-width="2.5" stroke-linecap="round"/><circle cx="17" cy="13" r="2.5" fill="#FFB547"/></svg>Maturatrainer</a>
+<nav class="main" aria-label="Bereiche"><a href="allgemeines.html" aria-current="page">Allgemeines</a><a href="grundkompetenzen.html">Grundkompetenzen</a><a href="probematura.html#ueben">Üben</a><a href="probematura.html">Probematura</a></nav>
+</header>
+
+<section class="intro">
+<h1>Briefing vor dem ersten Flug</h1>
+<p>Bevor es an die Mathematik geht: wie die Matura abläuft, wie Punkte entstehen und verloren gehen, und wie man einen Rechenweg so aufschreibt, dass er zählt. Sieben Stationen, jede in ein paar Minuten erledigt.</p>
+</section>
+
+<div class="layout">
+<aside aria-label="Briefing-Checkliste">
+<h2>Checkliste</h2>
+<ul class="checklist" id="checklist"></ul>
+<div class="progress"><span id="progTxt">0 von 7 abgehakt</span><div class="bar"><i id="progBar" style="width:0"></i></div></div>
+</aside>
+
+<main>
+
+<!-- 1 -->
+<section class="chap" id="ablauf" data-title="Ablauf und Punkte">
+<div class="no">Station 1</div>
+<h2>Ablauf und Punkte</h2>
+<p class="lead">270 Minuten, ein Aufgabenheft, zwei Teile. Die Aufgaben sind unabhängig voneinander lösbar, Sie dürfen also in beliebiger Reihenfolge arbeiten.</p>
+
+<div class="grid2">
+<div class="box"><div class="b6" style="color:var(--cyan);font-size:13px">Teil 1</div><div class="sg" style="font-size:28px;font-weight:700;margin:4px 0">24 Aufgaben</div><div style="color:var(--tx2)">Je eine Grundkompetenz, je 1 Punkt. Halbe Punkte gibt es nur, wo rechts [0 / ½ / 1 P.] steht.</div></div>
+<div class="box"><div class="b6" style="color:var(--amber);font-size:13px">Teil 2</div><div class="sg" style="font-size:28px;font-weight:700;margin:4px 0">Aufgaben 25 bis 28</div><div style="color:var(--tx2)">Längere Aufgaben mit Kontext, aufgeteilt in Teilaufgaben wie 25a1. Aufgabe 25 zählt immer, von 26, 27 und 28 zählen die zwei besten.</div></div>
+</div>
+
+<h3>Zeitplaner</h3>
+<p style="color:var(--tx2);margin-top:0">Eine offizielle Zeiteinteilung gibt es nicht. Probieren Sie aus, wie viel Zeit für Teil 2 bleibt, wenn Teil 1 länger dauert.</p>
+<div class="timeline" id="timeline"></div>
+<label class="sl" for="tT1">Zeit für Teil 1 <b id="tT1v"></b></label>
+<input type="range" id="tT1" min="60" max="180" step="5" value="110">
+<label class="sl" for="tRes">Reserve zum Kontrollieren <b id="tResv"></b></label>
+<input type="range" id="tRes" min="0" max="40" step="5" value="15">
+<p id="tMsg" style="color:var(--tx2);margin-top:12px"></p>
+
+<h3>Notenrechner mit Best-of</h3>
+<div class="box">
+<label class="sl" for="sT1">Teil 1 <b id="sT1v"></b></label><input type="range" id="sT1" min="0" max="24" step="0.5" value="16">
+<div class="grid2" style="gap:0 24px">
+<div><label class="sl" for="s25">Aufgabe 25 <b id="s25v"></b></label><input type="range" id="s25" min="0" max="4" step="0.5" value="3"></div>
+<div><label class="sl" for="s26">Aufgabe 26 <b id="s26v"></b></label><input type="range" id="s26" min="0" max="4" step="0.5" value="2"></div>
+<div><label class="sl" for="s27">Aufgabe 27 <b id="s27v"></b></label><input type="range" id="s27" min="0" max="4" step="0.5" value="3.5"></div>
+<div><label class="sl" for="s28">Aufgabe 28 <b id="s28v"></b></label><input type="range" id="s28" min="0" max="4" step="0.5" value="1"></div>
+</div>
+<div class="t2cards" id="t2cards"></div>
+<div class="score" style="margin-top:24px"><span class="big" id="total"></span><span id="grade" style="font-size:22px;font-weight:600"></span></div>
+<p id="gradeMsg" style="color:var(--tx2);margin:8px 0 0"></p>
+</div>
+<div class="key">Die schwächste der Aufgaben 26 bis 28 fällt weg. Eine Teil-2-Aufgabe darf also danebengehen, ohne dass es Punkte kostet.</div>
+<table style="width:100%;border-collapse:collapse;font-size:15px" aria-label="Beurteilungsschlüssel">
+<tbody id="scale"></tbody>
+</table>
+<p style="color:var(--tx3);font-size:14px">Damit die Jahresnote der 8. Klasse einbezogen werden kann, braucht es mindestens 11 Punkte.</p>
+<div class="done-row"><button class="btn pri" data-done="ablauf">Station abhaken</button></div>
+</section>
+
+<!-- 2 -->
+<section class="chap" id="formate" data-title="Die Antwortformate">
+<div class="no">Station 2</div>
+<h2>Die Antwortformate</h2>
+<p class="lead">Sieben Formate, und jedes wird anders bewertet. Wählen Sie ein Format und probieren Sie das Beispiel gleich aus. Die Beispiele stammen aus der offiziellen Erläuterung der Antwortformate.</p>
+<div class="seg" role="tablist" id="fmtTabs"></div>
+<div id="fmtBody"></div>
+<div class="done-row"><button class="btn pri" data-done="formate">Station abhaken</button></div>
+</section>
+
+<!-- 3 -->
+<section class="chap" id="korrektur" data-title="Falsch angekreuzt, was nun?">
+<div class="no">Station 3</div>
+<h2>Falsch angekreuzt, was nun?</h2>
+<p class="lead">Radieren ist nicht nötig. Es gibt eine feste Regel, wie man eine Antwort ändert und wie man eine schon verworfene Antwort zurückholt. Probieren Sie es aus.</p>
+<div class="grid2" style="align-items:start">
+<div class="task" id="mcDemo"><div class="ast" style="margin-top:0">Kreuzen Sie die zutreffende Aussage an.</div><div id="mcOpts"></div></div>
+<div>
+<div class="box">
+<div class="b6" style="color:var(--cyan);font-size:13px">So geht es</div>
+<ol style="margin:10px 0 0;padding-left:20px;color:var(--tx2);display:flex;flex-direction:column;gap:8px">
+<li><b style="color:var(--tx)">Antwort ändern:</b> das Kästchen mit der ungültigen Antwort ganz übermalen, dann das richtige Kästchen ankreuzen.</li>
+<li><b style="color:var(--tx)">Übermalte Antwort zurückholen:</b> das übermalte Kästchen einkreisen.</li>
+</ol>
+<p style="margin:14px 0 0;color:var(--tx3);font-size:14px">Antippen: leer, Kreuz, übermalt, eingekreist.</p>
+</div>
+<div class="fb" id="mcState" style="color:var(--tx)"></div>
+</div>
+</div>
+
+<h3>Was die Korrektur sonst noch regelt</h3>
+<p style="color:var(--tx2);margin-top:0">Aus der Handreichung zur Korrektur, die jede Prüferin und jeder Prüfer bekommt:</p>
+<div class="box" style="padding:8px 24px">
+<div class="rule"><span class="ico">1</span><div><b>Alles, was nicht durchgestrichen ist, wird bewertet.</b> Stehen zu einer Teilaufgabe mehrere Lösungen da und nicht alle stimmen, gibt es null Punkte, außer die richtige ist klar als solche hervorgehoben.</div></div>
+<div class="rule"><span class="ico">2</span><div><b>Bei offenen Aufgaben zählt der Nachweis der Grundkompetenz.</b> Das Korrekturheft nennt, welche Grundkompetenz gemeint ist, und die Prüferin oder der Prüfer schaut, ob Ihre Bearbeitung sie zeigt. Darum gehört das Ergebnis immer hingeschrieben, und der Weg daneben. Lieber zu viel gezeigt als zu wenig.</div></div>
+<div class="rule"><span class="ico">3</span><div><b>Folgefehler werden nicht doppelt bestraft.</b> Wer mit einem falschen Modell richtig weiterrechnet, bekommt den Rechenpunkt, solange das falsche Modell die Rechnung nicht einfacher macht.</div></div>
+<div class="rule"><span class="ico">4</span><div><b>Abschreibfehler zählen nicht,</b> wenn man sie in der Dokumentation erkennt und sie die Aufgabe nicht vereinfachen.</div></div>
+<div class="rule"><span class="ico">5</span><div><b>Rundungsfehler und fehlende Einheiten kosten nichts,</b> außer die Aufgabe verlangt ausdrücklich eine Rundung oder eine Einheit.</div></div>
+</div>
+
+<h3>Korrektor spielen</h3>
+<p style="color:var(--tx2);margin-top:0">Aufgabe 25a2 vom Mai 2026: Wo trifft der Golfball auf, wenn h<sub>2</sub>(x) = 0 gilt? Richtig ist rund 209 m. Wie viele Punkte gibt es für diese Bearbeitungen?</p>
+<div id="cases" style="display:flex;flex-direction:column;gap:20px"></div>
+<div class="done-row"><button class="btn pri" data-done="korrektur">Station abhaken</button></div>
+</section>
+
+<!-- 4 -->
+<section class="chap" id="rechenweg" data-title="Rechenweg dokumentieren">
+<div class="no">Station 4</div>
+<h2>Rechenweg dokumentieren</h2>
+<p class="lead">Das Aufgabenheft empfiehlt, den Lösungsweg nachvollziehbar zu dokumentieren, auch wenn Technologie im Spiel ist. Was das konkret heißt, zeigt dieselbe Golf-Aufgabe in drei Varianten.</p>
+<div class="seg" role="tablist" id="docTabs"></div>
+<div class="grid2" style="align-items:start">
+<div id="docPaper"></div>
+<div>
+<div class="b6" style="color:var(--cyan);font-size:13px">Wie gut ist diese Dokumentation?</div>
+<div class="lvl" id="docLvl"></div>
+<div id="docNote" style="color:var(--tx2)"></div>
+</div>
+</div>
+<div class="key">Faustregel: Ansatz, Werkzeug, Ergebnis im Kontext. Wer die Gleichung hinschreibt, den Befehl nennt und den Antwortsatz mit Einheit formuliert, ist auf der sicheren Seite.</div>
+<h3>Was immer aufs Arbeitspapier gehört</h3>
+<div class="box" style="padding:8px 24px">
+<div class="rule"><span class="ico">25a2</span><div><b>Die Bezeichnung der Handlungsanweisung,</b> zum Beispiel 25a2, damit klar ist, wozu die Rechnung gehört.</div></div>
+<div class="rule"><span class="ico">x</span><div><b>Selbst gewählte Variablen erklären,</b> wenn nötig mit Einheit: „t … Zeit in Stunden“.</div></div>
+<div class="rule"><span class="ico">≈</span><div><b>Nicht zu früh runden.</b> Mit vollen Werten weiterrechnen, erst am Ende runden.</div></div>
+<div class="rule"><span class="ico">y</span><div><b>Skizzen und Diagramme beschriften,</b> also Achsen, Punkte und Größen.</div></div>
+<div class="rule"><span class="ico">!</span><div><b>Die Lösung muss eindeutig erkennbar sein.</b> Verworfene Versuche durchstreichen.</div></div>
+</div>
+<div class="done-row"><button class="btn pri" data-done="rechenweg">Station abhaken</button></div>
+</section>
+
+<!-- 5 -->
+<section class="chap" id="kontext" data-title="Operatoren und „im Kontext“">
+<div class="no">Station 5</div>
+<h2>Was die Aufgabe von Ihnen will</h2>
+<p class="lead">Jede Handlungsanweisung beginnt mit einem Verb, dem Operator. Er entscheidet, was für den Punkt reichen muss. Am häufigsten unterschätzt: „im Kontext deuten“.</p>
+<div class="seg" role="tablist" id="opTabs"></div>
+<div class="grid2" id="opPanel" style="align-items:start"></div>
+
+<h3 style="margin-top:36px">Was heißt „im Kontext“ oder „im Sachzusammenhang“?</h3>
+<p style="color:var(--tx2);max-width:680px">Die Zahl wird in die Sprache der Situation übersetzt. Wer den Satz jemandem ohne Mathematik vorlesen kann und verstanden wird, hat es richtig gemacht. Fünf Zutaten:</p>
+<div class="box" style="padding:8px 24px">
+<div class="rule"><span class="ico">1</span><div><b>Die Größe beim Namen nennen.</b> „die Wassertemperatur“, „die Anzahl der Besucher“, nicht „f“, „der Funktionswert“ oder „die Steigung“.</div></div>
+<div class="rule"><span class="ico">2</span><div><b>Wann oder wo:</b> Zeitpunkt oder Zeitraum, Stelle oder Intervall, in der Einheit der Angabe („um 14 Uhr“, „zwischen 4 und 10 Uhr“).</div></div>
+<div class="rule"><span class="ico">3</span><div><b>Welche Art von Änderung:</b> momentan (Ableitung), durchschnittlich (Differenzenquotient) oder insgesamt (Differenz, Integral einer Rate).</div></div>
+<div class="rule"><span class="ico">4</span><div><b>Wie viel, mit passender Einheit:</b> bei Raten immer „pro“: °C pro Stunde, Personen pro Stunde. Bei Gesamtänderungen ohne „pro“.</div></div>
+<div class="rule"><span class="ico">5</span><div><b>Die Richtung in Worten:</b> „nimmt zu“ oder „nimmt ab“ statt eines Minuszeichens.</div></div>
+</div>
+
+<h3 style="margin-top:36px">Satzbaukasten</h3>
+<p style="color:var(--tx2);max-width:680px">Wählen Sie ein Beispiel und bauen Sie den Antwortsatz aus drei Teilen. Jeder Baustein sagt Ihnen, warum er passt oder nicht.</p>
+<div class="seg" role="tablist" id="sbTabs"></div>
+<div class="task" id="sbTask"></div>
+<div id="sbSlots" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px"></div>
+<div class="verdict" id="sbOut" style="display:none"></div>
+
+<h3 style="margin-top:36px">Selbst formulieren, mit Vorbewertung</h3>
+<div class="task"><div class="hd">Kosten</div>Die Funktion K beschreibt die Kosten in Euro für die Produktion von x Stück eines Produkts. Es gilt: K′(100) = 2,5<div class="ast">Interpretieren Sie den Wert K′(100) = 2,5 im gegebenen Kontext.</div>
+<textarea class="inp" id="kxText" style="width:100%;min-height:96px;margin-top:12px;font:16px/1.5 Inter,sans-serif" placeholder="Ihr Antwortsatz …"></textarea>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn pri" id="kxCheck" style="min-height:42px">Vorbewerten</button><button class="btn sec" id="kxSol" style="min-height:42px;color:var(--ink);border-color:rgba(31,42,68,.35)">Musterlösung</button></div>
+<div id="kxOut"></div></div>
+<div class="key" style="margin-top:20px">Die Vorbewertung sucht nach den Zutaten des Satzes. Sie ersetzt keine Korrektur, zeigt aber, ob die wichtigen Zutaten im Satz stehen.</div>
+<div class="done-row"><button class="btn pri" data-done="kontext">Station abhaken</button></div>
+</section>
+
+<!-- 6 -->
+<section class="chap" id="runden" data-title="Runden, Einheiten, GeoGebra">
+<div class="no">Station 6</div>
+<h2>Runden, Einheiten, GeoGebra</h2>
+<p class="lead">Rundungsfehler kosten in der Regel keine Punkte. Zu frühes Runden kann das Ergebnis aber so verfälschen, dass es nicht mehr stimmt. Ziehen Sie am Regler.</p>
+<div class="box">
+<p style="margin-top:0">1000 € werden 20 Jahre lang mit 3,5 % pro Jahr verzinst: K<sub>20</sub> = 1000 · 1,035<sup>20</sup></p>
+<label class="sl" for="rd">Den Wachstumsfaktor vor dem Potenzieren runden auf <b id="rdv"></b></label>
+<input type="range" id="rd" min="0" max="4" step="1" value="4">
+<div class="grid2" style="margin-top:16px">
+<div><div class="b6" style="color:var(--tx3);font-size:13px">Mit vollem Wert</div><div class="sg" style="font-size:34px;font-weight:700">1989,79 €</div></div>
+<div><div class="b6" style="color:var(--tx3);font-size:13px">Mit gerundetem Faktor</div><div class="sg" style="font-size:34px;font-weight:700" id="rdRes"></div><div id="rdErr" style="font-size:15px"></div></div>
+</div>
+</div>
+<h3>Drei Dinge, die in GeoGebra gern schiefgehen</h3>
+<div class="box" style="padding:8px 24px">
+<div class="rule"><span class="ico">.</span><div><b>Dezimalpunkt statt Komma.</b> GeoGebra schreibt 1.035, nicht 1,035. Das Komma trennt dort Argumente in Befehlen.</div></div>
+<div class="rule"><span class="ico">≈</span><div><b>Exakt oder gerundet?</b> Im CAS liefert Löse oft exakte Werte wie 25√70. Mit NLöse oder dem ≈-Knopf kommt die Dezimalzahl.</div></div>
+<div class="rule"><span class="ico">…</span><div><b>Drei Punkte im Lösungsschlüssel</b> wie in 209,1… bedeuten: Es folgen weitere Stellen, jede vernünftige Rundung ist richtig.</div></div>
+</div>
+<div class="done-row"><button class="btn pri" data-done="runden">Station abhaken</button></div>
+</section>
+
+<!-- 7 -->
+<section class="chap" id="tag" data-title="Checkliste für den Prüfungstag">
+<div class="no">Station 7</div>
+<h2>Checkliste für den Prüfungstag</h2>
+<p class="lead">Was laut Aufgabenheft gilt. Haken Sie ab, was Sie erledigt haben, der Stand bleibt auf diesem Gerät gespeichert.</p>
+<div class="box" id="dayList" style="padding:8px 24px"></div>
+<p style="color:var(--tx3);font-size:14px;margin-top:16px">Cabin Crew, Plätze einnehmen. Wir wünschen einen angenehmen Flug.</p>
+<div class="done-row"><button class="btn pri" data-done="tag">Station abhaken</button></div>
+</section>
+
+</main>
+</div>
+</div>
+
+<script>
+(function(){
+const KEY='maturatrainer.v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
+const save=d=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+let data=load();data.brief=data.brief||{};data.day=data.day||{};
+const $=id=>document.getElementById(id);
+const fmt=n=>String(n).replace('.',',');
+const CH=['ablauf','formate','korrektur','rechenweg','kontext','runden','tag'];
+const tickSVG='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06120B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+
+/* Checkliste */
+function renderChecklist(){
+  $('checklist').innerHTML=CH.map((k,i)=>'<li><a href="#'+k+'" data-k="'+k+'"><span class="tick'+(data.brief[k]?' on':'')+'">'+(data.brief[k]?tickSVG:'')+'</span>'+$(k).dataset.title+'</a></li>').join('');
+  const n=CH.filter(k=>data.brief[k]).length;$('progTxt').textContent=n+' von '+CH.length+' abgehakt'+(n===CH.length?', Briefing komplett':'');$('progBar').style.width=(n/CH.length*100)+'%';
+  document.querySelectorAll('[data-done]').forEach(b=>{const k=b.dataset.done;b.className='btn '+(data.brief[k]?'ok':'pri');b.innerHTML=data.brief[k]?tickSVG.replace('#06120B','#5BD38A')+' Abgehakt':'Station abhaken'});
+}
+document.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const k=b.dataset.done;data.brief[k]=!data.brief[k];save(data);renderChecklist();if(data.brief[k]){const i=CH.indexOf(k);if(i<CH.length-1)$(CH[i+1]).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.checklist a').forEach(a=>a.classList.toggle('active',a.dataset.k===e.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+CH.forEach(k=>io.observe($(k)));
+
+/* 1 Zeitplaner */
+function tp(){const t1=+$('tT1').value,res=+$('tRes').value,t2=270-t1-res;$('tT1v').textContent=t1+' min';$('tResv').textContent=res+' min';
+  $('timeline').innerHTML='<div style="flex-grow:'+t1+';background:#5CE1E6">Teil 1 · '+t1+'</div><div style="flex-grow:'+Math.max(t2,0)+';background:#FFB547">Teil 2 · '+t2+'</div><div style="flex-grow:'+res+';background:#8A97AD">'+(res?res:'')+'</div>';
+  const per=Math.round(t2/4);$('tMsg').innerHTML='Für jede der vier Teil-2-Aufgaben bleiben rund <b style="color:var(--tx)">'+per+' Minuten</b>. Pro Teil-1-Aufgabe sind es rund <b style="color:var(--tx)">'+fmt(Math.round(t1/24*10)/10)+' Minuten</b>.'+(per<25?' Das wird knapp für Teil 2.':'')}
+['tT1','tRes'].forEach(id=>$(id).oninput=tp);tp();
+
+/* 1 Notenrechner */
+const SCALE=[[32,'Sehr gut'],[27,'Gut'],[22,'Befriedigend'],[17,'Genügend'],[0,'Nicht genügend']];
+const grade=p=>SCALE.find(s=>p>=s[0])[1];
+function nr(){const t1=+$('sT1').value,a=[+$('s25').value,+$('s26').value,+$('s27').value,+$('s28').value];
+  ['sT1','s25','s26','s27','s28'].forEach((id,i)=>$(id+'v').textContent=fmt(i?a[i-1]:t1)+' P.');
+  const bo=[a[1],a[2],a[3]],minI=bo.indexOf(Math.min(...bo))+1;
+  const tot=t1+a[0]+bo.reduce((s,v)=>s+v,0)-Math.min(...bo);
+  $('t2cards').innerHTML=a.map((v,i)=>'<div class="'+(i===minI?'drop':'')+'"><div class="b6" style="font-size:12px;color:var(--tx3)">'+(25+i)+'</div><div class="b6" style="font-size:20px">'+fmt(v)+'</div><div style="font-size:12px;color:var(--tx3)">'+(i===0?'zählt immer':i===minI?'fällt weg':'zählt')+'</div></div>').join('');
+  const g=grade(tot);$('total').textContent=fmt(tot);$('grade').textContent=g;$('grade').style.color=tot>=17?'var(--green)':'var(--coral)';
+  const nx=SCALE.slice().reverse().find(s=>s[0]>tot);$('gradeMsg').textContent=nx?'Bis „'+nx[1]+'“ fehlen noch '+fmt(nx[0]-tot)+' Punkte.':'Höher geht es nicht.';
+  $('scale').innerHTML=SCALE.map((s,i)=>{const hi=i===0?36:SCALE[i-1][0]-0.5;const on=g===s[1];return '<tr style="'+(on?'background:var(--panel2)':'')+'"><td class="b6" style="padding:8px 12px;border-bottom:1px solid var(--line)">'+fmt(s[0])+' – '+fmt(hi)+' Punkte</td><td style="padding:8px 12px;border-bottom:1px solid var(--line);font-weight:'+(on?600:400)+'">'+s[1]+'</td></tr>'}).join('')}
+['sT1','s25','s26','s27','s28'].forEach(id=>$(id).oninput=nr);nr();
+
+/* 2 Formate */
+const X='<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 5 L21 21 M21 5 L5 21" stroke="#1F4FBF" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const R5='√<span style="text-decoration:overline">5</span>';
+const FMT=[
+ {id:'offen',name:'Offen',desc:'Sie entscheiden selbst, wie Sie zur Lösung kommen. Das Ergebnis wird notiert, der Weg dokumentiert.',score:'Geschaut wird, ob die gefragte Grundkompetenz nachgewiesen ist. Das Ergebnis muss unbedingt dastehen. Schreiben Sie den Weg dazu, lieber zu viel gezeigt als zu wenig.',
+  html:'<div class="hd">Gegeben ist die Gleichung einer Geraden g: 3 · x + 5 · y = 15.</div><div class="ast">Aufgabenstellung:</div><div>Ermitteln Sie die Steigung der dieser Geraden entsprechenden linearen Funktion.</div><div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">k = <input class="inp" id="f_offen" inputmode="decimal" aria-label="Steigung k"><button class="btn sec" style="color:var(--ink);border-color:var(--ink)" data-chk="offen">Prüfen</button></div><div class="fb" id="fb_offen"></div>',
+  check:()=>{const v=num($('f_offen').value);return Math.abs(v+0.6)<0.005?[1,'Richtig: 5y = −3x + 15, also y = −0,6 · x + 3 und k = −0,6.']:[0,'Noch nicht. Tipp: nach y auflösen, die Zahl vor dem x ist k.']}},
+ {id:'halboffen',name:'Halboffen',desc:'Die Antwort wird in eine vorgegebene Gleichung, Funktion oder Lücke eingesetzt.',score:'Ein Punkt, wenn die eingesetzten Werte stimmen. Bei zwei Lücken steht dabei, ob es halbe Punkte gibt.',
+  html:'<div class="hd">Für das arithmetische Mittel einer Datenreihe x₁, …, x₂₄ gilt x̄ = 115, die Standardabweichung ist s<sub>x</sub> = 12. Die Werte einer zweiten Datenreihe entstehen, indem man zu jedem Wert 8 addiert.</div><div class="ast">Aufgabenstellung:</div><div>Geben Sie das arithmetische Mittel ȳ und die Standardabweichung s<sub>y</sub> der zweiten Datenreihe an.</div><div style="margin-top:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span>ȳ = <input class="inp" id="f_h1" inputmode="decimal" style="width:100px" aria-label="Mittelwert y"></span><span>s<sub>y</sub> = <input class="inp" id="f_h2" inputmode="decimal" style="width:100px" aria-label="Standardabweichung y"></span><button class="btn sec" style="color:var(--ink);border-color:var(--ink)" data-chk="halboffen">Prüfen</button></div><div class="fb" id="fb_halboffen"></div>',
+  check:()=>{const a=num($('f_h1').value),b=num($('f_h2').value);if(a===123&&b===12)return [1,'Richtig: Das Mittel verschiebt sich um 8, die Streuung bleibt gleich.'];if(a===123)return [0,'Der Mittelwert stimmt. Und die Streuung? Wenn alle Werte gleich weit wandern, ändern sich die Abstände nicht.'];return [0,'Noch nicht. Was passiert mit dem Mittelwert, wenn jeder Wert um 8 größer wird?']}},
+ {id:'konstruktion',name:'Konstruktion',desc:'Eine Abbildung ist vorgegeben, Sie ergänzen Graphen, Punkte oder Vektoren.',score:'Ein Punkt, wenn die Zeichnung die geforderten Eigenschaften erkennbar erfüllt. Sauber und beschriftet zeichnen.',
+  html:'<div class="hd">Der Verlauf des Graphen einer linearen Funktion f mit f(x) = k · x + d wird durch k und d bestimmt.</div><div class="ast">Aufgabenstellung:</div><div>Zeichnen Sie den Graphen einer linearen Funktion f mit k = <span class="frac"><span>2</span><span>3</span></span> und d &lt; 0 ein. <span style="opacity:.7">(Die beiden Punkte ziehen.)</span></div><svg id="kSvg" viewBox="0 0 320 320" style="width:100%;max-width:340px;display:block;margin:12px auto 0;touch-action:none" aria-label="Koordinatensystem mit zwei ziehbaren Punkten"></svg><div style="display:flex;justify-content:center"><button class="btn sec" style="color:var(--ink);border-color:var(--ink)" data-chk="konstruktion">Prüfen</button></div><div class="fb" id="fb_konstruktion" style="text-align:center"></div>',
+  check:()=>{const [a,b]=kp;if(a[0]===b[0])return [0,'Senkrechte Geraden sind keine Funktionsgraphen.'];const k=(b[1]-a[1])/(b[0]-a[0]),d=a[1]-k*a[0];if(Math.abs(k-2/3)<1e-9&&d<0)return [1,'Richtig: 3 nach rechts, 2 hinauf, und die Gerade schneidet die y-Achse unter null.'];if(Math.abs(k-2/3)<1e-9)return [0,'Die Steigung passt, aber d muss negativ sein: Die Gerade soll die y-Achse unterhalb von 0 schneiden.'];return [0,'Die Steigung stimmt noch nicht. k = 2/3 heißt: 3 nach rechts, 2 hinauf.']}},
+ {id:'mc25',name:'2 aus 5',desc:'Fünf Aussagen, genau zwei sind richtig.',score:'Ein Punkt nur, wenn ausschließlich die beiden richtigen angekreuzt sind. Ein drittes Kreuz kostet den Punkt.',
+  html:'<div class="hd">Gegeben ist die Zahl '+R5+'.</div><div class="ast">Aufgabenstellung:</div><div>Kreuzen Sie die beiden zutreffenden Aussagen an.</div><div id="mc25o" style="margin-top:8px"></div><div style="margin-top:12px"><button class="btn sec" style="color:var(--ink);border-color:var(--ink)" data-chk="mc25">Prüfen</button></div><div class="fb" id="fb_mc25"></div>',
+  opts:['Die Zahl '+R5+' liegt nicht in ℝ.','Die Zahl '+R5+' liegt in ℤ, aber nicht in ℕ.','Die Zahl '+R5+' ist irrational.','Die Zahl '+R5+' liegt in ℚ und in ℝ.','Die Zahl '+R5+' kann man nicht als periodische Dezimalzahl darstellen.'],right:[2,4]},
+ {id:'mc16',name:'1 aus 6',desc:'Sechs Aussagen, genau eine ist richtig. <b>Achtung:</b> Bei Ihrer Matura gibt es „1 aus 6“ nicht mehr. Dort wählen Sie bei einer richtigen Antwort aus fünf Möglichkeiten (1 aus 5). In alten Maturen kommt das Format aber noch vor.',score:'Ein Punkt nur, wenn ausschließlich die richtige angekreuzt ist.',
+  html:'<div class="hd">Gegeben ist die Zahl '+R5+'.</div><div class="ast">Aufgabenstellung:</div><div>Kreuzen Sie die zutreffende Aussage an.</div><div id="mc16o" style="margin-top:8px"></div><div style="margin-top:12px"><button class="btn sec" style="color:var(--ink);border-color:var(--ink)" data-chk="mc16">Prüfen</button></div><div class="fb" id="fb_mc16"></div>',
+  opts:['Die Zahl '+R5+' liegt nicht in ℝ.','Die Zahl '+R5+' liegt in ℤ, aber nicht in ℕ.','Die Zahl '+R5+' ist rational.','Die Zahl '+R5+' liegt in ℚ und in ℝ.','Die Zahl '+R5+' kann man nicht als periodische Dezimalzahl darstellen.','Die Zahl '+R5+' kann als Bruch dargestellt werden.'],right:[4]},
+ {id:'lueck',name:'Lückentext',desc:'Ein Satz mit zwei Lücken, für jede Lücke drei Satzteile zur Auswahl.',score:'In der Matura 2026 gab es je richtig gefüllter Lücke einen halben Punkt. Ob halbe Punkte möglich sind, steht immer bei der Aufgabe.',
+  html:'<div class="hd">Gegeben ist die Zahl '+R5+'.</div><div class="ast">Aufgabenstellung:</div><div>Ergänzen Sie die Textlücken durch Ankreuzen des jeweils richtigen Satzteils so, dass eine korrekte Aussage entsteht.</div><p style="margin:12px 0">Die Zahl '+R5+' ist eine <span class="gap" id="gap1">①</span>, weil die <span class="gap" id="gap2">②</span>.</p><div class="gapcols"><div id="lk1"></div><div id="lk2"></div></div><div style="margin-top:12px"><button class="btn sec" style="color:var(--ink);border-color:var(--ink)" data-chk="lueck">Prüfen</button></div><div class="fb" id="fb_lueck"></div>',
+  g1:['rationale Zahl','irrationale Zahl','natürliche Zahl'],g2:['Darstellung der Zahl ein Wurzelzeichen hat','Zahl nicht als Bruch dargestellt werden kann','Zahl als periodische Dezimalzahl dargestellt werden kann']},
+ {id:'zuord',name:'Zuordnung',desc:'Vier Antwortmöglichkeiten, sechs Auswahlmöglichkeiten. Zwei bleiben übrig. <b>Achtung:</b> Bei Ihrer Matura gibt es „4 zu 6“ nicht mehr. Dort ordnen Sie zwei Aussagen aus vier Möglichkeiten zu (2 zu 4). In alten Maturen kommt das Format aber noch vor.',score:'In der Matura 2026: ein Punkt für vier richtige Zuordnungen, ein halber Punkt für zwei oder drei.',
+  html:'<div class="hd">Mit Exponentialfunktionen können Abnahme- und Zunahmeprozesse beschrieben werden.</div><div class="ast">Aufgabenstellung:</div><div>Ordnen Sie den vier Vorgängen jeweils die passende Funktionsgleichung (aus A bis F) zu. (t in Tagen)</div><div class="zu"><div id="zuL" style="display:flex;flex-direction:column;gap:10px"></div><div style="display:flex;flex-direction:column;gap:6px;font-family:\'B612 Mono\',monospace;font-size:14px"><div>A&nbsp; G(t) = 1 · 0,5<sup>t</sup></div><div>B&nbsp; G(t) = 1 · 1,85<sup>t</sup></div><div>C&nbsp; G(t) = 1 · 0,85<sup>t</sup></div><div>D&nbsp; G(t) = 1 · 2<sup>t</sup></div><div>E&nbsp; G(t) = 1 · 1,5<sup>t</sup></div><div>F&nbsp; G(t) = 1 · 1,2<sup>t</sup></div></div></div><div style="margin-top:12px"><button class="btn sec" style="color:var(--ink);border-color:var(--ink)" data-chk="zuord">Prüfen</button></div><div class="fb" id="fb_zuord"></div>',
+  items:[['Die Länge einer 1 Mikrometer kleinen Zelle verdoppelt sich täglich.','D'],['Die Länge verringert sich täglich um 15 %.','C'],['Die Länge nimmt täglich um 85 % zu.','B'],['Die Länge nimmt täglich um 50 % ab.','A']]}
+];
+function num(s){s=String(s||'').trim().replace(/\s/g,'').replace(',','.').replace('−','-');const m=s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);if(m)return parseFloat(m[1])/parseFloat(m[2]);return s===''?NaN:Number(s)}
+let fmtSel='offen',mcSel={},lk=[null,null],kp=[[-3,-3],[0,-1]];
+function renderFmt(){
+  $('fmtTabs').innerHTML=FMT.map(f=>'<button role="tab" aria-selected="'+(f.id===fmtSel)+'" data-f="'+f.id+'">'+f.name+'</button>').join('');
+  document.querySelectorAll('#fmtTabs button').forEach(b=>b.onclick=()=>{fmtSel=b.dataset.f;renderFmt()});
+  const f=FMT.find(x=>x.id===fmtSel);
+  $('fmtBody').innerHTML='<div class="grid2" style="align-items:start"><div class="task">'+f.html+'</div><div><div class="box"><div class="b6" style="color:var(--cyan);font-size:13px">So funktioniert es</div><p style="margin:8px 0 0">'+f.desc+'</p><div class="b6" style="color:var(--amber);font-size:13px;margin-top:18px">So wird bewertet</div><p style="margin:8px 0 0;color:var(--tx2)">'+f.score+'</p></div></div></div>';
+  if(f.opts){mcSel[f.id]=mcSel[f.id]||[];$(f.id+'o').innerHTML=f.opts.map((o,i)=>'<div class="opt" data-i="'+i+'"><span style="flex:1">'+o+'</span><button type="button" class="cb" aria-pressed="'+mcSel[f.id].includes(i)+'" aria-label="Aussage '+(i+1)+' ankreuzen">'+(mcSel[f.id].includes(i)?X:'')+'</button></div>').join('');
+    document.querySelectorAll('#'+f.id+'o .opt').forEach(r=>r.onclick=()=>{const i=+r.dataset.i,s=mcSel[f.id];const p=s.indexOf(i);p>=0?s.splice(p,1):s.push(i);renderFmt()})}
+  if(f.id==='lueck'){[['lk1',f.g1,0],['lk2',f.g2,1]].forEach(([id,arr,gi])=>{$(id).innerHTML='<div class="b6" style="font-size:12px;opacity:.7">'+(gi+1)+'</div>'+arr.map((o,i)=>'<div class="opt" data-i="'+i+'"><span style="flex:1">'+o+'</span><button type="button" class="cb" aria-label="'+o+' wählen">'+(lk[gi]===i?X:'')+'</button></div>').join('');
+    $(id).querySelectorAll('.opt').forEach(r=>r.onclick=()=>{lk[gi]=lk[gi]===+r.dataset.i?null:+r.dataset.i;renderFmt()})});
+    $('gap1').textContent=lk[0]==null?'①':f.g1[lk[0]];$('gap2').textContent=lk[1]==null?'②':f.g2[lk[1]]}
+  if(f.id==='zuord'){$('zuL').innerHTML=f.items.map((it,i)=>'<label style="display:flex;gap:10px;align-items:center"><select data-i="'+i+'" aria-label="Zuordnung '+(i+1)+'"><option value="">–</option>'+'ABCDEF'.split('').map(c=>'<option>'+c+'</option>').join('')+'</select><span>'+it[0]+'</span></label>').join('')}
+  if(f.id==='konstruktion')drawK();
+  document.querySelectorAll('[data-chk]').forEach(b=>b.onclick=()=>check(b.dataset.chk));
+}
+function check(id){const f=FMT.find(x=>x.id===id);let r;
+  if(f.check)r=f.check();
+  else if(f.opts){const s=mcSel[id].slice().sort().join(),ok=f.right.join();r=s===ok?[1,'Richtig, genau '+(f.right.length===2?'die beiden':'die eine')+' zutreffende'+(f.right.length===2?'n':'')+' Aussage'+(f.right.length===2?'n':'')+'.']:(mcSel[id].length>f.right.length?[0,'Zu viele Kreuze. Bei diesem Format zählt nur die exakte Auswahl.']:[0,'Noch nicht. '+R5.replace(/<[^>]+>/g,'')+' ≈ 2,236…, nicht abbrechend und nicht periodisch.'])}
+  else if(id==='lueck'){const p=(lk[0]===1?.5:0)+(lk[1]===1?.5:0);r=[p,p===1?'Richtig, beide Lücken. 1 Punkt.':p===.5?'Eine Lücke stimmt: ½ Punkt.':'Beide Lücken noch falsch: 0 Punkte.']}
+  else if(id==='zuord'){const v=[...document.querySelectorAll('#zuL select')].map(s=>s.value);const n=v.filter((x,i)=>x===f.items[i][1]).length;r=[n===4?1:n>=2?.5:0,n+' von 4 richtig: '+(n===4?'1 Punkt.':n>=2?'½ Punkt.':'0 Punkte.')+(n<4?' Tipp: 15 % weniger heißt Faktor 0,85.':'')]}
+  const el=$('fb_'+id);el.className='fb '+(r[0]===1?'ok':'no');el.innerHTML=r[1];
+}
+function drawK(){const s=$('kSvg'),u=35,o=160,X0=v=>o+v*u,Y0=v=>o-v*u;let h='';
+  for(let i=-4;i<=4;i++){h+='<line x1="'+X0(i)+'" y1="20" x2="'+X0(i)+'" y2="300" stroke="rgba(31,42,68,.15)"/><line x1="20" y1="'+Y0(i)+'" x2="300" y2="'+Y0(i)+'" stroke="rgba(31,42,68,.15)"/>';if(i)h+='<text x="'+X0(i)+'" y="'+(o+16)+'" font-size="11" text-anchor="middle" fill="#1F2A44">'+i+'</text><text x="'+(o-8)+'" y="'+(Y0(i)+4)+'" font-size="11" text-anchor="end" fill="#1F2A44">'+i+'</text>'}
+  h+='<line x1="16" y1="'+o+'" x2="304" y2="'+o+'" stroke="#1F2A44" stroke-width="1.5"/><line x1="'+o+'" y1="304" x2="'+o+'" y2="16" stroke="#1F2A44" stroke-width="1.5"/><text x="300" y="'+(o-8)+'" font-size="13" fill="#1F2A44">x</text><text x="'+(o+8)+'" y="24" font-size="13" fill="#1F2A44">f(x)</text>';
+  const [a,b]=kp;if(a[0]!==b[0]){const k=(b[1]-a[1])/(b[0]-a[0]),d=a[1]-k*a[0];h+='<line x1="'+X0(-4.5)+'" y1="'+Y0(k*-4.5+d)+'" x2="'+X0(4.5)+'" y2="'+Y0(k*4.5+d)+'" stroke="#1F4FBF" stroke-width="2.5" clip-path="inset(0)"/>'}
+  kp.forEach((p,i)=>h+='<circle data-p="'+i+'" cx="'+X0(p[0])+'" cy="'+Y0(p[1])+'" r="11" fill="#FFB547" stroke="#1F2A44" stroke-width="1.5" style="cursor:grab"/>');
+  s.innerHTML=h;
+  s.querySelectorAll('circle').forEach(c=>c.onpointerdown=e=>{e.preventDefault();const i=+c.dataset.p;s.setPointerCapture(e.pointerId);s.onpointermove=ev=>{const r=s.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*320,y=(ev.clientY-r.top)/r.height*320;const nx=Math.max(-4,Math.min(4,Math.round((x-o)/u))),ny=Math.max(-4,Math.min(4,Math.round((o-y)/u)));if(nx!==kp[i][0]||ny!==kp[i][1]){kp[i]=[nx,ny];drawK()}};s.onpointerup=()=>{s.onpointermove=null}})}
+renderFmt();
+
+/* 3 Ankreuz-Demo */
+const MCO=['1 + 1 = 3','2 + 2 = 4','3 + 3 = 5','4 + 4 = 4','5 + 5 = 9','6 + 6 = 10'];let mcs=[0,0,0,0,0,0];
+function renderMC(){
+  $('mcOpts').innerHTML=MCO.map((o,i)=>{const st=mcs[i];let ic='';if(st===1)ic=X;if(st>=2)ic='<svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" fill="#1F4FBF"/></svg>';if(st===3)ic+='<svg viewBox="-12 -12 50 50" style="position:absolute;inset:-12px;width:50px;height:50px;overflow:visible" aria-hidden="true"><ellipse cx="13" cy="13" rx="21" ry="19" fill="none" stroke="#1F4FBF" stroke-width="2.4" transform="rotate(-8 13 13)"/></svg>';
+    return '<div class="opt" style="cursor:default"><span style="flex:1">'+o+'</span><button type="button" class="cb" data-i="'+i+'" aria-label="'+o+': '+['leer','angekreuzt','übermalt','eingekreist'][st]+'">'+ic+'</button></div>'}).join('');
+  document.querySelectorAll('#mcOpts .cb').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;mcs[i]=(mcs[i]+1)%4;renderMC()});
+  const valid=mcs.map((s,i)=>s===1||s===3?i:-1).filter(i=>i>=0);
+  $('mcState').innerHTML=valid.length===0?'Noch keine gültige Antwort.':valid.length===1?'Gültig ist: <b>'+MCO[valid[0]]+'</b>'+(valid[0]===1?', und das ist richtig.':'.'):'Mehrere gültige Kreuze: '+valid.map(i=>MCO[i]).join(', ')+'. Bei „1 aus 6“ wäre das null Punkte.';
+}
+renderMC();
+
+/* 3 Korrektor */
+const CASES=[
+ {doc:'<span class="lbl">25a2</span><br>h₂(x) = 0<br>mit CAS gelöst',pts:0,why:'Null Punkte. Der Ansatz stimmt, aber das Ergebnis fehlt. Ohne die Zahl ist nicht nachgewiesen, dass die Aufgabe gelöst wurde. Ergebnis immer hinschreiben.'},
+ {doc:'<span class="lbl">25a2</span><br>h₂(x) = 0<br>x₁ = 0, x₂ ≈ 209,17<br>x = 209 m <span style="margin-left:12px">x = 105 m</span>',pts:0,why:'Null Punkte. Zwei verschiedene Ergebnisse stehen nebeneinander, keines ist durchgestrichen und keines klar hervorgehoben. Die falsche 105 hätte durchgestrichen gehört.'},
+ {doc:'<span class="lbl">25a2</span><br>h₂(x) = 0, Technologie (CAS):<br>x₁ = −209,2 &nbsp; x₂ = 0 &nbsp; x₃ = 209,2<br>Der Ball trifft nach rund 209 m auf.',pts:1,why:'Ein Punkt. Ansatz, Werkzeug und Antwortsatz sind da. Die negative Lösung wurde mitgeschrieben, die Antwort nennt aber klar die passende.'}
+];
+$('cases').innerHTML=CASES.map((c,i)=>'<div class="case"><div class="paper" style="min-height:0">'+c.doc+'</div><div><div class="b6" style="color:var(--tx3);font-size:13px">Bearbeitung '+(i+1)+': Wie viele Punkte?</div><div class="pts" data-c="'+i+'"><button data-p="0">0</button><button data-p="1">1</button></div><div class="verdict" id="cv'+i+'" hidden></div></div></div>').join('');
+document.querySelectorAll('.pts').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{const c=CASES[+g.dataset.c],p=+b.dataset.p;g.querySelectorAll('button').forEach(x=>x.className='');b.className=p===c.pts?'right':'wrong';if(p!==c.pts)g.querySelector('[data-p="'+c.pts+'"]').className='right';const v=$('cv'+g.dataset.c);v.hidden=false;v.className='verdict '+(p===c.pts?'v2':'v0');v.textContent=(p===c.pts?'Genau. ':'Nicht ganz. ')+c.why}));
+
+/* 4 Dokumentation */
+const DOC={
+ hand:{name:'Händisch',lv:[
+  ['Knapp','<span class="lbl">25a2</span><br>x = 209','Zählt, wenn es stimmt. Aber man sieht nicht, was berechnet wurde, und es fehlt der Kontext.'],
+  ['Brauchbar','<span class="lbl">25a2</span><br>h₂(x) = 0 → x ≈ 209,17','Ansatz und Ergebnis sind da. Es fehlt der Satz, was die Zahl im Kontext bedeutet.'],
+  ['Vorbildlich','<span class="lbl">25a2</span><br>h₂(x) = 0<br>x · (−x²/140000 + 5/16) = 0<br>x = 0 (Abschlag) oder x² = 43750<br>x = ±209,16… , nur x &gt; 0 sinnvoll<br>Der Ball trifft nach rund 209 m auf.','Ansatz, nachvollziehbare Umformung, Begründung, warum nur eine Lösung passt, Antwortsatz mit Einheit.']]},
+ cas:{name:'GeoGebra CAS',lv:[
+  ['Knapp','<span class="lbl">25a2</span><br>209,17','Woher die Zahl kommt, bleibt offen.'],
+  ['Brauchbar','<span class="lbl">25a2</span><br>Löse(h₂(x) = 0) → x = 209,17','Befehl und Ergebnis, das ist nachvollziehbar. Der Antwortsatz fehlt.'],
+  ['Vorbildlich','<span class="lbl">25a2</span><br>h₂(x) = 0, gelöst mit CAS:<br>NLöse(h₂(x) = 0)<br>→ x = −209,17; 0; 209,17<br>Entfernung positiv: Aufprall nach rund 209 m.','Ansatz, Befehl, alle Lösungen, Auswahl begründet, Antwortsatz mit Einheit. So steht es sinngemäß auch in der offiziellen Lösungserwartung.']]},
+ graf:{name:'GeoGebra Grafik',lv:[
+  ['Knapp','<span class="lbl">25a2</span><br>ca. 210 m (abgelesen)','Ablesen aus einer ungenauen Skizze reicht oft nicht für eine Berechnung.'],
+  ['Brauchbar','<span class="lbl">25a2</span><br>Nullstelle(h₂) → C = (209,17 | 0)','Befehl und Punkt sind genannt. Es fehlt die Deutung.'],
+  ['Vorbildlich','<span class="lbl">25a2</span><br>Graph von h₂ in GeoGebra,<br>Nullstelle(h₂):<br>A = (−209,17|0), B = (0|0), C = (209,17|0)<br>C ist der Aufprall: rund 209 m.','Werkzeug, Befehl, Ergebnis und welcher Punkt warum gemeint ist.']]}
+};
+let docSel='cas',docLv=2;
+function renderDoc(){
+  $('docTabs').innerHTML=Object.keys(DOC).map(k=>'<button role="tab" aria-selected="'+(k===docSel)+'" data-d="'+k+'">'+DOC[k].name+'</button>').join('');
+  document.querySelectorAll('#docTabs button').forEach(b=>b.onclick=()=>{docSel=b.dataset.d;renderDoc()});
+  const lv=DOC[docSel].lv;
+  $('docLvl').innerHTML=lv.map((l,i)=>'<button aria-pressed="'+(i===docLv)+'" data-l="'+i+'">'+l[0]+'</button>').join('');
+  document.querySelectorAll('#docLvl button').forEach(b=>b.onclick=()=>{docLv=+b.dataset.l;renderDoc()});
+  $('docPaper').innerHTML='<div class="paper">'+lv[docLv][1]+'</div>';
+  $('docNote').innerHTML='<div class="verdict v'+docLv+'" style="margin-top:0">'+lv[docLv][2]+'</div>'+(docSel!=='hand'?'<div class="ggb" style="margin-top:16px"><div class="bar2"><span>'+(docSel==='cas'?'CAS':'Algebra')+'</span><span>So sieht es in GeoGebra aus</span></div>'+(docSel==='cas'?'<div class="ln"><div class="n">1</div><div class="c">h2(x):=-1/140000 x^3+5/16 x</div></div><div class="ln"><div class="n">2</div><div class="c">NLöse(h2(x)=0)<div class="out">→ {x = -209.17, x = 0, x = 209.17}</div></div></div>':'<div class="ln"><div class="n">1</div><div class="c">h2(x)=-1/140000 x^3+5/16 x</div></div><div class="ln"><div class="n">2</div><div class="c">Nullstelle(h2)<div class="out">A = (-209.17, 0), B = (0, 0), C = (209.17, 0)</div></div></div>')+'</div>':'');
+}
+renderDoc();
+
+/* 5 Runden */
+function rd(){const n=+$('rd').value,f=Math.round(1.035*10**n)/10**n,res=1000*f**20,err=res-1989.79;$('rdv').textContent=n+' Nachkommastelle'+(n===1?'':'n')+' (Faktor '+fmt(f)+')';
+  $('rdRes').textContent=res.toLocaleString('de-AT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+  $('rdErr').innerHTML=Math.abs(err)<0.01?'<span style="color:var(--green)">Kein Unterschied</span>':'<span style="color:'+(Math.abs(err)>20?'var(--coral)':'var(--amber)')+'">'+(err>0?'+':'')+err.toLocaleString('de-AT',{maximumFractionDigits:2})+' € daneben</span>'}
+$('rd').oninput=rd;rd();
+
+/* 6 Prüfungstag */
+const DAY=['Die freigegebene Formelsammlung für die SRP in Mathematik ist dabei','Das elektronische Hilfsmittel (z. B. grafikfähiger Taschenrechner oder entsprechende Technologie) ist bereit: keine Kommunikation über Internet, Bluetooth oder Mobilfunk, kein Zugriff auf eigene Daten','Keine KI-Anwendungen, weder online noch offline','Name und Klasse kommen aufs Deckblatt','Auf jedes Blatt Arbeitspapier kommen Name und fortlaufende Seitenzahl','Bei jeder Antwort steht die Bezeichnung der Handlungsanweisung, z. B. 25a1','Die Erläuterung der Antwortformate liegt im Prüfungsraum auf, man darf nachsehen'];
+function renderDay(){$('dayList').innerHTML=DAY.map((d,i)=>'<label class="check"><input type="checkbox" data-i="'+i+'"'+(data.day[i]?' checked':'')+'><span>'+d+'</span></label>').join('');
+  document.querySelectorAll('#dayList input').forEach(c=>c.onchange=()=>{data.day[c.dataset.i]=c.checked;save(data)})}
+renderDay();
+/* 5 Operatoren und Kontext */
+const OPS=[
+ {k:'ber',n:'Berechnen, ermitteln',will:'Ein Ergebnis, das aus einer Rechnung entsteht. Der Rechenweg ist empfohlen, die richtige Zahl allein bringt aber schon den Punkt.',nicht:'Nur der Ansatz ohne Ergebnis, oder mehrere Ergebnisse zur Auswahl.',bsp:'25a2 (Sept. 2026): d = 41,0 mm'},
+ {k:'ang',n:'Angeben',will:'Das Ergebnis hinschreiben. Weder Rechnung noch Begründung sind verlangt.',nicht:'Ein Ergebnis, das nicht klar erkennbar ist, etwa zwischen durchgestrichenen Versuchen.',bsp:'Aufgabe 4 (Sept. 2026): b₂ = 8'},
+ {k:'auf',n:'Aufstellen',will:'Eine Formel, einen Term oder eine Gleichung mit den Bezeichnungen der Angabe. Steht „mithilfe von r“, muss r vorkommen.',nicht:'Eine ausgerechnete Zahl statt der Formel, z. B. A = 15 statt A = 36 – ∫₀⁶ r(x) dx.',bsp:'27a1 (Sept. 2026): A = 36 – ∫₀⁶ r(x) dx'},
+ {k:'beg',n:'Begründen, zeigen',will:'Ein mathematisches Argument, das die Aussage erzwingt. Beim Zeigen beide Seiten ausrechnen und vergleichen.',nicht:'Die Behauptung mit anderen Worten wiederholen: „Lisa hat recht, weil die Fixkosten egal sind.“',bsp:'27a2 (Sept. 2026): 0,340 &lt; 0,417'},
+ {k:'deu',n:'Interpretieren, deuten',will:'Die Zahl in die Sprache der Situation übersetzen: Größe, wann, welche Art von Änderung, wie viel, Richtung. Siehe Satzbaukasten unten.',nicht:'Mathematische Wörter ohne Bezug: „Die Steigung bei 3 ist –2.“',bsp:'„Um 14 Uhr nimmt die Wassertemperatur momentan um 1,5 °C pro Stunde ab.“'},
+ {k:'ank',n:'Ankreuzen, ergänzen, zuordnen',will:'Geschlossene Formate. Die Regeln dazu stehen in Station 2 und 3.',nicht:'Mehr Kreuze als verlangt. Dann gibt es keinen Punkt.',bsp:'[2 aus 5], Lückentext, Zuordnung'}];
+let opSel='deu';
+function renderOps(){$('opTabs').innerHTML=OPS.map(o=>'<button role="tab" aria-selected="'+(o.k===opSel)+'" data-o="'+o.k+'">'+o.n+'</button>').join('');const o=OPS.find(x=>x.k===opSel);
+  $('opPanel').innerHTML='<div class="box"><div class="b6" style="color:var(--green);font-size:13px">Das wird verlangt</div><p style="margin:8px 0 0">'+o.will+'</p></div><div class="box"><div class="b6" style="color:var(--coral);font-size:13px">Das reicht nicht</div><p style="margin:8px 0 0">'+o.nicht+'</p></div><div class="box" style="grid-column:1/-1"><div class="b6" style="color:var(--cyan);font-size:13px">Beispiel</div><p style="margin:8px 0 0">'+o.bsp+'</p></div>';
+  document.querySelectorAll('#opTabs button').forEach(b=>b.onclick=()=>{opSel=b.dataset.o;renderOps()})}
+renderOps();
+
+const SB=[
+ {n:'Momentan',task:'Die Funktion T beschreibt die Wassertemperatur eines Sees in °C, t ist die Zeit in Stunden ab Mitternacht.<div class="ast">Interpretieren Sie T′(14) = –1,5 im gegebenen Kontext.</div>',
+  slots:[['Wann',[['Um 14 Uhr',1,'Die Ableitung gehört zu einem Zeitpunkt.'],['In den ersten 14 Stunden',0,'Ein Zeitraum passt zu einem Differenzenquotienten oder Integral, nicht zu T′(14).'],['Bei 14 °C',0,'14 ist die Zeit, nicht die Temperatur.']]],
+   ['Was',[['nimmt die Wassertemperatur',1,'Die Größe ist beim Namen genannt.'],['ist die Steigung von T',0,'Mathematisch richtig, aber nicht im Kontext.'],['beträgt die Wassertemperatur',0,'Das wäre T(14), der Wert selbst, nicht seine Änderung.']]],
+   ['Wie',[['momentan um 1,5 °C pro Stunde ab.',1,'Art, Wert, Einheit mit „pro“ und Richtung.'],['um 1,5 °C ab.',0,'Ohne „pro Stunde“ klingt es nach einer Gesamtänderung.'],['auf –1,5 °C.',0,'Die Ableitung ist kein Temperaturwert.']]]]},
+ {n:'Durchschnittlich',task:'N(t) gibt die Anzahl der Personen in einem Freibad an, t ist die Zeit in Stunden ab Mitternacht.<div class="ast">Interpretieren Sie '+'<span class="frac"><span>N(10) – N(4)</span><span>6</span></span> = 150 im gegebenen Kontext.</div>',
+  slots:[['Wann',[['Zwischen 4 Uhr und 10 Uhr',1,'Der Differenzenquotient gehört zu einem Zeitraum.'],['Um 10 Uhr',0,'Ein Zeitpunkt passt zur Ableitung.'],['In 6 Stunden',0,'Welche 6 Stunden? Der Zeitraum muss klar sein.']]],
+   ['Was',[['nimmt die Anzahl der Personen im Bad',1,'Die Größe ist beim Namen genannt.'],['ist die mittlere Steigung von N',0,'Richtig, aber nicht im Kontext.'],['kommen',0,'N zählt, wie viele gerade da sind. Wer kommt und wer geht, weiß man nicht.']]],
+   ['Wie',[['durchschnittlich um 150 Personen pro Stunde zu.',1,'Art, Wert, Einheit mit „pro“ und Richtung.'],['um 150 Personen zu.',0,'Insgesamt waren es 6 · 150 = 900 Personen mehr.'],['momentan um 150 Personen pro Stunde zu.',0,'Momentan wäre die Ableitung.']]]]},
+ {n:'Insgesamt',task:'v(t) ist die Geschwindigkeit eines Autos in m/s, t die Zeit in Sekunden.<div class="ast">Interpretieren Sie ∫<sub>0</sub><sup>5</sup> v(t) dt = 40 im gegebenen Kontext.</div>',
+  slots:[['Wann',[['In den ersten 5 Sekunden',1,'Das Integral läuft über einen Zeitraum.'],['Nach 5 Sekunden',0,'Klingt nach einem Zeitpunkt.'],['In 40 Sekunden',0,'40 ist das Ergebnis, nicht die Zeit.']]],
+   ['Was',[['legt das Auto',1,'Integral der Geschwindigkeit ist der Weg.'],['ist die Fläche unter v',0,'Richtig, aber nicht im Kontext.'],['beschleunigt das Auto',0,'Beschleunigung wäre v′.']]],
+   ['Wie',[['insgesamt 40 m zurück.',1,'Gesamtänderung in der Einheit der Größe, ohne „pro“.'],['40 m/s zurück.',0,'m/s ist eine Geschwindigkeit, kein Weg.'],['durchschnittlich 40 m pro Sekunde zurück.',0,'Durchschnittlich wären 40 : 5 = 8 m/s.']]]]}];
+let sbSel=0,sbPick=[null,null,null];
+function renderSB(){$('sbTabs').innerHTML=SB.map((e,i)=>'<button role="tab" aria-selected="'+(i===sbSel)+'" data-i="'+i+'">'+e.n+'</button>').join('');const e=SB[sbSel];$('sbTask').innerHTML=e.task;
+  $('sbSlots').innerHTML=e.slots.map((sl,k)=>'<div><div class="b6" style="color:var(--tx3);font-size:13px;margin-bottom:6px">'+sl[0]+'</div>'+sl[1].map((o,j)=>'<button class="btn sec" data-k="'+k+'" data-j="'+j+'" aria-pressed="'+(sbPick[k]===j)+'" style="width:100%;justify-content:flex-start;min-height:44px;margin-bottom:6px;font-size:15px;text-align:left;'+(sbPick[k]===j?'border-color:var(--amber);background:var(--panel2)':'')+'">'+o[0]+'</button>').join('')+'</div>').join('');
+  const out=$('sbOut');if(sbPick.some(x=>x==null)){out.style.display='none'}else{const ch=sbPick.map((j,k)=>e.slots[k][1][j]),good=ch.every(c=>c[1]);out.style.display='block';out.className='verdict '+(good?'v2':'v0');
+    out.innerHTML='<div style="font-size:17px;margin-bottom:8px">„'+ch.map(c=>c[0]).join(' ')+'“</div>'+ch.map(c=>'<div>'+(c[1]?'✓ ':'✗ ')+c[2]+'</div>').join('')}
+  document.querySelectorAll('#sbTabs button').forEach(b=>b.onclick=()=>{sbSel=+b.dataset.i;sbPick=[null,null,null];renderSB()});
+  document.querySelectorAll('#sbSlots button').forEach(b=>b.onclick=()=>{sbPick[+b.dataset.k]=+b.dataset.j;renderSB()})}
+renderSB();
+
+/* Vorbewertung (gleiche Logik wie in der Probematura) */
+const KX={min:6,need:4,crit:[
+ {t:'Größe genannt: die Kosten',any:[/kosten/i]},
+ {t:'Stelle genannt: bei 100 Stück',any:[/100\s*(stück|st\.|produkt|einheit|teil)/i,/hundert/i,/100\.?\s*(stück|produkt)/i]},
+ {t:'Änderung pro weiterem Stück',any:[/pro (stück|einheit|weiter|zusätzlich)/i,/je (stück|weiter|zusätzlich)/i,/(weiteres|zusätzliches|nächstes|101\.?) (stück|produkt)/i,/€\s*\/\s*stück/i]},
+ {t:'Wert mit Einheit: um 2,5 €',any:[/2[,.]5\s*(€|euro)/i,/2[,.]50\s*(€|euro)/i]},
+ {t:'„momentan“ oder „ungefähr“ (Ableitung ist eine Näherung)',opt:true,any:[/momentan|ungefähr|etwa|näherungsweise|rund|ca\./i]}],
+ flags:[{re:/kosten\w*\s+(betragen|sind|liegen bei)\s+2[,.]5/i,msg:'„Die Kosten betragen 2,5 €“ wäre K(100) = 2,5. K′ ist eine Änderungsrate.',fatal:true},{re:/steigung|ableitung/i,msg:'Fachwörter wie Steigung oder Ableitung gehören nicht in den Antwortsatz.'}]};
+function vorb(rub,text){const t=String(text||'').replace(/\s+/g,' ').trim(),words=t?t.split(' ').length:0,hit=c=>(c.all||[]).every(r=>r.test(t))&&(!c.any||c.any.some(r=>r.test(t)));
+  const crit=rub.crit.map(c=>({c,ok:hit(c)})),flags=rub.flags.filter(f=>f.re.test(t)),n=crit.filter(x=>x.ok&&!x.c.opt).length;let v,cls;
+  if(!t){v='Noch nichts geschrieben.';cls='v0'}else if(words<rub.min){v='Voraussichtlich 0 P.: zu kurz für eine Deutung.';cls='v0'}else if(flags.some(f=>f.fatal)){v='Voraussichtlich 0 P.';cls='v0'}else if(n>=rub.need){v=flags.length?'Voraussichtlich 1 P., eine Formulierung sollten Sie prüfen.':'Voraussichtlich 1 P.';cls=flags.length?'v1':'v2'}else if(n>0){v='Unsicher: '+n+' von '+rub.need+' Zutaten gefunden.';cls='v1'}else{v='Voraussichtlich 0 P.';cls='v0'}
+  return '<div class="verdict '+cls+'"><b>Vorbewertung: '+v+'</b>'+crit.map(x=>'<div>'+(x.ok?'✓ ':'· ')+x.c.t+(x.c.opt?' (Ergänzung)':'')+'</div>').join('')+flags.map(f=>'<div>! '+f.msg+'</div>').join('')+'</div>'}
+$('kxCheck').onclick=()=>{$('kxOut').innerHTML=vorb(KX,$('kxText').value)};
+$('kxSol').onclick=()=>{$('kxOut').innerHTML='<div class="verdict v2">Bei einer Produktion von 100 Stück steigen die Kosten pro zusätzlichem Stück momentan um 2,5 €. Anders gesagt: Das 101. Stück kostet ungefähr 2,5 € zusätzlich.</div>'};
+
+renderChecklist();
+})();
+</script>
+</body>
+</html>

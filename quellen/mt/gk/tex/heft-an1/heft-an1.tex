@@ -1,0 +1,306 @@
+\documentclass[a4paper,11pt,headings=standardclasses,numbers=noenddot]{scrartcl}
+\usepackage[left=24mm,textwidth=128mm,marginparsep=7mm,marginparwidth=38mm,top=26mm,bottom=28mm,headsep=9mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usepackage{unicode-math}
+\usepackage{newunicodechar}\newunicodechar{σ}{\ensuremath{\sigma}}\newunicodechar{μ}{\ensuremath{\mu}}\newunicodechar{≠}{\ensuremath{\neq}}\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\setmathfont{latinmodern-math.otf}
+\usepackage[provide=*,ngerman]{babel}
+\usepackage{xcolor}
+\definecolor{acc}{HTML}{1E4A7A}\definecolor{warn}{HTML}{8E2B23}\definecolor{amb}{HTML}{B8690A}\definecolor{night}{HTML}{0C1220}\definecolor{cy}{HTML}{5CE1E6}\definecolor{am}{HTML}{E08A12}\definecolor{dim}{HTML}{8A97AD}
+\newfontfamily\omtitle[Path=/home/claude/mt/fonts/,UprightFont=space-grotesk-latin-500-normal.ttf,BoldFont=space-grotesk-latin-700-normal.ttf]{SpaceGrotesk}
+\newfontfamily\ommono[Path=/home/claude/mt/fonts/,UprightFont=b612-mono-latin-400-normal.ttf,BoldFont=b612-mono-latin-700-normal.ttf]{B612Mono}
+\newfontfamily\omserif[Path=/home/claude/mt/fonts/,UprightFont=source-serif-4-latin-400-normal.ttf,ItalicFont=source-serif-4-latin-400-italic.ttf]{SourceSerif}
+\usepackage{tikz}\usetikzlibrary{calc}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx,booktabs,array,enumitem,caption,qrcode,needspace,marginnote}
+\newcolumntype{L}{>{\raggedright\arraybackslash\hspace{0pt}}X}\newcolumntype{P}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\usepackage{microtype}
+
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\numberwithin{figure}{section}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 2pt}
+\linespread{1.06}
+\setkomafont{section}{\Large\sffamily\bfseries\color{acc}}
+\setkomafont{subsection}{\large\sffamily\bfseries}
+\setkomafont{descriptionlabel}{\bfseries}
+\RedeclareSectionCommand[beforeskip=-4ex plus -1ex,afterskip=1.6ex]{section}
+\usepackage[headsepline=.4pt]{scrlayer-scrpage}
+\clearpairofpagestyles\automark[section]{section}
+\ihead{\small\sffamily AN 1 · Änderungsmaße}\ohead{\small\sffamily\rightmark}\cfoot{\small\pagemark}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enskip #1}}
+\setkomafont{pageheadfoot}{\normalfont\color{black!70}}
+% Umgebungen: wenige Formen. Definition/Satz mit Linie links, Zusammenfassung grau hinterlegt, alles andere ohne Rahmen.
+\newtheoremstyle{skript}{8pt}{8pt}{}{}{\bfseries}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptbsp}{8pt}{8pt}{}{}{\bfseries\color{acc}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptwarn}{8pt}{8pt}{}{}{\bfseries\color{warn}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{skript}
+\newtheorem{nr}{Nr}[section]
+\newtheorem{defn}[nr]{Definition}\newtheorem{satz}[nr]{Merke}\newtheorem{auf}[nr]{Aufgabe}
+\theoremstyle{skriptbsp}\newtheorem{bsp}[nr]{Beispiel}\newtheorem{weg}[nr]{Durchgerechnet}
+\theoremstyle{skriptwarn}\newtheorem{bem}[nr]{Achtung}\theoremstyle{skript}
+\newcommand{\idee}[1]{\par\smallskip\noindent\colorbox{amb!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{\color{amb!85!black}Idee.} #1}}\par\smallskip}
+\tcolorboxenvironment{defn}{blanker,colback=acc!4,borderline west={1.6pt}{0pt}{acc},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\tcolorboxenvironment{satz}{blanker,colback=amb!6,borderline west={1.6pt}{0pt}{amb},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\newtcolorbox{kurz}{colback=amb!7,colframe=amb!7,arc=0mm,boxsep=2mm,left=2mm,right=2mm,title={Das Wichtigste in Kürze},fonttitle=\sffamily\bfseries,coltitle=amb!80!black,colbacktitle=amb!7,attach title to upper={\par\smallskip},before skip=12pt,after skip=10pt}
+\newcommand{\gkrand}[2]{\marginnote{\raggedright\footnotesize\sffamily\textbf{\color{acc}#1}\par\smallskip\rmfamily\itshape\color{black!70}#2}}
+\newcommand{\warnrand}{\marginnote{\sffamily\bfseries\color{warn}\Large !}}
+\newcommand{\linien}[1]{\par\smallskip\foreach \n in {1,...,#1}{\vspace{6.5mm}\noindent\textcolor{black!25}{\rule{\linewidth}{.4pt}}\par}}
+\setlist{itemsep=2pt,topsep=4pt}
+\begin{document}
+
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[night] (current page.south west) rectangle (current page.north east);
+\begin{scope}[shift={($(current page.north west)+(10.2,-24.2)$)}]
+\draw[cy,dashed,line width=1pt] (0.00,0.00) -- (0.90,0.55);
+\draw[cy,dashed,line width=1pt] (0.90,0.55) -- (1.70,0.90);
+\draw[cy,dashed,line width=1pt] (1.70,0.90) -- (2.10,1.70);
+\draw[cy,dashed,line width=1pt] (2.10,1.70) -- (2.90,2.10);
+\draw[cy,dashed,line width=1pt] (2.90,2.10) -- (3.90,1.75);
+\draw[cy,dashed,line width=1pt] (3.90,1.75) -- (4.80,1.55);
+\draw[cy,dashed,line width=1pt] (4.80,1.55) -- (5.50,2.05);
+\draw[cy,dashed,line width=1pt] (5.50,2.05) -- (5.75,2.90);
+\draw[cy,dashed,line width=1pt] (5.75,2.90) -- (5.35,3.55);
+\draw[cy,dashed,line width=1pt] (5.35,3.55) -- (6.00,3.95);
+\draw[magenta!70!violet,line width=2.4pt] (6.00,3.95) -- (6.95,3.40);
+\draw[dim!70,line width=1pt] (6.95,3.40) -- (7.85,3.80);
+\draw[dim!70,line width=1pt] (7.85,3.80) -- (8.50,4.35);
+\draw[dim!70,line width=1pt] (8.50,4.35) -- (8.35,5.00);
+\draw[dim!70,line width=1pt] (8.35,5.00) -- (7.55,5.45);
+\draw[dim!70,line width=1pt] (7.55,5.45) -- (8.60,5.90);
+\fill[cy] (0.00,0.00) circle (3.2pt);
+\fill[cy] (0.90,0.55) circle (3.2pt);
+\fill[cy] (1.70,0.90) circle (3.2pt);
+\fill[cy] (2.10,1.70) circle (3.2pt);
+\fill[cy] (2.90,2.10) circle (3.2pt);
+\fill[cy] (3.90,1.75) circle (3.2pt);
+\fill[cy] (4.80,1.55) circle (3.2pt);
+\fill[cy] (5.50,2.05) circle (3.2pt);
+\fill[cy] (5.75,2.90) circle (3.2pt);
+\fill[cy] (5.35,3.55) circle (3.2pt);
+\fill[am] (6.00,3.95) circle (7pt);
+\fill[dim!80] (6.95,3.40) circle (3.2pt);
+\fill[dim!80] (7.85,3.80) circle (3.2pt);
+\fill[dim!80] (8.50,4.35) circle (3.2pt);
+\fill[dim!80] (8.35,5.00) circle (3.2pt);
+\fill[dim!80] (7.55,5.45) circle (3.2pt);
+\draw[cy,line width=1.2pt] (8.60,5.90) circle (6pt); \node[cy,font=\ommono\large,anchor=south west] at (8.90,6.00) {SRP};
+\end{scope}
+\node[anchor=north west,text=cy,font=\ommono\Large] at ($(current page.north west)+(2.4,-4.2)$) {MATURATRAINER MATHEMATIK \ \textperiodcentered\ \ LERNHEFT};
+\node[anchor=north west,text=am,font=\omtitle\bfseries\fontsize{110}{110}\selectfont] at ($(current page.north west)+(2.2,-5.2)$) {AN 1};
+\node[anchor=north west,text=white,font=\omtitle\bfseries\fontsize{38}{44}\selectfont,text width=16.5cm,align=left] (T) at ($(current page.north west)+(2.4,-10.6)$) {\hyphenpenalty=10000\exhyphenpenalty=10000 \mbox{Änderungsmaße}};
+\node[anchor=north west,text=white!80,font=\omserif\itshape\fontsize{18}{24}\selectfont,text width=13cm,align=left] at ($(T.south west)+(0,-0.5)$) {Alles ändert sich. Die Matura will nur wissen: um wie viel, und wie schnell?};
+\node[anchor=south west,text=white!75,font=\ommono\large] at ($(current page.south west)+(2.4,3.2)$) {Station 11 von 17 \ \textperiodcentered\ \ zum Lesen und Drucken};
+\node[anchor=south west,text=dim,font=\ommono\small] at ($(current page.south west)+(2.4,2.3)$) {OpenMath \textperiodcentered\ Dezember 2026};
+\end{tikzpicture}
+\end{titlepage}
+
+\section*{Worum es geht}Fast jede Größe ändert sich: Preise, Temperaturen, Wasserstände, Besucherzahlen. Die Matura fragt dabei immer dasselbe: Wie viel hat sich geändert, um wie viel Prozent, wie schnell im Schnitt und wie schnell genau jetzt? Und vor allem: Was bedeutet die Zahl in der Situation?
+
+\emph{Laut Grundkompetenzkatalog:} Der Fokus liegt auf dem Darstellen von Änderungen durch Differenzen, prozentuelle Veränderungen, Differenzen- und Differenzialquotienten, ganz besonders aber auf der Interpretation im jeweiligen Kontext.
+
+\begin{tabularx}{\linewidth}{@{}lL@{}}\textbf{\color{acc}AN 1.1} & absolute und relative (prozentuelle) Änderungsmaße unterscheiden und angemessen verwenden können\\[3pt]
+\textbf{\color{acc}AN 1.2} & den Zusammenhang Differenzenquotient (mittlere Änderungsrate) – Differenzialquotient („momentane“ bzw. lokale Änderungsrate) auf der Grundlage eines intuitiven Grenzwertbegriffs kennen und diese Konzepte (verbal sowie in formaler Schreibweise) auch kontextbezogen anwenden können\\[3pt]
+\textbf{\color{acc}AN 1.3} & den Differenzen- und Differenzialquotienten in verschiedenen Kontexten deuten und entsprechende Sachverhalte durch den Differenzen- bzw. Differenzialquotienten beschreiben können\\[3pt]\end{tabularx}
+\subsection*{Aufbau des Hefts}Jeder Abschnitt gehört zu einer Grundkompetenz, die am Rand steht. Er beginnt mit dem Ziel, erklärt den Stoff mit Definitionen und Beispielen und markiert typische Fehler mit einem Rufzeichen am Rand. Am Ende stehen das Wichtigste in Kürze und Aufgaben, die Lösungen folgen hinten im Heft.
+\renewcommand{\contentsname}{Inhalt}\setcounter{tocdepth}{1}\tableofcontents\clearpage
+\section{Absolut, relativ, Faktor}
+\emph{Ziel:}\gkrand{AN 1.1}{absolute und relative (prozentuelle) Änderungsmaße unterscheiden und angemessen verwenden können} Absolut in Euro, relativ in Prozent, als Faktor ein „mal“: drei Zahlen für dieselbe Änderung.
+
+\noindent\emph{Ein Kinoticket kostete 2020 noch 10~€, heute 12,50~€.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small]
+\draw[black!12] (0,0.000) -- (8.6,0.000); \node[left,text=black!60,font=\footnotesize] at (0,0.000) {0};
+\draw[black!12] (0,1.250) -- (8.6,1.250); \node[left,text=black!60,font=\footnotesize] at (0,1.250) {5};
+\draw[black!12] (0,2.500) -- (8.6,2.500); \node[left,text=black!60,font=\footnotesize] at (0,2.500) {10};
+\draw[black!12] (0,3.750) -- (8.6,3.750); \node[left,text=black!60,font=\footnotesize] at (0,3.750) {15};
+\draw[black!12] (0,5.000) -- (8.6,5.000); \node[left,text=black!60,font=\footnotesize] at (0,5.000) {20};
+\node[above,text=black!60,font=\footnotesize] at (0,5.150) {€};
+\fill[black!35] (1.6,0) rectangle (3.4,2.500); \node[above] at (2.5,2.500) {10 €};
+\fill[acc!80] (5.0,0) rectangle (6.8,3.125); \node[above] at (5.9,3.125) {12,50 €};
+\node[below,font=\footnotesize] at (2.5,0) {2020}; \node[below,font=\footnotesize] at (5.9,0) {2026}; \draw (0,0) -- (8.6,0);
+\draw[white,line width=.7pt] (1.6,0.625) -- (3.4,0.625);
+\draw[white,line width=.7pt] (1.6,1.250) -- (3.4,1.250);
+\draw[white,line width=.7pt] (1.6,1.875) -- (3.4,1.875);
+\draw[black!50,dashed] (3.4,2.500) -- (7.3,2.500);
+\draw[thick] (7.1,2.500) -- (7.3,2.500) -- (7.3,3.125) -- (7.1,3.125);
+\node[right,align=left,font=\footnotesize] at (7.35,2.812) {$+2{,}50$ €\\$=25\,\%$ von 10 €};
+\end{tikzpicture}\end{center}\caption{Der Ticketpreis als Säulen: Die Klammer zeigt die absolute Änderung, gemessen am Anfangswert ist sie ein Viertel, also 25~\%.}\end{figure}
+
+\begin{defn}[Drei Maße für eine Änderung von $f(a)$ auf $f(b)$]\hfill\par\nopagebreak
+\textbf{absolute Änderung}\quad Wie viel mehr oder weniger?\hfill{\small\color{black!65}Einheit der Größe, z. B. €}\nopagebreak\[f(b)-f(a)\]
+\textbf{relative Änderung}\quad Um wie viel Prozent?\hfill{\small\color{black!65}ohne Einheit, meist in \%}\nopagebreak\[\dfrac{f(b)-f(a)}{f(a)}\]
+\textbf{Änderungsfaktor}\quad Mit welcher Zahl wurde multipliziert?\hfill{\small\color{black!65}ohne Einheit}\nopagebreak\[\dfrac{f(b)}{f(a)}\]
+
+Zusammenhang: relative Änderung = Änderungsfaktor $-\,1$. Beim Ticket: $\frac{12{,}5}{10}=1{,}25$, also $+25\,\%$.
+\end{defn}
+\begin{bem}[Der Bezugswert ist immer der Anfangswert]\warnrand Von 10~€ auf 12,50~€ sind $+25\,\%$. Zurück von 12,50~€ auf 10~€ sind es aber nur $-20\,\%$, denn jetzt ist 12,50~€ der Anfangswert: $\frac{-2{,}5}{12{,}5}=-0{,}2$.\end{bem}
+\begin{bem}[Prozent und Prozentpunkte]\warnrand Ein Zinssatz steigt von 2~\% auf 3~\%. Absolut ist das ein Plus von \textbf{1 Prozentpunkt}, relativ ein Plus von \textbf{50~\%}, weil $\frac{1}{2}=0{,}5$.\end{bem}
+\begin{bsp}[Deutung im Kontext]
+\emph{Im Kontext:} „Der Ticketpreis ist von 2020 bis 2026 um 2,50~€ gestiegen, das sind 25~\% des Preises von 2020.“\par
+\emph{Zu wenig:} „Die Änderung beträgt 2,5.“ Ohne Größe, Zeitraum und Einheit weiß niemand, was sich geändert hat.\end{bsp}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Die absolute Änderung $f(b)-f(a)$ hat die Einheit der Größe.
+\item Die relative Änderung $\frac{f(b)-f(a)}{f(a)}$ bezieht sich immer auf den Anfangswert und wird meist in Prozent angegeben.
+\item Der Änderungsfaktor ist $\frac{f(b)}{f(a)}$, die relative Änderung ist Faktor minus 1.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:1}
+Der Preis einer Jahreskarte stieg von 380~€ auf 418~€. Berechnen Sie die absolute und die relative Änderung.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:2}
+Eine Aktie verliert zuerst 20~\% ihres Werts und gewinnt danach 20~\%. Ist sie wieder so viel wert wie am Anfang? Begründen Sie.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:3}
+Die Arbeitslosenquote sinkt von 6,0~\% auf 5,4~\%. Geben Sie die Änderung in Prozentpunkten und in Prozent an.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 22.09.2026, Aufgabe 13]\label{auf:4}
+Für eine Funktion $f$ gilt im Intervall $[a;b]$: Die absolute Änderung ist 2, die relative Änderung ist 0,5. Ermitteln Sie $f(a)$ und $f(b)$.\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Von der Sekante zur Tangente}
+\emph{Ziel:}\gkrand{AN 1.2}{den Zusammenhang Differenzenquotient (mittlere Änderungsrate) – Differenzialquotient („momentane“ bzw. lokale Änderungsrate) auf der Grundlage eines intuitiven Grenzwertbegriffs kennen und diese Konzepte (verbal sowie in formaler Schreibweise) auch kontextbezogen anwenden können} Die Sekante gibt die mittlere Rate, die Tangente die momentane. Wird $h$ winzig, wird aus der einen die andere.
+
+\noindent\emph{Eine Skifahrerin ist beim Start der Messung schon mit 2~m/s unterwegs und wird schneller. $s(t)=0{,}4\,t^2+2\,t$ ist ihr Weg in Metern nach $t$ Sekunden. Wie schnell ist sie genau nach 4 Sekunden?}\par
+\begin{figure}[h!]\begin{center}\begin{minipage}[c]{0.66\linewidth}\begin{tikzpicture}[font=\small]
+\draw[black!10] (0.894,0) -- (0.894,4.600); \node[below,font=\footnotesize] at (0.894,0) {1};
+\draw[black!10] (1.788,0) -- (1.788,4.600); \node[below,font=\footnotesize] at (1.788,0) {2};
+\draw[black!10] (2.682,0) -- (2.682,4.600); \node[below,font=\footnotesize] at (2.682,0) {3};
+\draw[black!10] (3.576,0) -- (3.576,4.600); \node[below,font=\footnotesize] at (3.576,0) {4};
+\draw[black!10] (4.471,0) -- (4.471,4.600); \node[below,font=\footnotesize] at (4.471,0) {5};
+\draw[black!10] (5.365,0) -- (5.365,4.600); \node[below,font=\footnotesize] at (5.365,0) {6};
+\draw[black!10] (6.259,0) -- (6.259,4.600); \node[below,font=\footnotesize] at (6.259,0) {7};
+\draw[black!10] (7.153,0) -- (7.153,4.600); \node[below,font=\footnotesize] at (7.153,0) {8};
+\draw[black!10] (0,1.000) -- (7.600,1.000); \node[left,font=\footnotesize] at (0,1.000) {10};
+\draw[black!10] (0,2.000) -- (7.600,2.000); \node[left,font=\footnotesize] at (0,2.000) {20};
+\draw[black!10] (0,3.000) -- (7.600,3.000); \node[left,font=\footnotesize] at (0,3.000) {30};
+\draw[black!10] (0,4.000) -- (7.600,4.000); \node[left,font=\footnotesize] at (0,4.000) {40};
+\draw[->] (0,0) -- (7.800,0) node[above left,font=\footnotesize] {$t$ in s}; \draw[->] (0,0) -- (0,4.800) node[below right,font=\footnotesize] {$s(t)$ in m};
+\begin{scope}\clip (0,0) rectangle (7.600,4.600);
+\draw[acc,line width=1.4pt] (0.000,0.000) -- (0.094,0.021) -- (0.188,0.044) -- (0.282,0.067) -- (0.376,0.091) -- (0.469,0.116) -- (0.563,0.142) -- (0.657,0.169) -- (0.751,0.196) -- (0.845,0.225) -- (0.939,0.254) -- (1.033,0.284) -- (1.127,0.316) -- (1.220,0.348) -- (1.314,0.380) -- (1.408,0.414) -- (1.502,0.449) -- (1.596,0.484) -- (1.690,0.521) -- (1.784,0.558) -- (1.878,0.596) -- (1.972,0.635) -- (2.065,0.675) -- (2.159,0.716) -- (2.253,0.758) -- (2.347,0.801) -- (2.441,0.844) -- (2.535,0.888) -- (2.629,0.934) -- (2.723,0.980) -- (2.816,1.027) -- (2.910,1.075) -- (3.004,1.124) -- (3.098,1.173) -- (3.192,1.224) -- (3.286,1.275) -- (3.380,1.328) -- (3.474,1.381) -- (3.568,1.435) -- (3.661,1.490) -- (3.755,1.546) -- (3.849,1.602) -- (3.943,1.660) -- (4.037,1.718) -- (4.131,1.778) -- (4.225,1.838) -- (4.319,1.899) -- (4.412,1.961) -- (4.506,2.024) -- (4.600,2.088) -- (4.694,2.152) -- (4.788,2.218) -- (4.882,2.284) -- (4.976,2.352) -- (5.070,2.420) -- (5.164,2.489) -- (5.257,2.559) -- (5.351,2.630) -- (5.445,2.702) -- (5.539,2.774) -- (5.633,2.848) -- (5.727,2.922) -- (5.821,2.997) -- (5.915,3.073) -- (6.008,3.150) -- (6.102,3.228) -- (6.196,3.307) -- (6.290,3.387) -- (6.384,3.467) -- (6.478,3.549) -- (6.572,3.631) -- (6.666,3.714) -- (6.760,3.798) -- (6.853,3.883) -- (6.947,3.969) -- (7.041,4.056) -- (7.135,4.143) -- (7.229,4.232) -- (7.323,4.321) -- (7.417,4.411) -- (7.511,4.502);
+\draw[black!55,thick,dashed] (0.447,-0.940) -- (7.511,4.432); \fill[black!55] (7.153,4.160) circle (2pt);
+\draw[black!40,thick,dashed] (0.447,-0.660) -- (7.511,4.080); \fill[black!40] (5.365,2.640) circle (2pt);
+\draw[black!28,thick,dashed] (0.447,-0.520) -- (7.511,3.904); \fill[black!28] (4.471,2.000) circle (2pt);
+\draw[black,thick] (0.894,-0.120) -- (6.974,3.416);
+\end{scope}\fill[white] (3.576,1.440) circle (2.6pt); \draw[thick] (3.576,1.440) circle (2.6pt);
+\end{tikzpicture}\end{minipage}\hfill\begin{minipage}[c]{0.32\linewidth}\footnotesize \begin{tabular}{@{}r@{\quad}l@{}}\toprule $h$ & $\frac{s(4+h)-s(4)}{h}$\\\midrule $4$ & $6{,}8$ \\ $2$ & $6$ \\ $1$ & $5{,}6$ \\ $0{,}5$ & $5{,}4$ \\ $0{,}1$ & $5{,}24$ \\ $0{,}01$ & $5{,}204$ \\\midrule $h\to 0$ & $5{,}2$\\\bottomrule\end{tabular}\end{minipage}\end{center}\caption{Je kleiner $h$, desto näher liegt die Sekante an der Tangente. Die Differenzenquotienten nähern sich $s'(4)=5{,}2$ m/s.}\end{figure}
+
+\begin{defn}[Zwei Änderungsraten]\hfill\par\nopagebreak
+\textbf{Differenzenquotient}\quad mittlere Änderungsrate im Intervall\hfill{\small\color{black!65}Steigung der Sekante}\nopagebreak\[\dfrac{f(b)-f(a)}{b-a}=\dfrac{f(x+h)-f(x)}{h}\]
+\textbf{Differenzialquotient}\quad momentane Änderungsrate an der Stelle $x$\hfill{\small\color{black!65}Steigung der Tangente}\nopagebreak\[f'(x)=\lim\limits_{h\to 0}\dfrac{f(x+h)-f(x)}{h}\]
+\textbf{mit $x\to x_0$}\quad dieselbe Grenze, anders geschrieben: Setzt man $x=x_0+h$, ist der Nenner $x-x_0=h$, und $x\to x_0$ heißt $h\to 0$.\hfill{\small\color{black!65}beide Schreibweisen kommen in der Matura vor}\nopagebreak\[f'(x_0)=\lim\limits_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0}\]
+
+Einheit beider Raten: Einheit der Größe pro Einheit der Variablen, hier m pro s.
+\end{defn}
+\begin{bem}[Zwei Stellen oder eine?]\warnrand Der Differenzenquotient braucht ein Intervall, also zwei Stellen. $\frac{f(5)-f(2)}{3}$ ist die mittlere Änderungsrate in $[2;5]$ und \textbf{nicht} die Änderungsrate an der Stelle 3,5. Der Differenzialquotient gehört zu genau einer Stelle.\end{bem}
+\begin{bem}[Ohne Nenner keine Rate]\warnrand $f(b)-f(a)$ ist eine absolute Änderung in der Einheit der Größe. Erst durch $b-a$ geteilt wird daraus eine Rate „pro Zeiteinheit“.\end{bem}
+\begin{weg}[Eine Rate aus zwei Angaben]
+Von 0 Uhr bis 24 Uhr betrug der Differenzenquotient der Temperatur $T$ genau 0,1~°C/h. Um 12 Uhr war es um 9~°C wärmer als um 0 Uhr. Berechnen Sie den Differenzenquotienten im Intervall $[12;24]$.\idee{Aus jeder Rate wird zuerst eine Gesamtänderung. Änderungen lassen sich addieren und subtrahieren, Raten nicht.}\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=4pt]\item $T(24)-T(0)=0{,}1\cdot 24=2{,}4$\hfill{\small\color{black!60}Rate mal Dauer}
+\item $T(12)-T(0)=9$\hfill{\small\color{black!60}aus der Angabe}
+\item $T(24)-T(12)=2{,}4-9=-6{,}6$\hfill{\small\color{black!60}Differenz der Änderungen}
+\item $\frac{-6{,}6}{12}=-0{,}55$\hfill{\small\color{black!60}durch die Dauer teilen}\end{enumerate}\textbf{Ergebnis.} $-0{,}55$ °C/h: Am Nachmittag und in der Nacht kühlt es im Schnitt um 0,55~°C pro Stunde ab (SRP 13.01.2026, Aufgabe 14).\end{weg}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Differenzenquotient = mittlere Änderungsrate = Steigung der Sekante, gehört zu einem Intervall.
+\item Differenzialquotient = momentane Änderungsrate = Steigung der Tangente, gehört zu einer Stelle.
+\item $f'(x)=\lim\limits_{h\to 0}\frac{f(x+h)-f(x)}{h}$. Einheit beider Raten: Einheit der Größe pro Einheit der Variablen.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:5}
+Was bedeutet welcher Ausdruck? $s(t)$ ist der Weg in m nach $t$ Sekunden. Ordnen Sie jedem Ausdruck die passende Bedeutung aus A bis F zu.\par\smallskip
+\begin{tabular}{@{}lc@{}}$\displaystyle s(6)-s(2)$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle \dfrac{s(6)-s(2)}{4}$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle s'(6)$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle \dfrac{s(6)-s(2)}{s(2)}$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]\end{tabular}\par\smallskip{\small\begin{tabularx}{\linewidth}{@{}lL@{}}A & Weg nach 6 Sekunden\\[2pt]
+B & Weg zwischen der 2. und der 6. Sekunde, in m\\[2pt]
+C & mittlere Geschwindigkeit zwischen der 2. und der 6. Sekunde, in m/s\\[2pt]
+D & Geschwindigkeit genau nach 6 Sekunden, in m/s\\[2pt]
+E & relative Zunahme des Wegs von der 2. bis zur 6. Sekunde\\[2pt]
+F & Beschleunigung nach 6 Sekunden\\[2pt]\end{tabularx}}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:6}
+Gegeben ist $f(x)=x^2$. Berechnen Sie den Differenzenquotienten im Intervall $[1;3]$ und ermitteln Sie $f'(1)$ über den Grenzwert.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:7}
+$H(t)$ ist die Höhe einer Pflanze in cm nach $t$ Tagen. Schreiben Sie formal an: (a) die mittlere Wachstumsgeschwindigkeit in den ersten 10 Tagen, (b) die Wachstumsgeschwindigkeit am 10. Tag.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 22.09.2026, Aufgabe 14]\label{auf:8}
+$T(t)$ ist die Wassertemperatur eines Sees in °C, $t$ die Zeit in h ab 0:00 Uhr. Stellen Sie einen Term für die mittlere Änderungsrate der Wassertemperatur von 12:00 Uhr bis 15:30 Uhr auf.\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Deuten im Kontext}
+\emph{Ziel:}\gkrand{AN 1.3}{den Differenzen- und Differenzialquotienten in verschiedenen Kontexten deuten und entsprechende Sachverhalte durch den Differenzen- bzw. Differenzialquotienten beschreiben können} Ein guter Antwortsatz hat fünf Bausteine: Zeit, Größe, Art, Wert mit Einheit, Richtung.
+
+\noindent\emph{Eine Zahl ist noch keine Antwort.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small]
+\draw[black!10] (1.190,0) -- (1.190,4.800); \node[below,font=\footnotesize] at (1.190,0) {1};
+\draw[black!10] (2.381,0) -- (2.381,4.800); \node[below,font=\footnotesize] at (2.381,0) {2};
+\draw[black!10] (3.571,0) -- (3.571,4.800); \node[below,font=\footnotesize] at (3.571,0) {3};
+\draw[black!10] (4.762,0) -- (4.762,4.800); \node[below,font=\footnotesize] at (4.762,0) {4};
+\draw[black!10] (5.952,0) -- (5.952,4.800); \node[below,font=\footnotesize] at (5.952,0) {5};
+\draw[black!10] (7.143,0) -- (7.143,4.800); \node[below,font=\footnotesize] at (7.143,0) {6};
+\draw[black!10] (8.333,0) -- (8.333,4.800); \node[below,font=\footnotesize] at (8.333,0) {7};
+\draw[black!10] (9.524,0) -- (9.524,4.800); \node[below,font=\footnotesize] at (9.524,0) {8};
+\draw[black!10] (0,0.686) -- (10.000,0.686); \node[left,font=\footnotesize] at (0,0.686) {80};
+\draw[black!10] (0,2.057) -- (10.000,2.057); \node[left,font=\footnotesize] at (0,2.057) {120};
+\draw[black!10] (0,3.429) -- (10.000,3.429); \node[left,font=\footnotesize] at (0,3.429) {160};
+\draw[black!10] (0,4.800) -- (10.000,4.800); \node[left,font=\footnotesize] at (0,4.800) {200};
+\draw[->] (0,0) -- (10.200,0) node[above left,font=\footnotesize] {$t$ in min}; \draw[->] (0,0) -- (0,5.000) node[below right,font=\footnotesize] {$V(t)$ in L};
+\begin{scope}\clip (0,0) rectangle (10.000,4.800);
+\draw[acc,line width=1.4pt] (0.000,4.183) -- (0.119,4.101) -- (0.238,4.020) -- (0.357,3.941) -- (0.476,3.862) -- (0.595,3.784) -- (0.714,3.708) -- (0.833,3.632) -- (0.952,3.557) -- (1.071,3.484) -- (1.190,3.411) -- (1.310,3.340) -- (1.429,3.269) -- (1.548,3.200) -- (1.667,3.132) -- (1.786,3.064) -- (1.905,2.998) -- (2.024,2.933) -- (2.143,2.868) -- (2.262,2.805) -- (2.381,2.743) -- (2.500,2.682) -- (2.619,2.621) -- (2.738,2.562) -- (2.857,2.504) -- (2.976,2.447) -- (3.095,2.391) -- (3.214,2.336) -- (3.333,2.282) -- (3.452,2.229) -- (3.571,2.177) -- (3.690,2.126) -- (3.810,2.076) -- (3.929,2.027) -- (4.048,1.980) -- (4.167,1.933) -- (4.286,1.887) -- (4.405,1.842) -- (4.524,1.799) -- (4.643,1.756) -- (4.762,1.714) -- (4.881,1.674) -- (5.000,1.634) -- (5.119,1.595) -- (5.238,1.558) -- (5.357,1.521) -- (5.476,1.486) -- (5.595,1.451) -- (5.714,1.418) -- (5.833,1.386) -- (5.952,1.354) -- (6.071,1.324) -- (6.190,1.295) -- (6.310,1.266) -- (6.429,1.239) -- (6.548,1.213) -- (6.667,1.188) -- (6.786,1.163) -- (6.905,1.140) -- (7.024,1.118) -- (7.143,1.097) -- (7.262,1.077) -- (7.381,1.058) -- (7.500,1.040) -- (7.619,1.023) -- (7.738,1.007) -- (7.857,0.992) -- (7.976,0.978) -- (8.095,0.965) -- (8.214,0.954) -- (8.333,0.943) -- (8.452,0.933) -- (8.571,0.924) -- (8.690,0.917) -- (8.810,0.910) -- (8.929,0.904) -- (9.048,0.900) -- (9.167,0.896) -- (9.286,0.893) -- (9.405,0.892) -- (9.524,0.891);
+\draw[black!55,thick,dashed] (0.595,3.360) -- (8.929,0.480); \fill[black!55] (2.381,2.743) circle (2pt) (7.143,1.097) circle (2pt);
+\draw[black,thick] (1.667,3.000) -- (5.476,1.354);
+\end{scope}\fill[white] (3.571,2.177) circle (2.6pt); \draw[thick] (3.571,2.177) circle (2.6pt);
+\node[anchor=west,font=\footnotesize,align=left] at (3.810,4.046) {gestrichelt: mittlere Rate in $[2;6]$, $-12$ L/min\\durchgezogen: momentane Rate bei $t=3$, $-15$ L/min};
+\end{tikzpicture}\end{center}\caption{Wasser fließt aus einer Badewanne. Die Sekante gehört zur mittleren Änderungsrate zwischen der 2. und 6. Minute, die Tangente zur momentanen Änderungsrate nach 3 Minuten.}\end{figure}
+\begin{bsp}[Vier Änderungsmaße, vier Sätze]
+$V(t)$ ist das Wasservolumen in einer Badewanne in Litern, $t$ die Zeit in Minuten; $V(2)=140$, $V(6)=92$, $V'(3)=-15$.
+
+\begin{tabularx}{\linewidth}{@{}P{2.3cm}C{3.6cm}L@{}}\toprule Maß & Rechnung & Antwortsatz\\\midrule
+absolut & $\displaystyle V(6)-V(2)=-48$ & Zwischen der 2. und der 6. Minute nimmt das Wasservolumen in der Badewanne um 48 L ab.\\[5pt]
+relativ & $\displaystyle \frac{V(6)-V(2)}{V(2)}\approx -34{,}3\,\%$ & Zwischen der 2. und der 6. Minute nimmt das Wasservolumen in der Badewanne um rund 34,3 \% ab.\\[5pt]
+mittlere Rate & $\displaystyle \frac{V(6)-V(2)}{6-2}=-12$ & Zwischen der 2. und der 6. Minute nimmt das Wasservolumen in der Badewanne durchschnittlich um 12 L pro Minute ab.\\[5pt]
+momentane Rate & $\displaystyle V'(3)=-15$ & Drei Minuten nach Beobachtungsbeginn nimmt das Wasservolumen in der Badewanne momentan um 15 L pro Minute ab.\\[5pt]\bottomrule\end{tabularx}
+\end{bsp}
+\begin{satz}[Satzmuster für $f(t)$, eine Größe zur Zeit $t$]\hfill\par\nopagebreak
+\textbf{absolut}\quad Von $a$ bis $b$ nimmt [Größe] um … [Einheit] zu.\nopagebreak\[f(b)-f(a)\]
+\textbf{relativ}\quad Von $a$ bis $b$ nimmt [Größe] um … \% zu.\nopagebreak\[\dfrac{f(b)-f(a)}{f(a)}\]
+\textbf{mittlere Rate}\quad Von $a$ bis $b$ nimmt [Größe] durchschnittlich um … [Einheit] pro [Zeiteinheit] zu.\nopagebreak\[\dfrac{f(b)-f(a)}{b-a}\]
+\textbf{momentane Rate}\quad Zum Zeitpunkt $t$ nimmt [Größe] momentan um … [Einheit] pro [Zeiteinheit] zu.\nopagebreak\[f'(t)\]
+
+Bei negativen Werten heißt es „nimmt … ab“. Das Minuszeichen steckt dann im Wort.
+\end{satz}
+\begin{bem}[Momentan heißt nicht „in der nächsten Stunde“]\warnrand $N'(2)=500$ Bakterien pro Stunde heißt nicht, dass in der dritten Stunde genau 500 dazukommen. Es ist eine Momentaufnahme wie der Tacho: Würde die Zunahme ab jetzt gleich bleiben, kämen 500 pro Stunde dazu.\end{bem}
+\begin{bem}[Keine Fachwörter im Antwortsatz]\warnrand „Die Steigung von $V$ bei 3 ist $-15$“ stimmt, ist aber keine Deutung. Im Kontext kommen weder Funktionsnamen noch Wörter wie Steigung oder Ableitung vor.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Ein Antwortsatz im Kontext nennt die Größe, wann, die Art der Änderung, den Wert mit Einheit und die Richtung.
+\item Raten haben die Einheit „… pro …“, Gesamtänderungen nicht.
+\item Funktionsnamen und Wörter wie Steigung oder Ableitung gehören nicht in den Antwortsatz.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:9}
+$K(x)$ sind die Kosten in € für die Produktion von $x$ Stück. Interpretieren Sie $K'(500)=1{,}2$ im gegebenen Kontext.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:10}
+$N(t)$ ist die Anzahl der Personen in einem Museum, $t$ die Zeit in Stunden ab 9 Uhr. Beschreiben Sie mithilfe von $N$: „Zwischen 10 und 12 Uhr nahm die Anzahl der Personen durchschnittlich um 40 Personen pro Stunde zu.“\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:11}
+$W(t)$ ist das Wasservolumen eines Stausees in Millionen m³, $t$ die Zeit in Monaten. Interpretieren Sie $\frac{W(6)-W(0)}{W(0)}=-0{,}15$ im Kontext.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 11.05.2026, Aufgabe 15]\label{auf:12}
+$s(t)$ ist der Weg in km, den Mara bis zum Zeitpunkt $t$ mit dem Auto zurückgelegt hat ($t$ in h, $0<t_1<4$). Ergänzen Sie den Satz.\par\smallskip Mit [\,$s'(t_1)$\,/\,$s''(t_1)$\,/\,$s'''(t_1)$\,] wird die Momentanbeschleunigung zum Zeitpunkt $t_1$ ermittelt. Mit $\dfrac{s'(t_1)-s'(0)}{t_1-0}$ wird [\,die mittlere Beschleunigung\,/\,die mittlere Geschwindigkeit\,/\,der zurückgelegte Weg\,] im Zeitintervall $[0;t_1]$ ermittelt.\par\smallskip{\small\emph{Streichen Sie das Falsche weg.}}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 17.09.2021, Aufgabe 13]\label{auf:13}
+$T(t)$ ist die Temperatur eines Körpers in °C nach $t$ Stunden. Es gilt $T'(1)=-15$. Kreuzen Sie die beiden zutreffenden Aussagen an.\par\smallskip{\centering \includegraphics[width=0.86\linewidth]{/home/claude/mt/gk/tex/abb/2021-09-lern-13-0.pdf}\par}\par\smallskip\emph{2 Antworten sind richtig.}\begin{itemize}[label={\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{.7em}\hspace{.7em}}},leftmargin=1.8em]\item Zum Zeitpunkt $t=2$ ist die momentane Änderungsrate kleiner als $-15$ °C/h.\item Eine Stunde nach Beginn ist die Temperatur um 15~°C niedriger als zum Zeitpunkt $t=0$.\item Zum Zeitpunkt $t=1$ beträgt die momentane Änderungsrate $-15$ °C/h.\item Es gilt $\dfrac{T(3)-T(1)}{2}>-15$.\item In der ersten Stunde beträgt die durchschnittliche Abkühlungsgeschwindigkeit 15~°C/h.\end{itemize}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:14}
+$A(t)$ ist die Menge eines Wirkstoffs im Blut in Milligramm, $t$ die Zeit in Stunden nach der Einnahme. Interpretieren Sie $A^\prime(5)=-8$ im gegebenen Kontext.\linien{3}\end{auf}
+\clearpage\section{Zusammenfassung}\gkrand{AN 1}{alle Grundkompetenzen dieses Hefts}
+\begin{tabularx}{\linewidth}{@{}P{3.3cm}C{3.4cm}P{3.2cm}L@{}}\toprule \textbf{Maß} & \textbf{Formel} & \textbf{Frage} & \textbf{Einheit}\\\midrule
+absolute Änderung & $\displaystyle f(b)-f(a)$ & Wie viel? & Einheit der Größe\\[8pt]
+relative Änderung & $\displaystyle \frac{f(b)-f(a)}{f(a)}$ & Wie viel Prozent? & ohne, in \%\\[8pt]
+Änderungsfaktor & $\displaystyle \frac{f(b)}{f(a)}$ & Womit multipliziert? & ohne\\[8pt]
+Differenzenquotient & $\displaystyle \frac{f(b)-f(a)}{b-a}$ & Wie schnell im Schnitt? & Einheit pro Zeiteinheit\\[8pt]
+Differenzialquotient & $\displaystyle f'(x)$ & Wie schnell genau jetzt? & Einheit pro Zeiteinheit\\[8pt]\bottomrule\end{tabularx}
+\paragraph{AN 1.1 Absolut, relativ, Faktor} Die absolute Änderung $f(b)-f(a)$ hat die Einheit der Größe. Die relative Änderung $\frac{f(b)-f(a)}{f(a)}$ bezieht sich immer auf den Anfangswert und wird meist in Prozent angegeben. Der Änderungsfaktor ist $\frac{f(b)}{f(a)}$, die relative Änderung ist Faktor minus 1.
+\paragraph{AN 1.2 Von der Sekante zur Tangente} Differenzenquotient = mittlere Änderungsrate = Steigung der Sekante, gehört zu einem Intervall. Differenzialquotient = momentane Änderungsrate = Steigung der Tangente, gehört zu einer Stelle. $f'(x)=\lim\limits_{h\to 0}\frac{f(x+h)-f(x)}{h}$. Einheit beider Raten: Einheit der Größe pro Einheit der Variablen.
+\paragraph{AN 1.3 Deuten im Kontext} Ein Antwortsatz im Kontext nennt die Größe, wann, die Art der Änderung, den Wert mit Einheit und die Richtung. Raten haben die Einheit „… pro …“, Gesamtänderungen nicht. Funktionsnamen und Wörter wie Steigung oder Ableitung gehören nicht in den Antwortsatz.
+\clearpage\section*{Lösungen der Aufgaben}\addcontentsline{toc}{section}{Lösungen der Aufgaben}\markright{Lösungen}
+\textbf{Aufgabe \ref{auf:1}}\quad Absolut: $418-380=38$, also $+38$ €. Relativ: $\frac{38}{380}=0{,}1$, also $+10\,\%$.\par\smallskip
+\textbf{Aufgabe \ref{auf:2}}\quad Nein. $0{,}8\cdot 1{,}2=0{,}96$, die Aktie liegt 4~\% unter dem Anfangswert. Die 20~\% Gewinn beziehen sich auf den bereits kleineren Wert.\par\smallskip
+\textbf{Aufgabe \ref{auf:3}}\quad Absolut $-0{,}6$ Prozentpunkte, relativ $\frac{-0{,}6}{6}=-0{,}1$, also $-10\,\%$.\par\smallskip
+\textbf{Aufgabe \ref{auf:4}}\quad Relativ: $\frac{2}{f(a)}=0{,}5$, also $f(a)=4$. Dann $f(b)=4+2=6$.\par\smallskip
+\textbf{Aufgabe \ref{auf:5}}\quad $s(6)-s(2)\to$ B, $\tfrac{s(6)-s(2)}{4}\to$ C, $s'(6)\to$ D, $\tfrac{s(6)-s(2)}{s(2)}\to$ E\par\smallskip
+\textbf{Aufgabe \ref{auf:6}}\quad Differenzenquotient: $\frac{9-1}{2}=4$. Grenzwert: $\frac{(1+h)^2-1}{h}=\frac{2h+h^2}{h}=2+h\to 2$, also $f'(1)=2$.\par\smallskip
+\textbf{Aufgabe \ref{auf:7}}\quad (a) $\frac{H(10)-H(0)}{10}$ in cm pro Tag. (b) $H'(10)$ in cm pro Tag.\par\smallskip
+\textbf{Aufgabe \ref{auf:8}}\quad $\frac{T(15{,}5)-T(12)}{3{,}5}$. Achtung: 15:30 Uhr ist $t=15{,}5$. Mit „15:30“ im Term gibt es laut Korrekturheft keinen Punkt.\par\smallskip
+\textbf{Aufgabe \ref{auf:9}}\quad Bei einer Produktion von 500 Stück steigen die Kosten pro zusätzlichem Stück momentan um rund 1,20~€.\par\smallskip
+\textbf{Aufgabe \ref{auf:10}}\quad $\frac{N(3)-N(1)}{2}=40$, denn 10 Uhr ist $t=1$ und 12 Uhr ist $t=3$.\par\smallskip
+\textbf{Aufgabe \ref{auf:11}}\quad In den ersten sechs Monaten nahm das Wasservolumen des Stausees um 15~\% ab.\par\smallskip
+\textbf{Aufgabe \ref{auf:12}}\quad $s'$ ist die Geschwindigkeit, $s''$ die Beschleunigung. Der Bruch enthält zwei Geschwindigkeiten: Änderung der Geschwindigkeit pro Zeit ist die mittlere Beschleunigung.\par\smallskip
+\textbf{Aufgabe \ref{auf:13}}\quad $T'(1)=-15$ ist die momentane Änderungsrate nach einer Stunde: $-15$ °C/h. Danach fällt die Kurve flacher, die mittlere Änderungsrate von 1 bis 3 ist also größer als $-15$.\par\smallskip
+\textbf{Aufgabe \ref{auf:14}}\quad Fünf Stunden nach der Einnahme nimmt die Wirkstoffmenge im Blut momentan um 8~mg pro Stunde ab.\par\smallskip
+\end{document}

@@ -1,0 +1,372 @@
+\documentclass[a4paper,11pt,headings=standardclasses,numbers=noenddot]{scrartcl}
+\usepackage[left=24mm,textwidth=128mm,marginparsep=7mm,marginparwidth=38mm,top=26mm,bottom=28mm,headsep=9mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usepackage{unicode-math}
+\usepackage{newunicodechar}\newunicodechar{σ}{\ensuremath{\sigma}}\newunicodechar{μ}{\ensuremath{\mu}}\newunicodechar{≠}{\ensuremath{\neq}}\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\setmathfont{latinmodern-math.otf}
+\usepackage[provide=*,ngerman]{babel}
+\usepackage{xcolor}
+\definecolor{acc}{HTML}{1E4A7A}\definecolor{warn}{HTML}{8E2B23}\definecolor{amb}{HTML}{B8690A}\definecolor{night}{HTML}{0C1220}\definecolor{cy}{HTML}{5CE1E6}\definecolor{am}{HTML}{E08A12}\definecolor{dim}{HTML}{8A97AD}
+\newfontfamily\omtitle[Path=/home/claude/mt/fonts/,UprightFont=space-grotesk-latin-500-normal.ttf,BoldFont=space-grotesk-latin-700-normal.ttf]{SpaceGrotesk}
+\newfontfamily\ommono[Path=/home/claude/mt/fonts/,UprightFont=b612-mono-latin-400-normal.ttf,BoldFont=b612-mono-latin-700-normal.ttf]{B612Mono}
+\newfontfamily\omserif[Path=/home/claude/mt/fonts/,UprightFont=source-serif-4-latin-400-normal.ttf,ItalicFont=source-serif-4-latin-400-italic.ttf]{SourceSerif}
+\usepackage{tikz}\usetikzlibrary{calc}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx,booktabs,array,enumitem,caption,qrcode,needspace,marginnote}
+\newcolumntype{L}{>{\raggedright\arraybackslash\hspace{0pt}}X}\newcolumntype{P}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\usepackage{microtype}
+
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\numberwithin{figure}{section}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 2pt}
+\linespread{1.06}
+\setkomafont{section}{\Large\sffamily\bfseries\color{acc}}
+\setkomafont{subsection}{\large\sffamily\bfseries}
+\setkomafont{descriptionlabel}{\bfseries}
+\RedeclareSectionCommand[beforeskip=-4ex plus -1ex,afterskip=1.6ex]{section}
+\usepackage[headsepline=.4pt]{scrlayer-scrpage}
+\clearpairofpagestyles\automark[section]{section}
+\ihead{\small\sffamily WS 2 · Wahrscheinlichkeitsrechnung}\ohead{\small\sffamily\rightmark}\cfoot{\small\pagemark}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enskip #1}}
+\setkomafont{pageheadfoot}{\normalfont\color{black!70}}
+% Umgebungen: wenige Formen. Definition/Satz mit Linie links, Zusammenfassung grau hinterlegt, alles andere ohne Rahmen.
+\newtheoremstyle{skript}{8pt}{8pt}{}{}{\bfseries}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptbsp}{8pt}{8pt}{}{}{\bfseries\color{acc}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptwarn}{8pt}{8pt}{}{}{\bfseries\color{warn}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{skript}
+\newtheorem{nr}{Nr}[section]
+\newtheorem{defn}[nr]{Definition}\newtheorem{satz}[nr]{Merke}\newtheorem{auf}[nr]{Aufgabe}
+\theoremstyle{skriptbsp}\newtheorem{bsp}[nr]{Beispiel}\newtheorem{weg}[nr]{Durchgerechnet}
+\theoremstyle{skriptwarn}\newtheorem{bem}[nr]{Achtung}\theoremstyle{skript}
+\newcommand{\idee}[1]{\par\smallskip\noindent\colorbox{amb!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{\color{amb!85!black}Idee.} #1}}\par\smallskip}
+\tcolorboxenvironment{defn}{blanker,colback=acc!4,borderline west={1.6pt}{0pt}{acc},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\tcolorboxenvironment{satz}{blanker,colback=amb!6,borderline west={1.6pt}{0pt}{amb},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\newtcolorbox{kurz}{colback=amb!7,colframe=amb!7,arc=0mm,boxsep=2mm,left=2mm,right=2mm,title={Das Wichtigste in Kürze},fonttitle=\sffamily\bfseries,coltitle=amb!80!black,colbacktitle=amb!7,attach title to upper={\par\smallskip},before skip=12pt,after skip=10pt}
+\newcommand{\gkrand}[2]{\marginnote{\raggedright\footnotesize\sffamily\textbf{\color{acc}#1}\par\smallskip\rmfamily\itshape\color{black!70}#2}}
+\newcommand{\warnrand}{\marginnote{\sffamily\bfseries\color{warn}\Large !}}
+\newcommand{\linien}[1]{\par\smallskip\foreach \n in {1,...,#1}{\vspace{6.5mm}\noindent\textcolor{black!25}{\rule{\linewidth}{.4pt}}\par}}
+\setlist{itemsep=2pt,topsep=4pt}
+\begin{document}
+
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[night] (current page.south west) rectangle (current page.north east);
+\begin{scope}[shift={($(current page.north west)+(10.2,-24.2)$)}]
+\draw[cy,dashed,line width=1pt] (0.00,0.00) -- (0.90,0.55);
+\draw[cy,dashed,line width=1pt] (0.90,0.55) -- (1.70,0.90);
+\draw[cy,dashed,line width=1pt] (1.70,0.90) -- (2.10,1.70);
+\draw[cy,dashed,line width=1pt] (2.10,1.70) -- (2.90,2.10);
+\draw[cy,dashed,line width=1pt] (2.90,2.10) -- (3.90,1.75);
+\draw[cy,dashed,line width=1pt] (3.90,1.75) -- (4.80,1.55);
+\draw[cy,dashed,line width=1pt] (4.80,1.55) -- (5.50,2.05);
+\draw[cy,dashed,line width=1pt] (5.50,2.05) -- (5.75,2.90);
+\draw[cy,dashed,line width=1pt] (5.75,2.90) -- (5.35,3.55);
+\draw[cy,dashed,line width=1pt] (5.35,3.55) -- (6.00,3.95);
+\draw[cy,dashed,line width=1pt] (6.00,3.95) -- (6.95,3.40);
+\draw[cy,dashed,line width=1pt] (6.95,3.40) -- (7.85,3.80);
+\draw[cy,dashed,line width=1pt] (7.85,3.80) -- (8.50,4.35);
+\draw[cy,dashed,line width=1pt] (8.50,4.35) -- (8.35,5.00);
+\draw[cy,dashed,line width=1pt] (8.35,5.00) -- (7.55,5.45);
+\draw[magenta!70!violet,line width=2.4pt] (7.55,5.45) -- (8.60,5.90);
+\fill[cy] (0.00,0.00) circle (3.2pt);
+\fill[cy] (0.90,0.55) circle (3.2pt);
+\fill[cy] (1.70,0.90) circle (3.2pt);
+\fill[cy] (2.10,1.70) circle (3.2pt);
+\fill[cy] (2.90,2.10) circle (3.2pt);
+\fill[cy] (3.90,1.75) circle (3.2pt);
+\fill[cy] (4.80,1.55) circle (3.2pt);
+\fill[cy] (5.50,2.05) circle (3.2pt);
+\fill[cy] (5.75,2.90) circle (3.2pt);
+\fill[cy] (5.35,3.55) circle (3.2pt);
+\fill[cy] (6.00,3.95) circle (3.2pt);
+\fill[cy] (6.95,3.40) circle (3.2pt);
+\fill[cy] (7.85,3.80) circle (3.2pt);
+\fill[cy] (8.50,4.35) circle (3.2pt);
+\fill[cy] (8.35,5.00) circle (3.2pt);
+\fill[am] (7.55,5.45) circle (7pt);
+\draw[cy,line width=1.2pt] (8.60,5.90) circle (6pt); \node[cy,font=\ommono\large,anchor=south west] at (8.90,6.00) {SRP};
+\end{scope}
+\node[anchor=north west,text=cy,font=\ommono\Large] at ($(current page.north west)+(2.4,-4.2)$) {MATURATRAINER MATHEMATIK \ \textperiodcentered\ \ LERNHEFT};
+\node[anchor=north west,text=am,font=\omtitle\bfseries\fontsize{110}{110}\selectfont] at ($(current page.north west)+(2.2,-5.2)$) {WS 2};
+\node[anchor=north west,text=white,font=\omtitle\bfseries\fontsize{38}{44}\selectfont,text width=16.5cm,align=left] (T) at ($(current page.north west)+(2.4,-10.6)$) {\hyphenpenalty=10000\exhyphenpenalty=10000 \mbox{Wahrscheinlichkeitsrechnung}};
+\node[anchor=north west,text=white!80,font=\omserif\itshape\fontsize{18}{24}\selectfont,text width=13cm,align=left] at ($(T.south west)+(0,-0.5)$) {Wer richtig zählt, muss nicht raten.};
+\node[anchor=south west,text=white!75,font=\ommono\large] at ($(current page.south west)+(2.4,3.2)$) {Station 16 von 17 \ \textperiodcentered\ \ zum Lesen und Drucken};
+\node[anchor=south west,text=dim,font=\ommono\small] at ($(current page.south west)+(2.4,2.3)$) {OpenMath \textperiodcentered\ Dezember 2026};
+\end{tikzpicture}
+\end{titlepage}
+
+\section*{Worum es geht}In fast jeder Matura steht eine Aufgabe, in der eine Wahrscheinlichkeit auszurechnen ist: zwei Würfel, eine Urne, eine Lotterie, eine Umfrage. Dafür reichen wenige Werkzeuge. Man zählt günstige und mögliche Ausgänge, multipliziert entlang eines Pfads, addiert verschiedene Pfade und rechnet über das Gegenereignis, wenn das kürzer ist.
+
+\emph{Laut Grundkompetenzkatalog:} Grundraum und Ereignisse angeben, relative Häufigkeit als Schätzwert, Laplace-Wahrscheinlichkeit, Additions- und Multiplikationsregel, Binomialkoeffizienten.
+
+\begin{tabularx}{\linewidth}{@{}lL@{}}\textbf{\color{acc}WS 2.1} & Grundraum (Menge der möglichen Versuchsausgänge) und Ereignisse in angemessenen Situationen verbal bzw. formal angeben können\\[3pt]
+\textbf{\color{acc}WS 2.2} & relative Häufigkeit als Schätzwert von Wahrscheinlichkeit verwenden und anwenden können\\[3pt]
+\textbf{\color{acc}WS 2.3} & Wahrscheinlichkeiten unter der Verwendung der Laplace-Annahme (Laplace-Wahrscheinlichkeit) berechnen und interpretieren können, Additionsregel und Multiplikationsregel anwenden und interpretieren können\\[3pt]
+\textbf{\color{acc}WS 2.4} & Binomialkoeffizienten berechnen und interpretieren können\\[3pt]\end{tabularx}
+\subsection*{Aufbau des Hefts}Jeder Abschnitt gehört zu einer Grundkompetenz, die am Rand steht. Er beginnt mit dem Ziel, erklärt den Stoff mit Definitionen und Beispielen und markiert typische Fehler mit einem Rufzeichen am Rand. Am Ende stehen das Wichtigste in Kürze und Aufgaben, die Lösungen folgen hinten im Heft.
+\renewcommand{\contentsname}{Inhalt}\setcounter{tocdepth}{1}\tableofcontents\clearpage
+\section{Grundraum und Ereignisse}
+\emph{Ziel:}\gkrand{WS 2.1}{Grundraum (Menge der möglichen Versuchsausgänge) und Ereignisse in angemessenen Situationen verbal bzw. formal angeben können} Ein Ereignis ist eine Auswahl aus allen Ausgängen, sein Gegenereignis ist der ganze Rest.
+
+\noindent\emph{Bei zwei Würfeln gibt es 36 gleich wahrscheinliche Paare, wenn man die Würfel unterscheidet.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\scriptsize,x=0.62cm,y=0.5cm]
+\node at (1,0.2) {1}; \node at (-0.3,-1) {1};
+\draw[black!25] (0.55,-1.42) rectangle (1.45,-0.58); \node[text=black!45] at (1,-1) {1|1};
+\draw[black!25] (1.55,-1.42) rectangle (2.45,-0.58); \node[text=black!45] at (2,-1) {1|2};
+\draw[black!25] (2.55,-1.42) rectangle (3.45,-0.58); \node[text=black!45] at (3,-1) {1|3};
+\draw[black!25] (3.55,-1.42) rectangle (4.45,-0.58); \node[text=black!45] at (4,-1) {1|4};
+\draw[black!25] (4.55,-1.42) rectangle (5.45,-0.58); \node[text=black!45] at (5,-1) {1|5};
+\draw[amb,fill=amb!25,line width=.9pt] (5.55,-1.42) rectangle (6.45,-0.58); \node at (6,-1) {1|6};
+\node at (2,0.2) {2}; \node at (-0.3,-2) {2};
+\draw[black!25] (0.55,-2.42) rectangle (1.45,-1.58); \node[text=black!45] at (1,-2) {2|1};
+\draw[black!25] (1.55,-2.42) rectangle (2.45,-1.58); \node[text=black!45] at (2,-2) {2|2};
+\draw[black!25] (2.55,-2.42) rectangle (3.45,-1.58); \node[text=black!45] at (3,-2) {2|3};
+\draw[black!25] (3.55,-2.42) rectangle (4.45,-1.58); \node[text=black!45] at (4,-2) {2|4};
+\draw[amb,fill=amb!25,line width=.9pt] (4.55,-2.42) rectangle (5.45,-1.58); \node at (5,-2) {2|5};
+\draw[black!25] (5.55,-2.42) rectangle (6.45,-1.58); \node[text=black!45] at (6,-2) {2|6};
+\node at (3,0.2) {3}; \node at (-0.3,-3) {3};
+\draw[black!25] (0.55,-3.42) rectangle (1.45,-2.58); \node[text=black!45] at (1,-3) {3|1};
+\draw[black!25] (1.55,-3.42) rectangle (2.45,-2.58); \node[text=black!45] at (2,-3) {3|2};
+\draw[black!25] (2.55,-3.42) rectangle (3.45,-2.58); \node[text=black!45] at (3,-3) {3|3};
+\draw[amb,fill=amb!25,line width=.9pt] (3.55,-3.42) rectangle (4.45,-2.58); \node at (4,-3) {3|4};
+\draw[black!25] (4.55,-3.42) rectangle (5.45,-2.58); \node[text=black!45] at (5,-3) {3|5};
+\draw[black!25] (5.55,-3.42) rectangle (6.45,-2.58); \node[text=black!45] at (6,-3) {3|6};
+\node at (4,0.2) {4}; \node at (-0.3,-4) {4};
+\draw[black!25] (0.55,-4.42) rectangle (1.45,-3.58); \node[text=black!45] at (1,-4) {4|1};
+\draw[black!25] (1.55,-4.42) rectangle (2.45,-3.58); \node[text=black!45] at (2,-4) {4|2};
+\draw[amb,fill=amb!25,line width=.9pt] (2.55,-4.42) rectangle (3.45,-3.58); \node at (3,-4) {4|3};
+\draw[black!25] (3.55,-4.42) rectangle (4.45,-3.58); \node[text=black!45] at (4,-4) {4|4};
+\draw[black!25] (4.55,-4.42) rectangle (5.45,-3.58); \node[text=black!45] at (5,-4) {4|5};
+\draw[black!25] (5.55,-4.42) rectangle (6.45,-3.58); \node[text=black!45] at (6,-4) {4|6};
+\node at (5,0.2) {5}; \node at (-0.3,-5) {5};
+\draw[black!25] (0.55,-5.42) rectangle (1.45,-4.58); \node[text=black!45] at (1,-5) {5|1};
+\draw[amb,fill=amb!25,line width=.9pt] (1.55,-5.42) rectangle (2.45,-4.58); \node at (2,-5) {5|2};
+\draw[black!25] (2.55,-5.42) rectangle (3.45,-4.58); \node[text=black!45] at (3,-5) {5|3};
+\draw[black!25] (3.55,-5.42) rectangle (4.45,-4.58); \node[text=black!45] at (4,-5) {5|4};
+\draw[black!25] (4.55,-5.42) rectangle (5.45,-4.58); \node[text=black!45] at (5,-5) {5|5};
+\draw[black!25] (5.55,-5.42) rectangle (6.45,-4.58); \node[text=black!45] at (6,-5) {5|6};
+\node at (6,0.2) {6}; \node at (-0.3,-6) {6};
+\draw[amb,fill=amb!25,line width=.9pt] (0.55,-6.42) rectangle (1.45,-5.58); \node at (1,-6) {6|1};
+\draw[black!25] (1.55,-6.42) rectangle (2.45,-5.58); \node[text=black!45] at (2,-6) {6|2};
+\draw[black!25] (2.55,-6.42) rectangle (3.45,-5.58); \node[text=black!45] at (3,-6) {6|3};
+\draw[black!25] (3.55,-6.42) rectangle (4.45,-5.58); \node[text=black!45] at (4,-6) {6|4};
+\draw[black!25] (4.55,-6.42) rectangle (5.45,-5.58); \node[text=black!45] at (5,-6) {6|5};
+\draw[black!25] (5.55,-6.42) rectangle (6.45,-5.58); \node[text=black!45] at (6,-6) {6|6};
+\node[anchor=west,font=\small] at (7,-2.5) {Augensumme 7};\node[anchor=west,font=\small] at (7,-3.5) {$P=\frac{6}{36}=\frac{1}{6}$};
+\node[font=\scriptsize] at (3.5,0.9) {2.\ Würfel}; \node[font=\scriptsize,rotate=90] at (-1,-3.5) {1.\ Würfel};
+\end{tikzpicture}\end{center}\caption{Grundraum zweier Würfel mit dem Ereignis „Augensumme 7“: 6 von 36 Feldern.}\end{figure}
+
+\begin{defn}[Begriffe]\hfill\par\nopagebreak
+\textbf{Grundraum}\quad Menge aller möglichen Ausgänge\nopagebreak\[\Omega\]
+\textbf{Ereignis}\quad Teilmenge des Grundraums\nopagebreak\[E\subseteq\Omega\]
+\textbf{Gegenereignis}\quad alle Ausgänge, die nicht in $E$ liegen\nopagebreak\[\overline{E}=\Omega\setminus E\]
+\textbf{Gegenteil von „mindestens“}\quad „mindestens eine“ ↔ „keine“, „höchstens eine“ ↔ „mindestens zwei“\par\smallskip
+\end{defn}
+\begin{bem}[„Höchstens“ und „mindestens“]\warnrand Das Gegenteil von „höchstens eine rote Karte“ ist „beide rot“, nicht „keine rote“. Schreiben Sie im Zweifel alle Ausgänge auf und streichen Sie die günstigen weg (SRP 22.09.2026, Aufgabe 21).\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Der Grundraum enthält alle möglichen Ausgänge, bei zwei Würfeln 36 Paare.
+\item Ein Ereignis ist eine Teilmenge des Grundraums.
+\item Das Gegenereignis enthält genau die Ausgänge, die nicht im Ereignis liegen. „Höchstens eine“ hat als Gegenteil „mindestens zwei“.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:1}
+Was ist das Gegenereignis? Ein Würfel wird dreimal geworfen. Ordnen Sie jedem Ereignis sein Gegenereignis aus A bis F zu.\par\smallskip
+\begin{tabular}{@{}lc@{}}$\displaystyle \text{mindestens ein Sechser}$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle \text{höchstens ein Sechser}$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle \text{genau ein Sechser}$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle \text{nur Sechser}$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]\end{tabular}\par\smallskip{\small\begin{tabularx}{\linewidth}{@{}lL@{}}A & genau zwei Sechser\\[2pt]
+B & kein Sechser\\[2pt]
+C & genau drei Sechser\\[2pt]
+D & mindestens zwei Sechser\\[2pt]
+E & mindestens ein Wurf ist kein Sechser\\[2pt]
+F & kein Sechser oder mindestens zwei Sechser\\[2pt]\end{tabularx}}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:2}
+Eine Münze wird dreimal geworfen. Geben Sie den Grundraum an und das Ereignis „genau zweimal Kopf“.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:3}
+Es werden zwei Karten gezogen. $E$: „höchstens eine Karte ist rot“. Beschreiben Sie das Gegenereignis in Worten.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 10.01.2024, Aufgabe 21 (zum Ankreuzen)]\label{auf:4}
+Eine Münze wird dreimal geworfen ($K$ Kopf, $Z$ Zahl), ein Ausgang ist etwa $ZKK$. $E$ ist das Ereignis „der 2. Wurf ergibt $Z$“. Welche Menge ist $E$?\par\smallskip\emph{Eine Antwort ist richtig.}\begin{itemize}[label={\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{.7em}\hspace{.7em}}},leftmargin=1.8em]\item $\{KZK\}$\item $\{KZK,\ KZZ,\ ZZK,\ ZZZ\}$\item $\{KZK,\ KZZ,\ ZZK\}$\item $\{ZKK,\ ZKZ,\ ZZK,\ ZZZ\}$\item $\{KKZ,\ KZZ,\ ZKZ,\ ZZZ\}$\end{itemize}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Relative Häufigkeit als Schätzwert}
+\emph{Ziel:}\gkrand{WS 2.2}{relative Häufigkeit als Schätzwert von Wahrscheinlichkeit verwenden und anwenden können} Unbekannte Wahrscheinlichkeiten schätzt man mit der relativen Häufigkeit, und je mehr Daten, desto besser.
+
+\noindent\emph{Ein Reißnagel landet auf dem Rücken oder auf der Seite. Anders als beim Würfel kennt niemand die Wahrscheinlichkeit.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small]
+\draw[black!10] (0,0.00) -- (10.00,0.00); \node[left,font=\scriptsize] at (0,0.00) {0};
+\draw[black!10] (0,0.90) -- (10.00,0.90); \node[left,font=\scriptsize] at (0,0.90) {0{,}25};
+\draw[black!10] (0,1.80) -- (10.00,1.80); \node[left,font=\scriptsize] at (0,1.80) {0{,}5};
+\draw[black!10] (0,2.70) -- (10.00,2.70); \node[left,font=\scriptsize] at (0,2.70) {0{,}75};
+\draw[black!10] (0,3.60) -- (10.00,3.60); \node[left,font=\scriptsize] at (0,3.60) {1};
+\node[below,font=\scriptsize] at (1.00,0) {1};
+\node[below,font=\scriptsize] at (3.47,0) {10};
+\node[below,font=\scriptsize] at (6.68,0) {100};
+\node[below,font=\scriptsize] at (10.00,0) {1000};
+\draw[->] (0,0) -- (10.20,0) node[right,font=\scriptsize] {$n$};
+\draw[acc,line width=.9pt] (1.003,3.600) -- (1.590,3.600) -- (2.007,2.400) -- (2.330,2.700) -- (2.593,2.880) -- (2.817,3.000) -- (3.010,3.086) -- (3.180,3.150) -- (3.333,3.200) -- (3.471,3.240) -- (3.597,3.273) -- (3.713,3.300) -- (3.820,3.323) -- (3.920,3.086) -- (4.013,3.120) -- (4.101,3.150) -- (4.184,2.965) -- (4.262,2.800) -- (4.336,2.842) -- (4.407,2.880) -- (4.474,2.743) -- (4.538,2.782) -- (4.600,2.661) -- (4.659,2.700) -- (4.716,2.736) -- (4.771,2.769) -- (4.823,2.800) -- (4.874,2.700) -- (4.923,2.731) -- (4.970,2.760) -- (5.016,2.671) -- (5.061,2.700) -- (5.104,2.727) -- (5.146,2.753) -- (5.187,2.777) -- (5.227,2.800) -- (5.265,2.724) -- (5.303,2.747) -- (5.339,2.769) -- (5.375,2.790) -- (5.410,2.810) -- (5.444,2.829) -- (5.477,2.763) -- (5.510,2.700) -- (5.542,2.720) -- (5.573,2.739) -- (5.603,2.757) -- (5.633,2.700) -- (5.662,2.645) -- (5.691,2.664) -- (5.719,2.612) -- (5.747,2.631) -- (5.774,2.649) -- (5.800,2.600) -- (5.826,2.618) -- (5.852,2.636) -- (5.877,2.653) -- (5.902,2.607) -- (5.926,2.563) -- (5.950,2.580) -- (6.064,2.548) -- (6.230,2.416) -- (6.378,2.400) -- (6.513,2.427) -- (6.636,2.412) -- (6.750,2.434) -- (6.855,2.453) -- (6.954,2.380) -- (7.045,2.428) -- (7.132,2.470) -- (7.213,2.483) -- (7.291,2.518) -- (7.364,2.504) -- (7.434,2.492) -- (7.500,2.420) -- (7.564,2.432) -- (7.625,2.425) -- (7.683,2.382) -- (7.740,2.343) -- (7.794,2.323) -- (7.846,2.288) -- (7.896,2.287) -- (7.945,2.300) -- (7.992,2.313) -- (8.038,2.339) -- (8.082,2.350) -- (8.125,2.360) -- (8.166,2.357) -- (8.207,2.342) -- (8.246,2.352) -- (8.285,2.313) -- (8.322,2.300) -- (8.358,2.321) -- (8.394,2.320) -- (8.429,2.329) -- (8.462,2.317) -- (8.495,2.305) -- (8.528,2.304) -- (8.559,2.332) -- (8.590,2.349) -- (8.621,2.347) -- (8.650,2.345) -- (8.679,2.343) -- (8.708,2.333) -- (8.736,2.340) -- (8.763,2.355) -- (8.790,2.378) -- (8.817,2.376) -- (8.843,2.365) -- (8.868,2.347) -- (8.893,2.323) -- (8.918,2.321) -- (8.942,2.313) -- (8.966,2.312) -- (8.989,2.303) -- (9.013,2.317) -- (9.035,2.316) -- (9.058,2.308) -- (9.080,2.314) -- (9.101,2.306) -- (9.123,2.319) -- (9.144,2.311) -- (9.164,2.310) -- (9.185,2.316) -- (9.205,2.308) -- (9.225,2.295) -- (9.245,2.301) -- (9.264,2.300) -- (9.283,2.300) -- (9.302,2.316) -- (9.321,2.321) -- (9.339,2.320) -- (9.357,2.320) -- (9.375,2.313) -- (9.393,2.307) -- (9.410,2.301) -- (9.428,2.295) -- (9.445,2.310) -- (9.461,2.304) -- (9.478,2.304) -- (9.495,2.303) -- (9.511,2.302) -- (9.527,2.302) -- (9.543,2.306) -- (9.559,2.296) -- (9.574,2.295) -- (9.590,2.300) -- (9.605,2.299) -- (9.620,2.299) -- (9.635,2.293) -- (9.650,2.293) -- (9.665,2.288) -- (9.679,2.283) -- (9.694,2.287) -- (9.708,2.287) -- (9.722,2.291) -- (9.736,2.278) -- (9.750,2.286) -- (9.763,2.286) -- (9.777,2.277) -- (9.790,2.277) -- (9.804,2.280) -- (9.817,2.288) -- (9.830,2.292) -- (9.843,2.296) -- (9.856,2.299) -- (9.868,2.299) -- (9.881,2.298) -- (9.894,2.302) -- (9.906,2.298) -- (9.918,2.290) -- (9.930,2.289) -- (9.942,2.293) -- (9.954,2.292) -- (9.966,2.299) -- (9.978,2.303) -- (9.990,2.309) -- (10.000,2.311);
+\node[anchor=north east,fill=white,draw=black!20,inner sep=3pt,font=\footnotesize] at (10.00,1.15) {$n=1000$: $h=0{,}642$};
+\end{tikzpicture}\end{center}\caption{Relative Häufigkeit für „Rücken“ nach $n$ Würfen. Sie pendelt sich ein.}\end{figure}
+
+\begin{bem}[Der richtige Nenner]\warnrand Gezählt wird gegen alle Beobachtungen. Bei „Physik gewählt“ steht im Nenner die Zahl aller Schülerinnen, also auch derer, die Physik gewählt haben (SRP 17.09.2025, Aufgabe 22).\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Relative Häufigkeit: Anzahl der günstigen Fälle durch Anzahl aller Fälle.
+\item Bei vielen Versuchen liegt sie meist nahe an der Wahrscheinlichkeit, bei wenigen schwankt sie stark.
+\item Im Nenner stehen alle Beobachtungen, nicht nur die anderen Gruppen.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:5}
+Ein Reißnagel landete bei 500 Würfen 312-mal auf dem Rücken. Schätzen Sie die Wahrscheinlichkeit für „Rücken“.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:6}
+Bei einer Zählung wurden 120 Amseln, 80 Meisen und 300 andere Vögel gesehen. Schätzen Sie die Wahrscheinlichkeit, dass ein zufällig beobachteter Vogel eine Meise ist.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 13.01.2026, Aufgabe 21]\label{auf:7}
+Bei einer Vogelzählung wurden 17\,427 Amseln, 9\,958 Meisen und 83\,580 andere Vögel gezählt. Schätzen Sie die Wahrscheinlichkeit, dass ein zufällig ausgewählter gezählter Vogel eine Amsel ist (auf drei Dezimalstellen).\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Laplace und Pfadregeln}
+\emph{Ziel:}\gkrand{WS 2.3}{Wahrscheinlichkeiten unter der Verwendung der Laplace-Annahme (Laplace-Wahrscheinlichkeit) berechnen und interpretieren können, Additionsregel und Multiplikationsregel anwenden und interpretieren können} Entlang eines Pfades wird multipliziert, verschiedene Pfade werden addiert, und ohne Zurücklegen wird der Nenner kleiner.
+
+\noindent\emph{In der Urne liegen 4 rote und 2 blaue Kugeln. Es wird zweimal gezogen.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small,x=1.6cm,y=0.9cm]
+\fill (0,0) circle (2pt);
+\draw[amb,line width=1.2pt] (0,0) -- (2,1.5) node[midway,above,font=\scriptsize] {$\frac{4}{6}$};
+\fill[red!65] (2,1.5) circle (4pt);
+\draw[amb,line width=1.2pt] (0,0) -- (2,-1.5) node[midway,below,font=\scriptsize] {$\frac{2}{6}$};
+\fill[blue!55] (2,-1.5) circle (4pt);
+\draw[amb,line width=1.2pt] (2,1.5) -- (4,2.3) node[midway,above,font=\scriptsize] {$\frac{3}{5}$};
+\fill[red!65] (4,2.3) circle (3.5pt); \node[right] at (4.1,2.3) {RR};
+\draw[black!45] (2,1.5) -- (4,0.8) node[midway,above,font=\scriptsize] {$\frac{2}{5}$};
+\fill[blue!55] (4,0.8) circle (3.5pt); \node[right] at (4.1,0.8) {RB};
+\draw[black!45] (2,-1.5) -- (4,-0.8) node[midway,above,font=\scriptsize] {$\frac{4}{5}$};
+\fill[red!65] (4,-0.8) circle (3.5pt); \node[right] at (4.1,-0.8) {BR};
+\draw[amb,line width=1.2pt] (2,-1.5) -- (4,-2.3) node[midway,above,font=\scriptsize] {$\frac{1}{5}$};
+\fill[blue!55] (4,-2.3) circle (3.5pt); \node[right] at (4.1,-2.3) {BB};
+\node[anchor=west] at (4.7,0) {$\frac{4}{6}\cdot\frac{3}{5}+\frac{2}{6}\cdot\frac{1}{5}=\frac{7}{15}$};
+\end{tikzpicture}\end{center}\caption{Zweimal ziehen ohne Zurücklegen aus 4 roten und 2 blauen Kugeln: Pfade für „gleiche Farbe“.}\end{figure}
+
+\begin{defn}[Regeln]\hfill\par\nopagebreak
+\textbf{Laplace}\quad nur bei gleich wahrscheinlichen Ausgängen\nopagebreak\[P(E)=\frac{\text{Anzahl günstiger Ausgänge}}{\text{Anzahl möglicher Ausgänge}}\]
+\textbf{Multiplikationsregel}\quad entlang eines Pfads. $P(B\mid A)$ steht auf dem zweiten Ast: die Wahrscheinlichkeit für $B$, wenn $A$ schon eingetreten ist\nopagebreak\[P(A\ \text{und dann}\ B)=P(A)\cdot P(B\mid A)\]
+\textbf{Additionsregel}\quad Pfade, die zu $E$ gehören\nopagebreak\[P(E)=P(\text{Pfad}_1)+P(\text{Pfad}_2)+\ldots\]
+\textbf{Gegenereignis}\quad oft kürzer bei „mindestens einer“\nopagebreak\[P(E)=1-P(\overline{E})\]
+\end{defn}
+\begin{bem}[Reihenfolge vergessen]\warnrand „Genau eine gerade Zahl bei drei Würfen“ hat drei Pfade: g u u, u g u, u u g. Wer nur einen rechnet, bekommt $\frac{1}{8}$ statt $\frac{3}{8}$ (SRP 11.05.2026, Aufgabe 23).\end{bem}
+\begin{weg}[Zwei Zahlen fehlen noch]
+Bei einer Lotterie wurden aus 45 Kugeln schon vier Zahlen gezogen. Ein Spieler braucht noch genau die 5 und die 27 als fünfte und sechste Zahl. Wie groß ist die Wahrscheinlichkeit dafür?\idee{Es sind noch 41 Kugeln da. Die fünfte muss eine der beiden sein, die sechste dann genau die andere.}\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=4pt]\item fünfte Zahl: $\frac{2}{41}$\hfill{\small\color{black!60}5 oder 27}
+\item sechste Zahl: $\frac{1}{40}$\hfill{\small\color{black!60}genau die andere}
+\item $\frac{2}{41}\cdot\frac{1}{40}=\frac{1}{820}$\hfill{\small\color{black!60}Pfadregel}\end{enumerate}\textbf{Ergebnis.} $P=\frac{1}{820}\approx 0{,}12\,\%$ (SRP 22.09.2026, Aufgabe 22).\end{weg}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Laplace: günstige durch mögliche Ausgänge, wenn alle gleich wahrscheinlich sind.
+\item Entlang eines Pfads multiplizieren, verschiedene Pfade addieren.
+\item Ohne Zurücklegen ändern sich Zähler und Nenner beim zweiten Zug.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:8}
+In einer Urne sind 4 rote und 2 blaue Kugeln. Es werden zwei ohne Zurücklegen gezogen. Wie groß ist die Wahrscheinlichkeit für zwei gleichfarbige Kugeln?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:9}
+Ein Würfel wird dreimal geworfen. Wie groß ist die Wahrscheinlichkeit für mindestens einen Sechser?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 11.05.2026, Aufgabe 23]\label{auf:10}
+Ein fairer Würfel wird dreimal geworfen. Berechnen Sie die Wahrscheinlichkeit, dass dabei genau einmal eine gerade Augenzahl kommt.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 17.09.2025, Aufgabe 28 b1]\label{auf:11}
+Patrick würfelt. Zeigt der erste Wurf 5 oder 6, zählt dieser Wert. Sonst würfelt er genau noch einmal, und der zweite Wurf zählt. Berechnen Sie $P(X\ge 5)$.\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Binomialkoeffizienten}
+\emph{Ziel:}\gkrand{WS 2.4}{Binomialkoeffizienten berechnen und interpretieren können} (n über k) zählt, auf wie viele Arten man k Plätze aus n auswählen kann, wenn die Reihenfolge egal ist.
+
+\noindent\emph{Bei 5 Würfen mit genau 2 Treffern gibt es mehrere Reihenfolgen. Wie viele, sagt der Binomialkoeffizient.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\scriptsize,x=0.42cm,y=0.42cm]
+\draw[amb,fill=amb!30] (0.0,0.0) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (1.0,0.0) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (2.0,0.0) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (3.0,0.0) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (4.0,0.0) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (7.0,0.0) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (8.0,0.0) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (9.0,0.0) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (10.0,0.0) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (11.0,0.0) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (0.0,-1.3) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (1.0,-1.3) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (2.0,-1.3) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (3.0,-1.3) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (4.0,-1.3) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (7.0,-1.3) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (8.0,-1.3) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (9.0,-1.3) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (10.0,-1.3) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (11.0,-1.3) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (0.0,-2.6) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (1.0,-2.6) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (2.0,-2.6) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (3.0,-2.6) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (4.0,-2.6) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (7.0,-2.6) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (8.0,-2.6) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (9.0,-2.6) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (10.0,-2.6) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (11.0,-2.6) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (0.0,-3.9) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (1.0,-3.9) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (2.0,-3.9) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (3.0,-3.9) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (4.0,-3.9) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (7.0,-3.9) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (8.0,-3.9) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (9.0,-3.9) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (10.0,-3.9) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (11.0,-3.9) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (0.0,-5.2) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (1.0,-5.2) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (2.0,-5.2) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (3.0,-5.2) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (4.0,-5.2) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (7.0,-5.2) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (8.0,-5.2) rectangle +(0.85,0.85);
+\draw[acc!60,fill=acc!6] (9.0,-5.2) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (10.0,-5.2) rectangle +(0.85,0.85);
+\draw[amb,fill=amb!30] (11.0,-5.2) rectangle +(0.85,0.85);
+\node[anchor=west,font=\small] at (15,-2.5) {$\binom{5}{2}=10$};
+\end{tikzpicture}\end{center}\caption{Alle 10 Möglichkeiten, 2 von 5 Plätzen zu markieren: $\binom{5}{2}=10$.}\end{figure}
+
+\begin{defn}[Binomialkoeffizient]\hfill\par\nopagebreak
+\textbf{Bedeutung}\quad Anzahl der Möglichkeiten, $k$ von $n$ Plätzen auszuwählen, wenn die Reihenfolge egal ist\hfill{\small\color{black!65}gelesen: $n$ über $k$}\nopagebreak\[\binom{n}{k}\]
+\textbf{Beispiel}\quad 5 Würfe, genau 2 Treffer: Die Treffer können auf 10 verschiedene Arten verteilt sein.\nopagebreak\[\binom{5}{2}=10\]
+\textbf{Symmetrie}\quad $k$ auswählen ist dasselbe wie $n-k$ weglassen\nopagebreak\[\binom{n}{k}=\binom{n}{n-k}\]
+\textbf{Technologie}\quad GeoGebra: \texttt{\small BinomialKoeffizient(n, k)} oder \texttt{\small nCr(n, k)}\par\smallskip
+
+In der Binomialverteilung (WS 3.2) zählt $\binom{n}{k}$ die Pfade mit genau $k$ Treffern.
+\end{defn}
+\begin{bem}[Reihenfolge zählt nicht]\warnrand $\binom{n}{k}$ zählt Auswahlen ohne Reihenfolge. Werden 3 Plätze für Gold, Silber und Bronze vergeben, ist die Reihenfolge wichtig, dann sind es $n\cdot(n-1)\cdot(n-2)$ Möglichkeiten.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item $\binom{n}{k}$ zählt, wie viele Möglichkeiten es gibt, $k$ von $n$ Dingen auszuwählen, ohne Reihenfolge.
+\item $\binom{n}{k}=\binom{n}{n-k}$: $k$ auswählen ist dasselbe wie $n-k$ weglassen.
+\item GeoGebra: \texttt{\small BinomialKoeffizient(n, k)} oder \texttt{\small nCr(n, k)}.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:12}
+Aus 20 Personen werden 3 für ein Komitee ausgewählt. Wie viele Möglichkeiten gibt es?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:13}
+Erklären Sie, warum $\binom{10}{7}=\binom{10}{3}$ gilt.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[zum Üben]\label{auf:14}
+Aus einer Klasse mit 24 Schülerinnen und Schülern werden 4 für einen Wettbewerb ausgewählt. Wie viele Möglichkeiten gibt es?\linien{2}\end{auf}
+\clearpage\section{Zusammenfassung}\gkrand{WS 2}{alle Grundkompetenzen dieses Hefts}
+\begin{tabularx}{\linewidth}{@{}P{2.6cm}C{4.6cm}P{3.0cm}L@{}}\toprule \textbf{Begriff} & \textbf{Formel} & \textbf{Bedeutung} & \textbf{Hinweis}\\\midrule
+Laplace & $\displaystyle P=\frac{\text{günstig}}{\text{möglich}}$ & gleich wahrscheinliche Ausgänge & \\[8pt]
+Pfadregel & $\displaystyle P(A)\cdot P(B\mid A)$ & entlang multiplizieren & \\[8pt]
+Summenregel & $\displaystyle P(\text{Pfad}_1)+P(\text{Pfad}_2)$ & Pfade addieren & \\[8pt]
+Gegenereignis & $\displaystyle 1-P(\overline{E})$ & „mindestens einer“ & \\[8pt]
+rel. Häufigkeit & $\displaystyle h=\frac{\text{Anzahl}}{\text{alle}}$ & Schätzwert & \\[8pt]
+Binomialkoeffizient & $\displaystyle \binom{n}{k}=\binom{n}{n-k}$ & $k$ aus $n$ auswählen & \texttt{\small nCr(n, k)}\\[8pt]\bottomrule\end{tabularx}
+\paragraph{WS 2.1 Grundraum und Ereignisse} Der Grundraum enthält alle möglichen Ausgänge, bei zwei Würfeln 36 Paare. Ein Ereignis ist eine Teilmenge des Grundraums. Das Gegenereignis enthält genau die Ausgänge, die nicht im Ereignis liegen. „Höchstens eine“ hat als Gegenteil „mindestens zwei“.
+\paragraph{WS 2.2 Relative Häufigkeit als Schätzwert} Relative Häufigkeit: Anzahl der günstigen Fälle durch Anzahl aller Fälle. Bei vielen Versuchen liegt sie meist nahe an der Wahrscheinlichkeit, bei wenigen schwankt sie stark. Im Nenner stehen alle Beobachtungen, nicht nur die anderen Gruppen.
+\paragraph{WS 2.3 Laplace und Pfadregeln} Laplace: günstige durch mögliche Ausgänge, wenn alle gleich wahrscheinlich sind. Entlang eines Pfads multiplizieren, verschiedene Pfade addieren. Ohne Zurücklegen ändern sich Zähler und Nenner beim zweiten Zug.
+\paragraph{WS 2.4 Binomialkoeffizienten} $\binom{n}{k}$ zählt, wie viele Möglichkeiten es gibt, $k$ von $n$ Dingen auszuwählen, ohne Reihenfolge. $\binom{n}{k}=\binom{n}{n-k}$: $k$ auswählen ist dasselbe wie $n-k$ weglassen. GeoGebra: \texttt{\small BinomialKoeffizient(n, k)} oder \texttt{\small nCr(n, k)}.
+\clearpage\section*{Lösungen der Aufgaben}\addcontentsline{toc}{section}{Lösungen der Aufgaben}\markright{Lösungen}
+\textbf{Aufgabe \ref{auf:1}}\quad mindestens ein Sechser $\to$ B, höchstens ein Sechser $\to$ D, genau ein Sechser $\to$ F, nur Sechser $\to$ E\par\smallskip
+\textbf{Aufgabe \ref{auf:2}}\quad $\Omega=\{KKK, KKZ, KZK, ZKK, KZZ, ZKZ, ZZK, ZZZ\}$; $E=\{KKZ, KZK, ZKK\}$.\par\smallskip
+\textbf{Aufgabe \ref{auf:3}}\quad Beide Karten sind rot (keine ist schwarz).\par\smallskip
+\textbf{Aufgabe \ref{auf:4}}\quad $E=\{KZK,\ KZZ,\ ZZK,\ ZZZ\}$. Der Grundraum hat 8 Ausgänge, bei $E$ ist der mittlere Buchstabe $Z$.\par\smallskip
+\textbf{Aufgabe \ref{auf:5}}\quad $\frac{312}{500}=0{,}624$.\par\smallskip
+\textbf{Aufgabe \ref{auf:6}}\quad $\frac{80}{500}=0{,}16$.\par\smallskip
+\textbf{Aufgabe \ref{auf:7}}\quad $\frac{17\,427}{110\,965}\approx 0{,}157$.\par\smallskip
+\textbf{Aufgabe \ref{auf:8}}\quad $\frac{4}{6}\cdot\frac{3}{5}+\frac{2}{6}\cdot\frac{1}{5}=\frac{12}{30}+\frac{2}{30}=\frac{7}{15}\approx 0{,}467$.\par\smallskip
+\textbf{Aufgabe \ref{auf:9}}\quad $1-\left(\frac{5}{6}\right)^3=\frac{91}{216}\approx 0{,}421$.\par\smallskip
+\textbf{Aufgabe \ref{auf:10}}\quad Ein Pfad hat $\left(\frac{1}{2}\right)^3=\frac{1}{8}$, es gibt drei Pfade: $\frac{3}{8}=0{,}375$.\par\smallskip
+\textbf{Aufgabe \ref{auf:11}}\quad $\frac{2}{6}+\frac{4}{6}\cdot\frac{2}{6}=\frac{1}{3}+\frac{2}{9}=\frac{5}{9}\approx 0{,}556$.\par\smallskip
+\textbf{Aufgabe \ref{auf:12}}\quad $\binom{20}{3}=1\,140$.\par\smallskip
+\textbf{Aufgabe \ref{auf:13}}\quad Wer 7 von 10 auswählt, legt damit auch fest, welche 3 nicht dabei sind. Jede Auswahl von 7 entspricht genau einer Auswahl von 3.\par\smallskip
+\textbf{Aufgabe \ref{auf:14}}\quad $\binom{24}{4}=10\,626$.\par\smallskip
+\end{document}

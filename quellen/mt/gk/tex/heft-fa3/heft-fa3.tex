@@ -1,0 +1,272 @@
+\documentclass[a4paper,11pt,headings=standardclasses,numbers=noenddot]{scrartcl}
+\usepackage[left=24mm,textwidth=128mm,marginparsep=7mm,marginparwidth=38mm,top=26mm,bottom=28mm,headsep=9mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usepackage{unicode-math}
+\usepackage{newunicodechar}\newunicodechar{σ}{\ensuremath{\sigma}}\newunicodechar{μ}{\ensuremath{\mu}}\newunicodechar{≠}{\ensuremath{\neq}}\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\setmathfont{latinmodern-math.otf}
+\usepackage[provide=*,ngerman]{babel}
+\usepackage{xcolor}
+\definecolor{acc}{HTML}{1E4A7A}\definecolor{warn}{HTML}{8E2B23}\definecolor{amb}{HTML}{B8690A}\definecolor{night}{HTML}{0C1220}\definecolor{cy}{HTML}{5CE1E6}\definecolor{am}{HTML}{E08A12}\definecolor{dim}{HTML}{8A97AD}
+\newfontfamily\omtitle[Path=/home/claude/mt/fonts/,UprightFont=space-grotesk-latin-500-normal.ttf,BoldFont=space-grotesk-latin-700-normal.ttf]{SpaceGrotesk}
+\newfontfamily\ommono[Path=/home/claude/mt/fonts/,UprightFont=b612-mono-latin-400-normal.ttf,BoldFont=b612-mono-latin-700-normal.ttf]{B612Mono}
+\newfontfamily\omserif[Path=/home/claude/mt/fonts/,UprightFont=source-serif-4-latin-400-normal.ttf,ItalicFont=source-serif-4-latin-400-italic.ttf]{SourceSerif}
+\usepackage{tikz}\usetikzlibrary{calc}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx,booktabs,array,enumitem,caption,qrcode,needspace,marginnote}
+\newcolumntype{L}{>{\raggedright\arraybackslash\hspace{0pt}}X}\newcolumntype{P}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\usepackage{microtype}
+
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\numberwithin{figure}{section}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 2pt}
+\linespread{1.06}
+\setkomafont{section}{\Large\sffamily\bfseries\color{acc}}
+\setkomafont{subsection}{\large\sffamily\bfseries}
+\setkomafont{descriptionlabel}{\bfseries}
+\RedeclareSectionCommand[beforeskip=-4ex plus -1ex,afterskip=1.6ex]{section}
+\usepackage[headsepline=.4pt]{scrlayer-scrpage}
+\clearpairofpagestyles\automark[section]{section}
+\ihead{\small\sffamily FA 3 · Potenzfunktion}\ohead{\small\sffamily\rightmark}\cfoot{\small\pagemark}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enskip #1}}
+\setkomafont{pageheadfoot}{\normalfont\color{black!70}}
+% Umgebungen: wenige Formen. Definition/Satz mit Linie links, Zusammenfassung grau hinterlegt, alles andere ohne Rahmen.
+\newtheoremstyle{skript}{8pt}{8pt}{}{}{\bfseries}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptbsp}{8pt}{8pt}{}{}{\bfseries\color{acc}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptwarn}{8pt}{8pt}{}{}{\bfseries\color{warn}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{skript}
+\newtheorem{nr}{Nr}[section]
+\newtheorem{defn}[nr]{Definition}\newtheorem{satz}[nr]{Merke}\newtheorem{auf}[nr]{Aufgabe}
+\theoremstyle{skriptbsp}\newtheorem{bsp}[nr]{Beispiel}\newtheorem{weg}[nr]{Durchgerechnet}
+\theoremstyle{skriptwarn}\newtheorem{bem}[nr]{Achtung}\theoremstyle{skript}
+\newcommand{\idee}[1]{\par\smallskip\noindent\colorbox{amb!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{\color{amb!85!black}Idee.} #1}}\par\smallskip}
+\tcolorboxenvironment{defn}{blanker,colback=acc!4,borderline west={1.6pt}{0pt}{acc},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\tcolorboxenvironment{satz}{blanker,colback=amb!6,borderline west={1.6pt}{0pt}{amb},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\newtcolorbox{kurz}{colback=amb!7,colframe=amb!7,arc=0mm,boxsep=2mm,left=2mm,right=2mm,title={Das Wichtigste in Kürze},fonttitle=\sffamily\bfseries,coltitle=amb!80!black,colbacktitle=amb!7,attach title to upper={\par\smallskip},before skip=12pt,after skip=10pt}
+\newcommand{\gkrand}[2]{\marginnote{\raggedright\footnotesize\sffamily\textbf{\color{acc}#1}\par\smallskip\rmfamily\itshape\color{black!70}#2}}
+\newcommand{\warnrand}{\marginnote{\sffamily\bfseries\color{warn}\Large !}}
+\newcommand{\linien}[1]{\par\smallskip\foreach \n in {1,...,#1}{\vspace{6.5mm}\noindent\textcolor{black!25}{\rule{\linewidth}{.4pt}}\par}}
+\setlist{itemsep=2pt,topsep=4pt}
+\begin{document}
+
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[night] (current page.south west) rectangle (current page.north east);
+\begin{scope}[shift={($(current page.north west)+(10.2,-24.2)$)}]
+\draw[cy,dashed,line width=1pt] (0.00,0.00) -- (0.90,0.55);
+\draw[cy,dashed,line width=1pt] (0.90,0.55) -- (1.70,0.90);
+\draw[cy,dashed,line width=1pt] (1.70,0.90) -- (2.10,1.70);
+\draw[cy,dashed,line width=1pt] (2.10,1.70) -- (2.90,2.10);
+\draw[cy,dashed,line width=1pt] (2.90,2.10) -- (3.90,1.75);
+\draw[cy,dashed,line width=1pt] (3.90,1.75) -- (4.80,1.55);
+\draw[magenta!70!violet,line width=2.4pt] (4.80,1.55) -- (5.50,2.05);
+\draw[dim!70,line width=1pt] (5.50,2.05) -- (5.75,2.90);
+\draw[dim!70,line width=1pt] (5.75,2.90) -- (5.35,3.55);
+\draw[dim!70,line width=1pt] (5.35,3.55) -- (6.00,3.95);
+\draw[dim!70,line width=1pt] (6.00,3.95) -- (6.95,3.40);
+\draw[dim!70,line width=1pt] (6.95,3.40) -- (7.85,3.80);
+\draw[dim!70,line width=1pt] (7.85,3.80) -- (8.50,4.35);
+\draw[dim!70,line width=1pt] (8.50,4.35) -- (8.35,5.00);
+\draw[dim!70,line width=1pt] (8.35,5.00) -- (7.55,5.45);
+\draw[dim!70,line width=1pt] (7.55,5.45) -- (8.60,5.90);
+\fill[cy] (0.00,0.00) circle (3.2pt);
+\fill[cy] (0.90,0.55) circle (3.2pt);
+\fill[cy] (1.70,0.90) circle (3.2pt);
+\fill[cy] (2.10,1.70) circle (3.2pt);
+\fill[cy] (2.90,2.10) circle (3.2pt);
+\fill[cy] (3.90,1.75) circle (3.2pt);
+\fill[am] (4.80,1.55) circle (7pt);
+\fill[dim!80] (5.50,2.05) circle (3.2pt);
+\fill[dim!80] (5.75,2.90) circle (3.2pt);
+\fill[dim!80] (5.35,3.55) circle (3.2pt);
+\fill[dim!80] (6.00,3.95) circle (3.2pt);
+\fill[dim!80] (6.95,3.40) circle (3.2pt);
+\fill[dim!80] (7.85,3.80) circle (3.2pt);
+\fill[dim!80] (8.50,4.35) circle (3.2pt);
+\fill[dim!80] (8.35,5.00) circle (3.2pt);
+\fill[dim!80] (7.55,5.45) circle (3.2pt);
+\draw[cy,line width=1.2pt] (8.60,5.90) circle (6pt); \node[cy,font=\ommono\large,anchor=south west] at (8.90,6.00) {SRP};
+\end{scope}
+\node[anchor=north west,text=cy,font=\ommono\Large] at ($(current page.north west)+(2.4,-4.2)$) {MATURATRAINER MATHEMATIK \ \textperiodcentered\ \ LERNHEFT};
+\node[anchor=north west,text=am,font=\omtitle\bfseries\fontsize{110}{110}\selectfont] at ($(current page.north west)+(2.2,-5.2)$) {FA 3};
+\node[anchor=north west,text=white,font=\omtitle\bfseries\fontsize{38}{44}\selectfont,text width=16.5cm,align=left] (T) at ($(current page.north west)+(2.4,-10.6)$) {\hyphenpenalty=10000\exhyphenpenalty=10000 \mbox{Potenzfunktion}};
+\node[anchor=north west,text=white!80,font=\omserif\itshape\fontsize{18}{24}\selectfont,text width=13cm,align=left] at ($(T.south west)+(0,-0.5)$) {Die Hochzahl bestimmt die Form.};
+\node[anchor=south west,text=white!75,font=\ommono\large] at ($(current page.south west)+(2.4,3.2)$) {Station 7 von 17 \ \textperiodcentered\ \ zum Lesen und Drucken};
+\node[anchor=south west,text=dim,font=\ommono\small] at ($(current page.south west)+(2.4,2.3)$) {OpenMath \textperiodcentered\ Dezember 2026};
+\end{tikzpicture}
+\end{titlepage}
+
+\section*{Worum es geht}Potenzfunktionen $f(x)=a\cdot x^z+b$ haben eine feste Hochzahl. Ob sie gerade oder ungerade, positiv oder negativ ist, entscheidet über die Form des Graphen. In der Matura gibt es oft eine Bedingung wie $f(2x)=\frac{1}{4}\cdot f(x)$, aus der man die Hochzahl erschließt, und die indirekte Proportionalität $\frac{a}{x}$.
+
+\emph{Laut Grundkompetenzkatalog:} Potenzfunktionen $a\cdot x^z+b$ mit $z\in\mathbb{Z}$ und $a\cdot\sqrt{x}+b$ erkennen und darstellen, Werte und Parameter ermitteln und deuten, indirekte Proportionalität.
+
+\begin{tabularx}{\linewidth}{@{}lL@{}}\textbf{\color{acc}FA 3.1} & verbal, tabellarisch, grafisch oder durch eine Gleichung (Formel) gegebene Zusammenhänge dieser Art [Potenzfunktionen $f(x)=a\cdot x^z+b$ mit $z\in\mathbb{Z}\setminus\{0\}$ oder $z=\frac{1}{2}$] als entsprechende Funktionen erkennen bzw. betrachten können; zwischen diesen Darstellungsformen wechseln können\\[3pt]
+\textbf{\color{acc}FA 3.2} & aus Tabellen, Graphen und Gleichungen dieser Funktionen Werte(paare) sowie die Parameter $a$ und $b$ ermitteln und im Kontext deuten können\\[3pt]
+\textbf{\color{acc}FA 3.3} & die Wirkung der Parameter $a$ und $b$ kennen und die Parameter im Kontext deuten können\\[3pt]
+\textbf{\color{acc}FA 3.4} & indirekte Proportionalität als Potenzfunktion vom Typ $f(x)=\frac{a}{x}$ (bzw. $f(x)=a\cdot x^{-1}$) beschreiben können\\[3pt]\end{tabularx}
+\subsection*{Aufbau des Hefts}Jeder Abschnitt gehört zu einer Grundkompetenz, die am Rand steht. Er beginnt mit dem Ziel, erklärt den Stoff mit Definitionen und Beispielen und markiert typische Fehler mit einem Rufzeichen am Rand. Am Ende stehen das Wichtigste in Kürze und Aufgaben, die Lösungen folgen hinten im Heft.
+\renewcommand{\contentsname}{Inhalt}\setcounter{tocdepth}{1}\tableofcontents\clearpage
+\section{Formen nach der Hochzahl}
+\emph{Ziel:}\gkrand{FA 3.1}{verbal, tabellarisch, grafisch oder durch eine Gleichung (Formel) gegebene Zusammenhänge dieser Art [Potenzfunktionen $f(x)=a\cdot x^z+b$ mit $z\in\mathbb{Z}\setminus\{0\}$ oder $z=\frac{1}{2}$] als entsprechende Funktionen erkennen bzw. betrachten können; zwischen diesen Darstellungsformen wechseln können} Sie erkennen am Graphen, ob die Hochzahl gerade oder ungerade, positiv oder negativ ist, oder ob es eine Wurzelfunktion ist.
+
+\noindent\emph{Fläche, Volumen, Fahrzeit, Helligkeit: Hinter vielen Zusammenhängen steckt eine Potenzfunktion.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small,x=0.42cm,y=0.42cm]
+\begin{scope}[shift={(0.0,0)}]\draw[black!40] (-2.8,0) -- (2.8,0) (0,-2.8) -- (0,2.8); \clip (-2.8,-2.8) rectangle (2.8,2.8);
+\draw[acc,thick,domain=-2:2,samples=60] plot (\x,{\x*\x});
+\end{scope}\node at (0.0,-3.4) {$x^2$};
+\begin{scope}[shift={(6.4,0)}]\draw[black!40] (-2.8,0) -- (2.8,0) (0,-2.8) -- (0,2.8); \clip (-2.8,-2.8) rectangle (2.8,2.8);
+\draw[acc,thick,domain=-1.6:1.6,samples=60] plot (\x,{\x*\x*\x});
+\end{scope}\node at (6.4,-3.4) {$x^3$};
+\begin{scope}[shift={(12.8,0)}]\draw[black!40] (-2.8,0) -- (2.8,0) (0,-2.8) -- (0,2.8); \clip (-2.8,-2.8) rectangle (2.8,2.8);
+\draw[acc,thick,domain=0.2:2.8,samples=50] plot (\x,{1/\x}); \draw[acc,thick,domain=-2.8:-0.2,samples=50] plot (\x,{1/\x});
+\end{scope}\node at (12.8,-3.4) {$x^{-1}$};
+\begin{scope}[shift={(19.2,0)}]\draw[black!40] (-2.8,0) -- (2.8,0) (0,-2.8) -- (0,2.8); \clip (-2.8,-2.8) rectangle (2.8,2.8);
+\draw[acc,thick,domain=0.2:2.8,samples=50] plot (\x,{1/(\x*\x)}); \draw[acc,thick,domain=-2.8:-0.2,samples=50] plot (\x,{1/(\x*\x)});
+\end{scope}\node at (19.2,-3.4) {$x^{-2}$};
+\begin{scope}[shift={(25.6,0)}]\draw[black!40] (-2.8,0) -- (2.8,0) (0,-2.8) -- (0,2.8); \clip (-2.8,-2.8) rectangle (2.8,2.8);
+\draw[acc,thick,domain=0:2.5,samples=60] plot (\x,{sqrt(\x)});
+\end{scope}\node at (25.6,-3.4) {$\sqrt{x}$};
+\end{tikzpicture}\end{center}\caption{Grundformen $x^2$, $x^3$, $x^{-1}$, $x^{-2}$ und $\sqrt{x}$.}\end{figure}
+
+\begin{defn}[Potenzfunktionen $f(x)=a\cdot x^z+b$]\hfill\par\nopagebreak
+\textbf{Hochzahl positiv, gerade}\quad beide Äste oben (bei $a>0$), symmetrisch zur $y$-Achse\nopagebreak\[x^2,\ x^4\]
+\textbf{Hochzahl positiv, ungerade}\quad von links unten nach rechts oben (bei $a>0$)\nopagebreak\[x^3,\ x^5\]
+\textbf{Hochzahl negativ}\quad bei $x=0$ nicht definiert, die Achsen sind Asymptoten\nopagebreak\[x^{-1}=\frac{1}{x},\quad x^{-2}=\frac{1}{x^2}\]
+\textbf{Wurzel}\quad nur für $x\ge 0$, steigt immer langsamer\nopagebreak\[x^{\frac{1}{2}}=\sqrt{x}\]
+\textbf{$a$ und $b$}\quad $a$ streckt in $y$-Richtung, ein negatives $a$ spiegelt an der $x$-Achse. $b$ verschiebt nach oben oder unten.\par\smallskip
+\end{defn}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Hochzahl positiv und gerade ($x^2$, $x^4$): Parabelform, beide Äste oben.
+\item Hochzahl positiv und ungerade ($x^3$): von links unten nach rechts oben.
+\item Hochzahl negativ ($x^{-1}$, $x^{-2}$): Hyperbel mit den Achsen als Asymptoten. $\sqrt{x}$ gibt es nur für $x\ge 0$.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:1}
+Welche Hochzahl passt zu einem Graphen, der nur im I. und II. Quadranten liegt und sich beiden Achsen nähert?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:2}
+Der Graph von $f(x)=a\cdot x^z$ mit $a>0$ liegt nur im I. und III. Quadranten und nähert sich beiden Achsen. Welche Hochzahlen $z$ sind möglich?\par\smallskip\emph{2 Antworten sind richtig.}\begin{itemize}[label={\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{.7em}\hspace{.7em}}},leftmargin=1.8em]\item $z=-3$\item $z=-2$\item $z=-1$\item $z=1$\item $z=3$\end{itemize}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Werte und Parameter ermitteln}
+\emph{Ziel:}\gkrand{FA 3.2}{aus Tabellen, Graphen und Gleichungen dieser Funktionen Werte(paare) sowie die Parameter $a$ und $b$ ermitteln und im Kontext deuten können} Sie bestimmen $a$, $b$ oder $z$ aus Funktionswerten oder einer Bedingung.
+
+\begin{defn}[Parameter aus Bedingungen]\hfill\par\nopagebreak
+\textbf{an der Stelle 1}\quad $1^z=1$ für jede Hochzahl\nopagebreak\[f(1)=a\cdot 1^z+b=a+b\]
+\textbf{doppeltes Argument}\quad bei $b=0$. Der Faktor verrät die Hochzahl: $\frac{1}{4}=2^{-2}$, also $z=-2$.\nopagebreak\[f(2x)=a\cdot(2x)^z=2^z\cdot a\cdot x^z=2^z\cdot f(x)\]
+\end{defn}
+\begin{weg}[Hochzahl aus einer Bedingung]
+$f(x)=a\cdot x^z$ mit $f(1)=5$ und $f(2x)=8\cdot f(x)$ für alle $x$. Geben Sie $a$ und $z$ an.\idee{Bei $x=1$ verschwindet die Hochzahl. Das Verdoppeln von $x$ multipliziert den Wert mit $2^z$.}\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=4pt]\item $f(1)=a\cdot 1^z=a=5$
+\item $f(2x)=a\cdot 2^z\cdot x^z=2^z\cdot f(x)$
+\item $2^z=8=2^3$, also $z=3$\end{enumerate}\textbf{Ergebnis.} $a=5$, $z=3$, also $f(x)=5x^3$.\end{weg}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item $f(1)=a\cdot 1^z+b=a+b$: Die Stelle 1 verrät sofort $a+b$.
+\item $f(2x)=2^z\cdot f(x)$ bei $b=0$: Der Faktor verrät die Hochzahl.
+\item Bei $b\neq 0$: zuerst $b$ abziehen.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:3}
+$f(x)=a\cdot x^z$ mit $f(1)=3$ und $f(2)=24$. Bestimmen Sie $a$ und $z$.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 11.05.2026, Aufgabe 10]\label{auf:4}
+$f(x)=x^z$ mit $z\in\mathbb{Z}\setminus\{0\}$ und $f(1)=2\cdot f(2)$. Ermitteln Sie $z$.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 17.09.2025, Aufgabe 11]\label{auf:5}
+$f(x)=a\cdot x^z$ mit $f(1)=8$ und $f(2x)=\frac{1}{4}\cdot f(x)$. Geben Sie $a$ und $z$ an.\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Wirkung von a und b}
+\emph{Ziel:}\gkrand{FA 3.3}{die Wirkung der Parameter $a$ und $b$ kennen und die Parameter im Kontext deuten können} Sie wissen, wie $a$ den Graphen streckt oder spiegelt und $b$ ihn verschiebt.
+
+\noindent\emph{Die Helligkeit einer Lampe nimmt mit dem Abstand ab wie $a\cdot x^{-2}$. Eine stärkere Lampe ändert $a$, zusätzliches Tageslicht ist $b$.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small,x=0.75cm,y=0.75cm]
+\draw[black!12] (-4,-2) grid (4,4); \draw[black!55] (-4,0) -- (4,0) node[right] {$x$} (0,-2) -- (0,4);
+\node[below,font=\scriptsize] at (-3,0) {-3};
+\node[below,font=\scriptsize] at (-2,0) {-2};
+\node[below,font=\scriptsize] at (-1,0) {-1};
+\node[below,font=\scriptsize] at (1,0) {1};
+\node[below,font=\scriptsize] at (2,0) {2};
+\node[below,font=\scriptsize] at (3,0) {3};
+\node[left,font=\scriptsize] at (0,-1) {-1};
+\node[left,font=\scriptsize] at (0,1) {1};
+\node[left,font=\scriptsize] at (0,2) {2};
+\node[left,font=\scriptsize] at (0,3) {3};
+\begin{scope}\clip (-4,-2) rectangle (4,4);
+\draw[black!45,dashed,domain=0.3:4,samples=60] plot (\x,{1/(\x*\x)}); \draw[black!45,dashed,domain=-4:-0.3,samples=60] plot (\x,{1/(\x*\x)});
+\draw[black!70,domain=0.3:4,samples=60] plot (\x,{2/(\x*\x)}); \draw[black!70,domain=-4:-0.3,samples=60] plot (\x,{2/(\x*\x)});
+\draw[amb,thick,dashed] (-4,-1) -- (4,-1);\draw[acc,thick,domain=0.3:4,samples=60] plot (\x,{2/(\x*\x)-1}); \draw[acc,thick,domain=-4:-0.3,samples=60] plot (\x,{2/(\x*\x)-1});
+\end{scope}
+\node[right,font=\scriptsize,align=left] at (4.3,2.5) {$\frac{1}{x^2}$ gestrichelt\\$\frac{2}{x^2}$\\$\frac{2}{x^2}-1$, Asymptote $y=-1$};
+\end{tikzpicture}\end{center}\caption{$\frac{1}{x^2}$, gestreckt zu $\frac{2}{x^2}$ und um 1 nach unten verschoben: Asymptote $y=-1$.}\end{figure}
+
+\begin{defn}[Wirkung von $a$ und $b$]\hfill\par\nopagebreak
+\textbf{$a>1$}\quad streckt in $y$-Richtung, der Graph wird steiler\par\smallskip
+\textbf{$0<a<1$}\quad staucht in $y$-Richtung, der Graph wird flacher\par\smallskip
+\textbf{$a<0$}\quad spiegelt an der $x$-Achse\par\smallskip
+\textbf{$b$}\quad verschiebt um $b$ nach oben oder unten. Bei negativer Hochzahl ist $y=b$ die waagrechte Asymptote.\nopagebreak\[f(x)=a\cdot x^z+b\]
+\end{defn}
+\begin{bem}[b ist kein Startwert]\warnrand Bei $a\cdot x^z+b$ mit negativem $z$ gibt es keinen Wert bei $x=0$. $b$ ist dann die Höhe, der sich der Graph für große $|x|$ nähert.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item $a$ streckt in $y$-Richtung, ein negatives $a$ spiegelt an der $x$-Achse.
+\item $b$ verschiebt nach oben oder unten.
+\item Bei negativen Hochzahlen ist $y=b$ die waagrechte Asymptote.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:6}
+Wo liegt die waagrechte Asymptote von $f(x)=\frac{3}{x^2}-1$?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 19.09.2023, Aufgabe 9 (zum Ankreuzen)]\label{auf:7}
+Gegeben ist $f(x)=a\cdot x^2+b$ mit $a,b\in\mathbb{R}\setminus\{0\}$. Welche Bedingung sorgt dafür, dass $f$ genau zwei reelle Nullstellen hat?\par\smallskip\emph{Eine Antwort ist richtig.}\begin{itemize}[label={\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{.7em}\hspace{.7em}}},leftmargin=1.8em]\item $a>0$ und $b>0$\item $a<0$ und $b<0$\item $a\cdot b<0$\item $a\cdot b>0$\item $a\neq b$\end{itemize}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Indirekte Proportionalität}
+\emph{Ziel:}\gkrand{FA 3.4}{indirekte Proportionalität als Potenzfunktion vom Typ $f(x)=\frac{a}{x}$ (bzw. $f(x)=a\cdot x^{-1}$) beschreiben können} Sie erkennen indirekte Proportionalität in Formeln und Texten und beschreiben sie mit $\frac{a}{x}$.
+
+\noindent\emph{Eine Riesenpizza kostet 12~€ und wird auf $x$ Personen aufgeteilt. Jede zahlt $f(x)=\frac{12}{x}$ Euro.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small,x=0.7cm,y=0.22cm]
+\draw[black!12,xstep=1,ystep=2] (0,0) grid (8,14);
+\draw[black!55] (0,0) -- (8.4,0) node[right] {$x$} (0,0) -- (0,14.6) node[above] {$f(x)$};
+\node[below,font=\scriptsize] at (1,0) {1};
+\node[below,font=\scriptsize] at (2,0) {2};
+\node[below,font=\scriptsize] at (3,0) {3};
+\node[below,font=\scriptsize] at (4,0) {4};
+\node[below,font=\scriptsize] at (5,0) {5};
+\node[below,font=\scriptsize] at (6,0) {6};
+\node[below,font=\scriptsize] at (7,0) {7};
+\node[below,font=\scriptsize] at (8,0) {8};
+\node[left,font=\scriptsize] at (0,2) {2};
+\node[left,font=\scriptsize] at (0,6) {6};
+\node[left,font=\scriptsize] at (0,10) {10};
+\node[left,font=\scriptsize] at (0,14) {14};
+\fill[amb!22] (0,0) rectangle (2,6.000); \draw[amb] (0,0) rectangle (2,6.000); \node[font=\scriptsize,right,fill=white,inner sep=1pt] at (2.1,6.400) {$2\cdot 6=12$};
+\fill[amb!14] (0,0) rectangle (4,3.000); \draw[amb] (0,0) rectangle (4,3.000); \node[font=\scriptsize,right,fill=white,inner sep=1pt] at (4.2,3.400) {$4\cdot 3=12$};
+\fill[amb!8] (0,0) rectangle (6,2.000); \draw[amb] (0,0) rectangle (6,2.000); \node[font=\scriptsize,right,fill=white,inner sep=1pt] at (6.2,2.400) {$6\cdot 2=12$};
+\draw[acc,thick,domain=0.86:8,samples=80] plot (\x,{12/\x}); \node[right,font=\scriptsize] at (1.15,12.4) {$f(x)=\frac{12}{x}$};
+\end{tikzpicture}\end{center}\caption{Drei Rechtecke unter $f(x)=\frac{12}{x}$, alle mit der Fläche 12.}\end{figure}
+
+\begin{defn}[Indirekte Proportionalität]\hfill\par\nopagebreak
+\textbf{Gleichung}\quad Potenzfunktion mit Hochzahl $-1$\nopagebreak\[f(x)=\frac{a}{x}=a\cdot x^{-1}\]
+\textbf{Produkt fest}\quad Das ist der Test: Bleibt das Produkt gleich, ist es indirekt proportional.\nopagebreak\[x\cdot f(x)=a\]
+\textbf{doppelt, halb}\quad doppeltes Argument, halber Wert; dreifaches Argument, ein Drittel\nopagebreak\[f(2x)=\tfrac{1}{2}\cdot f(x)\]
+\textbf{typisch}\quad Dauer bei fester Menge, Anteil pro Person, Seite bei festem Flächeninhalt\nopagebreak\[D(v)=\frac{2\,000}{v}\]
+\end{defn}
+\begin{bem}[Fallend heißt nicht indirekt proportional]\warnrand $f(x)=10-x$ fällt auch, ist aber linear. Indirekt proportional ist es nur, wenn das Produkt $x\cdot f(x)$ immer gleich bleibt (SRP 11.05.2026, Aufgabe 11).\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Indirekt proportional: $f(x)=\frac{a}{x}$. Doppeltes $x$, halber Wert.
+\item Das Produkt $x\cdot f(x)=a$ ist konstant.
+\item Typisch: Dauer bei Rate, Anteil pro Person, Seite bei festem Flächeninhalt.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:8}
+Ein Weintank mit 2\,000~L wird mit $v$ L/h ausgepumpt. Geben Sie die Dauer $D(v)$ an.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 13.01.2026, Aufgabe 10 (mit Zahlen)]\label{auf:9}
+Bei 200~L/h dauert das Auspumpen eines Tanks 10~h. Wie lange dauert es bei 250~L/h?\linien{2}\end{auf}
+\clearpage\section{Zusammenfassung}\gkrand{FA 3}{alle Grundkompetenzen dieses Hefts}
+\begin{tabularx}{\linewidth}{@{}P{2.4cm}C{4.2cm}P{3.0cm}L@{}}\toprule \textbf{Begriff} & \textbf{Formel} & \textbf{Bedeutung} & \textbf{Hinweis}\\\midrule
+Potenzfunktion & $\displaystyle f(x)=a\cdot x^z+b$ & $z$ bestimmt die Form & \\[8pt]
+Verdoppeln & $\displaystyle f(2x)=2^z\cdot f(x)$ & bei $b=0$ & \\[8pt]
+Stelle 1 & $\displaystyle f(1)=a+b$ &  & \\[8pt]
+indirekt prop. & $\displaystyle f(x)=\frac{a}{x}$ & $x\cdot f(x)=a$ & \\[8pt]\bottomrule\end{tabularx}
+\paragraph{FA 3.1 Formen nach der Hochzahl} Hochzahl positiv und gerade ($x^2$, $x^4$): Parabelform, beide Äste oben. Hochzahl positiv und ungerade ($x^3$): von links unten nach rechts oben. Hochzahl negativ ($x^{-1}$, $x^{-2}$): Hyperbel mit den Achsen als Asymptoten. $\sqrt{x}$ gibt es nur für $x\ge 0$.
+\paragraph{FA 3.2 Werte und Parameter ermitteln} $f(1)=a\cdot 1^z+b=a+b$: Die Stelle 1 verrät sofort $a+b$. $f(2x)=2^z\cdot f(x)$ bei $b=0$: Der Faktor verrät die Hochzahl. Bei $b\neq 0$: zuerst $b$ abziehen.
+\paragraph{FA 3.3 Wirkung von a und b} $a$ streckt in $y$-Richtung, ein negatives $a$ spiegelt an der $x$-Achse. $b$ verschiebt nach oben oder unten. Bei negativen Hochzahlen ist $y=b$ die waagrechte Asymptote.
+\paragraph{FA 3.4 Indirekte Proportionalität} Indirekt proportional: $f(x)=\frac{a}{x}$. Doppeltes $x$, halber Wert. Das Produkt $x\cdot f(x)=a$ ist konstant. Typisch: Dauer bei Rate, Anteil pro Person, Seite bei festem Flächeninhalt.
+\clearpage\section*{Lösungen der Aufgaben}\addcontentsline{toc}{section}{Lösungen der Aufgaben}\markright{Lösungen}
+\textbf{Aufgabe \ref{auf:1}}\quad Eine negative gerade Hochzahl, zum Beispiel $z=-2$.\par\smallskip
+\textbf{Aufgabe \ref{auf:2}}\quad Negative ungerade Hochzahlen, etwa $z=-1$ oder $z=-3$. Negativ: Die Achsen sind Asymptoten. Ungerade: ein Ast im I., einer im III. Quadranten.\par\smallskip
+\textbf{Aufgabe \ref{auf:3}}\quad $a=3$, $2^z=8$, $z=3$.\par\smallskip
+\textbf{Aufgabe \ref{auf:4}}\quad $f(1)=1$, also $2\cdot 2^z=1$, $2^z=\frac{1}{2}$, $z=-1$.\par\smallskip
+\textbf{Aufgabe \ref{auf:5}}\quad $a=8$, $2^z=\frac{1}{4}$, $z=-2$.\par\smallskip
+\textbf{Aufgabe \ref{auf:6}}\quad Bei $y=-1$.\par\smallskip
+\textbf{Aufgabe \ref{auf:7}}\quad $a\cdot b<0$, also verschiedene Vorzeichen: $x^2=-\frac{b}{a}$ hat zwei Lösungen, wenn $-\frac{b}{a}>0$. Bildlich: Eine nach oben offene Parabel muss unterhalb der $x$-Achse beginnen.\par\smallskip
+\textbf{Aufgabe \ref{auf:8}}\quad $D(v)=\frac{2\,000}{v}$.\par\smallskip
+\textbf{Aufgabe \ref{auf:9}}\quad Im Tank sind $200\cdot 10=2\,000$ L. $D(250)=\frac{2\,000}{250}=8$ h.\par\smallskip
+\end{document}

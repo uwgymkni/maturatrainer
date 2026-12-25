@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maturatrainer Mathematik</title>
+<meta name="claude:search" content="Maturatrainer Mathematik für die AHS-Matura (SRP), Version 3: Nachtflug über Österreich in 3D. Jede geschaffte Station der Kernroute schaltet eine Stadt ein, die Flughöhe zeigt den gelernten Stoff in Punkten, dazu Simulator, Üben, Probematura mit Abflügen und Bordkarte.">
+<link rel="stylesheet" href="v3.css">
+<style>
+.hero{position:relative;height:max(660px,min(100vh,900px));height:max(660px,min(100svh,900px));overflow:hidden;background:linear-gradient(#04070f 0%,#081127 12%,#12214a 21%,#1d2f5c 25.5%,#0c1630 33%,#050912 62%)}
+.hero .top{position:absolute;left:0;right:0;top:0}
+.sterne{position:absolute;inset:0 0 auto;height:26%;width:100%}
+#karte{position:absolute;inset:0;isolation:isolate}
+.hl{position:absolute;left:max(28px,env(safe-area-inset-left));top:92px;pointer-events:none}.hl h1{font-size:clamp(34px,4.3vw,52px);letter-spacing:-.012em;line-height:1.1;text-shadow:0 2px 18px rgba(4,8,18,.7)}
+.hoehe{position:absolute;right:20px;top:104px;bottom:172px;width:158px;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:var(--tx2)}.hoehe svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hoehe:hover .hw{fill:#fff}
+.dock{position:absolute;left:0;right:0;bottom:0;padding:44px 28px max(18px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(5,9,18,.86) 34%,#050912);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 28px;align-items:end}
+.dk-t{min-width:0}.dk-t p{margin:0;color:var(--tx2);font-size:16.5px}.dk-t h2{font-size:26px;margin:3px 0 5px}.dk-t .ort{color:var(--licht2);font-weight:600}
+.dk-b{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.dk-l{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 26px;color:var(--tx3);font-size:15.5px;align-items:center}.dk-l a,.dk-l span{min-height:40px;display:inline-flex;align-items:center;gap:7px}.dk-l a{color:var(--tx2);text-underline-offset:4px;text-decoration-color:var(--li2)}.dk-l a:hover{color:#fff}.dk-l b{color:var(--tx);font-weight:600}
+.erkl{position:absolute;right:190px;top:120px;width:min(400px,calc(100% - 40px));background:#0e1930;border:1px solid var(--li2);border-radius:14px;padding:20px 22px;z-index:6;box-shadow:0 18px 50px rgba(0,0,0,.6);font-size:16px}.erkl h2{font-size:19px;margin-bottom:8px}.erkl p{margin:0 0 10px;color:var(--tx2)}.erkl p b{color:var(--tx)}
+.mehr{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px;margin-top:44px}
+.fl3{display:flex;flex-direction:column;gap:6px;text-decoration:none;padding:24px 26px;border-radius:18px;background:var(--fl);min-height:210px;position:relative;overflow:hidden;transition:background-color .2s}.fl3:hover{background:var(--fl2)}.fl3 h2{font-size:23px}.fl3 p{margin:0;color:var(--tx2);max-width:34ch}.fl3 em{font-style:normal;color:var(--licht2);font-weight:600;margin-top:auto}
+.fl3.sim{grid-row:span 2;background:linear-gradient(165deg,#1a2c55,#0c1630 62%)}.fl3.sim svg{overflow:visible;position:absolute;right:0;bottom:56px;width:100%;max-width:520px;height:auto}.fl3.sim em{position:relative}.fl3.w{min-height:150px}
+.abf{margin-top:64px}.abf>h2{font-size:34px}.abf>p{margin:8px 0 22px;color:var(--tx2)}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:34px;align-items:start}
+.flights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.flight{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;width:100%;padding:16px 20px;border-radius:14px;cursor:pointer;background:var(--fl);border:1.5px solid transparent;transition:background-color .15s,border-color .15s}.flight:hover{background:var(--fl2)}.flight[aria-pressed=true]{background:var(--fl2);border-color:var(--licht)}
+.flight .a{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.flight .a b{font:700 20px var(--b)}.flight .a span{font-size:14px;color:var(--tx3)}.flight .z{display:block;font-size:15px;margin-top:6px;line-height:1.42;color:var(--tx2);min-height:2.84em}.flight .s{display:block;font-size:14.5px;margin-top:auto;padding-top:8px;color:var(--tx3)}.flight .s.g{color:var(--gut);font-weight:600}
+.pcol{position:sticky;top:22px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.schlitz{width:100%;height:12px;border-radius:8px;background:#02040a;box-shadow:inset 0 2px 5px #000,0 1px 0 #24324f;margin-bottom:-30px}
+.pw{width:420px;max-width:100%;overflow:hidden;padding:12px 4px 40px;margin-bottom:-26px}
+.pass{display:flex;position:relative;color:#16203A;filter:drop-shadow(0 16px 26px rgba(0,0,0,.55))}
+.pass.druck{animation:druck .75s cubic-bezier(.25,.6,.3,1)}@keyframes druck{0%{transform:translateY(-104%)}30%{transform:translateY(-70%)}42%{transform:translateY(-66%)}72%{transform:translateY(-20%)}80%{transform:translateY(-17%)}100%{transform:none}}
+.pa,.pb{background:var(--papier)}.pa{flex:1;min-width:0;border-radius:14px 0 0 14px;padding:0 22px 18px;-webkit-mask:radial-gradient(circle 9px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 9px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.pb{flex:0 0 104px;border-radius:0 14px 14px 0;border-left:2px dashed #b9b3a3;padding:0 14px 18px;transform-origin:0 0;-webkit-mask:radial-gradient(circle 9px at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 9px at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.pass.ab .pb{animation:riss .5s cubic-bezier(.4,0,.7,1) forwards}@keyframes riss{35%{transform:rotate(7deg)}100%{transform:translate(70px,210px) rotate(38deg);opacity:0}}
+.pass .kopfz{display:flex;justify-content:space-between;align-items:center;margin:0 -22px;padding:12px 22px 10px;background:#16203A;color:#F6F3EB;font:700 14px var(--b)}.pass .kopfz span{font-weight:400;opacity:.85}.pb .kopfz{margin:0 -14px;padding:12px 14px 10px;justify-content:center}
+.pass .von{display:flex;align-items:center;gap:14px;margin:16px 0 0;font:700 36px/1 var(--b)}.pass .k{font-size:12.5px;color:#5b6276}.pass dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px 14px;margin:14px 0 0}.pass dt{font-size:12.5px;color:#5b6276}.pass dd{margin:1px 0 0;font:700 15px var(--b)}.pass .t2{grid-column:1/-1}.pass .t2 dd{font:500 15px/1.35 var(--f);min-height:2.7em}.pb dl{grid-template-columns:1fr}.pb dd{font-size:20px}
+.pcol .dk-b{justify-content:center}
+footer{margin-top:72px;padding-top:18px;border-top:1px solid var(--li);display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center;font-size:14.5px;color:var(--tx3)}footer .lnk{font-size:14.5px;color:var(--tx3);padding:8px 0}
+@media (max-width:1000px){.mehr{grid-template-columns:1fr 1fr}.fl3.sim{grid-row:auto;grid-column:1/-1;min-height:330px}.fl3.sim svg{width:58%}.fl{grid-template-columns:minmax(0,1fr)}.pcol{position:static}.hero{height:max(760px,min(86svh,1040px))}}
+@media (max-width:640px){.fl3.sim svg{width:68%}}
+@media (max-width:760px){.hero{height:700px}.hl{left:16px;top:118px}.hl h1{font-size:30px}.hoehe{display:none}.dock{grid-template-columns:1fr;padding:40px 16px 14px}.dk-b{justify-content:flex-start}.mehr,.flights{grid-template-columns:minmax(0,1fr)}.erkl{right:20px}}
+</style>
+</head>
+<body>
+<section class="hero nachtbild" aria-label="Nachtflug über Österreich">
+<canvas class="sterne" aria-hidden="true"></canvas>
+<div id="karte" class="kt"></div>
+<div id="kopf"></div>
+<div class="hl"><h1>Bitte anschnallen,<br>die Matura hebt ab</h1></div>
+<button type="button" class="hoehe" id="hoehe" aria-expanded="false" aria-controls="erkl"></button>
+<div class="erkl" id="erkl" hidden></div>
+<div class="dock" id="dock"></div>
+</section>
+<main class="wrap">
+<section class="mehr" aria-label="Bereiche">
+<a class="fl3 sim" href="simulator.html"><h2>Simulator</h2><p>Fünf Flüge, bei denen die Mathematik am Steuer sitzt: Ableitung, Vektoren, Integral, Halbwertszeit und Zufall.</p>
+<svg viewBox="0 0 460 190" fill="none" aria-hidden="true"><path d="M0 128h460" stroke="#3a5288" stroke-width="1.5"/><path d="M0 128C70 128 96 26 178 26S300 104 356 104 420 84 460 72" stroke="#FFB547" stroke-width="3.5"/><path d="M0 154C46 96 92 84 178 154S282 204 356 154 430 136 460 134" stroke="#8FB7FF" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M178 26v128M356 104v50" stroke="#EDF2FB" stroke-width="1.2" stroke-dasharray="4 5" opacity=".7"/><circle cx="178" cy="26" r="6" fill="#0c1630" stroke="#fff" stroke-width="2.5"/><circle cx="356" cy="104" r="6" fill="#0c1630" stroke="#fff" stroke-width="2.5"/><circle cx="178" cy="154" r="5" fill="#8FB7FF"/><circle cx="356" cy="154" r="5" fill="#8FB7FF"/><g transform="translate(262 66) rotate(142) scale(1.5)"><path d="M0-12c.9 0 1.5 1.2 1.5 2.6v5l9 5.2v2.2l-9-2.6v5.4l2.6 2v1.9L0 8.5l-4.1 1.2V7.8l2.6-2V.4l-9 2.6V.8l9-5.2v-5C-1.5-10.8-.9-12 0-12z" fill="#fff"/></g></svg><em>Zum Simulator</em></a>
+<a class="fl3" href="probematura.html#ueben"><h2>Üben</h2><p id="ueT"></p><em id="ueN"></em></a>
+<a class="fl3" href="grundkompetenzen.html#gebiete"><h2>Alle Gebiete</h2><p>72 Stationen in 17 Gebieten. Die Kernroute ist das Wichtigste davon, der Rest macht Licht bei den Nachbarn.</p><em id="geN"></em></a>
+<a class="fl3" href="allgemeines.html"><h2>Prüfungstipps</h2><p>Ablauf, Punkte, falsch angekreuzt, Rechenweg und was „im Kontext“ heißt.</p><em id="brN"></em></a>
+<a class="fl3" href="grundkompetenzen.html#t2"><h2>Muster für Teil 2</h2><p>Fünf Ansätze, die seit 2021 immer wieder vorkommen. Sie schalten Wien ein.</p><em id="t2N"></em></a>
+</section>
+<section class="abf" id="abfluege"><h2>Abflüge</h2><p>Echte Maturatermine zum Mitfliegen. Termin antippen, die Bordkarte wird gedruckt.</p>
+<div class="fl"><div><div class="flights" id="flights"></div><button type="button" class="lnk" id="mehrT"></button></div><div class="pcol" id="pcol"></div></div></section>
+<footer><span>Aufgaben: SRP Mathematik AHS, BMB. Karte: Natural Earth, GeoNames.</span><span><a class="lnk" href="grundkompetenzen.html#plan">Stand sichern oder mitnehmen</a> <button type="button" class="lnk" id="reset" style="margin-left:18px">Fortschritt löschen</button></span></footer>
+</main>
+<script src="gk-index.js"></script><script src="v2.js"></script><script src="v3.js"></script><script src="v3/karte.js"></script><script src="extras.js"></script>
+<script>
+(function(){
+const M=MT2,V=V3,$=i=>document.getElementById(i),save=()=>M.save(data);let data=M.load();
+const TERMS=[
+{id:'2026-09',date:'22.09.2026',code:'SRP 09/26',kind:'Nebentermin',t2:['Eier und Hühner','Gitarre','Zielscheibe','Neusiedler See']},
+{id:'2026-05',date:'11.05.2026',code:'SRP 05/26',kind:'Haupttermin',t2:['Golf','Blobbing','Freizeitpark','Pistazien']},
+{id:'2026-01',date:'13.01.2026',code:'SRP 01/26',kind:'Nebentermin',t2:['Hallenbad','Polynomfunktionen dritten Grades','Siebenkampf der Frauen','Bevölkerungsentwicklung der USA']},
+{id:'2025-09',date:'17.09.2025',code:'SRP 09/25',kind:'Nebentermin',t2:['Autokauf','Wasserflöhe','Seegrundstück','Spielwürfel']},
+{id:'2025-05',date:'08.05.2025',code:'SRP 05/25',kind:'Haupttermin',t2:['Garten','Wirkstoffe','Mount-Everest-Marathon','Schokolade']},
+{id:'2025-01',date:'10.01.2025',code:'SRP 01/25',kind:'Nebentermin',t2:['Heizen mit Erdgas','E-Bikes','Bauernhöfe in Österreich','Hotel']},
+{id:'2024-09',date:'18.09.2024',code:'SRP 09/24',kind:'Nebentermin',t2:['Containerschiffe','Slackline','Tauchen im Grundlsee','Hausdach']},
+{id:'2024-05',date:'07.05.2024',code:'SRP 05/24',kind:'Haupttermin',t2:['Bogenschießen','Bungee-Jumping','Taschenlampen','Belastungstests']},
+{id:'2024-01',date:'10.01.2024',code:'SRP 01/24',kind:'Nebentermin',t2:['Flugreisen','Passwörter','Hunde in Österreich','Wachstum von Tierpopulationen']},
+{id:'2023-09',date:'19.09.2023',code:'SRP 09/23',kind:'Nebentermin',t2:['Triathlon','„Mensch ärgere Dich nicht“','Bienenhaltung in Österreich','Teich']},
+{id:'2023-05',date:'03.05.2023',code:'SRP 05/23',kind:'Haupttermin',t2:['Schwimmbecken','Fitnessuhren','Sauerstoffverbrauch von Säugetieren','Flugreisen']},
+{id:'2023-01',date:'11.01.2023',code:'SRP 01/23',kind:'Nebentermin',t2:['Sonnenblumen','Schwimmkurs','Spezielle Polynomfunktionen vierten Grades','Bremsvorgänge']},
+{id:'2022-09',date:'20.09.2022',code:'SRP 09/22',kind:'Nebentermin',t2:['Firmenlogos','Pelletsheizung','Beschleunigungstest','Würfelspiel']},
+{id:'2022-05',date:'03.05.2022',code:'SRP 05/22',kind:'Haupttermin',t2:['Fahrradtour','Biathlon','Weltbevölkerung','Vitamin C']},
+{id:'2022-01',date:'12.01.2022',code:'SRP 01/22',kind:'Nebentermin',t2:['Krankenstände','Hurrikans – tropische Wirbelstürme','Auslastung von Flügen','Atemstromstärke']},
+{id:'2021-09',date:'17.09.2021',code:'SRP 09/21',kind:'Nebentermin',t2:['Maturaball','Temperaturveränderungen','Satelliten und ihre Umlaufbahnen','Speichermedien']},
+{id:'2021-05',date:'21.05.2021',code:'SRP 05/21',kind:'Haupttermin',t2:['Koffein','CO2 und Klimaschutz','Zeit-Geschwindigkeit-Diagramm','Würfelspiel']},
+{id:'mix',date:'Mix 2027',code:'neue Route',kind:'Format ab Mai 2027',t2:['Jede Aufgabe zufällig aus dem Pool gezogen','mit Normalverteilung']}
+];
+const esc=s=>String(s).replace(/[<>&]/g,''),kein=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sel=null,flug=(V.letzte(data)||{}).id||'2026-09',alle=false;if(!TERMS.some(t=>t.id===flug))flug='2026-09';
+$('kopf').innerHTML=V.kopf('',data);
+/* Sterne */
+(function(){const c=document.querySelector('.sterne'),zeichne=()=>{const w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);c.width=w*d;c.height=h*d;const x=c.getContext('2d');let s=11;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};for(let i=0;i<w*h/2600;i++){const a=r(),b=r(),g=r();x.globalAlpha=(.18+.7*g*g)*(1-b*.9);x.fillStyle=g>.8?'#fff':'#c4d4f5';x.beginPath();x.arc(a*w*d,b*h*d,(.45+g*g*.85)*d,0,7);x.fill()}};zeichne();addEventListener('resize',zeichne)})();
+/* ---------- Karte ---------- */
+const L=V.lage(data),alt=(data.v3||{}).karte,neu=!!alt&&!kein&&(alt.pos!==L.pos||alt.n!==L.on.filter(Boolean).length);
+const hoch=()=>innerHeight>innerWidth;
+/* Hochkant: Die Karte endet über der Leiste mit dem nächsten Halt, wie hoch die auch gerade ist */
+const unten=v=>Math.max(v,($('dock').offsetHeight-20)/$('karte').offsetHeight+.05);
+const K=KARTE.create($('karte'),{rand:innerWidth<760?{l:.03,r:.05,t:.31,get b(){return unten(.36)}}:hoch()?{l:.03,r:.17,t:.2,get b(){return unten(.24)}}:{l:.035,r:.155,t:.235,b:.215},neigung:hoch()?66:47,onPick:i=>waehle(i),onReady(){if(neu)setTimeout(ankunft,650)}});
+if(neu)K.zeige({on:alt.on,wien:alt.wien,aus:alt.aus,cur:L.cur,pos:alt.pos,titel:L.titel},true);else K.zeige(L,true);
+function ankunft(){K.zeige({on:L.on,wien:L.wien,aus:L.aus});const d=Math.abs(L.pos-alt.pos);if(d>.01)K.fliege(alt.pos,L.pos,Math.min(5200,1500+d*900))}
+data.v3=data.v3||{};data.v3.karte={on:L.on,wien:L.wien,aus:L.aus,pos:L.pos,n:L.on.filter(Boolean).length};save();
+/* ---------- Unten: ein Knopf ---------- */
+const nx=M.next(data),fertig=Object.keys(data.gk||{}).filter(k=>data.gk[k]).length,TAG=864e5;
+const oft=x=>x.gk==='WS 3.4'||x.gk==='WS 3.5'?'neu ab Mai 2027':x.n?'kam '+x.n+'-mal in 17 Terminen':'';
+function dock(){const i=sel==null?L.cur:sel,wien=i===22,x=wien?(nx&&nx.g===M.T2?nx.s:M.all().find(y=>y.g===M.T2&&!(data.gk||{})[y.gk])||null):M.find(M.KERN[i]),da=x&&(data.gk||{})[x.gk],akt=i===L.cur&&nx&&x&&nx.s.gk===x.gk,wi=M.rep.faellig(data),fn=wi.res.length+wi.wv.length+wi.gz.length;
+  const abseits=sel==null&&nx&&nx.g!==M.T2&&!M.KERN.includes(nx.s.gk)?nx.s:null,y=abseits||x,z=(data.plan||{}).ziel||'2027-05-10',tage=Math.ceil((new Date(z+'T08:00')-Date.now())/TAG),wo=(data.plan||{}).wo,wl=wo&&wo.l&&wo.l.length?wo.l:null;
+  $('dock').innerHTML='<div class="dk-t">'+(y?'<p><span class="ort">'+(abseits?'Zusatz':wien?'Wien':(i+1)+'. '+V.STADT[i])+'</span>'+(da?', das Licht brennt':akt?', nächster Halt':'')+'</p><h2>'+esc(y.t)+'</h2><p>'+(wien&&!abseits?'Teil 2, Muster '+y.i+' von 5':y.gk+(oft(y)?', '+oft(y):''))+', rund '+y.m+' Minuten</p>':'<p><span class="ort">Wien</span></p><h2>Alle Lichter brennen</h2><p>Jetzt zählt nur noch Flugpraxis: eine Probematura im Ernstfall.</p>')+'</div>'+
+    '<div class="dk-b">'+(!fertig&&!(data.v3||{}).checkin?'<a class="btn big" href="grundkompetenzen.html#checkin">Check-in: Was kann ich schon?</a>':'')+(y?'<a class="btn pri big" href="grundkompetenzen.html#'+y.s+'-'+y.i+'">'+(da?'Noch einmal ansehen':akt||abseits?(fertig?'Weiterfliegen':'Losfliegen'):'Hierher fliegen')+M.icon.right+'</a>':'<a class="btn pri big" href="#abfluege">Zu den Abflügen'+M.icon.right+'</a>')+'</div>'+
+    '<div class="dk-l">'+(tage>0?'<span><b>'+tage+' Tage</b> bis zur Matura</span>':'')+'<a href="grundkompetenzen.html#plan">'+(wl?'Diese Woche: <b>'+wl.filter(k=>(data.gk||{})[k]).length+' von '+wl.length+' Stationen</b>':'Wochenplan ansehen')+'</a>'+(fn?'<a href="probematura.html#ueben"><b>'+fn+(fn===1?' Aufgabe':' Aufgaben')+'</b> zum Wiederholen</a>':'')+(fertig&&!(data.v3||{}).checkinFertig?'<a href="grundkompetenzen.html#checkin">Check-in: Stationen überspringen</a>':'')+'</div>'}
+function waehle(i){sel=i===sel?null:i;K.zeige({sel:sel});dock()}
+dock();
+/* ---------- Höhenmesser ---------- */
+const H=V.hoehe(data),pm=V.letzte(data);
+function mess(){const b=$('hoehe'),h=b.clientHeight||400,w=158,y=p=>h-8-(h-16)*p/36,cx=44;let s='<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><defs><linearGradient id="wk" x1="0" x2="1"><stop offset="0" stop-color="#cfe0ff" stop-opacity="0"/><stop offset=".25" stop-color="#cfe0ff" stop-opacity=".5"/><stop offset="1" stop-color="#cfe0ff" stop-opacity=".1"/></linearGradient><filter id="wb" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="5"/></filter></defs>';
+  s+='<g filter="url(#wb)" opacity=".8">'+[[52,24,7],[78,30,10],[108,34,8],[136,26,6]].map(e=>'<ellipse cx="'+e[0]+'" cy="'+(y(17)+4)+'" rx="'+e[1]+'" ry="'+e[2]+'" fill="#b9cdf5" opacity=".42"/>').join('')+'</g>';
+  s+='<path d="M'+cx+' '+y(0)+'V'+y(36)+'" stroke="#4a5f8c" stroke-width="2"/><path d="M'+cx+' '+y(0)+'V'+y(H.h)+'" stroke="#FFB547" stroke-width="4" stroke-linecap="round"/>';
+  for(let p=0;p<=36;p+=2)s+='<path d="M'+cx+' '+y(p)+'h'+(p%10?7:12)+'" stroke="#6d82b0" stroke-width="1.5"/>'+(p%10===0?'<text x="'+(cx+17)+'" y="'+(y(p)+5)+'" fill="#8A9AB6" font-family="B612" font-size="13">'+p+'</text>':'');
+  V.STUFEN.forEach(q=>{const da=H.h>=q[0];s+='<path d="M'+(cx-7)+' '+y(q[0])+'h'+(q[0]===17?112:22)+'" stroke="'+(q[0]===17?'#dfe9ff':'#7f94c2')+'" stroke-width="'+(q[0]===17?2:1.5)+'"/><text x="'+(cx+21)+'" y="'+(y(q[0])-6)+'" fill="'+(da?'#FFD99C':q[0]===17?'#fff':'#B7C3D9')+'" font-family="Schibsted Grotesk" font-weight="'+(q[0]===17?700:500)+'" font-size="14.5">'+q[1]+'</text>'});
+  if(pm)s+='<path d="M'+(cx-14)+' '+y(pm.p)+'l9 -5v10z" fill="#63D69A"/>';
+  const yy=y(H.h);s+='<g transform="translate('+cx+' '+yy+')"><circle r="15" fill="#050912" stroke="#FFB547" stroke-width="2.5"/><g transform="rotate(48) scale(.78)"><path d="M0-12c.9 0 1.5 1.2 1.5 2.6v5l9 5.2v2.2l-9-2.6v5.4l2.6 2v1.9L0 8.5l-4.1 1.2V7.8l2.6-2V.4l-9 2.6V.8l9-5.2v-5C-1.5-10.8-.9-12 0-12z" fill="#FFB547"/></g></g>';
+  const tx=Math.abs(y(17)-yy)<30&&H.h<17?26:H.h<2.500?-8:5;s+='<text class="hw" x="'+(cx+(H.h<17||true?24:0))+'" y="'+(yy+tx)+'" fill="#FFD99C" font-family="B612" font-weight="700" font-size="22" style="paint-order:stroke;stroke:#050912;stroke-width:5px">'+M.nf(H.h)+'</text></svg>';
+  b.innerHTML=s;b.setAttribute('aria-label','Flughöhe '+M.nf(H.h)+' von 36 Punkten. Erklärung anzeigen')}
+mess();addEventListener('resize',mess);if(document.fonts)document.fonts.ready.then(mess);
+$('hoehe').onclick=()=>{const e=$('erkl'),z=e.hidden;e.hidden=!z;$('hoehe').setAttribute('aria-expanded',z);e.innerHTML='<h2>Flughöhe '+M.nf(H.h)+'</h2><p>Für so viele der 36 Punkte sitzt der Stoff ungefähr: <b>'+M.nf(H.t1)+' von 24</b> in Teil 1 und <b>'+M.nf(H.t2)+' von 12</b> in Teil 2.</p><p>'+(H.h<17?'Bis über die Wolken fehlen noch '+M.nf(17-H.h)+'. Dort oben beginnt das Genügend.':'Sie sind über den Wolken. Dort beginnt das Genügend.')+'</p><p>Oft gefragte Stationen bringen mehr Höhe. Bearbeitet zählt eine Station 30 %, mit richtig gelöster Abschlussaufgabe 60 %. Jede gelungene Wiederholung bringt 20 % dazu.</p>'+(H.halb&&H.t2>0?'<p>Teil 2 zählt erst halb. Voll zählt er, sobald Sie in „Üben“ eine ganze Teil-2-Aufgabe gelöst oder eine Probematura abgegeben haben.</p>':'')+''+(pm?'<p><b>Letzte Probematura:</b> '+String(pm.p).replace('.',',')+' Punkte, grüne Marke.</p>':'')+'<p style="font-size:15px;margin:0">Das ist eine grobe Schätzung und keine Note. Wie es wirklich steht, zeigt eine Probematura.</p>'};
+document.addEventListener('click',e=>{if(!e.target.closest('#hoehe,#erkl'))$('erkl').hidden=true});
+/* ---------- Bereiche ---------- */
+const wi=M.rep.faellig(data),fn=wi.res.length+wi.wv.length+wi.gz.length;
+$('ueT').textContent=fn?'Was einmal falsch war, kommt nach 2, 7 und 21 Tagen wieder. Heute ist etwas dabei.':'511 echte Matura-Aufgaben, nach Station, gemischt oder dort, wo es zuletzt gehakt hat.';$('ueN').textContent=fn?fn+(fn===1?' Aufgabe ist':' Aufgaben sind')+' heute fällig':'Aufgaben wählen';
+$('geN').textContent=M.doneAll(data)+' von 72 geschafft';$('t2N').textContent=M.done(data,M.T2)+' von 5 geschafft';const br=Object.keys(data.brief||{}).filter(k=>data.brief[k]).length;$('brN').textContent=br?br+' von 7 gelesen':'Sieben kurze Abschnitte';
+/* ---------- Abflüge und Bordkarte ---------- */
+const strich=t=>{let x=0,s=0,o='';for(const c of t.id+t.date)s=(s*31+c.charCodeAt(0))%9973;while(x<296){s=(s*37+11)%9973;const w=1+s%4;o+='<rect x="'+x+'" width="'+w+'" height="36" fill="#16203A"/>';x+=w+1+(s>>3)%3}return o};
+function tafel(druck){const P=data.pm||{};$('flights').innerHTML=(alle?TERMS:TERMS.slice(0,6)).map(t=>{const r=P[t.id],p=r&&typeof r.points==='number';return '<button type="button" class="flight" aria-pressed="'+(flug===t.id)+'" data-id="'+t.id+'"><span class="a"><b>'+t.date+'</b><span>'+t.kind+'</span></span><span class="z">'+t.t2.join(', ')+'</span><span class="s'+(p?' g':'')+'">'+(p?'zuletzt '+String(r.points).replace('.',',')+' von 36, '+V.note(r.points):'bereit zum Einsteigen')+'</span></button>'}).join('');
+  $('mehrT').textContent=alle?'Weniger Termine zeigen':'Alle 17 Termine und den Mix 2027 zeigen';const t=TERMS.find(x=>x.id===flug);
+  $('pcol').innerHTML='<div class="schlitz" aria-hidden="true"></div><div class="pw"><div class="pass'+(druck?' druck':'')+'"><div class="pa"><div class="kopfz">Bordkarte<span>'+t.code+'</span></div><div class="von">8KL<svg width="58" height="20" viewBox="0 0 64 20" fill="none" stroke="#16203A" stroke-width="2" aria-hidden="true"><path d="M2 10h50" stroke-dasharray="3 5"/><path d="M48 4l8 6-8 6"/></svg>SRP</div><p class="k" style="margin:7px 0 0">'+t.kind+', Reifeprüfung Mathematik AHS</p><dl><div><dt>Termin</dt><dd>'+t.date+'</dd></div><div><dt>Flugzeit</dt><dd>270 min</dd></div><div><dt>Punkte</dt><dd>36</dd></div><div class="t2"><dt>Teil 2</dt><dd>'+t.t2.join(', ')+'</dd></div></dl><svg width="100%" height="34" viewBox="0 0 300 36" preserveAspectRatio="none" style="margin-top:12px;display:block" aria-hidden="true">'+strich(t)+'</svg></div><div class="pb"><div class="kopfz"><span>Sitz 1A</span></div><dl><div><dt>Teil 1</dt><dd>24</dd></div><div><dt>Teil 2</dt><dd>4</dd></div><div><dt>zählt immer</dt><dd>25</dd></div><div><dt>2 beste aus</dt><dd style="font-size:15px">26 bis 28</dd></div></dl></div></div></div>'+
+    '<div class="dk-b"><a class="btn pri" data-ab href="probematura.html#'+t.id+'-lern">Mit Hilfe starten</a><a class="btn" data-ab href="probematura.html#'+t.id+'-ernst">Ernstfall, 270 min</a></div>'}
+$('flights').onclick=e=>{const b=e.target.closest('.flight');if(!b)return;flug=b.dataset.id;const y=scrollY;tafel(true);scrollTo(0,y);const f=document.querySelector('.flight[data-id="'+flug+'"]');if(f)f.focus({preventScroll:true})};
+$('mehrT').onclick=()=>{alle=!alle;tafel()};
+$('pcol').addEventListener('click',e=>{const a=e.target.closest('[data-ab]');if(!a||kein||e.metaKey||e.ctrlKey)return;e.preventDefault();document.querySelector('.pass').classList.add('ab');setTimeout(()=>{location.href=a.href},430)});
+addEventListener('pageshow',()=>{const p=document.querySelector('.pass');if(p)p.classList.remove('ab')});
+tafel();
+const rb=$('reset');let rt=0;rb.onclick=()=>{if(rb.dataset.arm!=='1'){rb.dataset.arm='1';rb.textContent='Wirklich alles löschen?';clearTimeout(rt);rt=setTimeout(()=>{rb.dataset.arm='';rb.textContent='Fortschritt löschen'},4000);return}M.save({});location.reload()};
+})();
+</script>
+</body>
+</html>

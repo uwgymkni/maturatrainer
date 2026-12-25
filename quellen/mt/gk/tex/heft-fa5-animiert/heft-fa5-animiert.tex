@@ -1,0 +1,1069 @@
+\documentclass[a4paper,11pt,headings=standardclasses,numbers=noenddot]{scrartcl}
+\usepackage[left=24mm,textwidth=128mm,marginparsep=7mm,marginparwidth=38mm,top=26mm,bottom=28mm,headsep=9mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usepackage{unicode-math}
+\usepackage{newunicodechar}\newunicodechar{σ}{\ensuremath{\sigma}}\newunicodechar{μ}{\ensuremath{\mu}}\newunicodechar{≠}{\ensuremath{\neq}}\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\setmathfont{latinmodern-math.otf}
+\usepackage[provide=*,ngerman]{babel}
+\usepackage{xcolor}
+\definecolor{acc}{HTML}{1E4A7A}\definecolor{warn}{HTML}{8E2B23}\definecolor{amb}{HTML}{B8690A}\definecolor{night}{HTML}{0C1220}\definecolor{cy}{HTML}{5CE1E6}\definecolor{am}{HTML}{E08A12}\definecolor{dim}{HTML}{8A97AD}
+\newfontfamily\omtitle[Path=/home/claude/mt/fonts/,UprightFont=space-grotesk-latin-500-normal.ttf,BoldFont=space-grotesk-latin-700-normal.ttf]{SpaceGrotesk}
+\newfontfamily\ommono[Path=/home/claude/mt/fonts/,UprightFont=b612-mono-latin-400-normal.ttf,BoldFont=b612-mono-latin-700-normal.ttf]{B612Mono}
+\newfontfamily\omserif[Path=/home/claude/mt/fonts/,UprightFont=source-serif-4-latin-400-normal.ttf,ItalicFont=source-serif-4-latin-400-italic.ttf]{SourceSerif}
+\usepackage{tikz}\usetikzlibrary{calc}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx,booktabs,array,enumitem,caption,qrcode,needspace,marginnote}
+\newcolumntype{L}{>{\raggedright\arraybackslash\hspace{0pt}}X}\newcolumntype{P}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\usepackage{microtype}
+\usepackage{animate}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\numberwithin{figure}{section}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 2pt}
+\linespread{1.06}
+\setkomafont{section}{\Large\sffamily\bfseries\color{acc}}
+\setkomafont{subsection}{\large\sffamily\bfseries}
+\setkomafont{descriptionlabel}{\bfseries}
+\RedeclareSectionCommand[beforeskip=-4ex plus -1ex,afterskip=1.6ex]{section}
+\usepackage[headsepline=.4pt]{scrlayer-scrpage}
+\clearpairofpagestyles\automark[section]{section}
+\ihead{\small\sffamily FA 5 · Exponentialfunktion}\ohead{\small\sffamily\rightmark}\cfoot{\small\pagemark}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enskip #1}}
+\setkomafont{pageheadfoot}{\normalfont\color{black!70}}
+% Umgebungen: wenige Formen. Definition/Satz mit Linie links, Zusammenfassung grau hinterlegt, alles andere ohne Rahmen.
+\newtheoremstyle{skript}{8pt}{8pt}{}{}{\bfseries}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptbsp}{8pt}{8pt}{}{}{\bfseries\color{acc}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptwarn}{8pt}{8pt}{}{}{\bfseries\color{warn}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{skript}
+\newtheorem{nr}{Nr}[section]
+\newtheorem{defn}[nr]{Definition}\newtheorem{satz}[nr]{Merke}\newtheorem{auf}[nr]{Aufgabe}
+\theoremstyle{skriptbsp}\newtheorem{bsp}[nr]{Beispiel}\newtheorem{weg}[nr]{Durchgerechnet}
+\theoremstyle{skriptwarn}\newtheorem{bem}[nr]{Achtung}\theoremstyle{skript}
+\newcommand{\idee}[1]{\par\smallskip\noindent\colorbox{amb!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{\color{amb!85!black}Idee.} #1}}\par\smallskip}
+\tcolorboxenvironment{defn}{blanker,colback=acc!4,borderline west={1.6pt}{0pt}{acc},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\tcolorboxenvironment{satz}{blanker,colback=amb!6,borderline west={1.6pt}{0pt}{amb},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\newtcolorbox{kurz}{colback=amb!7,colframe=amb!7,arc=0mm,boxsep=2mm,left=2mm,right=2mm,title={Das Wichtigste in Kürze},fonttitle=\sffamily\bfseries,coltitle=amb!80!black,colbacktitle=amb!7,attach title to upper={\par\smallskip},before skip=12pt,after skip=10pt}
+\newcommand{\gkrand}[2]{\marginnote{\raggedright\footnotesize\sffamily\textbf{\color{acc}#1}\par\smallskip\rmfamily\itshape\color{black!70}#2}}
+\newcommand{\warnrand}{\marginnote{\sffamily\bfseries\color{warn}\Large !}}
+\newcommand{\linien}[1]{\par\smallskip\foreach \n in {1,...,#1}{\vspace{6.5mm}\noindent\textcolor{black!25}{\rule{\linewidth}{.4pt}}\par}}
+\setlist{itemsep=2pt,topsep=4pt}
+\begin{document}
+
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[night] (current page.south west) rectangle (current page.north east);
+\begin{scope}[shift={($(current page.north west)+(10.2,-24.2)$)}]
+\draw[cy,dashed,line width=1pt] (0.00,0.00) -- (0.90,0.55);
+\draw[cy,dashed,line width=1pt] (0.90,0.55) -- (1.70,0.90);
+\draw[cy,dashed,line width=1pt] (1.70,0.90) -- (2.10,1.70);
+\draw[cy,dashed,line width=1pt] (2.10,1.70) -- (2.90,2.10);
+\draw[cy,dashed,line width=1pt] (2.90,2.10) -- (3.90,1.75);
+\draw[cy,dashed,line width=1pt] (3.90,1.75) -- (4.80,1.55);
+\draw[cy,dashed,line width=1pt] (4.80,1.55) -- (5.50,2.05);
+\draw[cy,dashed,line width=1pt] (5.50,2.05) -- (5.75,2.90);
+\draw[magenta!70!violet,line width=2.4pt] (5.75,2.90) -- (5.35,3.55);
+\draw[dim!70,line width=1pt] (5.35,3.55) -- (6.00,3.95);
+\draw[dim!70,line width=1pt] (6.00,3.95) -- (6.95,3.40);
+\draw[dim!70,line width=1pt] (6.95,3.40) -- (7.85,3.80);
+\draw[dim!70,line width=1pt] (7.85,3.80) -- (8.50,4.35);
+\draw[dim!70,line width=1pt] (8.50,4.35) -- (8.35,5.00);
+\draw[dim!70,line width=1pt] (8.35,5.00) -- (7.55,5.45);
+\draw[dim!70,line width=1pt] (7.55,5.45) -- (8.60,5.90);
+\fill[cy] (0.00,0.00) circle (3.2pt);
+\fill[cy] (0.90,0.55) circle (3.2pt);
+\fill[cy] (1.70,0.90) circle (3.2pt);
+\fill[cy] (2.10,1.70) circle (3.2pt);
+\fill[cy] (2.90,2.10) circle (3.2pt);
+\fill[cy] (3.90,1.75) circle (3.2pt);
+\fill[cy] (4.80,1.55) circle (3.2pt);
+\fill[cy] (5.50,2.05) circle (3.2pt);
+\fill[am] (5.75,2.90) circle (7pt);
+\fill[dim!80] (5.35,3.55) circle (3.2pt);
+\fill[dim!80] (6.00,3.95) circle (3.2pt);
+\fill[dim!80] (6.95,3.40) circle (3.2pt);
+\fill[dim!80] (7.85,3.80) circle (3.2pt);
+\fill[dim!80] (8.50,4.35) circle (3.2pt);
+\fill[dim!80] (8.35,5.00) circle (3.2pt);
+\fill[dim!80] (7.55,5.45) circle (3.2pt);
+\draw[cy,line width=1.2pt] (8.60,5.90) circle (6pt); \node[cy,font=\ommono\large,anchor=south west] at (8.90,6.00) {SRP};
+\end{scope}
+\node[anchor=north west,text=cy,font=\ommono\Large] at ($(current page.north west)+(2.4,-4.2)$) {MATURATRAINER MATHEMATIK \ \textperiodcentered\ \ LERNHEFT};
+\node[anchor=north west,text=am,font=\omtitle\bfseries\fontsize{110}{110}\selectfont] at ($(current page.north west)+(2.2,-5.2)$) {FA 5};
+\node[anchor=north west,text=white,font=\omtitle\bfseries\fontsize{38}{44}\selectfont,text width=16.5cm,align=left] (T) at ($(current page.north west)+(2.4,-10.6)$) {\hyphenpenalty=10000\exhyphenpenalty=10000 \mbox{Exponentialfunktion}};
+\node[anchor=north west,text=white!80,font=\omserif\itshape\fontsize{18}{24}\selectfont,text width=13cm,align=left] at ($(T.south west)+(0,-0.5)$) {Pro Schritt immer mit derselben Zahl mal.};
+\node[anchor=south west,text=white!75,font=\ommono\large] at ($(current page.south west)+(2.4,3.2)$) {Station 9 von 17 \ \textperiodcentered\ \ mit Animationen};
+\node[anchor=south west,text=dim,font=\ommono\small] at ($(current page.south west)+(2.4,2.3)$) {OpenMath \textperiodcentered\ Dezember 2026};
+\end{tikzpicture}
+\end{titlepage}
+
+\section*{Worum es geht}Eine Exponentialfunktion wächst oder fällt um denselben Faktor pro Schritt, nicht um denselben Betrag. Wir schreiben $f(x)=c\cdot a^x$: $c$ ist der Startwert, $a$ der Faktor pro Schritt. In den Maturaaufgaben stehen oft andere Buchstaben, etwa $a\cdot b^x$ oder $N_0\cdot e^{\lambda t}$. Die Rolle ist dieselbe: eine Zahl vorne für den Start, eine Zahl hoch $x$ für den Faktor.
+
+\emph{Laut Grundkompetenzkatalog:} Exponentielle Zusammenhänge erkennen und darstellen, Werte ermitteln, Parameter deuten, $f(x+1)=a\cdot f(x)$, Halbwertszeit und Verdoppelungszeit, Angemessenheit.
+
+\begin{tabularx}{\linewidth}{@{}lL@{}}\textbf{\color{acc}FA 5.1} & verbal, tabellarisch, grafisch oder durch eine Gleichung (Formel) gegebene exponentielle Zusammenhänge als Exponentialfunktion erkennen bzw. betrachten können; zwischen diesen Darstellungsformen wechseln können\\[3pt]
+\textbf{\color{acc}FA 5.2} & aus Tabellen, Graphen und Gleichungen von Exponentialfunktionen Werte(paare) ermitteln und im Kontext deuten können\\[3pt]
+\textbf{\color{acc}FA 5.3} & die Wirkung der Parameter $a$ und $b$ bzw. $\lambda$ kennen und die Parameter in unterschiedlichen Kontexten deuten können\\[3pt]
+\textbf{\color{acc}FA 5.4} & wichtige Eigenschaften ($f(x+1)=b\cdot f(x)$; $[e^x]^\prime=e^x$) kennen und im Kontext deuten können\\[3pt]
+\textbf{\color{acc}FA 5.5} & die Begriffe Halbwertszeit und Verdoppelungszeit kennen, die entsprechenden Werte berechnen und im Kontext deuten können\\[3pt]
+\textbf{\color{acc}FA 5.6} & die Angemessenheit einer Beschreibung mittels Exponentialfunktion bewerten können\\[3pt]\end{tabularx}
+\subsection*{Aufbau des Hefts}Jeder Abschnitt gehört zu einer Grundkompetenz, die am Rand steht. Er beginnt mit dem Ziel, erklärt den Stoff mit Definitionen und Beispielen und markiert typische Fehler mit einem Rufzeichen am Rand. Am Ende stehen das Wichtigste in Kürze und Aufgaben, die Lösungen folgen hinten im Heft. Die Animationen laufen in Adobe Acrobat Reader am Computer, in Foxit, Okular, PDF-XChange und im PDF-Betrachter von Firefox. Am iPad zeigen sie das Endbild; der QR-Code am Rand führt zur selben Stelle im Trainer.
+\renewcommand{\contentsname}{Inhalt}\setcounter{tocdepth}{1}\tableofcontents\clearpage
+\section{Prozent und Faktor}
+\emph{Ziel:}\gkrand{FA 5.1}{verbal, tabellarisch, grafisch oder durch eine Gleichung (Formel) gegebene exponentielle Zusammenhänge als Exponentialfunktion erkennen bzw. betrachten können; zwischen diesen Darstellungsformen wechseln können} Sie übersetzen „um $p$ \% mehr oder weniger pro Schritt“ in einen Faktor und erkennen exponentielle Zusammenhänge in Tabellen.
+
+\noindent\emph{Eine Aktie steigt um 50~\% und fällt dann um 50~\%. Ist sie wieder bei 100? Mit Faktoren sieht man es sofort.}\par
+\begin{figure}[h!]\begin{center}\begin{animateinline}[controls={play,step,stop},loop,poster=last,buttonsize=1em]{1}
+\begin{tikzpicture}[x=0.9cm,y=0.22cm,font=\small]
+\draw[black!12] (0,0) grid (5,16);
+\draw[black!55,->] (0,0) -- (5.3,0) node[right,font=\scriptsize] {$x$};
+\draw[black!55,->] (0,0) -- (0,16.3) node[above,font=\scriptsize] {$f(x)$};
+\node[below,font=\tiny,black!60] at (1,0) {1};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (3,0) {3};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (5,0) {5};
+\node[left,font=\tiny,black!60] at (0,4) {200};
+\node[left,font=\tiny,black!60] at (0,8) {400};
+\node[left,font=\tiny,black!60] at (0,12) {600};
+\node[left,font=\tiny,black!60] at (0,16) {800};
+\begin{scope}\clip (0,0) rectangle (5,16);
+\end{scope}
+\fill (0,2) circle (2.2pt) node[left=6pt,font=\scriptsize] {100};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[x=0.9cm,y=0.22cm,font=\small]
+\draw[black!12] (0,0) grid (5,16);
+\draw[black!55,->] (0,0) -- (5.3,0) node[right,font=\scriptsize] {$x$};
+\draw[black!55,->] (0,0) -- (0,16.3) node[above,font=\scriptsize] {$f(x)$};
+\node[below,font=\tiny,black!60] at (1,0) {1};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (3,0) {3};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (5,0) {5};
+\node[left,font=\tiny,black!60] at (0,4) {200};
+\node[left,font=\tiny,black!60] at (0,8) {400};
+\node[left,font=\tiny,black!60] at (0,12) {600};
+\node[left,font=\tiny,black!60] at (0,16) {800};
+\begin{scope}\clip (0,0) rectangle (5,16);
+\draw[acc,thick,domain=0:5,samples=50] plot (\x,{2*1.5^\x}) node[pos=.9,left] {$\cdot 1{,}5$};
+\end{scope}
+\fill (0,2) circle (2.2pt) node[left=6pt,font=\scriptsize] {100};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[x=0.9cm,y=0.22cm,font=\small]
+\draw[black!12] (0,0) grid (5,16);
+\draw[black!55,->] (0,0) -- (5.3,0) node[right,font=\scriptsize] {$x$};
+\draw[black!55,->] (0,0) -- (0,16.3) node[above,font=\scriptsize] {$f(x)$};
+\node[below,font=\tiny,black!60] at (1,0) {1};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (3,0) {3};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (5,0) {5};
+\node[left,font=\tiny,black!60] at (0,4) {200};
+\node[left,font=\tiny,black!60] at (0,8) {400};
+\node[left,font=\tiny,black!60] at (0,12) {600};
+\node[left,font=\tiny,black!60] at (0,16) {800};
+\begin{scope}\clip (0,0) rectangle (5,16);
+\draw[acc,thick,domain=0:5,samples=50] plot (\x,{2*1.5^\x}) node[pos=.9,left] {$\cdot 1{,}5$};
+\draw[amb,thick,domain=0:5,samples=50] plot (\x,{2*0.5^\x});
+\end{scope}
+\node[amb,font=\scriptsize] at (3.5,1.6) {$\cdot 0{,}5$};
+\fill (0,2) circle (2.2pt) node[left=6pt,font=\scriptsize] {100};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[x=0.9cm,y=0.22cm,font=\small]
+\draw[black!12] (0,0) grid (5,16);
+\draw[black!55,->] (0,0) -- (5.3,0) node[right,font=\scriptsize] {$x$};
+\draw[black!55,->] (0,0) -- (0,16.3) node[above,font=\scriptsize] {$f(x)$};
+\node[below,font=\tiny,black!60] at (1,0) {1};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (3,0) {3};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (5,0) {5};
+\node[left,font=\tiny,black!60] at (0,4) {200};
+\node[left,font=\tiny,black!60] at (0,8) {400};
+\node[left,font=\tiny,black!60] at (0,12) {600};
+\node[left,font=\tiny,black!60] at (0,16) {800};
+\begin{scope}\clip (0,0) rectangle (5,16);
+\draw[acc,thick,domain=0:5,samples=50] plot (\x,{2*1.5^\x}) node[pos=.9,left] {$\cdot 1{,}5$};
+\draw[amb,thick,domain=0:5,samples=50] plot (\x,{2*0.5^\x});
+\end{scope}
+\node[amb,font=\scriptsize] at (3.5,1.6) {$\cdot 0{,}5$};
+\fill (0,2) circle (2.2pt) node[left=6pt,font=\scriptsize] {100};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[x=0.9cm,y=0.22cm,font=\small]
+\draw[black!12] (0,0) grid (5,16);
+\draw[black!55,->] (0,0) -- (5.3,0) node[right,font=\scriptsize] {$x$};
+\draw[black!55,->] (0,0) -- (0,16.3) node[above,font=\scriptsize] {$f(x)$};
+\node[below,font=\tiny,black!60] at (1,0) {1};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (3,0) {3};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (5,0) {5};
+\node[left,font=\tiny,black!60] at (0,4) {200};
+\node[left,font=\tiny,black!60] at (0,8) {400};
+\node[left,font=\tiny,black!60] at (0,12) {600};
+\node[left,font=\tiny,black!60] at (0,16) {800};
+\begin{scope}\clip (0,0) rectangle (5,16);
+\draw[acc,thick,domain=0:5,samples=50] plot (\x,{2*1.5^\x}) node[pos=.9,left] {$\cdot 1{,}5$};
+\draw[amb,thick,domain=0:5,samples=50] plot (\x,{2*0.5^\x});
+\end{scope}
+\node[amb,font=\scriptsize] at (3.5,1.6) {$\cdot 0{,}5$};
+\fill (0,2) circle (2.2pt) node[left=6pt,font=\scriptsize] {100};
+\end{tikzpicture}
+\end{animateinline}\end{center}\marginnote{\centering\qrcode[height=2.2cm]{https://uwgymkni.github.io/maturatrainer/grundkompetenzen.html\#fa5-1}\par\smallskip\footnotesize\sffamily interaktiv im Trainer}\caption{Plus 50~\% pro Schritt ist der Faktor 1,5, minus 50~\% der Faktor 0,5. Start jeweils bei 100.}\end{figure}
+
+\begin{defn}[Prozent und Faktor]\hfill\par\nopagebreak
+\textbf{Zunahme um $p$ \%}\quad z. B. plus 3~\% ist $a=1{,}03$\nopagebreak\[a=1+\tfrac{p}{100}\]
+\textbf{Abnahme um $p$ \%}\quad z. B. minus 3~\% ist $a=0{,}97$\nopagebreak\[a=1-\tfrac{p}{100}\]
+\textbf{Funktion}\quad $c$ Startwert, $a$ Faktor pro Schritt\nopagebreak\[f(x)=c\cdot a^x\]
+\end{defn}
+\begin{bem}[Plus 100~\% ist mal 2]\warnrand „Erhöht sich jede Stunde um 100~\%“ heißt Faktor 2, nicht 100 oder 1,01. Rechnen Sie Prozent immer in den Faktor um (SRP 22.09.2026, Aufgabe 10).\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Plus $p$ \% pro Schritt: $a=1+\frac{p}{100}$. Minus $p$ \% pro Schritt: $a=1-\frac{p}{100}$.
+\item In der Tabelle: gleiche Schritte in $x$, immer derselbe Quotient aufeinanderfolgender Werte.
+\item Der Graph geht nie durch null und hat bei $x=0$ den Wert $c$.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:1}
+Eine Stadt hat 40\,000 Einwohner und wächst um 1,5~\% pro Jahr. Geben Sie die Einwohnerzahl nach $t$ Jahren an.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:2}
+Tabelle: 0 → 200, 1 → 160, 2 → 128, 3 → 102,4. Linear oder exponentiell? Mit welchem Faktor?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:3}
+Ein Kapital wächst jährlich um 3,5~\%. Geben Sie den jährlichen Wachstumsfaktor an.\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Werte ermitteln}
+\emph{Ziel:}\gkrand{FA 5.2}{aus Tabellen, Graphen und Gleichungen von Exponentialfunktionen Werte(paare) ermitteln und im Kontext deuten können} Sie bestimmen Faktor und Startwert aus zwei Werten und rechnen vorwärts und rückwärts.
+
+\begin{defn}[Aus zwei Werten]\hfill\par\nopagebreak
+\textbf{Faktor}\quad $n$ Schritte auseinander: $\frac{f(x+n)}{f(x)}=a^n$, also die $n$-te Wurzel\nopagebreak\[a=\sqrt[n]{\frac{f(x+n)}{f(x)}}\]
+\textbf{Startwert}\quad zurückrechnen bis $x=0$\nopagebreak\[c=\frac{f(x)}{a^x}\]
+\textbf{Zeitpunkt}\quad aus $c\cdot a^x=w$: durch $c$ teilen, dann logarithmieren: $x\cdot\ln a=\ln\frac{w}{c}$. Mit Technologie: \texttt{\small Löse(c*a\textasciicircum{}x=w)}\nopagebreak\[x=\frac{\ln\left(\frac{w}{c}\right)}{\ln a}\]
+\end{defn}
+\begin{weg}[Bestand zurückrechnen]
+Eine Tierpopulation wächst jährlich um denselben Prozentsatz. Nach 1 Jahr sind es 600 Tiere, nach 3 Jahren 864. Wie viele waren es am Anfang?\idee{Zwischen Jahr 1 und Jahr 3 liegen zwei Schritte. Der Quotient ist der Faktor für zwei Jahre.}\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=4pt]\item $\frac{864}{600}=1{,}44=a^2$\hfill{\small\color{black!60}zwei Jahre}
+\item $a=1{,}2$\hfill{\small\color{black!60}ein Jahr: plus 20~\%}
+\item $c=\frac{600}{1{,}2}=500$\hfill{\small\color{black!60}ein Jahr zurück}\end{enumerate}\textbf{Ergebnis.} Am Anfang waren es 500 Tiere: $f(x)=500\cdot 1{,}2^x$.\end{weg}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Faktor über $n$ Schritte: Quotient der Werte, dann $n$-te Wurzel.
+\item Vorwärts: mal $a$. Rückwärts: durch $a$.
+\item Wann wird ein Wert erreicht? Gleichung $c\cdot a^x=w$ mit Technologie oder Logarithmus lösen.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:4}
+$f(2)=50$ und $f(5)=400$. Bestimmen Sie $a$ und $c$.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:5}
+Wann erreicht $f(x)=200\cdot 1{,}05^x$ den Wert 300?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 22.09.2026, Aufgabe 11]\label{auf:6}
+Nach 2 Jahren beträgt ein Kapital 15\,125~€, nach 4 Jahren 18\,301,25~€. Es wächst jährlich um denselben Prozentsatz. Berechnen Sie $K_0$.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[zum Üben]\label{auf:7}
+$f(x)=c\cdot a^x$ mit $f(2)=50$ und $f(5)=400$. Geben Sie $a$ und $c$ an.\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Wirkung von c und a}
+\emph{Ziel:}\gkrand{FA 5.3}{die Wirkung der Parameter $a$ und $b$ bzw. $\lambda$ kennen und die Parameter in unterschiedlichen Kontexten deuten können} Sie wissen, wie Startwert und Faktor den Graphen bestimmen, und deuten $\lambda$ in $c\cdot e^{\lambda x}$.
+
+\noindent\emph{Bakterien vermehren sich, ein Medikament baut sich ab. Beides lässt sich mit $c\cdot a^x$ beschreiben.}\par
+\begin{figure}[h!]\begin{center}\begin{animateinline}[controls={play,step,stop},loop,poster=last,buttonsize=1em]{1}
+\begin{tikzpicture}[x=0.6cm,y=0.4cm,font=\small]
+\draw[black!12] (-4,0) grid (5,10);
+\draw[black!55,->] (-4,0) -- (5.3,0) node[right,font=\scriptsize] {$x$};
+\draw[black!55,->] (0,0) -- (0,10.3) node[above,font=\scriptsize] {$f(x)$};
+\node[below,font=\tiny,black!60] at (-4,0) {-4};
+\node[below,font=\tiny,black!60] at (-3,0) {-3};
+\node[below,font=\tiny,black!60] at (-2,0) {-2};
+\node[below,font=\tiny,black!60] at (-1,0) {-1};
+\node[below,font=\tiny,black!60] at (1,0) {1};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (3,0) {3};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (5,0) {5};
+\node[left,font=\tiny,black!60] at (0,2) {2};
+\node[left,font=\tiny,black!60] at (0,4) {4};
+\node[left,font=\tiny,black!60] at (0,6) {6};
+\node[left,font=\tiny,black!60] at (0,8) {8};
+\node[left,font=\tiny,black!60] at (0,10) {10};
+\begin{scope}\clip (-4,0) rectangle (5,10);
+\end{scope}\fill (0,2) circle (2.2pt) node[below right,font=\scriptsize] {$c=2$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[x=0.6cm,y=0.4cm,font=\small]
+\draw[black!12] (-4,0) grid (5,10);
+\draw[black!55,->] (-4,0) -- (5.3,0) node[right,font=\scriptsize] {$x$};
+\draw[black!55,->] (0,0) -- (0,10.3) node[above,font=\scriptsize] {$f(x)$};
+\node[below,font=\tiny,black!60] at (-4,0) {-4};
+\node[below,font=\tiny,black!60] at (-3,0) {-3};
+\node[below,font=\tiny,black!60] at (-2,0) {-2};
+\node[below,font=\tiny,black!60] at (-1,0) {-1};
+\node[below,font=\tiny,black!60] at (1,0) {1};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (3,0) {3};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (5,0) {5};
+\node[left,font=\tiny,black!60] at (0,2) {2};
+\node[left,font=\tiny,black!60] at (0,4) {4};
+\node[left,font=\tiny,black!60] at (0,6) {6};
+\node[left,font=\tiny,black!60] at (0,8) {8};
+\node[left,font=\tiny,black!60] at (0,10) {10};
+\begin{scope}\clip (-4,0) rectangle (5,10);
+\draw[acc,thick,domain=-4:5,samples=60] plot (\x,{2*1.5^\x}) node[pos=.85,left] {$2\cdot 1{,}5^x$};
+\end{scope}\fill (0,2) circle (2.2pt) node[below right,font=\scriptsize] {$c=2$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[x=0.6cm,y=0.4cm,font=\small]
+\draw[black!12] (-4,0) grid (5,10);
+\draw[black!55,->] (-4,0) -- (5.3,0) node[right,font=\scriptsize] {$x$};
+\draw[black!55,->] (0,0) -- (0,10.3) node[above,font=\scriptsize] {$f(x)$};
+\node[below,font=\tiny,black!60] at (-4,0) {-4};
+\node[below,font=\tiny,black!60] at (-3,0) {-3};
+\node[below,font=\tiny,black!60] at (-2,0) {-2};
+\node[below,font=\tiny,black!60] at (-1,0) {-1};
+\node[below,font=\tiny,black!60] at (1,0) {1};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (3,0) {3};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (5,0) {5};
+\node[left,font=\tiny,black!60] at (0,2) {2};
+\node[left,font=\tiny,black!60] at (0,4) {4};
+\node[left,font=\tiny,black!60] at (0,6) {6};
+\node[left,font=\tiny,black!60] at (0,8) {8};
+\node[left,font=\tiny,black!60] at (0,10) {10};
+\begin{scope}\clip (-4,0) rectangle (5,10);
+\draw[acc,thick,domain=-4:5,samples=60] plot (\x,{2*1.5^\x}) node[pos=.85,left] {$2\cdot 1{,}5^x$};
+\draw[amb,thick,domain=-4:5,samples=60] plot (\x,{2*0.6^\x}); \node[amb,font=\scriptsize] at (-3,8.5) {$2\cdot 0{,}6^x$};
+\end{scope}\fill (0,2) circle (2.2pt) node[below right,font=\scriptsize] {$c=2$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[x=0.6cm,y=0.4cm,font=\small]
+\draw[black!12] (-4,0) grid (5,10);
+\draw[black!55,->] (-4,0) -- (5.3,0) node[right,font=\scriptsize] {$x$};
+\draw[black!55,->] (0,0) -- (0,10.3) node[above,font=\scriptsize] {$f(x)$};
+\node[below,font=\tiny,black!60] at (-4,0) {-4};
+\node[below,font=\tiny,black!60] at (-3,0) {-3};
+\node[below,font=\tiny,black!60] at (-2,0) {-2};
+\node[below,font=\tiny,black!60] at (-1,0) {-1};
+\node[below,font=\tiny,black!60] at (1,0) {1};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (3,0) {3};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (5,0) {5};
+\node[left,font=\tiny,black!60] at (0,2) {2};
+\node[left,font=\tiny,black!60] at (0,4) {4};
+\node[left,font=\tiny,black!60] at (0,6) {6};
+\node[left,font=\tiny,black!60] at (0,8) {8};
+\node[left,font=\tiny,black!60] at (0,10) {10};
+\begin{scope}\clip (-4,0) rectangle (5,10);
+\draw[acc,thick,domain=-4:5,samples=60] plot (\x,{2*1.5^\x}) node[pos=.85,left] {$2\cdot 1{,}5^x$};
+\draw[amb,thick,domain=-4:5,samples=60] plot (\x,{2*0.6^\x}); \node[amb,font=\scriptsize] at (-3,8.5) {$2\cdot 0{,}6^x$};
+\end{scope}\fill (0,2) circle (2.2pt) node[below right,font=\scriptsize] {$c=2$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[x=0.6cm,y=0.4cm,font=\small]
+\draw[black!12] (-4,0) grid (5,10);
+\draw[black!55,->] (-4,0) -- (5.3,0) node[right,font=\scriptsize] {$x$};
+\draw[black!55,->] (0,0) -- (0,10.3) node[above,font=\scriptsize] {$f(x)$};
+\node[below,font=\tiny,black!60] at (-4,0) {-4};
+\node[below,font=\tiny,black!60] at (-3,0) {-3};
+\node[below,font=\tiny,black!60] at (-2,0) {-2};
+\node[below,font=\tiny,black!60] at (-1,0) {-1};
+\node[below,font=\tiny,black!60] at (1,0) {1};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (3,0) {3};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (5,0) {5};
+\node[left,font=\tiny,black!60] at (0,2) {2};
+\node[left,font=\tiny,black!60] at (0,4) {4};
+\node[left,font=\tiny,black!60] at (0,6) {6};
+\node[left,font=\tiny,black!60] at (0,8) {8};
+\node[left,font=\tiny,black!60] at (0,10) {10};
+\begin{scope}\clip (-4,0) rectangle (5,10);
+\draw[acc,thick,domain=-4:5,samples=60] plot (\x,{2*1.5^\x}) node[pos=.85,left] {$2\cdot 1{,}5^x$};
+\draw[amb,thick,domain=-4:5,samples=60] plot (\x,{2*0.6^\x}); \node[amb,font=\scriptsize] at (-3,8.5) {$2\cdot 0{,}6^x$};
+\end{scope}\fill (0,2) circle (2.2pt) node[below right,font=\scriptsize] {$c=2$};
+\end{tikzpicture}
+\end{animateinline}\end{center}\marginnote{\centering\qrcode[height=2.2cm]{https://uwgymkni.github.io/maturatrainer/grundkompetenzen.html\#fa5-3}\par\smallskip\footnotesize\sffamily interaktiv im Trainer}\caption{Graphen von $2\cdot 1{,}5^x$ (Wachstum) und $2\cdot 0{,}6^x$ (Abnahme). Beide starten bei $c=2$.}\end{figure}
+
+\begin{bem}[Kleiner Faktor ist nicht Abnahme]\warnrand Abnahme gibt es nur bei $0<a<1$ beziehungsweise $\lambda<0$. Ein $\lambda$ zwischen 0 und 1 bedeutet langsames Wachstum (SRP 13.01.2026, Aufgabe 11).\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item $a>1$: Wachstum. $0<a<1$: Abnahme. $a=1$: konstant.
+\item $c$ streckt den Graphen in $y$-Richtung, er ist der Wert bei $x=0$.
+\item In $c\cdot e^{\lambda x}$ ist $e^\lambda$ der Faktor: $\lambda>0$ Wachstum, $\lambda<0$ Abnahme.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:8}
+Ist $d(t)=40\cdot e^{-0{,}2t}$ Wachstum oder Abnahme? Wie groß ist der Faktor pro Zeiteinheit?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:9}
+Was ändert sich am Graphen von $c\cdot a^x$, wenn man $c$ verdoppelt?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 11.05.2026, Aufgabe 12]\label{auf:10}
+$N(t)=N_0\cdot 1{,}8^t$ mit $t$ in Stunden. Geben Sie den Wachstumsfaktor pro Minute an (auf vier Dezimalstellen).\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Pro Schritt mal a}
+\emph{Ziel:}\gkrand{FA 5.4}{wichtige Eigenschaften ($f(x+1)=b\cdot f(x)$; $[e^x]^\prime=e^x$) kennen und im Kontext deuten können} Sie unterscheiden „pro Schritt plus“ (linear) von „pro Schritt mal“ (exponentiell) und rechnen Faktoren auf andere Zeiteinheiten um.
+
+\noindent\emph{Zwei Angebote fürs Taschengeld, beide starten bei 100~€: jeden Monat 20~€ mehr oder jeden Monat 20~\% mehr.}\par
+\begin{figure}[h!]\begin{center}\begin{animateinline}[controls={play,step,stop},loop,poster=last,buttonsize=1em]{2}
+\begin{tikzpicture}[font=\scriptsize,x=0.38cm,y=0.009cm]
+\fill[black!45] (0,0) rectangle +(0.8,100); \fill[acc] (12,0) rectangle +(0.8,100);
+\node[below] at (0.4,0) {0}; \node[below] at (12.4,0) {0};
+\node[anchor=west,font=\small] at (0,520) {plus 20 pro Schritt}; \node[anchor=west,font=\small,text=acc] at (12,520) {mal 1,2 pro Schritt};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\scriptsize,x=0.38cm,y=0.009cm]
+\fill[black!45] (0,0) rectangle +(0.8,100); \fill[acc] (12,0) rectangle +(0.8,100);
+\node[below] at (0.4,0) {0}; \node[below] at (12.4,0) {0};
+\fill[black!45] (1,0) rectangle +(0.8,120); \fill[acc] (13,0) rectangle +(0.8,120);
+\node[below] at (1.4,0) {1}; \node[below] at (13.4,0) {1};
+\node[anchor=west,font=\small] at (0,520) {plus 20 pro Schritt}; \node[anchor=west,font=\small,text=acc] at (12,520) {mal 1,2 pro Schritt};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\scriptsize,x=0.38cm,y=0.009cm]
+\fill[black!45] (0,0) rectangle +(0.8,100); \fill[acc] (12,0) rectangle +(0.8,100);
+\node[below] at (0.4,0) {0}; \node[below] at (12.4,0) {0};
+\fill[black!45] (1,0) rectangle +(0.8,120); \fill[acc] (13,0) rectangle +(0.8,120);
+\node[below] at (1.4,0) {1}; \node[below] at (13.4,0) {1};
+\fill[black!45] (2,0) rectangle +(0.8,140); \fill[acc] (14,0) rectangle +(0.8,144);
+\node[below] at (2.4,0) {2}; \node[below] at (14.4,0) {2};
+\node[anchor=west,font=\small] at (0,520) {plus 20 pro Schritt}; \node[anchor=west,font=\small,text=acc] at (12,520) {mal 1,2 pro Schritt};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\scriptsize,x=0.38cm,y=0.009cm]
+\fill[black!45] (0,0) rectangle +(0.8,100); \fill[acc] (12,0) rectangle +(0.8,100);
+\node[below] at (0.4,0) {0}; \node[below] at (12.4,0) {0};
+\fill[black!45] (1,0) rectangle +(0.8,120); \fill[acc] (13,0) rectangle +(0.8,120);
+\node[below] at (1.4,0) {1}; \node[below] at (13.4,0) {1};
+\fill[black!45] (2,0) rectangle +(0.8,140); \fill[acc] (14,0) rectangle +(0.8,144);
+\node[below] at (2.4,0) {2}; \node[below] at (14.4,0) {2};
+\fill[black!45] (3,0) rectangle +(0.8,160); \fill[acc] (15,0) rectangle +(0.8,172.8);
+\node[below] at (3.4,0) {3}; \node[below] at (15.4,0) {3};
+\node[anchor=west,font=\small] at (0,520) {plus 20 pro Schritt}; \node[anchor=west,font=\small,text=acc] at (12,520) {mal 1,2 pro Schritt};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\scriptsize,x=0.38cm,y=0.009cm]
+\fill[black!45] (0,0) rectangle +(0.8,100); \fill[acc] (12,0) rectangle +(0.8,100);
+\node[below] at (0.4,0) {0}; \node[below] at (12.4,0) {0};
+\fill[black!45] (1,0) rectangle +(0.8,120); \fill[acc] (13,0) rectangle +(0.8,120);
+\node[below] at (1.4,0) {1}; \node[below] at (13.4,0) {1};
+\fill[black!45] (2,0) rectangle +(0.8,140); \fill[acc] (14,0) rectangle +(0.8,144);
+\node[below] at (2.4,0) {2}; \node[below] at (14.4,0) {2};
+\fill[black!45] (3,0) rectangle +(0.8,160); \fill[acc] (15,0) rectangle +(0.8,172.8);
+\node[below] at (3.4,0) {3}; \node[below] at (15.4,0) {3};
+\fill[black!45] (4,0) rectangle +(0.8,180); \fill[acc] (16,0) rectangle +(0.8,207.36);
+\node[below] at (4.4,0) {4}; \node[below] at (16.4,0) {4};
+\node[anchor=west,font=\small] at (0,520) {plus 20 pro Schritt}; \node[anchor=west,font=\small,text=acc] at (12,520) {mal 1,2 pro Schritt};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\scriptsize,x=0.38cm,y=0.009cm]
+\fill[black!45] (0,0) rectangle +(0.8,100); \fill[acc] (12,0) rectangle +(0.8,100);
+\node[below] at (0.4,0) {0}; \node[below] at (12.4,0) {0};
+\fill[black!45] (1,0) rectangle +(0.8,120); \fill[acc] (13,0) rectangle +(0.8,120);
+\node[below] at (1.4,0) {1}; \node[below] at (13.4,0) {1};
+\fill[black!45] (2,0) rectangle +(0.8,140); \fill[acc] (14,0) rectangle +(0.8,144);
+\node[below] at (2.4,0) {2}; \node[below] at (14.4,0) {2};
+\fill[black!45] (3,0) rectangle +(0.8,160); \fill[acc] (15,0) rectangle +(0.8,172.8);
+\node[below] at (3.4,0) {3}; \node[below] at (15.4,0) {3};
+\fill[black!45] (4,0) rectangle +(0.8,180); \fill[acc] (16,0) rectangle +(0.8,207.36);
+\node[below] at (4.4,0) {4}; \node[below] at (16.4,0) {4};
+\fill[black!45] (5,0) rectangle +(0.8,200); \fill[acc] (17,0) rectangle +(0.8,248.832);
+\node[below] at (5.4,0) {5}; \node[below] at (17.4,0) {5};
+\node[anchor=west,font=\small] at (0,520) {plus 20 pro Schritt}; \node[anchor=west,font=\small,text=acc] at (12,520) {mal 1,2 pro Schritt};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\scriptsize,x=0.38cm,y=0.009cm]
+\fill[black!45] (0,0) rectangle +(0.8,100); \fill[acc] (12,0) rectangle +(0.8,100);
+\node[below] at (0.4,0) {0}; \node[below] at (12.4,0) {0};
+\fill[black!45] (1,0) rectangle +(0.8,120); \fill[acc] (13,0) rectangle +(0.8,120);
+\node[below] at (1.4,0) {1}; \node[below] at (13.4,0) {1};
+\fill[black!45] (2,0) rectangle +(0.8,140); \fill[acc] (14,0) rectangle +(0.8,144);
+\node[below] at (2.4,0) {2}; \node[below] at (14.4,0) {2};
+\fill[black!45] (3,0) rectangle +(0.8,160); \fill[acc] (15,0) rectangle +(0.8,172.8);
+\node[below] at (3.4,0) {3}; \node[below] at (15.4,0) {3};
+\fill[black!45] (4,0) rectangle +(0.8,180); \fill[acc] (16,0) rectangle +(0.8,207.36);
+\node[below] at (4.4,0) {4}; \node[below] at (16.4,0) {4};
+\fill[black!45] (5,0) rectangle +(0.8,200); \fill[acc] (17,0) rectangle +(0.8,248.832);
+\node[below] at (5.4,0) {5}; \node[below] at (17.4,0) {5};
+\fill[black!45] (6,0) rectangle +(0.8,220); \fill[acc] (18,0) rectangle +(0.8,298.598);
+\node[below] at (6.4,0) {6}; \node[below] at (18.4,0) {6};
+\node[anchor=west,font=\small] at (0,520) {plus 20 pro Schritt}; \node[anchor=west,font=\small,text=acc] at (12,520) {mal 1,2 pro Schritt};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\scriptsize,x=0.38cm,y=0.009cm]
+\fill[black!45] (0,0) rectangle +(0.8,100); \fill[acc] (12,0) rectangle +(0.8,100);
+\node[below] at (0.4,0) {0}; \node[below] at (12.4,0) {0};
+\fill[black!45] (1,0) rectangle +(0.8,120); \fill[acc] (13,0) rectangle +(0.8,120);
+\node[below] at (1.4,0) {1}; \node[below] at (13.4,0) {1};
+\fill[black!45] (2,0) rectangle +(0.8,140); \fill[acc] (14,0) rectangle +(0.8,144);
+\node[below] at (2.4,0) {2}; \node[below] at (14.4,0) {2};
+\fill[black!45] (3,0) rectangle +(0.8,160); \fill[acc] (15,0) rectangle +(0.8,172.8);
+\node[below] at (3.4,0) {3}; \node[below] at (15.4,0) {3};
+\fill[black!45] (4,0) rectangle +(0.8,180); \fill[acc] (16,0) rectangle +(0.8,207.36);
+\node[below] at (4.4,0) {4}; \node[below] at (16.4,0) {4};
+\fill[black!45] (5,0) rectangle +(0.8,200); \fill[acc] (17,0) rectangle +(0.8,248.832);
+\node[below] at (5.4,0) {5}; \node[below] at (17.4,0) {5};
+\fill[black!45] (6,0) rectangle +(0.8,220); \fill[acc] (18,0) rectangle +(0.8,298.598);
+\node[below] at (6.4,0) {6}; \node[below] at (18.4,0) {6};
+\fill[black!45] (7,0) rectangle +(0.8,240); \fill[acc] (19,0) rectangle +(0.8,358.318);
+\node[below] at (7.4,0) {7}; \node[below] at (19.4,0) {7};
+\node[anchor=west,font=\small] at (0,520) {plus 20 pro Schritt}; \node[anchor=west,font=\small,text=acc] at (12,520) {mal 1,2 pro Schritt};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\scriptsize,x=0.38cm,y=0.009cm]
+\fill[black!45] (0,0) rectangle +(0.8,100); \fill[acc] (12,0) rectangle +(0.8,100);
+\node[below] at (0.4,0) {0}; \node[below] at (12.4,0) {0};
+\fill[black!45] (1,0) rectangle +(0.8,120); \fill[acc] (13,0) rectangle +(0.8,120);
+\node[below] at (1.4,0) {1}; \node[below] at (13.4,0) {1};
+\fill[black!45] (2,0) rectangle +(0.8,140); \fill[acc] (14,0) rectangle +(0.8,144);
+\node[below] at (2.4,0) {2}; \node[below] at (14.4,0) {2};
+\fill[black!45] (3,0) rectangle +(0.8,160); \fill[acc] (15,0) rectangle +(0.8,172.8);
+\node[below] at (3.4,0) {3}; \node[below] at (15.4,0) {3};
+\fill[black!45] (4,0) rectangle +(0.8,180); \fill[acc] (16,0) rectangle +(0.8,207.36);
+\node[below] at (4.4,0) {4}; \node[below] at (16.4,0) {4};
+\fill[black!45] (5,0) rectangle +(0.8,200); \fill[acc] (17,0) rectangle +(0.8,248.832);
+\node[below] at (5.4,0) {5}; \node[below] at (17.4,0) {5};
+\fill[black!45] (6,0) rectangle +(0.8,220); \fill[acc] (18,0) rectangle +(0.8,298.598);
+\node[below] at (6.4,0) {6}; \node[below] at (18.4,0) {6};
+\fill[black!45] (7,0) rectangle +(0.8,240); \fill[acc] (19,0) rectangle +(0.8,358.318);
+\node[below] at (7.4,0) {7}; \node[below] at (19.4,0) {7};
+\fill[black!45] (8,0) rectangle +(0.8,260); \fill[acc] (20,0) rectangle +(0.8,429.982);
+\node[below] at (8.4,0) {8}; \node[below] at (20.4,0) {8};
+\node[anchor=west,font=\small] at (0,520) {plus 20 pro Schritt}; \node[anchor=west,font=\small,text=acc] at (12,520) {mal 1,2 pro Schritt};
+\node[above] at (8.4,260) {260}; \node[above,text=acc] at (20.4,430) {430};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\scriptsize,x=0.38cm,y=0.009cm]
+\fill[black!45] (0,0) rectangle +(0.8,100); \fill[acc] (12,0) rectangle +(0.8,100);
+\node[below] at (0.4,0) {0}; \node[below] at (12.4,0) {0};
+\fill[black!45] (1,0) rectangle +(0.8,120); \fill[acc] (13,0) rectangle +(0.8,120);
+\node[below] at (1.4,0) {1}; \node[below] at (13.4,0) {1};
+\fill[black!45] (2,0) rectangle +(0.8,140); \fill[acc] (14,0) rectangle +(0.8,144);
+\node[below] at (2.4,0) {2}; \node[below] at (14.4,0) {2};
+\fill[black!45] (3,0) rectangle +(0.8,160); \fill[acc] (15,0) rectangle +(0.8,172.8);
+\node[below] at (3.4,0) {3}; \node[below] at (15.4,0) {3};
+\fill[black!45] (4,0) rectangle +(0.8,180); \fill[acc] (16,0) rectangle +(0.8,207.36);
+\node[below] at (4.4,0) {4}; \node[below] at (16.4,0) {4};
+\fill[black!45] (5,0) rectangle +(0.8,200); \fill[acc] (17,0) rectangle +(0.8,248.832);
+\node[below] at (5.4,0) {5}; \node[below] at (17.4,0) {5};
+\fill[black!45] (6,0) rectangle +(0.8,220); \fill[acc] (18,0) rectangle +(0.8,298.598);
+\node[below] at (6.4,0) {6}; \node[below] at (18.4,0) {6};
+\fill[black!45] (7,0) rectangle +(0.8,240); \fill[acc] (19,0) rectangle +(0.8,358.318);
+\node[below] at (7.4,0) {7}; \node[below] at (19.4,0) {7};
+\fill[black!45] (8,0) rectangle +(0.8,260); \fill[acc] (20,0) rectangle +(0.8,429.982);
+\node[below] at (8.4,0) {8}; \node[below] at (20.4,0) {8};
+\node[anchor=west,font=\small] at (0,520) {plus 20 pro Schritt}; \node[anchor=west,font=\small,text=acc] at (12,520) {mal 1,2 pro Schritt};
+\node[above] at (8.4,260) {260}; \node[above,text=acc] at (20.4,430) {430};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\scriptsize,x=0.38cm,y=0.009cm]
+\fill[black!45] (0,0) rectangle +(0.8,100); \fill[acc] (12,0) rectangle +(0.8,100);
+\node[below] at (0.4,0) {0}; \node[below] at (12.4,0) {0};
+\fill[black!45] (1,0) rectangle +(0.8,120); \fill[acc] (13,0) rectangle +(0.8,120);
+\node[below] at (1.4,0) {1}; \node[below] at (13.4,0) {1};
+\fill[black!45] (2,0) rectangle +(0.8,140); \fill[acc] (14,0) rectangle +(0.8,144);
+\node[below] at (2.4,0) {2}; \node[below] at (14.4,0) {2};
+\fill[black!45] (3,0) rectangle +(0.8,160); \fill[acc] (15,0) rectangle +(0.8,172.8);
+\node[below] at (3.4,0) {3}; \node[below] at (15.4,0) {3};
+\fill[black!45] (4,0) rectangle +(0.8,180); \fill[acc] (16,0) rectangle +(0.8,207.36);
+\node[below] at (4.4,0) {4}; \node[below] at (16.4,0) {4};
+\fill[black!45] (5,0) rectangle +(0.8,200); \fill[acc] (17,0) rectangle +(0.8,248.832);
+\node[below] at (5.4,0) {5}; \node[below] at (17.4,0) {5};
+\fill[black!45] (6,0) rectangle +(0.8,220); \fill[acc] (18,0) rectangle +(0.8,298.598);
+\node[below] at (6.4,0) {6}; \node[below] at (18.4,0) {6};
+\fill[black!45] (7,0) rectangle +(0.8,240); \fill[acc] (19,0) rectangle +(0.8,358.318);
+\node[below] at (7.4,0) {7}; \node[below] at (19.4,0) {7};
+\fill[black!45] (8,0) rectangle +(0.8,260); \fill[acc] (20,0) rectangle +(0.8,429.982);
+\node[below] at (8.4,0) {8}; \node[below] at (20.4,0) {8};
+\node[anchor=west,font=\small] at (0,520) {plus 20 pro Schritt}; \node[anchor=west,font=\small,text=acc] at (12,520) {mal 1,2 pro Schritt};
+\node[above] at (8.4,260) {260}; \node[above,text=acc] at (20.4,430) {430};
+\end{tikzpicture}
+\end{animateinline}\end{center}\marginnote{\centering\qrcode[height=2.2cm]{https://uwgymkni.github.io/maturatrainer/grundkompetenzen.html\#fa5-4}\par\smallskip\footnotesize\sffamily interaktiv im Trainer}\caption{Plus 20 pro Schritt gegen mal 1,2 pro Schritt: Am Anfang fast gleich, nach 8 Schritten 260 gegen 430.}\end{figure}
+
+\begin{bem}[Faktoren nicht teilen]\warnrand Verneunfachen in 2 Stunden heißt nicht 4,5 pro Stunde, sondern $\sqrt{9}=3$. Zeiteinheiten wechseln immer über Potenzen und Wurzeln.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Exponentiell: $f(x+1)=a\cdot f(x)$. Linear: $f(x+1)=f(x)+k$.
+\item $h$ Schritte: $f(x+h)=a^h\cdot f(x)$.
+\item Die $e$-Funktion ist ihre eigene Ableitung: $(e^x)^\prime=e^x$.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:11}
+Bakterien $f(t)$: Anzahl der Bakterien nach $t$ Stunden. Ordnen Sie jeder Aussage die passende Funktion zu.\par\smallskip
+\begin{tabular}{@{}lc@{}}$\displaystyle \text{verdoppelt sich alle 20 Minuten}$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle \text{verneunfacht sich alle 2 Stunden}$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle \text{nimmt jede Stunde um 100 \% zu}$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle \text{verdoppelt sich jede halbe Stunde}$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]\end{tabular}\par\smallskip{\small\begin{tabularx}{\linewidth}{@{}lL@{}}A & $f(t)=f(0)\cdot 2^t$\\[2pt]
+B & $f(t)=f(0)\cdot 8^t$\\[2pt]
+C & $f(t)=f(0)\cdot 9^t$\\[2pt]
+D & $f(t)=f(0)\cdot 3^t$\\[2pt]
+E & $f(t)=f(0)\cdot 6^t$\\[2pt]
+F & $f(t)=f(0)\cdot 4^t$\\[2pt]\end{tabularx}}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:12}
+Eine Bakterienzahl verdoppelt sich alle 20 Minuten. Welcher Faktor gilt pro Stunde?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:13}
+Gilt für $f(x)=5\cdot 3^x$ die Gleichung $f(x+2)=9\cdot f(x)$?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 21.05.2021, Aufgabe 11]\label{auf:14}
+Drei Zerfallsprozesse $N_1$, $N_2$, $N_3$ sind als Graphen gegeben. Ordnen Sie die Halbwertszeiten $\tau_1$, $\tau_2$, $\tau_3$ der Größe nach.\par\smallskip{\centering \includegraphics[width=0.86\linewidth]{/home/claude/mt/gk/tex/abb/2021-05-lern-11-0.pdf}\par}\par\smallskip kürzeste [\,$\tau_1$\,/\,$\tau_2$\,/\,$\tau_3$\,] $<$ [\,$\tau_1$\,/\,$\tau_2$\,/\,$\tau_3$\,] $<$ [\,$\tau_1$\,/\,$\tau_2$\,/\,$\tau_3$\,] längste\par\smallskip{\small\emph{Streichen Sie das Falsche weg.}}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Halbwertszeit und Verdoppelungszeit}
+\emph{Ziel:}\gkrand{FA 5.5}{die Begriffe Halbwertszeit und Verdoppelungszeit kennen, die entsprechenden Werte berechnen und im Kontext deuten können} Sie berechnen Halbwertszeit und Verdoppelungszeit und rechnen mit Vielfachen davon.
+
+\noindent\emph{Koffein im Blut: Pro Stunde bleiben 80~\% übrig. Wann ist nur noch die Hälfte da?}\par
+\begin{figure}[h!]\begin{center}\begin{animateinline}[controls={play,step,stop},loop,poster=last,buttonsize=1em]{1}
+\begin{tikzpicture}[x=0.42cm,y=0.3cm,font=\small]
+\draw[black!12] (0,0) grid (14,10);
+\draw[black!55,->] (0,0) -- (14.3,0) node[right,font=\scriptsize] {$t$};
+\draw[black!55,->] (0,0) -- (0,10.3) node[above,font=\scriptsize] {\%};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (6,0) {6};
+\node[below,font=\tiny,black!60] at (8,0) {8};
+\node[below,font=\tiny,black!60] at (10,0) {10};
+\node[below,font=\tiny,black!60] at (12,0) {12};
+\node[below,font=\tiny,black!60] at (14,0) {14};
+\node[left,font=\tiny,black!60] at (0,2) {20};
+\node[left,font=\tiny,black!60] at (0,4) {40};
+\node[left,font=\tiny,black!60] at (0,6) {60};
+\node[left,font=\tiny,black!60] at (0,8) {80};
+\node[left,font=\tiny,black!60] at (0,10) {100};
+\draw[acc,thick,domain=0:14,samples=60] plot (\x,{10*0.8^\x});
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[x=0.42cm,y=0.3cm,font=\small]
+\draw[black!12] (0,0) grid (14,10);
+\draw[black!55,->] (0,0) -- (14.3,0) node[right,font=\scriptsize] {$t$};
+\draw[black!55,->] (0,0) -- (0,10.3) node[above,font=\scriptsize] {\%};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (6,0) {6};
+\node[below,font=\tiny,black!60] at (8,0) {8};
+\node[below,font=\tiny,black!60] at (10,0) {10};
+\node[below,font=\tiny,black!60] at (12,0) {12};
+\node[below,font=\tiny,black!60] at (14,0) {14};
+\node[left,font=\tiny,black!60] at (0,2) {20};
+\node[left,font=\tiny,black!60] at (0,4) {40};
+\node[left,font=\tiny,black!60] at (0,6) {60};
+\node[left,font=\tiny,black!60] at (0,8) {80};
+\node[left,font=\tiny,black!60] at (0,10) {100};
+\draw[acc,thick,domain=0:14,samples=60] plot (\x,{10*0.8^\x});
+\draw[amb,dashed] (3.106,0) -- (3.106,5.000) -- (0,5.000); \fill[amb] (3.106,5.000) circle (2.4pt) node[above right,font=\scriptsize] {50\,\%};
+\node[below=7pt,font=\scriptsize,text=amb] at (3.106,0) {$1T$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[x=0.42cm,y=0.3cm,font=\small]
+\draw[black!12] (0,0) grid (14,10);
+\draw[black!55,->] (0,0) -- (14.3,0) node[right,font=\scriptsize] {$t$};
+\draw[black!55,->] (0,0) -- (0,10.3) node[above,font=\scriptsize] {\%};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (6,0) {6};
+\node[below,font=\tiny,black!60] at (8,0) {8};
+\node[below,font=\tiny,black!60] at (10,0) {10};
+\node[below,font=\tiny,black!60] at (12,0) {12};
+\node[below,font=\tiny,black!60] at (14,0) {14};
+\node[left,font=\tiny,black!60] at (0,2) {20};
+\node[left,font=\tiny,black!60] at (0,4) {40};
+\node[left,font=\tiny,black!60] at (0,6) {60};
+\node[left,font=\tiny,black!60] at (0,8) {80};
+\node[left,font=\tiny,black!60] at (0,10) {100};
+\draw[acc,thick,domain=0:14,samples=60] plot (\x,{10*0.8^\x});
+\draw[amb,dashed] (3.106,0) -- (3.106,5.000) -- (0,5.000); \fill[amb] (3.106,5.000) circle (2.4pt) node[above right,font=\scriptsize] {50\,\%};
+\node[below=7pt,font=\scriptsize,text=amb] at (3.106,0) {$1T$};
+\draw[amb,dashed] (6.213,0) -- (6.213,2.500) -- (0,2.500); \fill[amb] (6.213,2.500) circle (2.4pt) node[above right,font=\scriptsize] {25\,\%};
+\node[below=7pt,font=\scriptsize,text=amb] at (6.213,0) {$2T$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[x=0.42cm,y=0.3cm,font=\small]
+\draw[black!12] (0,0) grid (14,10);
+\draw[black!55,->] (0,0) -- (14.3,0) node[right,font=\scriptsize] {$t$};
+\draw[black!55,->] (0,0) -- (0,10.3) node[above,font=\scriptsize] {\%};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (6,0) {6};
+\node[below,font=\tiny,black!60] at (8,0) {8};
+\node[below,font=\tiny,black!60] at (10,0) {10};
+\node[below,font=\tiny,black!60] at (12,0) {12};
+\node[below,font=\tiny,black!60] at (14,0) {14};
+\node[left,font=\tiny,black!60] at (0,2) {20};
+\node[left,font=\tiny,black!60] at (0,4) {40};
+\node[left,font=\tiny,black!60] at (0,6) {60};
+\node[left,font=\tiny,black!60] at (0,8) {80};
+\node[left,font=\tiny,black!60] at (0,10) {100};
+\draw[acc,thick,domain=0:14,samples=60] plot (\x,{10*0.8^\x});
+\draw[amb,dashed] (3.106,0) -- (3.106,5.000) -- (0,5.000); \fill[amb] (3.106,5.000) circle (2.4pt) node[above right,font=\scriptsize] {50\,\%};
+\node[below=7pt,font=\scriptsize,text=amb] at (3.106,0) {$1T$};
+\draw[amb,dashed] (6.213,0) -- (6.213,2.500) -- (0,2.500); \fill[amb] (6.213,2.500) circle (2.4pt) node[above right,font=\scriptsize] {25\,\%};
+\node[below=7pt,font=\scriptsize,text=amb] at (6.213,0) {$2T$};
+\draw[amb,dashed] (9.319,0) -- (9.319,1.250) -- (0,1.250); \fill[amb] (9.319,1.250) circle (2.4pt) node[above right,font=\scriptsize] {12{,}5\,\%};
+\node[below=7pt,font=\scriptsize,text=amb] at (9.319,0) {$3T$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[x=0.42cm,y=0.3cm,font=\small]
+\draw[black!12] (0,0) grid (14,10);
+\draw[black!55,->] (0,0) -- (14.3,0) node[right,font=\scriptsize] {$t$};
+\draw[black!55,->] (0,0) -- (0,10.3) node[above,font=\scriptsize] {\%};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (6,0) {6};
+\node[below,font=\tiny,black!60] at (8,0) {8};
+\node[below,font=\tiny,black!60] at (10,0) {10};
+\node[below,font=\tiny,black!60] at (12,0) {12};
+\node[below,font=\tiny,black!60] at (14,0) {14};
+\node[left,font=\tiny,black!60] at (0,2) {20};
+\node[left,font=\tiny,black!60] at (0,4) {40};
+\node[left,font=\tiny,black!60] at (0,6) {60};
+\node[left,font=\tiny,black!60] at (0,8) {80};
+\node[left,font=\tiny,black!60] at (0,10) {100};
+\draw[acc,thick,domain=0:14,samples=60] plot (\x,{10*0.8^\x});
+\draw[amb,dashed] (3.106,0) -- (3.106,5.000) -- (0,5.000); \fill[amb] (3.106,5.000) circle (2.4pt) node[above right,font=\scriptsize] {50\,\%};
+\node[below=7pt,font=\scriptsize,text=amb] at (3.106,0) {$1T$};
+\draw[amb,dashed] (6.213,0) -- (6.213,2.500) -- (0,2.500); \fill[amb] (6.213,2.500) circle (2.4pt) node[above right,font=\scriptsize] {25\,\%};
+\node[below=7pt,font=\scriptsize,text=amb] at (6.213,0) {$2T$};
+\draw[amb,dashed] (9.319,0) -- (9.319,1.250) -- (0,1.250); \fill[amb] (9.319,1.250) circle (2.4pt) node[above right,font=\scriptsize] {12{,}5\,\%};
+\node[below=7pt,font=\scriptsize,text=amb] at (9.319,0) {$3T$};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[x=0.42cm,y=0.3cm,font=\small]
+\draw[black!12] (0,0) grid (14,10);
+\draw[black!55,->] (0,0) -- (14.3,0) node[right,font=\scriptsize] {$t$};
+\draw[black!55,->] (0,0) -- (0,10.3) node[above,font=\scriptsize] {\%};
+\node[below,font=\tiny,black!60] at (2,0) {2};
+\node[below,font=\tiny,black!60] at (4,0) {4};
+\node[below,font=\tiny,black!60] at (6,0) {6};
+\node[below,font=\tiny,black!60] at (8,0) {8};
+\node[below,font=\tiny,black!60] at (10,0) {10};
+\node[below,font=\tiny,black!60] at (12,0) {12};
+\node[below,font=\tiny,black!60] at (14,0) {14};
+\node[left,font=\tiny,black!60] at (0,2) {20};
+\node[left,font=\tiny,black!60] at (0,4) {40};
+\node[left,font=\tiny,black!60] at (0,6) {60};
+\node[left,font=\tiny,black!60] at (0,8) {80};
+\node[left,font=\tiny,black!60] at (0,10) {100};
+\draw[acc,thick,domain=0:14,samples=60] plot (\x,{10*0.8^\x});
+\draw[amb,dashed] (3.106,0) -- (3.106,5.000) -- (0,5.000); \fill[amb] (3.106,5.000) circle (2.4pt) node[above right,font=\scriptsize] {50\,\%};
+\node[below=7pt,font=\scriptsize,text=amb] at (3.106,0) {$1T$};
+\draw[amb,dashed] (6.213,0) -- (6.213,2.500) -- (0,2.500); \fill[amb] (6.213,2.500) circle (2.4pt) node[above right,font=\scriptsize] {25\,\%};
+\node[below=7pt,font=\scriptsize,text=amb] at (6.213,0) {$2T$};
+\draw[amb,dashed] (9.319,0) -- (9.319,1.250) -- (0,1.250); \fill[amb] (9.319,1.250) circle (2.4pt) node[above right,font=\scriptsize] {12{,}5\,\%};
+\node[below=7pt,font=\scriptsize,text=amb] at (9.319,0) {$3T$};
+\end{tikzpicture}
+\end{animateinline}\end{center}\marginnote{\centering\qrcode[height=2.2cm]{https://uwgymkni.github.io/maturatrainer/grundkompetenzen.html\#fa5-5}\par\smallskip\footnotesize\sffamily interaktiv im Trainer}\caption{Abnahme mit $a=0{,}8$ pro Stunde: Halbwertszeit $T\approx 3{,}11$ h. Nach $T$, $2T$, $3T$ sind noch 50~\%, 25~\%, 12,5~\% da.}\end{figure}
+
+\begin{defn}[Formeln]\hfill\par\nopagebreak
+\textbf{Halbwertszeit}\quad aus $a^{T}=\frac{1}{2}$ durch Logarithmieren, für $0<a<1$\nopagebreak\[T_{1/2}=\frac{\ln 0{,}5}{\ln a}\]
+\textbf{Verdoppelungszeit}\quad aus $a^{T}=2$, für $a>1$\nopagebreak\[T_2=\frac{\ln 2}{\ln a}\]
+\textbf{mit $\lambda$}\quad bei $c\cdot e^{\lambda t}$\nopagebreak\[T=\frac{\ln 2}{|\lambda|}\]
+\end{defn}
+\begin{bem}[Halbe Zeit ist nicht halbe Menge]\warnrand Nach einer halben Halbwertszeit ist nicht 75~\% da, sondern $\sqrt{0{,}5}\approx 70{,}7\,\%$. Die Abnahme ist am Anfang am stärksten.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Halbwertszeit $T$: Zeit, nach der nur noch die Hälfte da ist, egal wann man zu zählen beginnt.
+\item $a^T=\frac{1}{2}$, also $T=\frac{\ln 0{,}5}{\ln a}$. Verdoppelung: $T=\frac{\ln 2}{\ln a}$.
+\item Nach $n$ Halbwertszeiten ist noch $\left(\frac{1}{2}\right)^n$ da: 50~\%, 25~\%, 12,5~\%, 6,25~\% …\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:15}
+Eine Substanz hat eine Halbwertszeit von 8 Tagen. Wie viel Prozent sind nach 24 Tagen noch da?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:16}
+Berechnen Sie die Verdoppelungszeit bei 7~\% Wachstum pro Jahr.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 22.09.2026, Aufgabe 12]\label{auf:17}
+Nach wie vielen Halbwertszeiten ist eine radioaktive Substanz auf 6,25~\% gesunken?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[zum Üben]\label{auf:18}
+Ein Wirkstoff wird pro Stunde um 10~\% abgebaut. Berechnen Sie die Halbwertszeit in Stunden (auf zwei Dezimalstellen).\linien{2}\end{auf}
+\Needspace{22\baselineskip}\bigskip
+\section{Passt ein exponentielles Modell?}
+\emph{Ziel:}\gkrand{FA 5.6}{die Angemessenheit einer Beschreibung mittels Exponentialfunktion bewerten können} Sie begründen aus dem Sachverhalt, ob exponentielles Wachstum oder exponentielle Abnahme angemessen ist und wo das Modell endet.
+
+\noindent\emph{Drei Messreihen mit gleichen Zeitschritten. Wird pro Schritt immer mit derselben Zahl multipliziert?}\par
+\begin{figure}[h!]\begin{center}\begin{animateinline}[controls={play,step,stop},loop,poster=last,buttonsize=1em]{1}
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\node[font=\scriptsize\bfseries,anchor=west] at (0.00,0.55) {Wassertank (L)};
+\node[acc!80!black,anchor=east] at (1.00,0.00) {$120$};
+\node[acc!80!black,anchor=east] at (1.00,-0.55) {$105$};
+\node[acc!80!black,anchor=east] at (1.00,-1.10) {$90$};
+\node[acc!80!black,anchor=east] at (1.00,-1.65) {$75$};
+\node[acc!80!black,anchor=east] at (1.00,-2.20) {$60$};
+\node[font=\scriptsize\bfseries,anchor=west] at (4.40,0.55) {Bakterien (Tsd.)};
+\node[acc!80!black,anchor=east] at (5.40,0.00) {$200$};
+\node[acc!80!black,anchor=east] at (5.40,-0.55) {$240$};
+\node[acc!80!black,anchor=east] at (5.40,-1.10) {$288$};
+\node[acc!80!black,anchor=east] at (5.40,-1.65) {$345{,}6$};
+\node[acc!80!black,anchor=east] at (5.40,-2.20) {$414{,}7$};
+\node[font=\scriptsize\bfseries,anchor=west] at (8.80,0.55) {Tee (°C)};
+\node[acc!80!black,anchor=east] at (9.80,0.00) {$90$};
+\node[acc!80!black,anchor=east] at (9.80,-0.55) {$70$};
+\node[acc!80!black,anchor=east] at (9.80,-1.10) {$56$};
+\node[acc!80!black,anchor=east] at (9.80,-1.65) {$46$};
+\node[acc!80!black,anchor=east] at (9.80,-2.20) {$39$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.0,1.05) {Differenzen};
+\node[black!60,font=\scriptsize,anchor=west] at (2.7,1.05) {Quotienten};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\node[font=\scriptsize\bfseries,anchor=west] at (0.00,0.55) {Wassertank (L)};
+\node[acc!80!black,anchor=east] at (1.00,0.00) {$120$};
+\node[acc!80!black,anchor=east] at (1.00,-0.55) {$105$};
+\node[acc!80!black,anchor=east] at (1.00,-1.10) {$90$};
+\node[acc!80!black,anchor=east] at (1.00,-1.65) {$75$};
+\node[acc!80!black,anchor=east] at (1.00,-2.20) {$60$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-0.28) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-0.28) {$\cdot 0{,}88$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-0.83) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-0.83) {$\cdot 0{,}86$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-1.38) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-1.38) {$\cdot 0{,}83$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-1.93) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-1.93) {$\cdot 0{,}8$};
+\node[font=\scriptsize,anchor=west] at (0.00,-2.75) {$\Rightarrow$ linear};
+\node[font=\scriptsize\bfseries,anchor=west] at (4.40,0.55) {Bakterien (Tsd.)};
+\node[acc!80!black,anchor=east] at (5.40,0.00) {$200$};
+\node[acc!80!black,anchor=east] at (5.40,-0.55) {$240$};
+\node[acc!80!black,anchor=east] at (5.40,-1.10) {$288$};
+\node[acc!80!black,anchor=east] at (5.40,-1.65) {$345{,}6$};
+\node[acc!80!black,anchor=east] at (5.40,-2.20) {$414{,}7$};
+\node[font=\scriptsize\bfseries,anchor=west] at (8.80,0.55) {Tee (°C)};
+\node[acc!80!black,anchor=east] at (9.80,0.00) {$90$};
+\node[acc!80!black,anchor=east] at (9.80,-0.55) {$70$};
+\node[acc!80!black,anchor=east] at (9.80,-1.10) {$56$};
+\node[acc!80!black,anchor=east] at (9.80,-1.65) {$46$};
+\node[acc!80!black,anchor=east] at (9.80,-2.20) {$39$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.0,1.05) {Differenzen};
+\node[black!60,font=\scriptsize,anchor=west] at (2.7,1.05) {Quotienten};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\node[font=\scriptsize\bfseries,anchor=west] at (0.00,0.55) {Wassertank (L)};
+\node[acc!80!black,anchor=east] at (1.00,0.00) {$120$};
+\node[acc!80!black,anchor=east] at (1.00,-0.55) {$105$};
+\node[acc!80!black,anchor=east] at (1.00,-1.10) {$90$};
+\node[acc!80!black,anchor=east] at (1.00,-1.65) {$75$};
+\node[acc!80!black,anchor=east] at (1.00,-2.20) {$60$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-0.28) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-0.28) {$\cdot 0{,}88$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-0.83) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-0.83) {$\cdot 0{,}86$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-1.38) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-1.38) {$\cdot 0{,}83$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-1.93) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-1.93) {$\cdot 0{,}8$};
+\node[font=\scriptsize,anchor=west] at (0.00,-2.75) {$\Rightarrow$ linear};
+\node[font=\scriptsize\bfseries,anchor=west] at (4.40,0.55) {Bakterien (Tsd.)};
+\node[acc!80!black,anchor=east] at (5.40,0.00) {$200$};
+\node[acc!80!black,anchor=east] at (5.40,-0.55) {$240$};
+\node[acc!80!black,anchor=east] at (5.40,-1.10) {$288$};
+\node[acc!80!black,anchor=east] at (5.40,-1.65) {$345{,}6$};
+\node[acc!80!black,anchor=east] at (5.40,-2.20) {$414{,}7$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (5.55,-0.28) {$+40$};
+\node[black!60,font=\scriptsize,anchor=west] at (7.10,-0.28) {$\cdot 1{,}2$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (5.55,-0.83) {$+48$};
+\node[black!60,font=\scriptsize,anchor=west] at (7.10,-0.83) {$\cdot 1{,}2$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (5.55,-1.38) {$+57{,}6$};
+\node[black!60,font=\scriptsize,anchor=west] at (7.10,-1.38) {$\cdot 1{,}2$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (5.55,-1.93) {$+69{,}1$};
+\node[black!60,font=\scriptsize,anchor=west] at (7.10,-1.93) {$\cdot 1{,}2$};
+\node[font=\scriptsize,anchor=west] at (4.40,-2.75) {$\Rightarrow$ exponentiell};
+\node[font=\scriptsize\bfseries,anchor=west] at (8.80,0.55) {Tee (°C)};
+\node[acc!80!black,anchor=east] at (9.80,0.00) {$90$};
+\node[acc!80!black,anchor=east] at (9.80,-0.55) {$70$};
+\node[acc!80!black,anchor=east] at (9.80,-1.10) {$56$};
+\node[acc!80!black,anchor=east] at (9.80,-1.65) {$46$};
+\node[acc!80!black,anchor=east] at (9.80,-2.20) {$39$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.0,1.05) {Differenzen};
+\node[black!60,font=\scriptsize,anchor=west] at (2.7,1.05) {Quotienten};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\node[font=\scriptsize\bfseries,anchor=west] at (0.00,0.55) {Wassertank (L)};
+\node[acc!80!black,anchor=east] at (1.00,0.00) {$120$};
+\node[acc!80!black,anchor=east] at (1.00,-0.55) {$105$};
+\node[acc!80!black,anchor=east] at (1.00,-1.10) {$90$};
+\node[acc!80!black,anchor=east] at (1.00,-1.65) {$75$};
+\node[acc!80!black,anchor=east] at (1.00,-2.20) {$60$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-0.28) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-0.28) {$\cdot 0{,}88$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-0.83) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-0.83) {$\cdot 0{,}86$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-1.38) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-1.38) {$\cdot 0{,}83$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-1.93) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-1.93) {$\cdot 0{,}8$};
+\node[font=\scriptsize,anchor=west] at (0.00,-2.75) {$\Rightarrow$ linear};
+\node[font=\scriptsize\bfseries,anchor=west] at (4.40,0.55) {Bakterien (Tsd.)};
+\node[acc!80!black,anchor=east] at (5.40,0.00) {$200$};
+\node[acc!80!black,anchor=east] at (5.40,-0.55) {$240$};
+\node[acc!80!black,anchor=east] at (5.40,-1.10) {$288$};
+\node[acc!80!black,anchor=east] at (5.40,-1.65) {$345{,}6$};
+\node[acc!80!black,anchor=east] at (5.40,-2.20) {$414{,}7$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (5.55,-0.28) {$+40$};
+\node[black!60,font=\scriptsize,anchor=west] at (7.10,-0.28) {$\cdot 1{,}2$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (5.55,-0.83) {$+48$};
+\node[black!60,font=\scriptsize,anchor=west] at (7.10,-0.83) {$\cdot 1{,}2$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (5.55,-1.38) {$+57{,}6$};
+\node[black!60,font=\scriptsize,anchor=west] at (7.10,-1.38) {$\cdot 1{,}2$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (5.55,-1.93) {$+69{,}1$};
+\node[black!60,font=\scriptsize,anchor=west] at (7.10,-1.93) {$\cdot 1{,}2$};
+\node[font=\scriptsize,anchor=west] at (4.40,-2.75) {$\Rightarrow$ exponentiell};
+\node[font=\scriptsize\bfseries,anchor=west] at (8.80,0.55) {Tee (°C)};
+\node[acc!80!black,anchor=east] at (9.80,0.00) {$90$};
+\node[acc!80!black,anchor=east] at (9.80,-0.55) {$70$};
+\node[acc!80!black,anchor=east] at (9.80,-1.10) {$56$};
+\node[acc!80!black,anchor=east] at (9.80,-1.65) {$46$};
+\node[acc!80!black,anchor=east] at (9.80,-2.20) {$39$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (9.95,-0.28) {$-20$};
+\node[black!60,font=\scriptsize,anchor=west] at (11.50,-0.28) {$\cdot 0{,}78$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (9.95,-0.83) {$-14$};
+\node[black!60,font=\scriptsize,anchor=west] at (11.50,-0.83) {$\cdot 0{,}8$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (9.95,-1.38) {$-10$};
+\node[black!60,font=\scriptsize,anchor=west] at (11.50,-1.38) {$\cdot 0{,}82$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (9.95,-1.93) {$-7$};
+\node[black!60,font=\scriptsize,anchor=west] at (11.50,-1.93) {$\cdot 0{,}85$};
+\node[font=\scriptsize,anchor=west] at (8.80,-2.75) {$\Rightarrow$ weder noch};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.0,1.05) {Differenzen};
+\node[black!60,font=\scriptsize,anchor=west] at (2.7,1.05) {Quotienten};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\node[font=\scriptsize\bfseries,anchor=west] at (0.00,0.55) {Wassertank (L)};
+\node[acc!80!black,anchor=east] at (1.00,0.00) {$120$};
+\node[acc!80!black,anchor=east] at (1.00,-0.55) {$105$};
+\node[acc!80!black,anchor=east] at (1.00,-1.10) {$90$};
+\node[acc!80!black,anchor=east] at (1.00,-1.65) {$75$};
+\node[acc!80!black,anchor=east] at (1.00,-2.20) {$60$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-0.28) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-0.28) {$\cdot 0{,}88$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-0.83) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-0.83) {$\cdot 0{,}86$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-1.38) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-1.38) {$\cdot 0{,}83$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-1.93) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-1.93) {$\cdot 0{,}8$};
+\node[font=\scriptsize,anchor=west] at (0.00,-2.75) {$\Rightarrow$ linear};
+\node[font=\scriptsize\bfseries,anchor=west] at (4.40,0.55) {Bakterien (Tsd.)};
+\node[acc!80!black,anchor=east] at (5.40,0.00) {$200$};
+\node[acc!80!black,anchor=east] at (5.40,-0.55) {$240$};
+\node[acc!80!black,anchor=east] at (5.40,-1.10) {$288$};
+\node[acc!80!black,anchor=east] at (5.40,-1.65) {$345{,}6$};
+\node[acc!80!black,anchor=east] at (5.40,-2.20) {$414{,}7$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (5.55,-0.28) {$+40$};
+\node[black!60,font=\scriptsize,anchor=west] at (7.10,-0.28) {$\cdot 1{,}2$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (5.55,-0.83) {$+48$};
+\node[black!60,font=\scriptsize,anchor=west] at (7.10,-0.83) {$\cdot 1{,}2$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (5.55,-1.38) {$+57{,}6$};
+\node[black!60,font=\scriptsize,anchor=west] at (7.10,-1.38) {$\cdot 1{,}2$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (5.55,-1.93) {$+69{,}1$};
+\node[black!60,font=\scriptsize,anchor=west] at (7.10,-1.93) {$\cdot 1{,}2$};
+\node[font=\scriptsize,anchor=west] at (4.40,-2.75) {$\Rightarrow$ exponentiell};
+\node[font=\scriptsize\bfseries,anchor=west] at (8.80,0.55) {Tee (°C)};
+\node[acc!80!black,anchor=east] at (9.80,0.00) {$90$};
+\node[acc!80!black,anchor=east] at (9.80,-0.55) {$70$};
+\node[acc!80!black,anchor=east] at (9.80,-1.10) {$56$};
+\node[acc!80!black,anchor=east] at (9.80,-1.65) {$46$};
+\node[acc!80!black,anchor=east] at (9.80,-2.20) {$39$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (9.95,-0.28) {$-20$};
+\node[black!60,font=\scriptsize,anchor=west] at (11.50,-0.28) {$\cdot 0{,}78$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (9.95,-0.83) {$-14$};
+\node[black!60,font=\scriptsize,anchor=west] at (11.50,-0.83) {$\cdot 0{,}8$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (9.95,-1.38) {$-10$};
+\node[black!60,font=\scriptsize,anchor=west] at (11.50,-1.38) {$\cdot 0{,}82$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (9.95,-1.93) {$-7$};
+\node[black!60,font=\scriptsize,anchor=west] at (11.50,-1.93) {$\cdot 0{,}85$};
+\node[font=\scriptsize,anchor=west] at (8.80,-2.75) {$\Rightarrow$ weder noch};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.0,1.05) {Differenzen};
+\node[black!60,font=\scriptsize,anchor=west] at (2.7,1.05) {Quotienten};
+\end{tikzpicture}
+\newframe
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\node[font=\scriptsize\bfseries,anchor=west] at (0.00,0.55) {Wassertank (L)};
+\node[acc!80!black,anchor=east] at (1.00,0.00) {$120$};
+\node[acc!80!black,anchor=east] at (1.00,-0.55) {$105$};
+\node[acc!80!black,anchor=east] at (1.00,-1.10) {$90$};
+\node[acc!80!black,anchor=east] at (1.00,-1.65) {$75$};
+\node[acc!80!black,anchor=east] at (1.00,-2.20) {$60$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-0.28) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-0.28) {$\cdot 0{,}88$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-0.83) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-0.83) {$\cdot 0{,}86$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-1.38) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-1.38) {$\cdot 0{,}83$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.15,-1.93) {$-15$};
+\node[black!60,font=\scriptsize,anchor=west] at (2.70,-1.93) {$\cdot 0{,}8$};
+\node[font=\scriptsize,anchor=west] at (0.00,-2.75) {$\Rightarrow$ linear};
+\node[font=\scriptsize\bfseries,anchor=west] at (4.40,0.55) {Bakterien (Tsd.)};
+\node[acc!80!black,anchor=east] at (5.40,0.00) {$200$};
+\node[acc!80!black,anchor=east] at (5.40,-0.55) {$240$};
+\node[acc!80!black,anchor=east] at (5.40,-1.10) {$288$};
+\node[acc!80!black,anchor=east] at (5.40,-1.65) {$345{,}6$};
+\node[acc!80!black,anchor=east] at (5.40,-2.20) {$414{,}7$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (5.55,-0.28) {$+40$};
+\node[black!60,font=\scriptsize,anchor=west] at (7.10,-0.28) {$\cdot 1{,}2$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (5.55,-0.83) {$+48$};
+\node[black!60,font=\scriptsize,anchor=west] at (7.10,-0.83) {$\cdot 1{,}2$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (5.55,-1.38) {$+57{,}6$};
+\node[black!60,font=\scriptsize,anchor=west] at (7.10,-1.38) {$\cdot 1{,}2$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (5.55,-1.93) {$+69{,}1$};
+\node[black!60,font=\scriptsize,anchor=west] at (7.10,-1.93) {$\cdot 1{,}2$};
+\node[font=\scriptsize,anchor=west] at (4.40,-2.75) {$\Rightarrow$ exponentiell};
+\node[font=\scriptsize\bfseries,anchor=west] at (8.80,0.55) {Tee (°C)};
+\node[acc!80!black,anchor=east] at (9.80,0.00) {$90$};
+\node[acc!80!black,anchor=east] at (9.80,-0.55) {$70$};
+\node[acc!80!black,anchor=east] at (9.80,-1.10) {$56$};
+\node[acc!80!black,anchor=east] at (9.80,-1.65) {$46$};
+\node[acc!80!black,anchor=east] at (9.80,-2.20) {$39$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (9.95,-0.28) {$-20$};
+\node[black!60,font=\scriptsize,anchor=west] at (11.50,-0.28) {$\cdot 0{,}78$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (9.95,-0.83) {$-14$};
+\node[black!60,font=\scriptsize,anchor=west] at (11.50,-0.83) {$\cdot 0{,}8$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (9.95,-1.38) {$-10$};
+\node[black!60,font=\scriptsize,anchor=west] at (11.50,-1.38) {$\cdot 0{,}82$};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (9.95,-1.93) {$-7$};
+\node[black!60,font=\scriptsize,anchor=west] at (11.50,-1.93) {$\cdot 0{,}85$};
+\node[font=\scriptsize,anchor=west] at (8.80,-2.75) {$\Rightarrow$ weder noch};
+\node[amb!80!black,font=\scriptsize,anchor=west] at (1.0,1.05) {Differenzen};
+\node[black!60,font=\scriptsize,anchor=west] at (2.7,1.05) {Quotienten};
+\end{tikzpicture}
+\end{animateinline}\end{center}\marginnote{\centering\qrcode[height=2.2cm]{https://uwgymkni.github.io/maturatrainer/grundkompetenzen.html\#fa5-6}\par\smallskip\footnotesize\sffamily interaktiv im Trainer}\caption{Gleiche Differenzen: linear. Gleiche Quotienten: exponentiell. Weder noch: keins der beiden Modelle.}\end{figure}
+
+\begin{defn}[Passt ein exponentielles Modell?]\hfill\par\nopagebreak
+\textbf{Test}\quad Gleiche Schritte in $x$ bringen denselben Faktor. Dann ist der Zusammenhang exponentiell.\nopagebreak\[\frac{f(x+1)}{f(x)}=a\]
+\textbf{ungleiche Schritte}\quad Auf einen Schritt umrechnen, dann die Faktoren vergleichen.\nopagebreak\[\sqrt[h]{\tfrac{f(x+h)}{f(x)}}\]
+\textbf{im Text}\quad „jedes Jahr 5~\% des aktuellen Werts“: exponentiell. „jedes Jahr 5~\% des Anfangswerts“: linear.\par\smallskip
+\end{defn}
+\begin{bsp}[Deutung im Kontext]
+\emph{Im Kontext:} „Das Modell ist angemessen, weil jede Bleischicht von 1~cm denselben Anteil der ankommenden Strahlung abhält.“\par
+\emph{Zu wenig:} „Die Strahlung wird weniger, also ist es exponentiell.“ Auch eine lineare Abnahme wird weniger. Entscheidend ist der gleiche Anteil pro Schritt.\end{bsp}
+\begin{bem}[Prozent vom Anfang oder vom Bestand?]\warnrand „Jedes Jahr 5~\% des ursprünglichen Werts“ ist linear, denn der Betrag bleibt gleich. „Jedes Jahr 5~\% des aktuellen Werts“ ist exponentiell.\end{bem}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Exponentiell passt, wenn die Änderung proportional zum Bestand ist: viel da, viel Änderung.
+\item Typisch: Zinsen, Zerfall, Abkühlung zur Raumtemperatur (Differenz), ungebremstes Wachstum.
+\item Unbegrenztes Wachstum gibt es in der Wirklichkeit nicht. Ein Modell gilt nur für einen Zeitraum.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:19}
+Ein Video bekommt am ersten Tag 1\,000 Aufrufe, danach jeden Tag 30~\% mehr als am Vortag. Ist das Modell für ein Jahr angemessen?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:20}
+Warum passt für Gammastrahlung, die eine Bleiwand durchdringt, ein exponentielles Modell?\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[Matura · SRP 18.09.2024, Aufgabe 11]\label{auf:21}
+Die Intensität von Gammastrahlung hinter Bleiplatten beträgt bei 2~cm Dicke 38,94~\%, bei 5~cm 9,46~\% und bei 7~cm 3,69~\%. Julian behauptet, sie nehme annähernd exponentiell ab. Berechnen Sie den Faktor pro cm zwischen 2 und 5~cm ($q_1$) und zwischen 5 und 7~cm ($q_2$), jeweils auf drei Dezimalstellen. Hat Julian recht?\linien{2}\end{auf}
+\clearpage\section{Zusammenfassung}\gkrand{FA 5}{alle Grundkompetenzen dieses Hefts}
+\begin{tabularx}{\linewidth}{@{}P{2.4cm}C{4.0cm}P{3.0cm}L@{}}\toprule \textbf{Begriff} & \textbf{Formel} & \textbf{Bedeutung} & \textbf{Hinweis}\\\midrule
+Exponentialfunktion & $\displaystyle f(x)=c\cdot a^x$ & $c$ Start, $a$ Faktor & Matura: $a\cdot b^x$\\[8pt]
+Prozent & $\displaystyle a=1\pm\tfrac{p}{100}$ & pro Schritt & \\[8pt]
+Schritt & $\displaystyle f(x+h)=a^h\cdot f(x)$ & mal, nicht plus & \\[8pt]
+$e$-Form & $\displaystyle c\cdot e^{\lambda x},\ a=e^{\lambda}$ & $\lambda<0$: Abnahme & \\[8pt]
+Halbwertszeit & $\displaystyle T=\frac{\ln 0{,}5}{\ln a}$ & nach $nT$: $0{,}5^n$ & \\[8pt]
+Verdoppelung & $\displaystyle T=\frac{\ln 2}{\ln a}$ &  & \\[8pt]\bottomrule\end{tabularx}
+\paragraph{FA 5.1 Prozent und Faktor} Plus $p$ \% pro Schritt: $a=1+\frac{p}{100}$. Minus $p$ \% pro Schritt: $a=1-\frac{p}{100}$. In der Tabelle: gleiche Schritte in $x$, immer derselbe Quotient aufeinanderfolgender Werte. Der Graph geht nie durch null und hat bei $x=0$ den Wert $c$.
+\paragraph{FA 5.2 Werte ermitteln} Faktor über $n$ Schritte: Quotient der Werte, dann $n$-te Wurzel. Vorwärts: mal $a$. Rückwärts: durch $a$. Wann wird ein Wert erreicht? Gleichung $c\cdot a^x=w$ mit Technologie oder Logarithmus lösen.
+\paragraph{FA 5.3 Wirkung von c und a} $a>1$: Wachstum. $0<a<1$: Abnahme. $a=1$: konstant. $c$ streckt den Graphen in $y$-Richtung, er ist der Wert bei $x=0$. In $c\cdot e^{\lambda x}$ ist $e^\lambda$ der Faktor: $\lambda>0$ Wachstum, $\lambda<0$ Abnahme.
+\paragraph{FA 5.4 Pro Schritt mal a} Exponentiell: $f(x+1)=a\cdot f(x)$. Linear: $f(x+1)=f(x)+k$. $h$ Schritte: $f(x+h)=a^h\cdot f(x)$. Die $e$-Funktion ist ihre eigene Ableitung: $(e^x)^\prime=e^x$.
+\paragraph{FA 5.5 Halbwertszeit und Verdoppelungszeit} Halbwertszeit $T$: Zeit, nach der nur noch die Hälfte da ist, egal wann man zu zählen beginnt. $a^T=\frac{1}{2}$, also $T=\frac{\ln 0{,}5}{\ln a}$. Verdoppelung: $T=\frac{\ln 2}{\ln a}$. Nach $n$ Halbwertszeiten ist noch $\left(\frac{1}{2}\right)^n$ da: 50~\%, 25~\%, 12,5~\%, 6,25~\% …
+\paragraph{FA 5.6 Passt ein exponentielles Modell?} Exponentiell passt, wenn die Änderung proportional zum Bestand ist: viel da, viel Änderung. Typisch: Zinsen, Zerfall, Abkühlung zur Raumtemperatur (Differenz), ungebremstes Wachstum. Unbegrenztes Wachstum gibt es in der Wirklichkeit nicht. Ein Modell gilt nur für einen Zeitraum.
+\clearpage\section*{Lösungen der Aufgaben}\addcontentsline{toc}{section}{Lösungen der Aufgaben}\markright{Lösungen}
+\textbf{Aufgabe \ref{auf:1}}\quad $E(t)=40\,000\cdot 1{,}015^t$.\par\smallskip
+\textbf{Aufgabe \ref{auf:2}}\quad Exponentiell, Quotient immer 0,8 (minus 20~\% pro Schritt).\par\smallskip
+\textbf{Aufgabe \ref{auf:3}}\quad $a=1+\frac{3{,}5}{100}=1{,}035$.\par\smallskip
+\textbf{Aufgabe \ref{auf:4}}\quad $a^3=8$, $a=2$. $c=\frac{50}{2^2}=12{,}5$.\par\smallskip
+\textbf{Aufgabe \ref{auf:5}}\quad $1{,}05^x=1{,}5$, $x=\frac{\ln 1{,}5}{\ln 1{,}05}\approx 8{,}31$.\par\smallskip
+\textbf{Aufgabe \ref{auf:6}}\quad $a^2=1{,}21$, $K_0=15\,125:1{,}21=12\,500$ €.\par\smallskip
+\textbf{Aufgabe \ref{auf:7}}\quad $a^3=\frac{400}{50}=8$, $a=2$, $c=\frac{50}{4}=12{,}5$.\par\smallskip
+\textbf{Aufgabe \ref{auf:8}}\quad Abnahme, $e^{-0{,}2}\approx 0{,}819$, also etwa minus 18~\% pro Zeiteinheit.\par\smallskip
+\textbf{Aufgabe \ref{auf:9}}\quad Jeder Funktionswert verdoppelt sich. Der Faktor pro Schritt bleibt gleich.\par\smallskip
+\textbf{Aufgabe \ref{auf:10}}\quad $q^{60}=1{,}8$, $q=1{,}8^{1/60}\approx 1{,}0098$. Das sind etwa 0,98~\% pro Minute.\par\smallskip
+\textbf{Aufgabe \ref{auf:11}}\quad verdoppelt sich alle 20 Minuten $\to$ B, verneunfacht sich alle 2 Stunden $\to$ D, nimmt jede Stunde um 100 \textbackslash{}\% zu $\to$ A, verdoppelt sich jede halbe Stunde $\to$ F\par\smallskip
+\textbf{Aufgabe \ref{auf:12}}\quad Drei Verdopplungen: $2^3=8$.\par\smallskip
+\textbf{Aufgabe \ref{auf:13}}\quad Ja, $3^2=9$.\par\smallskip
+\textbf{Aufgabe \ref{auf:14}}\quad $\tau_3<\tau_1<\tau_2$. $N_3$ halbiert sich am schnellsten, $N_2$ am langsamsten. Wie hoch eine Kurve beginnt, spielt keine Rolle.\par\smallskip
+\textbf{Aufgabe \ref{auf:15}}\quad Drei Halbwertszeiten: 12,5~\%.\par\smallskip
+\textbf{Aufgabe \ref{auf:16}}\quad $T=\frac{\ln 2}{\ln 1{,}07}\approx 10{,}24$ Jahre.\par\smallskip
+\textbf{Aufgabe \ref{auf:17}}\quad $0{,}5^n=0{,}0625$, $n=4$.\par\smallskip
+\textbf{Aufgabe \ref{auf:18}}\quad $T=\frac{\ln 0{,}5}{\ln 0{,}9}\approx 6{,}58$ h.\par\smallskip
+\textbf{Aufgabe \ref{auf:19}}\quad Nein. Nach einem Jahr wären es rund $1\,000\cdot 1{,}3^{364}$ Aufrufe pro Tag, mehr als es Menschen gibt.\par\smallskip
+\textbf{Aufgabe \ref{auf:20}}\quad Jede Schicht gleicher Dicke hält denselben Anteil der ankommenden Strahlung auf.\par\smallskip
+\textbf{Aufgabe \ref{auf:21}}\quad $q_1=\sqrt[3]{9{,}46:38{,}94}\approx 0{,}624$ und $q_2=\sqrt{3{,}69:9{,}46}\approx 0{,}625$. Der Faktor pro cm ist praktisch gleich, also stimmt die Behauptung.\par\smallskip
+\end{document}

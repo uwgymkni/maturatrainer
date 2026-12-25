@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grundkompetenzen · Maturatrainer Mathematik</title>
+<meta name="claude:search" content="Erklärmodule eines Maturatrainers für Mathematik an der AHS: 17 Gruppen von Grundkompetenzen als Stationen einer Flugroute. Jede Gruppe hat Stationen mit Lernziel, Merkkasten, interaktiver Animation, typischen Fallen, Deutungen im Kontext und einem Matura-Check, dazu ein Lernheft als PDF in einer normalen und einer animierten Fassung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<style>
+:root{--bg:#070B14;--panel:#0C1322;--panel2:#111B30;--line:#1C2638;--line2:#2A3650;--tx:#E6ECF5;--tx2:#AEB9CC;--tx3:#8A97AD;--amber:#FFB547;--cyan:#5CE1E6;--green:#5BD38A;--coral:#FF7A59;--magenta:#E879F9;--disp:#03060B;--paper:#F6F4EE;--ink:#1F2A44;--pen:#1F4FBF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--amber);text-decoration:none}
+.sg{font-family:'Space Grotesk',sans-serif}.b6{font-family:'B612 Mono',monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px 96px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;min-height:76px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--tx);font:700 19px 'Space Grotesk',sans-serif}
+nav.main{display:flex;gap:28px;flex-wrap:wrap;font-size:15px}nav.main a{color:var(--tx2)}nav.main a[aria-current]{color:var(--tx)}
+.hero{padding:52px 0 32px;max-width:820px}
+.hero h1{margin:0;font:700 54px/1.04 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.hero p{margin:18px 0 0;font-size:18px;color:var(--tx2)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.area h2{margin:0 0 12px;font:500 13px 'B612 Mono',monospace;color:var(--tx3)}
+.gtile{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--tx);margin-bottom:10px;min-height:84px}
+a.gtile:hover{background:var(--panel2)}
+.gtile .c{font:700 14px 'B612 Mono',monospace;color:var(--cyan)}.gtile .n{font-weight:500;line-height:1.35}.gtile .s{font-size:13px;color:var(--tx3)}
+.gtile.ready{border-color:rgba(255,181,71,.45)}.gtile.ready .s{color:var(--amber)}
+.layout{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start;margin-top:8px}
+aside{flex:0 0 270px;position:sticky;top:20px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+aside .h{font:500 13px 'B612 Mono',monospace;color:var(--tx3)}
+.slist{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.slist a{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;color:var(--tx2);font-size:15px;min-height:44px;line-height:1.3}
+.slist a:hover{background:var(--panel2);color:var(--tx)}
+.tick{flex:0 0 20px;height:20px;border-radius:5px;border:1.5px solid #4A5874;display:flex;align-items:center;justify-content:center}.tick.on{background:var(--green);border-color:var(--green)}
+.pdfs{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.pdfs a{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);color:var(--tx);font-size:14px;line-height:1.3}
+.pdfs a small{display:block;color:var(--tx3);font-size:12px}
+main{flex:1 1 640px;min-width:0;display:flex;flex-direction:column;gap:32px}
+.chap{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:40px;scroll-margin-top:20px}
+.chip{display:inline-block;font:700 13px 'B612 Mono',monospace;color:var(--cyan);border:1px solid rgba(92,225,230,.35);border-radius:8px;padding:2px 8px}
+.chap h2{margin:10px 0 6px;font:700 34px/1.15 'Space Grotesk',sans-serif}
+.kat{color:var(--tx3);font-size:14px;max-width:720px;margin:0 0 18px}
+.ziel{display:flex;gap:14px;align-items:flex-start;padding:16px 20px;border-radius:16px;background:var(--bg);border:1px solid var(--line);margin-bottom:24px}
+.ziel b{font:500 12px 'B612 Mono',monospace;color:var(--green);flex:0 0 auto;margin-top:3px}
+.chap p{max-width:720px}
+h3{font:700 22px 'Space Grotesk',sans-serif;margin:30px 0 12px}
+.merke{border-radius:18px;padding:22px 24px;background:linear-gradient(100deg,rgba(92,225,230,.10),rgba(255,181,71,.10));border:1px solid rgba(92,225,230,.28);margin:22px 0}
+.merke .t{font:700 17px 'Space Grotesk',sans-serif;margin-bottom:12px}
+.mrow{display:grid;grid-template-columns:minmax(130px,190px) 1fr;gap:6px 20px;align-items:center;padding:14px 0;border-top:1px solid rgba(92,225,230,.18)}.mrow .fm{grid-column:2}.mrow .qq{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 16px}
+.mrow .nm{font-weight:600}.mrow .fm{font-size:18px}.mrow .q{color:var(--tx2);font-size:15px}.mrow .u{color:var(--tx3);font-size:14px}
+.merke .foot{margin-top:12px;color:var(--tx2);font-size:15px}
+.fig{background:var(--disp);border:1px solid #1A2336;border-radius:20px;padding:12px;position:relative;margin:22px 0 8px}
+.fig svg{display:block;width:100%;height:auto;touch-action:none}
+.cap{color:var(--tx3);font-size:14px;margin:0 0 20px}
+.wctx{font-size:16px;line-height:1.5;color:var(--tx);border-left:3px solid #5CE1E6;padding:2px 0 2px 12px;margin:22px 0 10px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.seg button{min-height:42px;padding:0 14px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--tx2);font:500 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--panel2);border-color:rgba(255,181,71,.5);color:var(--tx)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font:600 15px Inter,sans-serif;border:1px solid transparent;cursor:pointer}
+.pri{background:var(--amber);color:#1A1205}.sec{background:transparent;border-color:var(--line2);color:var(--tx);font-weight:500}.okb{background:#06120B;border-color:#173A25;color:var(--green)}
+.ro{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ro span{font:14px 'B612 Mono',monospace;padding:6px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+input[type=range]{width:100%;accent-color:var(--amber);height:32px}
+.falle{border-radius:16px;padding:16px 20px;background:#1C0D09;border:1px solid #5A2414;margin:16px 0}.falle .t{font:600 15px Inter,sans-serif;color:#FFB4A0;margin-bottom:4px}.falle p{margin:0;color:#F1D3CB}
+.kontext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.kontext>div{border-radius:16px;padding:14px 18px}.kontext .g{background:#06120B;border:1px solid #173A25}.kontext .b{background:#160F1E;border:1px solid #3B2D63}
+.kontext .l{font:12px 'B612 Mono',monospace;margin-bottom:4px}.kontext .g .l{color:var(--green)}.kontext .b .l{color:var(--magenta)}.kontext .why{grid-column:1/-1;color:var(--tx2);font-size:15px;padding:0 4px}
+.paper{background:var(--paper);color:var(--ink);border-radius:16px;padding:22px 26px;margin:22px 0}
+.paper .src{font:12px 'B612 Mono',monospace;color:#5C6478;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.paper .src a{color:#1F4FBF}
+.inp{font:17px 'B612 Mono',monospace;padding:8px 12px;border-radius:9px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);min-height:44px;width:120px}
+textarea.inp{width:100%;min-height:96px;font:16px/1.5 Inter,sans-serif}
+.fb{margin-top:10px;font-weight:500}.fb.ok{color:#0E7A43}.fb.no{color:#B4321B}.fb.half{color:#9A5B00}
+.ans{margin-top:12px;padding:12px 16px;border-radius:12px;background:#E9EFE7;color:#163A26}
+.zu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}.zurow{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(31,42,68,.12)}
+.zurow select{min-height:40px;font:16px 'B612 Mono',monospace;border-radius:8px;border:1.5px solid var(--ink);background:#fff;color:var(--ink)}
+.vorb{margin-top:10px;border:1.5px solid rgba(31,42,68,.18);border-radius:12px;padding:12px 16px;background:#fff}.vorb .vv{font-weight:600;margin-bottom:6px}.vorb .vv.ok{color:#0E7A43}.vorb .vv.half{color:#9A5B00}.vorb .vv.no{color:#B4321B}
+.vorb ul{list-style:none;margin:0;padding:0}.vorb li{display:flex;gap:10px;padding:3px 0;color:#5C6478}.vorb li.y{color:var(--ink)}.vorb li.w{color:#9A5B00}.vorb .vn{font-size:13px;color:#5C6478;margin-top:6px}
+.kurz{border-radius:16px;padding:18px 22px;background:var(--bg);border:1px solid var(--line2);margin:24px 0}.kurz .t{font:700 16px 'Space Grotesk',sans-serif;margin-bottom:6px}.kurz ul{margin:0;padding-left:20px;color:var(--tx2)}.kurz li{margin:4px 0}
+.done{display:flex;justify-content:flex-end;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.spick{width:100%;border-collapse:collapse;font-size:15px}.spick th{text-align:left;font:500 12px 'B612 Mono',monospace;color:var(--tx3);padding:8px 10px;border-bottom:1px solid var(--line2)}.spick td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.spick td.f{font-size:18px}
+.motto{font-style:italic;color:var(--tx2)}
+.sent{font-size:19px;line-height:1.8;margin:14px 0 6px}.sent span[data-k]{cursor:pointer;border-radius:6px;padding:1px 3px;border-bottom:2px dotted rgba(174,185,204,.5)}.sent span.on{background:rgba(255,181,71,.18);color:#FFE2B3;border-bottom:2px solid #FFB547}.bst{align-items:center}.bst .bl{font-size:13px;color:var(--tx3);margin-right:4px}.bst .nx{margin-left:auto}.bhelp{font-size:15px;color:var(--tx3);min-height:44px;margin-top:6px}.bhelp.on{color:var(--tx)}
+footer{margin-top:64px;font-size:13px;color:var(--tx3)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media (max-width:900px){aside{position:static;flex:1 1 100%}.mrow{grid-template-columns:1fr 1fr}.kontext{grid-template-columns:1fr}.zu{grid-template-columns:1fr}}
+@media (max-width:700px){.wrap{padding:0 16px 72px}.hero h1{font-size:38px}.chap{padding:22px}.chap h2{font-size:27px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.weg{border-radius:18px;padding:20px 24px;background:#0E1626;border:1px solid var(--line2);margin:22px 0}
+.weg .t{font:600 13px/1.3 'B612 Mono',monospace;color:var(--cyan);letter-spacing:.02em}.weg .q{margin:10px 0 4px;font-weight:500}.weg .hint{color:var(--tx3);font-size:14px;margin:4px 0}
+.weg .idee,.weg .erg{display:flex;gap:12px;align-items:baseline;margin:12px 0;padding:12px 14px;border-radius:12px;background:rgba(255,181,71,.10)}.weg .erg{background:rgba(91,211,138,.12)}
+.weg .l{font:700 12px/1 'B612 Mono',monospace;color:var(--amber);flex:0 0 auto}.weg .erg .l{color:var(--green)}
+.weg .steps{margin:8px 0 0;padding-left:22px}.weg .steps li{margin:8px 0}.weg .steps .s{display:block}.weg .steps .why{display:block;color:var(--tx3);font-size:14px;margin-top:2px}
+.weg [hidden]{display:none!important}.weg .in{animation:wegin .35s ease-out}@keyframes wegin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.weg .in{animation:none}}
+code.ggb{font:13px/1.4 'B612 Mono',monospace;background:rgba(92,225,230,.10);color:var(--cyan);padding:1px 6px;border-radius:6px}
+.auf{display:flex;gap:14px;align-items:flex-start;margin:22px 0 -10px;padding:14px 16px 14px 18px;border-radius:18px;border:1px solid rgba(255,181,71,.5);background:rgba(255,181,71,.07);transition:background .3s,border-color .3s}
+.auf .an{font:700 12px 'B612 Mono',monospace;color:var(--amber);white-space:nowrap;margin-top:4px;min-width:78px}
+.auf .aq{flex:1;font-size:16px;line-height:1.45}.auf .ah{color:var(--tx2);font-size:14px;margin-top:6px}
+.auf .dots{display:flex;gap:6px;margin-top:10px}.auf .dots i{width:9px;height:9px;border-radius:50%;background:#2A3650}.auf .dots i.on{background:var(--green)}
+.auf .btn{flex:0 0 auto;align-self:center}
+.auf.ok{border-color:rgba(91,211,138,.65);background:rgba(91,211,138,.09)}.auf.ok .an{color:var(--green)}
+.auf.pop{animation:aupop .45s ease}@keyframes aupop{0%{transform:scale(1)}40%{transform:scale(1.015)}100%{transform:scale(1)}}
+.fig:not(.touched) [data-h]{animation:hpulse 1.7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes hpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.28)}}
+.lead2{font-size:18px;color:var(--tx2);margin:4px 0 8px;max-width:720px}
+details.katd,details.mehr{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+details.katd summary,details.mehr summary{cursor:pointer;color:var(--tx3);font-size:14px;list-style:none}details.katd summary::before,details.mehr summary::before{content:'▸ ';color:var(--amber)}details[open].katd summary::before,details[open].mehr summary::before{content:'▾ '}
+details.mehr summary{font:700 18px 'Space Grotesk',sans-serif;color:var(--tx)}
+@media (prefers-reduced-motion:reduce){.fig:not(.touched) [data-h],.auf.pop{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="index.html"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#FFB547" stroke-width="2"/><path d="M6 19 L17 13 L28 19" fill="none" stroke="#5CE1E6" stroke-width="2.5" stroke-linecap="round"/><circle cx="17" cy="13" r="2.5" fill="#FFB547"/></svg>Maturatrainer</a>
+<nav class="main" aria-label="Bereiche"><a href="allgemeines.html">Allgemeines</a><a href="grundkompetenzen.html" aria-current="page">Grundkompetenzen</a><a href="probematura.html#ueben">Üben</a><a href="probematura.html">Probematura</a></nav>
+</header>
+<div id="app"></div>
+
+</div>
+<script>
+(function(){
+const KEY='maturatrainer.v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
+const save=d=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+let data=load();data.gk=data.gk||{};
+const $=id=>document.getElementById(id),app=$('app');
+const GROUPS=[['AG','AG 1','Grundbegriffe der Algebra',2],['AG','AG 2','(Un-)Gleichungen und Gleichungssysteme',5],['AG','AG 3','Vektoren',5],['AG','AG 4','Trigonometrie',2],
+['FA','FA 1','Funktionsbegriff, Darstellungen, Eigenschaften',9],['FA','FA 2','Lineare Funktion',6],['FA','FA 3','Potenzfunktion',4],['FA','FA 4','Polynomfunktion',4],['FA','FA 5','Exponentialfunktion',6],['FA','FA 6','Sinus- und Cosinusfunktion',6],
+['AN','AN 1','Änderungsmaße',3],['AN','AN 2','Regeln für das Differenzieren',1],['AN','AN 3','Ableitungs- und Stammfunktion',3],['AN','AN 4','Summation und Integral',3],
+['WS','WS 1','Beschreibende Statistik',4],['WS','WS 2','Wahrscheinlichkeitsrechnung',4],['WS','WS 3','Wahrscheinlichkeits&shy;verteilungen',5]];
+const AREAS={AG:'Algebra und Geometrie',FA:'Funktionale Abhängigkeiten',AN:'Analysis',WS:'Wahrscheinlichkeit und Statistik'};
+const READY=['ag1','ag2','ag3','ag4','fa1','fa2','fa3','fa4','fa5','fa6','an1','an2','an3','an4','ws1','ws2','ws3'];const slugOf=c=>c.toLowerCase().replace(' ','');
+const fmt=(v,d)=>{const r=d==null?v:Math.round(v*10**d)/10**d;return String(r).replace('-','−').replace('.',',')};
+/* Mathe: $…$ mit KaTeX, sonst lesbarer Ersatz */
+function tex(s,disp){if(window.katex){try{return katex.renderToString(s,{throwOnError:false,displayMode:!!disp})}catch(e){}}
+  return '<span class="b6">'+s.replace(/\\[dt]?frac\{([^}]*)\}\{([^}]*)\}/g,'($1)/($2)').replace(/\\lim\\limits_\{([^}]*)\}|\\lim_\{([^}]*)\}/g,'lim[$1$2] ').replace(/\\to/g,'→').replace(/\\cdot/g,'·').replace(/\\,|\\;|\\!/g,' ').replace(/\\%/g,'%').replace(/\{,\}/g,',').replace(/\\[a-z]+/g,'').replace(/[{}]/g,'')+'</span>'}
+function md(t){return String(t).split(/(\$[^$]+\$)/).map(p=>p[0]==='$'&&p.length>1?tex(p.slice(1,-1)):p.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code class="ggb">$1</code>')).join('')}
+/* Terme der Lernenden lesen: Komma, Malpunkt, Hochzahlen, Wurzel, π, ℯ, sin, cos; Rückgabe f(V) oder null */
+function ev(str,vars){let s=String(str||'').trim().replace(/^[A-Za-z][′'´]*\s*(\(\s*[a-z]\s*\))?\s*=(?!=)/,'').replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/:/g,'/').replace(/,/g,'.').replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/π/g,'pi').replace(/ℯ/g,'e').replace(/√\s*\(/g,'sqrt(').replace(/√\s*([a-z0-9.]+)/gi,'sqrt($1)').replace(/\s/g,'').toLowerCase();
+  const FN={sin:'Math.sin',cos:'Math.cos',tan:'Math.tan',sqrt:'Math.sqrt',exp:'Math.exp',ln:'Math.log',pi:'Math.PI'};if(!vars.includes('e'))FN.e='Math.E';
+  s=s.replace(/[a-z]+/g,w=>FN[w]||vars.includes(w)?w:(w.split('').every(c=>vars.includes(c)||(c==='e'&&!vars.includes('e')))?w.split('').join('*'):w));
+  const toks=s.match(/[a-z]+|\d+(?:\.\d+)?|\.\d+|[()+\-*/^]/g);if(!toks||toks.join('')!==s)return null;let out=[],prev=null;
+  const isVal=x=>x&&(/^[\d.]/.test(x)||x.startsWith('V.')||x==='Math.PI'||x==='Math.E'||x===')'),isStart=x=>/^[\d.]/.test(x)||x.startsWith('V.')||x.startsWith('Math.')||x==='(';
+  for(const t of toks){let c;if(/^[a-z]+$/.test(t)){if(FN[t])c=FN[t];else if(vars.includes(t))c='V.'+t;else return null}else if(t==='-'&&(prev===null||prev==='('||['+','-','*','/','**','(-1)*'].includes(prev)))c='(-1)*';else c=t==='^'?'**':t;if(isVal(prev)&&isStart(c))out.push('*');out.push(c);prev=c}
+  try{const f=new Function('V','return ('+out.join('')+');');return V=>{try{const r=f(V);return typeof r==='number'&&isFinite(r)?r:NaN}catch(e){return NaN}}}catch(e){return null}}
+/* Abspielen: Knopf in die Steuerleiste, einmal automatisch beim ersten Sichtbarwerden. run(done) spielt die Demo ab. */
+const RMQ=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function play(fig,ctl,run,opt){opt=opt||{};if(opt.btn){const eb=ctl.querySelector(opt.btn);if(eb&&opt.auto&&!RMQ&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(()=>eb.click(),350)}},{threshold:.6});io.observe(fig)}return}let c=ctl.querySelector('.ctl');if(!c){c=document.createElement('div');c.className='ctl';ctl.prepend(c)}
+  const b=document.createElement('button');b.type='button';b.className='btn sec';b.textContent=opt.label||'Vorführen';let busy=false,timers=[];
+  const api={wait:(ms,f)=>{const t=setTimeout(f,RMQ?0:ms);timers.push(t)},tween:(ms,f,end)=>{if(RMQ){f(1);end&&end();return}let st=null;const g=t=>{if(!st)st=t;const k=Math.min(1,(t-st)/ms);f(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);if(k<1)requestAnimationFrame(g);else end&&end()};requestAnimationFrame(g)}};
+  const go=()=>{if(busy)return;busy=true;b.disabled=true;fig.__demo=true;timers.forEach(clearTimeout);timers=[];run(api,()=>{busy=false;b.disabled=false;fig.__demo=false})};b.onclick=go;c.appendChild(b);
+  if(opt.auto&&!RMQ&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(go,350)}},{threshold:.6});io.observe(fig)}
+  return api}
+
+/* Aufträge: kleine Mitmach-Aufgaben direkt an der Abbildung. Widgets melden ihren Zustand mit GKUTIL.st(fig, zustand). */
+function st(fig,s){fig.__s=s;if(fig.__au&&!fig.__demo)fig.__au.chk()}
+function auf(fig,list,key){data.au=data.au||{};const box=document.createElement('div');box.className='auf';box.setAttribute('aria-live','polite');fig.before(box);
+  let i=Math.min(data.au[key]||0,list.length),solved=false;
+  const dots=()=>'<div class="dots">'+list.map((_,k)=>'<i class="'+(k<i||(k===i&&solved)?'on':'')+'"></i>').join('')+'</div>';
+  const render=msg=>{if(i>=list.length){box.className='auf ok';box.innerHTML='<span class="an">✓ geschafft</span><div class="aq">Alle '+list.length+' Aufträge gelöst. Probieren Sie ruhig weiter.'+dots()+'</div><button type="button" class="btn sec sm" data-r>Nochmal</button>';box.querySelector('[data-r]').onclick=()=>{i=0;solved=false;data.au[key]=0;save(data);render()};return}
+    const a=list[i];box.className='auf'+(solved?' ok pop':'');
+    box.innerHTML='<span class="an">'+(solved?'✓ ':'')+'Auftrag '+(i+1)+'/'+list.length+'</span><div class="aq">'+md(a.q)+(msg?'<div class="ah">'+md(msg)+'</div>':'')+dots()+'</div>'+(solved?'<button type="button" class="btn pri sm" data-n>'+(i+1<list.length?'Weiter':'Fertig')+'</button>':(a.tip?'<button type="button" class="btn sec sm" data-t>Tipp</button>':''));
+    const bn=box.querySelector('[data-n]');if(bn)bn.onclick=()=>{i++;solved=false;data.au[key]=i;save(data);render();if(fig.__s)fig.__au.chk()};
+    const bt=box.querySelector('[data-t]');if(bt)bt.onclick=()=>render(a.tip)};
+  fig.__au={chk(){if(solved||i>=list.length)return;const s=fig.__s,a=list[i];if(!s)return;let ok=false;try{ok=a.ok(s)}catch(e){}
+    if(ok){solved=true;render(a.yes||'Genau.')}else if(a.no){let m='';try{m=a.no(s)||''}catch(e){}const cur=box.querySelector('.ah');if((cur?cur.innerHTML:'')!==(m?md(m):''))render(m)}}};
+  fig.addEventListener('pointerdown',()=>fig.classList.add('touched'));fig.addEventListener('keydown',()=>fig.classList.add('touched'));
+  render()}
+window.GKUTIL={tex,md,fmt,$,ev,play,st,auf};
+/* Vorbewertung offener Antworten (gleiche Logik wie in der Probematura) */
+function vorb(rub,text){const t=String(text||'').replace(/[−–]/g,'-').replace(/\s+/g,' ').trim(),words=t?t.split(' ').length:0,hit=c=>(c.all||[]).every(r=>r.test(t))&&(!c.any||c.any.some(r=>r.test(t)));
+  const crit=rub.crit.map(c=>({c,ok:hit(c)})),flags=(rub.flags||[]).filter(f=>f.re.test(t)),n=crit.filter(x=>x.ok&&!x.c.opt).length;let v,cls;
+  if(!t){v='Noch nichts geschrieben.';cls='no'}else if(words<(rub.min||3)){v='Voraussichtlich 0 P.: zu kurz.';cls='no'}else if(flags.some(f=>f.fatal)){v='Voraussichtlich 0 P.';cls='no'}
+  else if(n>=rub.need){v=flags.length?'Voraussichtlich 1 P., eine Formulierung sollten Sie prüfen.':'Voraussichtlich 1 P.';cls=flags.length?'half':'ok'}else if(n>0){v='Unsicher: '+n+' von '+rub.need+' Zutaten gefunden.';cls='half'}else{v='Voraussichtlich 0 P.';cls='no'}
+  return '<div class="vorb"><div class="vv '+cls+'">Vorbewertung: '+v+'</div><ul>'+crit.map(x=>'<li class="'+(x.ok?'y':'')+'"><span>'+(x.ok?'✓':'·')+'</span>'+x.c.t+(x.c.opt?' <i>(Ergänzung)</i>':'')+'</li>').join('')+flags.map(f=>'<li class="w"><span>!</span>'+f.msg+'</li>').join('')+'</ul><div class="vn">Die Vorbewertung sucht nach den Zutaten des Satzes und kann sich irren. Vergleichen Sie mit der Musterlösung.</div></div>'}
+
+function route(){const h=location.hash.slice(1),m=h.match(/^([a-z]{2}\d)(?:-(\d))?$/i);if(m&&READY.includes(m[1].toLowerCase()))openGroup(m[1].toLowerCase(),m[2]);else overview()}
+window.addEventListener('hashchange',route);
+
+function overview(){const doneOf=c=>Object.keys(data.gk).filter(k=>data.gk[k]&&k.indexOf(c+'.')===0).length;
+  app.innerHTML='<section class="hero"><h1>Grundkompetenzen</h1><p>17 Stationen, 72 Grundkompetenzen, nur was zur Matura gehört. Jede Station erklärt kurz, zeigt animiert und lässt Sie ausprobieren. Zu jeder Gruppe gibt es ein Lernheft als PDF, für alle, die lieber auf Papier lernen.</p></section>'+
+  '<div class="areas">'+['AG','FA','AN','WS'].map(a=>'<section class="area"><h2>'+a+' · '+AREAS[a]+'</h2>'+GROUPS.filter(g=>g[0]===a).map(g=>{const s=slugOf(g[1]),r=READY.includes(s),d=doneOf(g[1]);return (r?'<a class="gtile ready" href="#'+s+'">':'<div class="gtile" aria-disabled="true">')+'<span class="c">'+g[1]+'</span><span class="n">'+g[2]+'</span><span class="s">'+(r?d+' von '+g[3]+' abgehakt · Lernheft als PDF':g[3]+' Grundkompetenz'+(g[3]>1?'en':'')+' · wird gebaut')+'</span>'+(r?'</a>':'</div>')}).join('')+'</section>').join('')+'</div>';window.scrollTo(0,0)}
+
+function openGroup(slug,st){if(window.GKDATA&&GKDATA[slug]){renderGroup(GKDATA[slug],st);return}
+  app.innerHTML='<p class="hero">Station wird geladen …</p>';const sc=document.createElement('script');sc.src='gk-'+slug+'.js';
+  sc.onload=()=>{const go=()=>renderGroup(GKDATA[slug],st);if(window.katex)go();else{let n=0;const w=setInterval(()=>{if(window.katex||n++>25){clearInterval(w);go()}},120)}};
+  sc.onerror=()=>{app.innerHTML='<p class="hero">Die Datei gk-'+slug+'.js fehlt. Sie muss im selben Ordner liegen wie diese Seite.</p>'};document.head.appendChild(sc)}
+
+function renderGroup(G,st){const W=(window.GKW||{})[G.slug]||{};
+  const side='<aside><div class="h">'+G.code+' · Station '+G.route+' von 17</div><ul class="slist">'+G.stations.map((s,i)=>'<li><a href="#'+G.slug+'-'+(i+1)+'" data-st="'+(i+1)+'"><span class="tick'+(data.gk[s.gk]?' on':'')+'">'+(data.gk[s.gk]?'✓':'')+'</span><span><span class="b6" style="font-size:12px;color:var(--cyan)">'+s.gk+'</span><br>'+s.title+'</span></a></li>').join('')+'<li><a href="#'+G.slug+'-'+(G.stations.length+1)+'" data-st="'+(G.stations.length+1)+'"><span class="tick"></span>Spickzettel</a></li></ul>'+
+   '<div class="pdfs"><div class="h">Lernheft</div><a href="heft-'+G.slug+'.pdf" download>PDF zum Lesen und Drucken<small>ohne Animationen</small></a><a href="heft-'+G.slug+'-animiert.pdf" download>PDF mit Animationen<small>laufen in Acrobat Reader am Computer, sonst QR-Codes</small></a></div></aside>';
+  let main='<section class="chap"><span class="chip">'+G.code+'</span><h2>'+G.title+'</h2><p class="motto">'+md(G.motto)+'</p><p>'+md(G.intro)+'</p><p class="kat"><b>Laut Grundkompetenzkatalog:</b> '+md(G.katalog)+'</p></section>';
+  G.stations.forEach((s,i)=>{main+='<section class="chap" id="st-'+(i+1)+'"><span class="chip">'+s.gk+'</span><h2>'+s.title+'</h2><p class="lead2">'+md(s.ziel)+'</p>'+s.blocks.map((b,k)=>block(b,G.slug+'-'+i+'-'+k)).join('')+(s.kurz?'<div class="kurz"><div class="t">Das Wichtigste in Kürze</div><ul>'+s.kurz.map(k=>'<li>'+md(k)+'</li>').join('')+'</ul></div>':'')+(s.aufgaben?'<details class="mehr"><summary>Mehr Aufgaben zum Üben ('+s.aufgaben.length+')</summary>'+s.aufgaben.map((a,k)=>'<div class="paper ueb"><div class="src"><span>Aufgabe '+(i+1)+'.'+(k+1)+'</span></div><p style="margin:8px 0 0">'+md(a.q)+'</p><div class="ctl"><button class="btn sec" data-ueb style="color:var(--ink);border-color:rgba(31,42,68,.3)">Lösung zeigen</button></div><div class="ans" hidden>'+md(a.a)+'</div></div>').join('')+'</details>':'')+'<details class="katd"><summary>Grundkompetenz laut Katalog</summary><p class="kat" style="margin-top:8px">„'+md(s.katalog)+'“</p></details>'+
+    '<div class="done"><button class="btn '+(data.gk[s.gk]?'okb':'pri')+'" data-gk="'+s.gk+'">'+(data.gk[s.gk]?'✓ '+s.gk+' abgehakt':s.gk+' abhaken')+'</button></div></section>'});
+  main+='<section class="chap" id="st-'+(G.stations.length+1)+'"><span class="chip">'+G.code+'</span><h2>Spickzettel</h2><div style="overflow-x:auto"><table class="spick"><thead><tr>'+(G.spickkopf||['Maß','Formel','Frage','Einheit']).map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+G.spick.map(r=>'<tr><td><b>'+r[0]+'</b></td><td class="f">'+tex('\\displaystyle '+r[1])+'</td><td>'+md(r[2])+'</td><td style="color:var(--tx3)">'+md(r[3])+'</td></tr>').join('')+'</tbody></table></div></section>';
+  app.innerHTML='<div class="layout" style="margin-top:28px">'+side+'<main>'+main+'</main></div>';
+  // Widgets und Bausteine beleben
+  G.stations.forEach((s,i)=>s.blocks.forEach((b,k)=>{const id=G.slug+'-'+i+'-'+k,el=$('b-'+id);if(!el)return;
+    if(b.t==='widget'&&W[b.id]){const fg=el.querySelector('.fig');W[b.id](fg,el.querySelector('.ctlw'),G);if(W.auf&&W.auf[b.id]){auf(fg,W.auf[b.id],G.slug+':'+b.id);const cp=el.querySelector('.cap');if(cp)cp.hidden=true}else fg.addEventListener('pointerdown',()=>fg.classList.add('touched'))}
+    if(b.t==='zuord')zuordInit(b,el);if(b.t==='check')checkInit(b,el,W);if(b.t==='weg')wegInit(el)}));
+  app.querySelectorAll('[data-ueb]').forEach(bt=>bt.onclick=()=>{const a=bt.closest('.paper').querySelector('.ans');a.hidden=!a.hidden;bt.textContent=a.hidden?'Lösung zeigen':'Lösung ausblenden'});
+  app.querySelectorAll('[data-gk]').forEach(bt=>bt.onclick=()=>{data.gk[bt.dataset.gk]=!data.gk[bt.dataset.gk];save(data);const y=scrollY;renderGroup(G);scrollTo(0,y)});
+  if(st){const t=$('st-'+st);if(t)setTimeout(()=>t.scrollIntoView(),60)}else window.scrollTo(0,0)}
+
+function block(b,id){const w=(h)=>'<div id="b-'+id+'">'+h+'</div>';
+  if(b.heft)return '';
+  if(b.t==='text')return w(b.p.map(p=>'<p>'+md(p)+'</p>').join(''));
+  if(b.t==='merke')return w('<div class="merke"><div class="t">'+md(b.title)+'</div>'+b.rows.map(r=>'<div class="mrow"><span class="nm">'+md(r[0])+'</span><span class="fm">'+tex(r[1])+'</span><span class="qq"><span class="q">'+md(r[2])+'</span>'+(r[3]?'<span class="u">'+md(r[3])+'</span>':'')+'</span></div>').join('')+(b.foot?'<div class="foot">'+md(b.foot)+'</div>':'')+'</div>');
+  if(b.t==='widget')return w((b.ctx?'<p class="wctx">'+md(b.ctx)+'</p>':'')+'<div class="fig"></div><div class="ctlw"></div><p class="cap">'+md(b.caption)+'</p>');
+  if(b.t==='falle')return w('<div class="falle"><div class="t">Falle: '+md(b.title)+'</div>'+b.p.map(p=>'<p>'+md(p)+'</p>').join('')+'</div>');
+  if(b.t==='kontext')return w('<div class="kontext"><div class="g"><div class="l">Im Kontext</div>„'+md(b.good)+'“</div><div class="b"><div class="l">Zu wenig</div>„'+md(b.bad)+'“</div><div class="why">'+md(b.why)+'</div></div>');
+  if(b.t==='weg')return w('<div class="weg"><div class="t">Durchgerechnet · '+md(b.title)+'</div><p class="q">'+md(b.q)+'</p><p class="hint">Erst selbst überlegen, dann Schritt für Schritt aufdecken.</p><div class="idee" hidden><span class="l">Idee</span><span>'+md(b.idee)+'</span></div><ol class="steps">'+b.steps.map(x=>'<li hidden><span class="s">'+md(x[0])+'</span>'+(x[1]?'<span class="why">'+md(x[1])+'</span>':'')+'</li>').join('')+'</ol><div class="erg" hidden><span class="l">Ergebnis</span><span>'+md(b.erg)+'</span></div><div class="ctl"><button class="btn pri" data-w="next">Idee zeigen</button><button class="btn sec" data-w="all">Alles zeigen</button></div></div>');
+  if(b.t==='zuord')return w('<div class="paper"><div class="src"><span>Zuordnung</span></div><div style="font-weight:600;margin:6px 0">'+md(b.title)+'</div><div>'+md(b.intro)+'</div><div class="zu"><div>'+b.rows.map((r,i)=>'<div class="zurow"><span style="flex:1">'+tex(r[0])+'</span><select data-i="'+i+'" aria-label="Zuordnung '+(i+1)+'"><option value="">–</option>'+b.opts.map(o=>'<option>'+o[0]+'</option>').join('')+'</select></div>').join('')+'</div><div>'+b.opts.map(o=>'<div class="zurow"><b style="width:18px">'+o[0]+'</b><span>'+md(o[1])+'</span></div>').join('')+'</div></div><div class="ctl"><button class="btn pri" data-a="chk">Prüfen</button><button class="btn sec" data-a="sol" style="color:var(--ink);border-color:rgba(31,42,68,.3)">Lösung</button></div><div class="fb"></div></div>');
+  if(b.t==='check')return w('<div class="paper"><div class="src"><span>Matura-Check · '+b.src+'</span>'+(b.link?'<a href="'+b.link+'">In der Probematura öffnen</a>':'')+'</div><p style="margin:10px 0 0">'+md(b.q)+'</p>'+(b.kind==='open'?'<textarea class="inp" placeholder="Ihr Antwortsatz …" style="margin-top:12px"></textarea>':b.kind==='term'?'<div class="ctl"><input class="inp" style="width:min(100%,360px)" placeholder="Term, z. B. (T(…) − T(…)) / …" aria-label="Term"></div>':(b.fields?'<div class="ctl">'+b.fields.map((f,i)=>'<label class="b6" style="display:inline-flex;align-items:center;gap:8px">'+tex(f[0])+' = <input class="inp" data-i="'+i+'" inputmode="decimal"></label>').join('')+'</div>':''))+'<div class="ctl">'+(b.kind==='open'||b.kind==='term'||b.fields?'<button class="btn pri" data-a="chk">'+(b.kind==='open'?'Vorbewerten':'Prüfen')+'</button>':'')+'<button class="btn sec" data-a="sol" style="color:var(--ink);border-color:rgba(31,42,68,.3)">Lösung</button></div><div class="fb"></div></div>');
+  return ''}
+function wegInit(el){const items=[el.querySelector('.idee'),...el.querySelectorAll('.steps li'),el.querySelector('.erg')],nx=el.querySelector('[data-w="next"]'),al=el.querySelector('[data-w="all"]');let k=0;
+  const lab=()=>{nx.disabled=k>=items.length;nx.textContent=k>=items.length?'Fertig':k===0?'Idee zeigen':k===items.length-1?'Ergebnis zeigen':'Nächster Schritt';const h=el.querySelector('.hint');if(h)h.hidden=k>0};
+  nx.onclick=()=>{if(k<items.length){items[k].hidden=false;items[k].classList.add('in');k++;lab()}};al.onclick=()=>{items.forEach(x=>x.hidden=false);k=items.length;lab()};lab()}
+function zuordInit(b,el){const fb=el.querySelector('.fb');el.querySelector('[data-a="chk"]').onclick=()=>{const v=[...el.querySelectorAll('select')].map(s=>s.value),n=v.filter((x,i)=>x===b.rows[i][1]).length;fb.className='fb '+(n===4?'ok':n>=2?'half':'no');fb.textContent=n+' von 4 richtig'+(n===4?'.':'. Ein Punkt gäbe es erst für alle vier.')};
+  el.querySelector('[data-a="sol"]').onclick=()=>{fb.className='fb';fb.innerHTML='<div class="ans">'+b.rows.map(r=>tex(r[0])+' → '+r[1]).join(' &nbsp; · &nbsp; ')+'</div>'}}
+function checkInit(b,el,W){const fb=el.querySelector('.fb'),c=el.querySelector('[data-a="chk"]');
+  if(c)c.onclick=()=>{if(b.kind==='open'){fb.className='fb';fb.innerHTML=vorb(W.rub[b.rub],el.querySelector('textarea').value);return}
+    if(b.kind==='term'){const r=W.chk[b.chk](el.querySelector('input').value);fb.className='fb '+(r[0]?'ok':'no');fb.textContent=(r[0]?'✓ ':'✗ ')+r[1];return}
+    const pv=(t,want)=>{t=String(t).replace(/\s/g,'').replace(/−|–/g,'-').replace(/,/g,'.');let pc=/%$/.test(t);t=t.replace(/%$/,'');let x=/^-?[\d.]+\/-?[\d.]+$/.test(t)?parseFloat(t.split('/')[0])/parseFloat(t.split('/')[1]):parseFloat(t);if(pc&&Math.abs(want)<1.5)x/=100;return x};const v=[...el.querySelectorAll('input')].map((i,k)=>pv(i.value,b.fields[k][1])),okk=b.fields.map((f,i)=>Math.abs(v[i]-f[1])<=(f[2]||1e-6));fb.className='fb '+(okk.every(Boolean)?'ok':'no');fb.textContent=okk.every(Boolean)?'Richtig.':okk.some(Boolean)?'Ein Wert stimmt.':'Noch nicht.'};
+  el.querySelector('[data-a="sol"]').onclick=()=>{fb.className='fb';fb.innerHTML=(fb.innerHTML.indexOf('vorb')>=0?fb.innerHTML:'')+'<div class="ans">'+md(b.a)+'</div>'}}
+route();
+})();
+</script>
+</body>
+</html>

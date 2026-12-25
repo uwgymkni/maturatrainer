@@ -1,0 +1,195 @@
+\documentclass[a4paper,11pt,headings=standardclasses,numbers=noenddot]{scrartcl}
+\usepackage[left=24mm,textwidth=128mm,marginparsep=7mm,marginparwidth=38mm,top=26mm,bottom=28mm,headsep=9mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usepackage{unicode-math}
+\usepackage{newunicodechar}\newunicodechar{σ}{\ensuremath{\sigma}}\newunicodechar{μ}{\ensuremath{\mu}}\newunicodechar{≠}{\ensuremath{\neq}}\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\setmathfont{latinmodern-math.otf}
+\usepackage[provide=*,ngerman]{babel}
+\usepackage{xcolor}
+\definecolor{acc}{HTML}{1E4A7A}\definecolor{warn}{HTML}{8E2B23}\definecolor{amb}{HTML}{B8690A}\definecolor{night}{HTML}{0C1220}\definecolor{cy}{HTML}{5CE1E6}\definecolor{am}{HTML}{E08A12}\definecolor{dim}{HTML}{8A97AD}
+\newfontfamily\omtitle[Path=/home/claude/mt/fonts/,UprightFont=space-grotesk-latin-500-normal.ttf,BoldFont=space-grotesk-latin-700-normal.ttf]{SpaceGrotesk}
+\newfontfamily\ommono[Path=/home/claude/mt/fonts/,UprightFont=b612-mono-latin-400-normal.ttf,BoldFont=b612-mono-latin-700-normal.ttf]{B612Mono}
+\newfontfamily\omserif[Path=/home/claude/mt/fonts/,UprightFont=source-serif-4-latin-400-normal.ttf,ItalicFont=source-serif-4-latin-400-italic.ttf]{SourceSerif}
+\usepackage{tikz}\usetikzlibrary{calc}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx,booktabs,array,enumitem,caption,qrcode,needspace,marginnote}
+\newcolumntype{L}{>{\raggedright\arraybackslash\hspace{0pt}}X}\newcolumntype{P}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\usepackage{microtype}
+
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\numberwithin{figure}{section}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 2pt}
+\linespread{1.06}
+\setkomafont{section}{\Large\sffamily\bfseries\color{acc}}
+\setkomafont{subsection}{\large\sffamily\bfseries}
+\setkomafont{descriptionlabel}{\bfseries}
+\RedeclareSectionCommand[beforeskip=-4ex plus -1ex,afterskip=1.6ex]{section}
+\usepackage[headsepline=.4pt]{scrlayer-scrpage}
+\clearpairofpagestyles\automark[section]{section}
+\ihead{\small\sffamily AN 2 · Regeln für das Differenzieren}\ohead{\small\sffamily\rightmark}\cfoot{\small\pagemark}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enskip #1}}
+\setkomafont{pageheadfoot}{\normalfont\color{black!70}}
+% Umgebungen: wenige Formen. Definition/Satz mit Linie links, Zusammenfassung grau hinterlegt, alles andere ohne Rahmen.
+\newtheoremstyle{skript}{8pt}{8pt}{}{}{\bfseries}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptbsp}{8pt}{8pt}{}{}{\bfseries\color{acc}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{skriptwarn}{8pt}{8pt}{}{}{\bfseries\color{warn}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{skript}
+\newtheorem{nr}{Nr}[section]
+\newtheorem{defn}[nr]{Definition}\newtheorem{satz}[nr]{Merke}\newtheorem{auf}[nr]{Aufgabe}
+\theoremstyle{skriptbsp}\newtheorem{bsp}[nr]{Beispiel}\newtheorem{weg}[nr]{Durchgerechnet}
+\theoremstyle{skriptwarn}\newtheorem{bem}[nr]{Achtung}\theoremstyle{skript}
+\newcommand{\idee}[1]{\par\smallskip\noindent\colorbox{amb!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{\color{amb!85!black}Idee.} #1}}\par\smallskip}
+\tcolorboxenvironment{defn}{blanker,colback=acc!4,borderline west={1.6pt}{0pt}{acc},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\tcolorboxenvironment{satz}{blanker,colback=amb!6,borderline west={1.6pt}{0pt}{amb},left=4mm,right=2mm,top=1mm,bottom=1mm,before skip=8pt,after skip=8pt}
+\newtcolorbox{kurz}{colback=amb!7,colframe=amb!7,arc=0mm,boxsep=2mm,left=2mm,right=2mm,title={Das Wichtigste in Kürze},fonttitle=\sffamily\bfseries,coltitle=amb!80!black,colbacktitle=amb!7,attach title to upper={\par\smallskip},before skip=12pt,after skip=10pt}
+\newcommand{\gkrand}[2]{\marginnote{\raggedright\footnotesize\sffamily\textbf{\color{acc}#1}\par\smallskip\rmfamily\itshape\color{black!70}#2}}
+\newcommand{\warnrand}{\marginnote{\sffamily\bfseries\color{warn}\Large !}}
+\newcommand{\linien}[1]{\par\smallskip\foreach \n in {1,...,#1}{\vspace{6.5mm}\noindent\textcolor{black!25}{\rule{\linewidth}{.4pt}}\par}}
+\setlist{itemsep=2pt,topsep=4pt}
+\begin{document}
+
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[night] (current page.south west) rectangle (current page.north east);
+\begin{scope}[shift={($(current page.north west)+(10.2,-24.2)$)}]
+\draw[cy,dashed,line width=1pt] (0.00,0.00) -- (0.90,0.55);
+\draw[cy,dashed,line width=1pt] (0.90,0.55) -- (1.70,0.90);
+\draw[cy,dashed,line width=1pt] (1.70,0.90) -- (2.10,1.70);
+\draw[cy,dashed,line width=1pt] (2.10,1.70) -- (2.90,2.10);
+\draw[cy,dashed,line width=1pt] (2.90,2.10) -- (3.90,1.75);
+\draw[cy,dashed,line width=1pt] (3.90,1.75) -- (4.80,1.55);
+\draw[cy,dashed,line width=1pt] (4.80,1.55) -- (5.50,2.05);
+\draw[cy,dashed,line width=1pt] (5.50,2.05) -- (5.75,2.90);
+\draw[cy,dashed,line width=1pt] (5.75,2.90) -- (5.35,3.55);
+\draw[cy,dashed,line width=1pt] (5.35,3.55) -- (6.00,3.95);
+\draw[cy,dashed,line width=1pt] (6.00,3.95) -- (6.95,3.40);
+\draw[magenta!70!violet,line width=2.4pt] (6.95,3.40) -- (7.85,3.80);
+\draw[dim!70,line width=1pt] (7.85,3.80) -- (8.50,4.35);
+\draw[dim!70,line width=1pt] (8.50,4.35) -- (8.35,5.00);
+\draw[dim!70,line width=1pt] (8.35,5.00) -- (7.55,5.45);
+\draw[dim!70,line width=1pt] (7.55,5.45) -- (8.60,5.90);
+\fill[cy] (0.00,0.00) circle (3.2pt);
+\fill[cy] (0.90,0.55) circle (3.2pt);
+\fill[cy] (1.70,0.90) circle (3.2pt);
+\fill[cy] (2.10,1.70) circle (3.2pt);
+\fill[cy] (2.90,2.10) circle (3.2pt);
+\fill[cy] (3.90,1.75) circle (3.2pt);
+\fill[cy] (4.80,1.55) circle (3.2pt);
+\fill[cy] (5.50,2.05) circle (3.2pt);
+\fill[cy] (5.75,2.90) circle (3.2pt);
+\fill[cy] (5.35,3.55) circle (3.2pt);
+\fill[cy] (6.00,3.95) circle (3.2pt);
+\fill[am] (6.95,3.40) circle (7pt);
+\fill[dim!80] (7.85,3.80) circle (3.2pt);
+\fill[dim!80] (8.50,4.35) circle (3.2pt);
+\fill[dim!80] (8.35,5.00) circle (3.2pt);
+\fill[dim!80] (7.55,5.45) circle (3.2pt);
+\draw[cy,line width=1.2pt] (8.60,5.90) circle (6pt); \node[cy,font=\ommono\large,anchor=south west] at (8.90,6.00) {SRP};
+\end{scope}
+\node[anchor=north west,text=cy,font=\ommono\Large] at ($(current page.north west)+(2.4,-4.2)$) {MATURATRAINER MATHEMATIK \ \textperiodcentered\ \ LERNHEFT};
+\node[anchor=north west,text=am,font=\omtitle\bfseries\fontsize{110}{110}\selectfont] at ($(current page.north west)+(2.2,-5.2)$) {AN 2};
+\node[anchor=north west,text=white,font=\omtitle\bfseries\fontsize{38}{44}\selectfont,text width=16.5cm,align=left] (T) at ($(current page.north west)+(2.4,-10.6)$) {\hyphenpenalty=10000\exhyphenpenalty=10000 \mbox{Regeln} \mbox{für} \mbox{das} \mbox{Differenzieren}};
+\node[anchor=north west,text=white!80,font=\omserif\itshape\fontsize{18}{24}\selectfont,text width=13cm,align=left] at ($(T.south west)+(0,-0.5)$) {Vier Regeln, dann ist Ableiten Routine.};
+\node[anchor=south west,text=white!75,font=\ommono\large] at ($(current page.south west)+(2.4,3.2)$) {Station 12 von 17 \ \textperiodcentered\ \ zum Lesen und Drucken};
+\node[anchor=south west,text=dim,font=\ommono\small] at ($(current page.south west)+(2.4,2.3)$) {OpenMath \textperiodcentered\ Dezember 2026};
+\end{tikzpicture}
+\end{titlepage}
+
+\section*{Worum es geht}In 17 Maturaterminen seit 2021 kam AN 2 siebenmal vor, nie als lange Ableitung. Gefragt war, ob die Regeln sitzen: Summe und Faktor, oft nur mit Funktionswerten wie $f'(2)=3$, dazu der Faktor $k$ bei $f(k\cdot x)$. Wo in Teil 2 abgeleitet wird, darf Technologie rechnen.
+
+\emph{Laut Grundkompetenzkatalog:} Verlangt werden die Potenzregel, die Summenregel und die Regeln für $k\cdot f(x)$ und $f(k\cdot x)$. Die Ableitungen von Sinus, Cosinus und der e-Funktion stehen im Formelheft.
+
+\begin{tabularx}{\linewidth}{@{}lL@{}}\textbf{\color{acc}AN 2.1} & einfache Regeln des Differenzierens kennen und anwenden können: Potenzregel, Summenregel, Regeln für $[k\cdot f(x)]'$ und $[f(k\cdot x)]'$ (vgl. Inhaltsbereich Funktionale Abhängigkeiten)\\[3pt]\end{tabularx}
+\subsection*{Aufbau des Hefts}Jeder Abschnitt gehört zu einer Grundkompetenz, die am Rand steht. Er beginnt mit dem Ziel, erklärt den Stoff mit Definitionen und Beispielen und markiert typische Fehler mit einem Rufzeichen am Rand. Am Ende stehen das Wichtigste in Kürze und Aufgaben, die Lösungen folgen hinten im Heft.
+\renewcommand{\contentsname}{Inhalt}\setcounter{tocdepth}{1}\tableofcontents\clearpage
+\section{Ableitungsregeln}
+\emph{Ziel:}\gkrand{AN 2.1}{einfache Regeln des Differenzierens kennen und anwenden können: Potenzregel, Summenregel, Regeln für $[k\cdot f(x)]'$ und $[f(k\cdot x)]'$ (vgl. Inhaltsbereich Funktionale Abhängigkeiten)} Sie leiten Polynome und Funktionen wie $\sin(k\cdot x)$ oder $\mathrm{e}^{k\cdot x}$ ohne Hilfsmittel ab und wenden die Regeln auch dann an, wenn statt Termen nur Funktionswerte gegeben sind.
+
+\begin{defn}[Die Regeln aus AN 2.1]\hfill\par\nopagebreak
+\textbf{Summenregel}\quad Jeder Summand wird einzeln abgeleitet.\nopagebreak\[[f(x)+g(x)]'=f'(x)+g'(x)\]
+\textbf{Faktorregel}\quad Ein konstanter Faktor bleibt stehen.\nopagebreak\[[k\cdot f(x)]'=k\cdot f'(x)\]
+\textbf{Potenzregel}\quad Hochzahl nach vorne, Hochzahl minus 1\nopagebreak\[(x^n)'=n\cdot x^{n-1}\]
+\textbf{Konstante}\quad Eine additive Konstante fällt weg.\nopagebreak\[(c)'=0\]
+\textbf{innerer Faktor}\quad Steht $k\cdot x$ im Argument, kommt $k$ als Faktor dazu.\nopagebreak\[[f(k\cdot x)]'=k\cdot f'(k\cdot x)\]
+
+Aus dem Formelheft: $[\sin(x)]'=\cos(x)$, $[\cos(x)]'=-\sin(x)$, $(\mathrm{e}^{x})'=\mathrm{e}^{x}$.
+\end{defn}
+\begin{weg}[Ein Polynom ableiten]
+Ermitteln Sie $f'(x)$ für $f(x)=5x^4-3x+8$.\idee{Summe zerlegen, dann bei jedem Glied Faktor stehen lassen und die Potenzregel anwenden.}\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=4pt]\item $f'(x)=(5x^4)'-(3x)'+(8)'$\hfill{\small\color{black!60}Summenregel}
+\item $f'(x)=5\cdot 4x^3-3\cdot 1+0$\hfill{\small\color{black!60}Faktor- und Potenzregel, Konstante}
+\item $f'(x)=20x^3-3$\end{enumerate}\textbf{Ergebnis.} $f'(x)=20x^3-3$. Probe mit GeoGebra: \texttt{\small Ableitung(5x\textasciicircum{}4-3x+8)}.\end{weg}
+\begin{bem}[Faktor bleibt, Konstante geht]\warnrand In $(7x)'=7$ bleibt der Faktor 7, nur $x$ wird zu 1. In $(x+7)'=1$ fällt die 7 weg, weil sie nichts zur Steigung beiträgt.\end{bem}
+\noindent\emph{$\sin(k\cdot x)$ ist derselbe Graph, nur waagrecht zusammengeschoben oder auseinandergezogen.}\par
+\begin{figure}[h!]\begin{center}\begin{tikzpicture}[font=\small]
+\draw[black!10] (1.765,0) -- (1.765,4.000); \node[below,font=\footnotesize] at (1.765,1.935) {$1$};
+\draw[black!10] (3.235,0) -- (3.235,4.000); \node[below,font=\footnotesize] at (3.235,1.935) {$2$};
+\draw[black!10] (4.706,0) -- (4.706,4.000); \node[below,font=\footnotesize] at (4.706,1.935) {$3$};
+\draw[black!10] (6.176,0) -- (6.176,4.000); \node[below,font=\footnotesize] at (6.176,1.935) {$4$};
+\draw[black!10] (7.647,0) -- (7.647,4.000); \node[below,font=\footnotesize] at (7.647,1.935) {$5$};
+\draw[black!10] (9.118,0) -- (9.118,4.000); \node[below,font=\footnotesize] at (9.118,1.935) {$6$};
+\draw[black!10] (0,0.645) -- (10.000,0.645); \node[left,font=\footnotesize] at (0.294,0.645) {$-1$};
+\draw[black!10] (0,3.226) -- (10.000,3.226); \node[left,font=\footnotesize] at (0.294,3.226) {$1$};
+\draw[->] (0,1.935) -- (10.200,1.935) node[above left,font=\footnotesize] {$x$}; \draw[->] (0.294,0) -- (0.294,4.200);
+\begin{scope}\clip (0,0) rectangle (10.000,4.000);
+\draw[black!50,thick,dashed] (0.294,1.935) -- (0.374,2.005) -- (0.453,2.075) -- (0.533,2.144) -- (0.613,2.213) -- (0.692,2.281) -- (0.772,2.347) -- (0.852,2.413) -- (0.931,2.477) -- (1.011,2.540) -- (1.091,2.601) -- (1.170,2.660) -- (1.250,2.716) -- (1.330,2.771) -- (1.409,2.823) -- (1.489,2.872) -- (1.569,2.919) -- (1.648,2.963) -- (1.728,3.003) -- (1.808,3.041) -- (1.887,3.076) -- (1.967,3.107) -- (2.047,3.134) -- (2.126,3.158) -- (2.206,3.179) -- (2.286,3.196) -- (2.365,3.209) -- (2.445,3.218) -- (2.525,3.224) -- (2.604,3.226) -- (2.684,3.224) -- (2.763,3.218) -- (2.843,3.209) -- (2.923,3.196) -- (3.002,3.179) -- (3.082,3.158) -- (3.162,3.134) -- (3.241,3.107) -- (3.321,3.075) -- (3.401,3.041) -- (3.480,3.003) -- (3.560,2.963) -- (3.640,2.919) -- (3.719,2.872) -- (3.799,2.823) -- (3.879,2.771) -- (3.958,2.716) -- (4.038,2.660) -- (4.118,2.601) -- (4.197,2.540) -- (4.277,2.477) -- (4.357,2.413) -- (4.436,2.347) -- (4.516,2.281) -- (4.596,2.213) -- (4.675,2.144) -- (4.755,2.075) -- (4.835,2.005) -- (4.914,1.935) -- (4.994,1.866) -- (5.074,1.796) -- (5.153,1.727) -- (5.233,1.658) -- (5.312,1.590) -- (5.392,1.523) -- (5.472,1.458) -- (5.551,1.394) -- (5.631,1.331) -- (5.711,1.270) -- (5.790,1.211) -- (5.870,1.155) -- (5.950,1.100) -- (6.029,1.048) -- (6.109,0.999) -- (6.189,0.952) -- (6.268,0.908) -- (6.348,0.867) -- (6.428,0.830) -- (6.507,0.795) -- (6.587,0.764) -- (6.667,0.737) -- (6.746,0.713) -- (6.826,0.692) -- (6.906,0.675) -- (6.985,0.662) -- (7.065,0.653) -- (7.145,0.647) -- (7.224,0.645) -- (7.304,0.647) -- (7.384,0.653) -- (7.463,0.662) -- (7.543,0.675) -- (7.623,0.692) -- (7.702,0.713) -- (7.782,0.737) -- (7.862,0.764) -- (7.941,0.796) -- (8.021,0.830) -- (8.100,0.868) -- (8.180,0.908) -- (8.260,0.952) -- (8.339,0.999) -- (8.419,1.048) -- (8.499,1.100) -- (8.578,1.155) -- (8.658,1.212) -- (8.738,1.270) -- (8.817,1.331) -- (8.897,1.394) -- (8.977,1.458) -- (9.056,1.524) -- (9.136,1.590) -- (9.216,1.658) -- (9.295,1.727) -- (9.375,1.796) -- (9.455,1.866) -- (9.534,1.936) -- (9.614,2.006) -- (9.694,2.075) -- (9.773,2.144) -- (9.853,2.213);
+\draw[acc,line width=1.4pt] (0.294,1.935) -- (0.326,1.991) -- (0.358,2.047) -- (0.390,2.103) -- (0.422,2.158) -- (0.453,2.213) -- (0.485,2.267) -- (0.517,2.321) -- (0.549,2.374) -- (0.581,2.426) -- (0.613,2.477) -- (0.645,2.528) -- (0.676,2.577) -- (0.708,2.625) -- (0.740,2.671) -- (0.772,2.716) -- (0.804,2.760) -- (0.836,2.802) -- (0.868,2.843) -- (0.900,2.882) -- (0.931,2.919) -- (0.963,2.954) -- (0.995,2.988) -- (1.027,3.019) -- (1.059,3.048) -- (1.091,3.076) -- (1.123,3.101) -- (1.154,3.124) -- (1.186,3.144) -- (1.218,3.163) -- (1.250,3.179) -- (1.282,3.193) -- (1.314,3.204) -- (1.346,3.213) -- (1.377,3.220) -- (1.409,3.224) -- (1.441,3.226) -- (1.473,3.225) -- (1.505,3.222) -- (1.537,3.217) -- (1.569,3.209) -- (1.600,3.199) -- (1.632,3.186) -- (1.664,3.171) -- (1.696,3.154) -- (1.728,3.134) -- (1.760,3.112) -- (1.792,3.088) -- (1.824,3.062) -- (1.855,3.034) -- (1.887,3.003) -- (1.919,2.971) -- (1.951,2.937) -- (1.983,2.901) -- (2.015,2.863) -- (2.047,2.823) -- (2.078,2.781) -- (2.110,2.738) -- (2.142,2.694) -- (2.174,2.648) -- (2.206,2.601) -- (2.238,2.552) -- (2.270,2.502) -- (2.301,2.452) -- (2.333,2.400) -- (2.365,2.347) -- (2.397,2.294) -- (2.429,2.240) -- (2.461,2.185) -- (2.493,2.130) -- (2.525,2.075) -- (2.556,2.019) -- (2.588,1.963) -- (2.620,1.907) -- (2.652,1.852) -- (2.684,1.796) -- (2.716,1.740) -- (2.748,1.685) -- (2.779,1.631) -- (2.811,1.577) -- (2.843,1.523) -- (2.875,1.471) -- (2.907,1.419) -- (2.939,1.368) -- (2.971,1.319) -- (3.002,1.270) -- (3.034,1.223) -- (3.066,1.177) -- (3.098,1.132) -- (3.130,1.089) -- (3.162,1.048) -- (3.194,1.008) -- (3.225,0.970) -- (3.257,0.934) -- (3.289,0.900) -- (3.321,0.867) -- (3.353,0.837) -- (3.385,0.809) -- (3.417,0.783) -- (3.449,0.759) -- (3.480,0.737) -- (3.512,0.717) -- (3.544,0.700) -- (3.576,0.685) -- (3.608,0.672) -- (3.640,0.662) -- (3.672,0.654) -- (3.703,0.649) -- (3.735,0.646) -- (3.767,0.645) -- (3.799,0.647) -- (3.831,0.651) -- (3.863,0.658) -- (3.895,0.667) -- (3.926,0.678) -- (3.958,0.692) -- (3.990,0.708) -- (4.022,0.727) -- (4.054,0.747) -- (4.086,0.770) -- (4.118,0.796) -- (4.150,0.823) -- (4.181,0.852) -- (4.213,0.884) -- (4.245,0.917) -- (4.277,0.952) -- (4.309,0.989) -- (4.341,1.028) -- (4.373,1.069) -- (4.404,1.111) -- (4.436,1.155) -- (4.468,1.200) -- (4.500,1.247) -- (4.532,1.295) -- (4.564,1.344) -- (4.596,1.394) -- (4.627,1.445) -- (4.659,1.497) -- (4.691,1.550) -- (4.723,1.604) -- (4.755,1.658) -- (4.787,1.713) -- (4.819,1.768) -- (4.850,1.824) -- (4.882,1.880) -- (4.914,1.936) -- (4.946,1.992) -- (4.978,2.047) -- (5.010,2.103) -- (5.042,2.158) -- (5.074,2.213) -- (5.105,2.267) -- (5.137,2.321) -- (5.169,2.374) -- (5.201,2.426) -- (5.233,2.477) -- (5.265,2.528) -- (5.297,2.577) -- (5.328,2.625) -- (5.360,2.671) -- (5.392,2.717) -- (5.424,2.760) -- (5.456,2.802) -- (5.488,2.843) -- (5.520,2.882) -- (5.551,2.919) -- (5.583,2.954) -- (5.615,2.988) -- (5.647,3.019) -- (5.679,3.048) -- (5.711,3.076) -- (5.743,3.101) -- (5.775,3.124) -- (5.806,3.144) -- (5.838,3.163) -- (5.870,3.179) -- (5.902,3.193) -- (5.934,3.204) -- (5.966,3.213) -- (5.998,3.220) -- (6.029,3.224) -- (6.061,3.226) -- (6.093,3.225) -- (6.125,3.222) -- (6.157,3.217) -- (6.189,3.209) -- (6.221,3.199) -- (6.252,3.186) -- (6.284,3.171) -- (6.316,3.154) -- (6.348,3.134) -- (6.380,3.112) -- (6.412,3.088) -- (6.444,3.062) -- (6.475,3.034) -- (6.507,3.003) -- (6.539,2.971) -- (6.571,2.937) -- (6.603,2.900) -- (6.635,2.862) -- (6.667,2.823) -- (6.699,2.781) -- (6.730,2.738) -- (6.762,2.694) -- (6.794,2.648) -- (6.826,2.600) -- (6.858,2.552) -- (6.890,2.502) -- (6.922,2.452) -- (6.953,2.400) -- (6.985,2.347) -- (7.017,2.294) -- (7.049,2.240) -- (7.081,2.185) -- (7.113,2.130) -- (7.145,2.075) -- (7.176,2.019) -- (7.208,1.963) -- (7.240,1.907) -- (7.272,1.851) -- (7.304,1.796) -- (7.336,1.740) -- (7.368,1.685) -- (7.400,1.631) -- (7.431,1.577) -- (7.463,1.523) -- (7.495,1.471) -- (7.527,1.419) -- (7.559,1.368) -- (7.591,1.319) -- (7.623,1.270) -- (7.654,1.223) -- (7.686,1.177) -- (7.718,1.132) -- (7.750,1.089) -- (7.782,1.048) -- (7.814,1.008) -- (7.846,0.970) -- (7.877,0.934) -- (7.909,0.900) -- (7.941,0.867) -- (7.973,0.837) -- (8.005,0.809) -- (8.037,0.782) -- (8.069,0.758) -- (8.100,0.737) -- (8.132,0.717) -- (8.164,0.700) -- (8.196,0.685) -- (8.228,0.672) -- (8.260,0.662) -- (8.292,0.654) -- (8.324,0.649) -- (8.355,0.646) -- (8.387,0.645) -- (8.419,0.647) -- (8.451,0.651) -- (8.483,0.658) -- (8.515,0.667) -- (8.547,0.678) -- (8.578,0.692) -- (8.610,0.708) -- (8.642,0.727) -- (8.674,0.748) -- (8.706,0.771) -- (8.738,0.796) -- (8.770,0.823) -- (8.801,0.852) -- (8.833,0.884) -- (8.865,0.917) -- (8.897,0.952) -- (8.929,0.989) -- (8.961,1.028) -- (8.993,1.069) -- (9.025,1.111) -- (9.056,1.155) -- (9.088,1.200) -- (9.120,1.247) -- (9.152,1.295) -- (9.184,1.344) -- (9.216,1.394) -- (9.248,1.445) -- (9.279,1.497) -- (9.311,1.550) -- (9.343,1.604) -- (9.375,1.658) -- (9.407,1.713) -- (9.439,1.769) -- (9.471,1.824) -- (9.502,1.880) -- (9.534,1.936) -- (9.566,1.992) -- (9.598,2.048) -- (9.630,2.103) -- (9.662,2.158) -- (9.694,2.213) -- (9.725,2.268) -- (9.757,2.321) -- (9.789,2.374) -- (9.821,2.426) -- (9.853,2.478);
+\draw[black!60,thick] (-0.441,1.290) -- (1.029,2.581); \fill[black!60] (0.294,1.935) circle (2pt);
+\draw[black,thick] (-0.441,0.645) -- (1.029,3.226); \fill[black] (0.294,1.935) circle (2pt);
+\end{scope}
+\node[anchor=north east,fill=white,draw=black!20,inner sep=4pt,align=left,font=\footnotesize] at (9.900,3.950) {gestrichelt: $\sin(x)$\\{\color{acc}$\sin(2x)$}\\im Ursprung Steigung $2$};
+\end{tikzpicture}\end{center}\caption{Gestrichelt $\sin(x)$, durchgezogen $\sin(2x)$. Im Ursprung hat $\sin(x)$ die Steigung 1, $\sin(2x)$ die Steigung 2.}\end{figure}
+
+\begin{bem}[Der innere Faktor wird oft vergessen]\warnrand $[\sin(3x)]'=3\cos(3x)$ und nicht $\cos(3x)$. Ebenso $(\mathrm{e}^{-0{,}2t})'=-0{,}2\,\mathrm{e}^{-0{,}2t}$.\end{bem}
+\begin{weg}[Regeln ohne Funktionsterm]
+Für eine Funktion $f$ gilt $f'(0)=2$. Die Funktion $g$ ist gegeben durch $g(x)=a\cdot f(k\cdot x)$ mit $a,k\in\mathbb{R}$. Stellen Sie eine Formel für $g'(0)$ auf.\idee{Die Regeln gelten auch, wenn man $f$ nicht kennt. Am Schluss wird die Stelle 0 eingesetzt.}\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=4pt]\item $g'(x)=a\cdot[f(k\cdot x)]'$\hfill{\small\color{black!60}Faktorregel}
+\item $g'(x)=a\cdot k\cdot f'(k\cdot x)$\hfill{\small\color{black!60}innerer Faktor}
+\item $g'(0)=a\cdot k\cdot f'(0)=a\cdot k\cdot 2$\hfill{\small\color{black!60}Stelle 0, Wert einsetzen}\end{enumerate}\textbf{Ergebnis.} $g'(0)=2\cdot a\cdot k$ (im Stil der SRP Sept. 2022, Aufgabe 15).\end{weg}
+\begin{kurz}\begin{itemize}[leftmargin=1.2em]\item Summen Glied für Glied ableiten, Faktoren bleiben stehen, Konstanten fallen weg.
+\item Potenzregel: $(x^n)'=n\cdot x^{n-1}$.
+\item Steht $k\cdot x$ im Argument, kommt beim Ableiten der Faktor $k$ dazu: $[f(k\cdot x)]'=k\cdot f'(k\cdot x)$.\end{itemize}\end{kurz}
+\Needspace{14\baselineskip}\subsection*{Aufgaben}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:1}
+Welche Ableitung gehört dazu? Gegeben sind vier Funktionsterme $f(x)$. Ordnen Sie jedem Funktionsterm die passende Ableitung aus A bis F zu.\par\smallskip
+\begin{tabular}{@{}lc@{}}$\displaystyle f(x)=3x^4-4x$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle f(x)=2\cdot\sin(3x)$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle f(x)=\mathrm{e}^{-0{,}5x}$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]
+$\displaystyle f(x)=5x^2+7$ & \fbox{\rule{0pt}{1.1em}\hspace{1.1em}}\\[7pt]\end{tabular}\par\smallskip{\small\begin{tabularx}{\linewidth}{@{}lL@{}}A & $f'(x)=12x^3-4x$\\[2pt]
+B & $f'(x)=-0{,}5\cdot\mathrm{e}^{-0{,}5x}$\\[2pt]
+C & $f'(x)=12x^3-4$\\[2pt]
+D & $f'(x)=2\cdot\cos(3x)$\\[2pt]
+E & $f'(x)=6\cdot\cos(3x)$\\[2pt]
+F & $f'(x)=10x$\\[2pt]\end{tabularx}}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:2}
+Ermitteln Sie $f'(x)$ für $f(x)=4x^3-\frac{1}{2}x^2+7x-9$.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:3}
+Für eine Funktion $f$ gilt $f'(2)=5$. Berechnen Sie die Ableitung von $g(x)=4\cdot f(x)-3x^2$ an der Stelle 2.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:4}
+Gegeben ist $h(t)=5\cdot\sin(2t)$. Berechnen Sie $h'(0)$.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}\label{auf:5}
+Für eine Funktion $f$ gilt $f'(3)=4$. Berechnen Sie $g'(1)$ für $g(x)=2\cdot f(3x)$.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP (Jänner 2025, Aufgabe 15)]\label{auf:6}
+Für die Funktionen $f$ und $g$ gilt $f'(1)=4$ und $g'(1)=-1$. Die Funktion $h$ ist gegeben durch $h(x)=3\cdot f(x)-g(x)$. Berechnen Sie $h'(1)$.\linien{2}\end{auf}
+\Needspace{12\baselineskip}\begin{auf}[im Stil der SRP]\label{auf:7}
+Gegeben ist die Funktion $f$ mit $f(x)=0{,}5x^4-3x^2+2x-7$. Geben Sie $f'(x)$ an.\linien{2}\end{auf}
+\clearpage\section{Zusammenfassung}\gkrand{AN 2}{alle Grundkompetenzen dieses Hefts}
+\begin{tabularx}{\linewidth}{@{}P{2.5cm}C{3.5cm}P{2.6cm}L@{}}\toprule \textbf{Regel} & \textbf{Formel} & \textbf{Merksatz} & \textbf{Beispiel}\\\midrule
+Summenregel & $\displaystyle (f+g)'=f'+g'$ & einzeln ableiten & $(x^2+x)'=2x+1$\\[8pt]
+Faktorregel & $\displaystyle [k\cdot f(x)]'=k\cdot f'(x)$ & Faktor bleibt & $(3x^2)'=6x$\\[8pt]
+Potenzregel & $\displaystyle (x^n)'=n\cdot x^{n-1}$ & Hochzahl nach vorne, minus 1 & $(x^5)'=5x^4$\\[8pt]
+Konstante & $\displaystyle (c)'=0$ & fällt weg & $(x+7)'=1$\\[8pt]
+innerer Faktor & $\displaystyle [f(kx)]'=k\cdot f'(kx)$ & $k$ kommt dazu & $[\sin(3x)]'=3\cos(3x)$\\[8pt]
+Formelheft & $\displaystyle \sin'=\cos,\ \cos'=-\sin,\ (\mathrm{e}^x)'=\mathrm{e}^x$ & nachschlagen & \\[8pt]\bottomrule\end{tabularx}
+\paragraph{AN 2.1 Ableitungsregeln} Summen Glied für Glied ableiten, Faktoren bleiben stehen, Konstanten fallen weg. Potenzregel: $(x^n)'=n\cdot x^{n-1}$. Steht $k\cdot x$ im Argument, kommt beim Ableiten der Faktor $k$ dazu: $[f(k\cdot x)]'=k\cdot f'(k\cdot x)$.
+\clearpage\section*{Lösungen der Aufgaben}\addcontentsline{toc}{section}{Lösungen der Aufgaben}\markright{Lösungen}
+\textbf{Aufgabe \ref{auf:1}}\quad $f(x)=3x^4-4x\to$ C, $f(x)=2\cdot\sin(3x)\to$ E, $f(x)=\mathrm{e}^{-0{,}5x}\to$ B, $f(x)=5x^2+7\to$ F\par\smallskip
+\textbf{Aufgabe \ref{auf:2}}\quad $f'(x)=12x^2-x+7$.\par\smallskip
+\textbf{Aufgabe \ref{auf:3}}\quad $g'(x)=4\cdot f'(x)-6x$, also $g'(2)=4\cdot 5-12=8$.\par\smallskip
+\textbf{Aufgabe \ref{auf:4}}\quad $h'(t)=5\cdot 2\cdot\cos(2t)=10\cos(2t)$, also $h'(0)=10$.\par\smallskip
+\textbf{Aufgabe \ref{auf:5}}\quad $g'(x)=2\cdot 3\cdot f'(3x)$, also $g'(1)=6\cdot f'(3)=24$.\par\smallskip
+\textbf{Aufgabe \ref{auf:6}}\quad $h'(x)=3\cdot f'(x)-g'(x)$, also $h'(1)=3\cdot 4-(-1)=13$.\par\smallskip
+\textbf{Aufgabe \ref{auf:7}}\quad $f'(x)=0{,}5\cdot 4x^3-3\cdot 2x+2=2x^3-6x+2$. Die $-7$ fällt weg.\par\smallskip
+\end{document}

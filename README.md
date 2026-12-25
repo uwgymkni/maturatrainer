@@ -14,3 +14,7 @@ Online: https://uwgymkni.github.io/maturatrainer/
 Der Lernfortschritt bleibt nur im eigenen Browser gespeichert.
 
 Karte: Natural Earth, GeoNames (CC BY 4.0). 3D: three.js (MIT). Schriften: B612, Schibsted Grotesk (OFL).
+
+## Quelldateien
+
+Unter `quellen/` liegen die Dateien, aus denen die Seite gebaut wird, samt Anleitung (`quellen/README.md`).

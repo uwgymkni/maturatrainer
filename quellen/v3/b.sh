@@ -1,0 +1,1 @@
+cd /home/claude/v3 && npx esbuild src/karte.js --bundle --minify --format=iife --global-name=KARTE --outfile=out/karte.js --loader:.json=json --log-level=error && python3 mk_lern.py && node --check src/lern3.js && python3 build.py
