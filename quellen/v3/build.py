@@ -17,4 +17,9 @@ import importlib.util
 u=V/'umbau.py'
 if u.exists():
     s=importlib.util.spec_from_file_location('umbau',u);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);m.build(OUT)
+# Gemeinsame Leiste aller Klassen (liegt im Repository uwgymkni.github.io)
+Z='<script src="/portal.js" defer></script>\n'
+for p in OUT.glob('*.html'):
+    t=p.read_text(encoding='utf8')
+    if '/portal.js' not in t:i=t.rindex('</body>');p.write_text(t[:i]+Z+t[i:],encoding='utf8')
 F=[p for p in OUT.rglob('*') if p.is_file()];print('site6',len(F),'Dateien',round(sum(p.stat().st_size for p in F)/1e6,1),'MB')
