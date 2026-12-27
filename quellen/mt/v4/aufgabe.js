@@ -20,6 +20,12 @@ function why(x,f,i,b,own){const w=f[1],tol=f[2]||1e-6;if(isNaN(x))return 'Bitte 
   if(w&&x&&Math.abs(x*w-1)<=.004&&Math.abs(w)!==1)return 'Das ist der Kehrwert: Zähler und Nenner sind vertauscht.';
   if(w&&Math.abs(x-w)<=Math.abs(w)*.012)return 'Knapp daneben. Rechnen Sie mit mehr Stellen und runden Sie erst am Schluss.';
   if(w&&(Math.abs(x-2*w)<=Math.abs(w)*.004||Math.abs(2*x-w)<=Math.abs(w)*.004))return 'Um den Faktor 2 daneben.';
+  const nah=(p,q)=>Math.abs(p-q)<=Math.max(1e-9,Math.abs(q)*.004);
+  if(w>0&&w<1&&nah(x,1-w)&&!nah(w,.5))return 'Das ist der Rest auf 1, also die Gegenwahrscheinlichkeit. Ist das Gegenteil gefragt?';
+  if(Math.abs(w)<3&&w%1&&(nah(x,w-1)||nah(x,w+1)))return 'Genau 1 daneben. Änderungsfaktor und relative Änderung unterscheiden sich um 1.';
+  if(w>0&&w!==1&&nah(x,w*w))return 'Zum Schluss fehlt noch die Wurzel.';
+  if(w>0&&x>0&&w!==1&&nah(x*x,w))return 'Eine Wurzel zu viel, oder ein Quadrat ist vergessen.';
+  if(w&&(Math.abs(x)>20*Math.abs(w)||Math.abs(w)>20*Math.abs(x)))return 'Überschlagen Sie: Kann das Ergebnis so '+(Math.abs(x)>Math.abs(w)?'groß':'klein')+' sein?';
   return x>w?'Zu groß.':'Zu klein.'}
 const sel=(i,o,lab)=>'<select data-i="'+i+'" aria-label="'+lab+'"><option value="">bitte wählen</option>'+o.map((x,k)=>'<option value="'+k+'">'+x+'</option>').join('')+'</select>';
 function html(b,id){const multi=b.mc&&b.mc.r.length>1;
@@ -39,7 +45,7 @@ function init(b,el,W,o){const fb=el.querySelector('.fb'),ls=el.querySelector('.l
     if(b.kind==='open'){const h=C.vorb(W.rub[b.rub],v),c=(h.match(/class="vv (\w+)/)||[])[1];return {s:c==='ok'?1:c==='half'?.5:0,ernst:v.trim().split(/\s+/).length>=4,h}}
     if(b.kind==='term'){const r=W.chk[b.chk](v);return {s:r[0]?1:0,ernst:v.replace(/\s/g,'').length>=2,h:r[1]}}
     if(b.mc){const r=b.mc.r,ok=v.length===r.length&&r.every(x=>v.includes(x)),bad=v.filter(x=>!r.includes(x));
-      return {s:ok?1:0,ernst:v.length>0,h:!v.length?'Bitte zuerst etwas ankreuzen.':ok?'Richtig.':v.length<r.length&&!bad.length?'Das stimmt, es fehlt aber noch eine Antwort.':(bad.map(x=>(own.mc||{})[x]).filter(Boolean)[0])||(r.length>1&&bad.length<v.length?'Eine Antwort stimmt, eine nicht.':'Noch nicht.')}}
+      return {s:ok?1:0,ernst:v.length>0,h:!v.length?'Bitte zuerst etwas ankreuzen.':ok?'Richtig.':v.length<r.length&&!bad.length?'Das stimmt, es fehlt aber noch eine Antwort.':(bad.map(x=>(own.mc||{})[x]).filter(Boolean)[0])||(r.length>1&&bad.length<v.length?'Eine Antwort stimmt, eine nicht.':'Noch nicht. Prüfen Sie Ihre Wahl an einem Zahlenbeispiel oder am Graphen und schließen Sie dann aus, was nicht passt.')}}
     if(b.zu||b.lu){const want=b.zu?b.zu.z.map(z=>z[1]):b.lu.filter(x=>typeof x!=='string').map(x=>x[1]),okk=want.map((w,i)=>v[i]!==''&&+v[i]===w),k=okk.filter(Boolean).length;q('select').forEach((s,i)=>{s.classList.toggle('ok',okk[i]);s.classList.toggle('no',v[i]!==''&&!okk[i])});
       return {s:k===want.length?1:0,ernst:v.every(x=>x!==''),h:k===want.length?'Richtig.':v.some(x=>x==='')?'Bitte überall etwas auswählen.':k+' von '+want.length+' richtig. Rot markiert ist, was noch nicht passt.'}}
     const okk=b.fields.map((f,i)=>Math.abs(val(v[i],f[1])-f[1])<=(f[2]||1e-6)),all=okk.every(Boolean);q('input').forEach((s,i)=>{s.classList.toggle('ok',okk[i]);s.classList.toggle('no',v[i].trim()!==''&&!okk[i])});
