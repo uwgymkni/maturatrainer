@@ -71,13 +71,13 @@ h2{margin:0;font:700 30px/1.15 'Schibsted Grotesk',sans-serif}
 .paperq{background:var(--paper);color:var(--ink);border-radius:14px;padding:20px 24px;margin-top:12px;font-size:15px}
 .paperq svg{max-width:100%;height:auto;display:block}
 .pmark{font:12px 'Schibsted Grotesk',monospace;color:#5C6478;float:right;margin-left:12px}
-.ans{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+#resultBox{scroll-margin-top:70px}.ans{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .inp{font:17px 'Schibsted Grotesk',monospace;padding:8px 12px;border-radius:9px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);min-height:46px;width:160px}
 .inp:disabled{background:#EEE}
 textarea.inp{width:100%;min-height:110px;font:16px/1.5 Schibsted Grotesk,sans-serif}
-.opt{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(31,42,68,.12);cursor:pointer}
+.opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 0;border-bottom:1px solid rgba(31,42,68,.12);cursor:pointer}
 .opt.lock{cursor:default}
-.cb{flex:0 0 26px;height:26px;border:1.5px solid var(--ink);border-radius:3px;background:#fff;position:relative;padding:0;cursor:pointer}
+.cb{flex:0 0 30px;height:30px;border:1.5px solid var(--ink);border-radius:3px;background:#fff;position:relative;padding:0;cursor:pointer}
 .cb svg{position:absolute;inset:0}
 .gapcols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:12px}
 .gap{display:inline-block;min-width:90px;border-bottom:1.5px solid var(--ink);text-align:center;font-weight:600;padding:0 6px}
@@ -85,6 +85,9 @@ textarea.inp{width:100%;min-height:110px;font:16px/1.5 Schibsted Grotesk,sans-se
 .zu select{font:600 16px Schibsted Grotesk,sans-serif;padding:6px 8px;border-radius:6px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);min-height:44px;min-width:64px}
 .zurow{display:flex;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(31,42,68,.12)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;flex:0 0 auto}
+.prf{margin-top:18px}
+/* Die Leiste mit der Uhr bleibt unter der gemeinsamen Leiste stehen, die ohne Uhr rollt mit */
+.bar{position:static!important}.bar.uhr{position:sticky!important;top:var(--pl,0px)}.seit{flex:0 1 372px;min-width:0;align-self:flex-start;position:sticky;top:calc(var(--pl,0px) + var(--ub,0px) + 12px);max-height:calc(100dvh - var(--pl,0px) - var(--ub,0px) - 24px);overflow:auto;display:grid;gap:12px;scrollbar-width:thin}@media (max-width:900px){.seit{flex:1 1 100%;position:static;max-height:none;overflow:visible}}.seit>div:empty{display:none}.seit .mbx,.seit .hint,.seit .ktx,.seit .uh{margin:0 0 10px!important}
 .fb{margin-top:12px;font-size:15px;font-weight:500;min-height:22px}
 .fb.ok{color:#0E7A43}.fb.no{color:#B4321B}.fb.half{color:#9A5B00}
 .hint{margin:0 32px 20px;padding:14px 18px;border-radius:12px;background:#06161A;border:1px solid #154248;color:#BDF3F5;font-size:15px}
@@ -143,11 +146,11 @@ input[type=range]{width:100%;accent-color:var(--amber);height:32px}
 .result td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .result .drop td{opacity:.45;text-decoration:line-through}
 .selfb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.selfb button{min-width:56px;min-height:40px;border-radius:9px;border:1px solid var(--line2);background:var(--bg);color:var(--tx);font:14px 'Schibsted Grotesk',monospace;cursor:pointer}
+.lh{margin:8px 0 0!important;font-size:15px}.selfb button{min-width:56px;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--line2);background:var(--bg);color:var(--tx);font:14px 'Schibsted Grotesk',monospace;cursor:pointer}
 .selfb button[aria-pressed="true"]{border-color:var(--green);color:var(--green);background:#06120B}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 @media (max-width:860px){.stage{grid-template-columns:1fr}.gapcols,.zu{grid-template-columns:1fr}}
-@media (max-width:700px){.wrap{padding:0 16px 72px}.bar{margin:0 -16px;padding:10px 16px}h1{font-size:38px}.part-h,.walk{padding:20px}.hint,.solp{margin:0 20px 16px}.ctx{padding:20px}}
+@media (max-width:700px){.wrap{padding:0 16px 72px}.ans>span{max-width:100%;flex-wrap:wrap}.ans .inp{max-width:100%}.wrap table{display:block;width:max-content;max-width:100%;overflow-x:auto}.zurow>*{min-width:0}.zurow .tbl th,.zurow .tbl td{padding:4px 7px}.bar.uhr{gap:8px}.bar.uhr>.sg,.bar.uhr>.sg+.mode+span{display:none}.bar.uhr .clock{margin-left:auto}@media(max-width:480px){.bar.uhr .clock{font-size:17px;padding:8px 9px}}.bar.uhr .mode button{padding-left:9px;padding-right:9px}.bar{margin:0 -16px;padding:10px 16px}h1{font-size:38px}.part-h,.walk{padding:20px}.hint,.solp{margin:0 20px 16px}.ctx{padding:20px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .tbl{border-collapse:collapse;margin:12px 0;font-size:15px}.tbl th,.tbl td{border:1px solid #1F2A44;padding:4px 14px;text-align:center;font-weight:400}.tbl th{font-weight:500;background:rgba(31,42,68,.06)}
 a.gk{text-decoration:none;cursor:pointer}a.gk:hover{filter:brightness(1.25)}
@@ -249,9 +252,8 @@ a.gk{text-decoration:none;cursor:pointer}a.gk:hover{filter:brightness(1.25)}
 .mixt{flex:1 1 440px}.mixt .ue-tag{color:var(--cyan)}.mixh{font:700 26px/1.2 'Schibsted Grotesk',sans-serif;margin:4px 0 6px}.mixt p{margin:0 0 6px;color:var(--tx2);max-width:640px}
 .mixb{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .msrc{margin-left:10px;font:11px 'Schibsted Grotesk',monospace;color:#7A8396;font-weight:400}
-.tools.uet{flex-direction:column;align-items:stretch;flex:0 0 220px}
-.tools.uet>.btn.pri{align-self:stretch}
-@media (max-width:700px){.tools.uet{flex:1 1 100%}.uh{margin:0 12px 12px;padding:14px 16px}}
+.tools.uet{flex-direction:column;align-items:stretch}.uet .ul{margin-top:0}
+@media (max-width:700px){.uh{margin:0 12px 12px;padding:14px 16px}}
 </style>
 <link rel="stylesheet" href="v2.css">
 <style>.bm{margin-left:auto;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2,#2A3650);background:none;color:var(--tx2);font:500 15px Schibsted Grotesk,sans-serif;cursor:pointer}.bm[aria-pressed=true]{border-color:var(--amber);color:var(--tx)}html.beamer{background:#070B14;filter:invert(1) hue-rotate(180deg)}html.beamer #app{zoom:1.15}.nav28 button{height:46px;min-width:46px;font-size:15px}.nav28 .nb{gap:5px}.nav28{gap:10px 24px}</style>
@@ -447,7 +449,7 @@ function grade(it,a){a=a||{};
   if(it.type==='zuord'){const R=it.rows.length,n=it.rows.filter((r,i)=>(a.z||[])[i]===r[1]).length;if(R!==4)return [n===R?1:0,n===R?'Beide Zuordnungen richtig.':n+' von '+R+' Zuordnungen richtig. Den Punkt gibt es nur für alle.'];return [n===4?1:n>=2?.5:0,n+' von 4 Zuordnungen richtig.']}
   if(it.type==='self'){return a.self==null?[0,'Selbst bewerten: Lösung ansehen und vergleichen.',true]:[a.self,'Selbst bewertet: '+fmt(a.self)+' P.']}
   if(it.type==='open'){if(a.self!=null)return [a.self,'Selbst bewertet: '+fmt(a.self)+' P.'];const v=PK.vorb(it.rub,a.text);return [v.pts,v.verdict,true,v]}
-  return it.grade(a);
+  if(it.fields&&!it.widget&&!(a.v||[]).some(x=>String(x||'').trim()))return [0,'Noch nichts eingetragen.'];return it.grade(a);
 }
 function taskPts(t,A){return t.items.reduce((s,it)=>s+grade(it,A[it.id])[0],0)}
 function taskMax(t){return t.items.length}
@@ -494,6 +496,8 @@ const ueWeakR=r=>r&&(r.p<1||(r.h||0)>=3);
 /* Wann ist eine Aufgabe zum Wiederholen dran? 0: gar nicht */
 const ueDue=t=>Math.min(...t.items.map(id=>{const x=MR.an(ueRes(t.term,id));return x?x.d:Infinity}));
 function ueStatI(its){let n=0,ok=0;its.forEach(x=>{const r=ueRes(x.term,x.id);if(r){n++;ok+=r.p}});return {n,ok,all:its.length}}
+/* Was der Check-in gezeigt hat: Falsches und „Weiß ich nicht“ zählt mit, bis die Station geschafft ist. r: Die Aufgabe steht schon in data.ue.res */
+function mitCi(s,pred){Object.keys(data.ci||{}).forEach(k=>{const c=data.ci[k];if(!c.r&&pred(k)&&(c.p||!(data.gk||{})[k])){s.n++;s.ok+=c.p}});return s}
 function ueItems(P,pred){const o=[];P.forEach(t=>t.its.forEach(x=>{if(pred(x.k))o.push({term:t.term,id:x.id})}));return o}
 function ueStart(list,title){const U=ueData();U.sess={list:list.map(t=>[t.term,t.nr]),i:0,title};ueLeer(U.sess.list);UE.hs={};save(data);location.hash='ueben-run'}
 function ueLeer(L){const A=ueData().ans;L.forEach(([t,nr])=>{const k=window.TERMDATA[t]&&window.TERMDATA[t].tasks.find(x=>x.nr===nr);if(k&&A[t])k.items.forEach(i=>delete A[t][i.id])})}
@@ -509,19 +513,19 @@ function ueStation(s){const P=uePool();history.replaceState(null,'','#ueben');
   ueStart(A.concat(nimm(t=>t.gs.includes(x.s)&&!A.includes(t)).slice(0,5-A.length)),x.gk+' '+x.t)}
 function renderUeben(){const P=uePool(),U=ueData(),H=UH();
   const t1=P.filter(t=>t.teil===1),t2=P.filter(t=>t.teil===2);
-  const now=Date.now(),weak=P.filter(t=>ueDue(t)<Infinity).sort((a,b)=>ueDue(a)-ueDue(b)),due=weak.filter(t=>ueDue(t)<=now),later=weak.filter(t=>ueDue(t)>now),nextDue=later.length?ueDue(later[0]):0;
+  if(MR.verteile(data))save(data);const now=Date.now(),weak=P.filter(t=>ueDue(t)<Infinity).sort((a,b)=>ueDue(a)-ueDue(b)),due=weak.filter(t=>ueDue(t)<=now),later=weak.filter(t=>ueDue(t)>now),nextDue=later.length?ueDue(later[0]):0;
   const wv=Object.keys(data.wv||{}).map(k=>Object.assign({k},data.wv[k],MR.an(data.wv[k]))).sort((a,b)=>a.d-b.d);
-  Object.keys(data.gk||{}).forEach(k=>{if(data.gk[k]&&(MT2.find(k)||{}).p)MR.start(data,k)});
+  Object.keys(data.gk||{}).forEach(k=>{if(data.gk[k]&&(MT2.find(k)||{}).p)MR.start(data,k)});if(MR.verteile(data))save(data);
   /* geschaffte Stationen, die nach 7 oder 21 Tagen eine neue Aufgabe bekommen */
   const auf=MR.faellig(data).gz,neu=k=>uePick(P,x=>x===k,1).find(t=>t.teil===1),dran=due.length+auf.length;
   const T2G=UEG.map(([g,name])=>({g,name,n:t2.filter(t=>t.gs.includes(g)).length})).filter(x=>x.n>=10).sort((a,b)=>b.n-a.n).slice(0,8),t2op=t2.filter(t=>t.op);
-  const G=UEG.map(([g,name,f])=>{const its=ueItems(P,k=>gkGroup(k)===g),s=ueStatI(its),acc=(s.ok+1)/(s.n+2);
-    const sts=Object.keys(H.st).filter(k=>H.st[k].g===g).map(k=>{const si=ueItems(P,x=>x===k);return {k,t:H.st[k].t,id:H.st[k].id,its:si,s:ueStatI(si),n:P.filter(t=>t.ks.includes(k)).length}});
+  const G=UEG.map(([g,name,f])=>{const its=ueItems(P,k=>gkGroup(k)===g),s=mitCi(ueStatI(its),k=>gkGroup(k)===g),acc=(s.ok+1)/(s.n+2);
+    const sts=Object.keys(H.st).filter(k=>H.st[k].g===g).map(k=>{const si=ueItems(P,x=>x===k);return {k,t:H.st[k].t,id:H.st[k].id,its:si,s:mitCi(ueStatI(si),x=>x===k),n:P.filter(t=>t.ks.includes(k)).length}});
     return {g,name,f,its,s,pr:f*(1-acc),sts}});
   const gl=x=>Object.keys(data.gk||{}).some(k=>data.gk[k]&&k.toLowerCase().replace(' ','').indexOf(x.g+'.')===0),cand=G.filter(x=>x.s.n||gl(x)),rec=(cand.length?cand.sort((a,b)=>b.pr-a.pr):G)[0],rg=H.groups[rec.g]||{};
   const why=rec.s.n?'Bisher '+fmt(rec.s.ok)+' von '+rec.s.n+' geprüften Teilaufgaben richtig. In jeder Matura kommen etwa '+fq(rec.f)+' Aufgaben dazu.':'In jeder Matura kommen etwa '+fq(rec.f)+' Aufgaben dazu, und Sie haben hier noch nichts geprüft.';
   let h='<section style="padding:56px 0 8px"><h1>Üben</h1><p class="lead">Echte Maturaaufgaben ohne Uhr. Wenn es hakt, gibt es Hilfe in Stufen: erst das Werkzeug, dann Tipps, zuletzt den Lösungsweg zum Mitdenken.</p></section>';
-  h+='<div class="ue-top"><div class="ue-rec"><span class="ue-tag">Empfehlung für jetzt</span><div class="ue-rech"><span class="b6">'+rec.g.toUpperCase().replace(/(\d)/,' $1')+'</span> '+rec.name+'</div><p>'+why+'</p>'+(rg.m?'<p class="ue-motto">„'+mdk(rg.m)+'“</p>':'')+'<button class="btn pri" data-ue="g:'+rec.g+'">8 Aufgaben starten</button></div>'+
+  h+='<div class="ue-top"><div class="ue-rec"><span class="ue-tag">Empfehlung für jetzt</span><div class="ue-rech"><span class="b6">'+rec.g.toUpperCase().replace(/(\d)/,' $1')+'</span> '+rec.name+'</div><p>'+why+'</p>'+(rg.m?'<p class="ue-motto">„'+mdk(rg.m)+'“</p>':'')+'<button class="btn pri" data-ue="g:'+rec.g+'">'+(n8=>n8===1?'Eine Aufgabe':n8+' Aufgaben')(Math.min(8,t1.filter(t=>t.gs.includes(rec.g)).length)+(t2.some(t=>t.gs.includes(rec.g))?1:0))+' starten</button></div>'+
     '<div class="ue-modes"><button class="ue-tile" data-ue="mix"><span class="ue-tag">Mischung</span><span class="ue-h">Wie in der Matura</span><span class="ue-p">12 Teil-1-Aufgaben nach Häufigkeit, dazu eine Teil-2-Aufgabe</span></button>'+
     '<button class="ue-tile" data-ue="weak"'+(weak.length||auf.length?'':' disabled')+'><span class="ue-tag">Wiederholen</span><span class="ue-h">'+(dran?dran+(dran===1?' Aufgabe fällig':' Aufgaben fällig'):weak.length?weak.length+' vorgemerkt':'Noch keine')+'</span><span class="ue-p">'+(dran?[due.length?due.length+(due.length===1?' Fehler':' Fehler'):'',auf.length?auf.length+(auf.length===1?' geschaffte Station':' geschaffte Stationen')+' auffrischen':''].filter(Boolean).join(', ')+(later.length?'. '+later.length+(later.length===1?' weitere kommt':' weitere kommen')+' später':''):weak.length?'Wieder fällig ab '+new Date(nextDue).toLocaleDateString('de-AT',{day:'numeric',month:'numeric'})+' Früher üben geht auch.':'Falsches kommt nach 2, 7 und 21 Tagen wieder, auch aus der Probematura')+'</span></button>'+
     '<button class="ue-tile" data-ue="t2"><span class="ue-tag">Teil 2</span><span class="ue-h">Eine ganze Aufgabe</span><span class="ue-p">Zufällig aus '+t2.length+' Teil-2-Aufgaben</span></button></div></div>';
@@ -556,8 +560,8 @@ function ueRungs(it,task){const R=[];if(task.teil===2&&BR(it))R.push({k:'mb',t:'
 function ueLevel(it,task){const R=ueRungs(it,task),s=ueHS(it);return R.slice(0,s.o).reduce((m,r)=>Math.max(m,r.lv),0)}
 function wzHTML(key,st,full){return '<div class="uh wz"><div class="uhh"><span class="uhk">Werkzeug</span><b><span class="b6">'+key+'</span> '+st.t+'</b><a href="grundkompetenzen.html#'+st.id+'">Zur Station</a></div><ul>'+st.k.map(x=>'<li>'+mdk(x)+'</li>').join('')+'</ul>'+(st.f?(full?'<div class="uhf"><b>Typischer Fehler: '+mdk(st.f[0])+'</b><div>'+mdk(st.f[1])+'</div></div>':'<details class="uhf"><summary>Typischer Fehler: '+mdk(st.f[0])+'</summary><div>'+mdk(st.f[1])+'</div></details>'):'')+'</div>'}
 function ueTools(it,A,task,tl){const R=ueRungs(it,task),s=ueHS(it),A0=A;tl.classList.add('uet');
-  const draw=()=>{tl.innerHTML='<button class="btn pri sm" data-a="check">Prüfen</button><div class="ul"><div class="ull">Hilfe in Stufen</div><ol>'+R.map((r,j)=>'<li class="'+(j<s.o?'on':'')+(r.k==='lw'?' lw':'')+'"><button type="button" data-r="'+j+'" aria-pressed="'+(j<s.o)+'"><i></i>'+r.t+'</button></li>').join('')+'</ol>'+(s.o<R.length?'<button class="btn sec sm ulnx" data-a="nh">'+(s.o===R.length-1?'Lösungsweg zeigen':'Nächste Hilfe')+'</button>':'')+(it.kontext?'<button class="btn sec sm ulnx" data-a="ktx">Was heißt „im Kontext“?</button>':'')+'</div>';
-    tl.querySelector('[data-a="check"]').onclick=()=>{s.tried=true;showFb(it,A0)};
+  const draw=()=>{tl.innerHTML='<div class="ul"><div class="ull">Hilfe in Stufen</div><ol>'+R.map((r,j)=>'<li class="'+(j<s.o?'on':'')+(r.k==='lw'?' lw':'')+'"><button type="button" data-r="'+j+'" aria-pressed="'+(j<s.o)+'"><i></i>'+r.t+'</button></li>').join('')+'</ol>'+(s.o<R.length?'<button class="btn sec sm ulnx" data-a="nh">'+(s.o===R.length-1?'Lösungsweg zeigen':'Nächste Hilfe')+'</button>':'')+(it.kontext?'<button class="btn sec sm ulnx" data-a="ktx">Was heißt „im Kontext“?</button>':'')+'</div>';
+    $('prf_'+it.id).onclick=()=>{s.tried=true;showFb(it,A0)};
     tl.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const j=+b.dataset.r;if(j<s.o&&j===s.o-1&&R[j].k!=='lw'){s.o=j;show();draw();return}open(j+1)});
     const nb=tl.querySelector('[data-a="nh"]');if(nb)nb.onclick=()=>open(s.o+1);
     const kb=tl.querySelector('[data-a="ktx"]');if(kb)kb.onclick=()=>{s.k=!s.k;show()}};
@@ -571,13 +575,13 @@ function ueTools(it,A,task,tl){const R=ueRungs(it,task),s=ueHS(it),A0=A;tl.class
 
 function renderUeRun(){const U=ueData(),S=U.sess;if(!S||!S.list.length){location.hash='ueben';return}
   if(S.i>=S.list.length){return renderUeSum()}
-  const [term,nr]=S.list[S.i];useTerm(term);UE.on=true;UE.term=term;const task=T.tasks.find(t=>t.nr===nr);U.ans[term]=U.ans[term]||{};
+  const [term,nr]=S.list[S.i];useTerm(term);document.documentElement.style.setProperty('--ub','0px');UE.on=true;UE.term=term;const task=T.tasks.find(t=>t.nr===nr);U.ans[term]=U.ans[term]||{};
   app.innerHTML='<div class="bar"><a class="btn sec sm" href="#ueben">Übersicht</a><span class="sg" style="font-weight:700;font-size:18px">'+S.title+'</span><span style="flex:1"></span><span class="b6" style="font-size:13px;color:var(--tx3)">Aufgabe '+(S.i+1)+' von '+S.list.length+'</span></div>'+
     '<div class="ue-prog">'+S.list.map((x,i)=>'<i class="'+(i<S.i?'d':i===S.i?'c':'')+'"></i>').join('')+'</div>'+
     '<p class="b6" style="font-size:12px;color:var(--tx3);margin:14px 0 0">'+(T.own?'OpenMath-Übungsaufgabe im Stil der Matura ab Mai 2027':'aus SRP '+T.date+', Aufgabe '+nr)+'</p><div id="taskView"></div><div id="resultBox"></div>'+
-    '<div class="pager"><button class="btn sec" id="prev"'+(S.i?'':' disabled')+'>Zurück</button><button class="btn pri" id="next">'+(S.i===S.list.length-1?'Fertig':'Nächste Aufgabe')+'</button></div>';
+    '<div class="pager"><button class="btn sec" id="prev"'+(S.i?'':' disabled')+'>Zurück</button><button class="btn sec" id="next">'+(S.i===S.list.length-1?'Fertig':'Nächste Aufgabe')+'</button></div>';
   renderTask(task,U.ans[term],false,false,false);
-  $('prev').onclick=()=>{S.i--;save(data);renderUeRun()};$('next').onclick=()=>{S.i++;save(data);renderUeRun()};window.scrollTo(0,0)}
+  $('prev').onclick=()=>{S.i--;save(data);renderUeRun()};$('next').onclick=()=>{S.i++;save(data);renderUeRun()};zurAufgabe('ue')}
 const UEHL=['ohne Hilfe','mit Werkzeug','mit Tipp','mit Lösungsweg'];
 function renderUeSum(){const U=ueData(),S=U.sess,H=UH();UE.on=false;let n=0,ok=0,half=0,bad=0,miss=0;const rep={};
   const rows=S.list.map(([term,nr])=>{const TD=window.TERMDATA[term],t=TD.tasks.find(x=>x.nr===nr);const rs=t.items.map(it=>ueRes(term,it.id));const chk=rs.filter(Boolean);
@@ -635,10 +639,10 @@ function renderExam(mode,nr){
   const task=T.tasks.find(t=>t.nr===cur);
   const navCls=t=>{const answered=t.items.some(it=>{const a=A[it.id];return a&&(a.sel&&a.sel.length||a.g1!=null||a.g2!=null||(a.z||[]).some(Boolean)||(a.v||[]).some(Boolean)||a.text||a.set)});
     if(submitted){const p=taskPts(t,A),m=taskMax(t);return p===m?'r1':p>0?'rh':'r0'}return answered?'done':''};
-  app.innerHTML='<div class="bar"><span class="sg" style="font-weight:700;font-size:18px">'+T.date+'</span><div class="mode"><button aria-pressed="'+!ernst+'" data-m="lern">Mit Hilfe</button><button aria-pressed="'+ernst+'" data-m="ernst">Ernstfall</button></div><span style="flex:1"></span>'+(ernst?'<span class="clock" id="clock">270:00</span>'+(submitted?'<button class="btn sec sm" id="showRes">Auswertung</button><button class="btn sec sm" id="again">Neu starten</button>':'<button class="btn pri sm" id="submit">Abgeben</button>'):'<a class="btn sec sm" href="#">Alle Termine</a>')+'</div>'+
+  document.documentElement.style.setProperty('--ub',ernst&&!submitted?'72px':'0px');app.innerHTML='<div class="bar'+(ernst&&!submitted?' uhr':'')+'"><span class="sg" style="font-weight:700;font-size:18px">'+T.date+'</span><div class="mode"><button aria-pressed="'+!ernst+'" data-m="lern">Mit Hilfe</button><button aria-pressed="'+ernst+'" data-m="ernst">Ernstfall</button></div><span style="flex:1"></span>'+(ernst?'<span class="clock" id="clock">270:00</span>'+(submitted?'<button class="btn sec sm" id="showRes">Auswertung</button><button class="btn sec sm" id="again">Neu starten</button>':'<button class="btn pri sm" id="submit">Abgeben</button>'):'<a class="btn sec sm" href="#">Alle Termine</a>')+'</div>'+
   '<nav class="nav28" aria-label="Aufgaben">'+[1,2].map(teil=>'<div class="ng"><span class="nl">Teil '+teil+'</span><div class="nb">'+T.tasks.filter(t=>t.teil===teil).map(t=>'<button data-nr="'+t.nr+'" class="'+navCls(t)+'"'+(t.nr===cur?' aria-current="true"':'')+' aria-label="Aufgabe '+t.nr+'">'+t.nr+'</button>').join('')+'</div></div>').join('')+'</nav>'+
   '<div id="taskView"></div><div id="resultBox"></div>'+
-  '<div class="pager"><button class="btn sec" id="prev"'+(cur===1?' disabled':'')+'>Vorherige Aufgabe</button><button class="btn pri" id="next"'+(cur===28?' disabled':'')+'>Nächste Aufgabe</button></div>'+
+  '<div class="pager"><button class="btn sec" id="prev"'+(cur===1?' disabled':'')+'>Vorherige Aufgabe</button><button class="btn '+(ernst?'pri':'sec')+'" id="next"'+(cur===28?' disabled':'')+'>Nächste Aufgabe</button></div>'+
   '<div style="margin-top:28px">'+pdfLinks(T.id,!ernst||submitted)+(ernst&&!submitted&&PDFS.includes(T.id)?'<span style="color:var(--tx3);font-size:12px"> Die Lösungen gibt es nach der Abgabe.</span>':'')+'</div>'+'<p style="color:var(--tx3);font-size:13px;margin-top:12px">Aufgaben: '+(T.foot||'SRP Mathematik AHS, '+T.kind+' '+T.date+', BMB')+'. Lösungswege und Erklärungen: OpenMath. Grundkompetenz-Zuordnungen ohne Stern stammen aus dem Korrekturheft, mit Stern von OpenMath.</p>';
   app.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{location.hash=T.id+'-'+b.dataset.m+'-'+cur});
   app.querySelectorAll('.nav28 button').forEach(b=>b.onclick=()=>{location.hash=T.id+'-'+mode+'-'+b.dataset.nr});
@@ -653,12 +657,13 @@ function renderExam(mode,nr){
     const sr=$('showRes');if(sr)sr.onclick=()=>{renderResult(A,rec);$('resultBox').scrollIntoView({behavior:RM?'auto':'smooth'})};
     if(submitted&&rec.showRes){renderResult(A,rec)}
   }
-  window.scrollTo(0,0);
+  zurAufgabe(T.id+mode);
   function submit(){rec.left=Math.max(0,270*60-Math.floor((Date.now()-rec.start)/1000));rec.submitted=true;rec.showRes=true;rec.ts=Date.now();rec.points=total(A).tot;festhalten(A);save(data);clearInterval(timerInt);route();setTimeout(()=>{const r=$('resultBox');if(r)r.scrollIntoView({behavior:RM?'auto':'smooth'})},50)}
 }
 
 function total(A){const t1=T.tasks.filter(t=>t.teil===1).reduce((s,t)=>s+taskPts(t,A),0);const p=nr=>taskPts(T.tasks.find(t=>t.nr===nr),A);const t2=[p(25),p(26),p(27),p(28)];const bo=t2.slice(1),drop=bo.indexOf(Math.min(...bo))+26;
   return {t1,t2,drop,tot:t1+t2[0]+bo.reduce((s,v)=>s+v,0)-Math.min(...bo)}}
+const LEER=(it,A)=>!String((A[it.id]||{}).text||'').trim(),PB=(it,A,v)=>v&&LEER(it,A)?'1 P., steht auf Papier':v+' P.',LH=(it,A)=>LEER(it,A)?'<p class="lh">Hier steht nichts. Den Punkt gibt es nur, wenn die Antwort auf Ihrem Papier steht.</p>':'';
 const GR=p=>p>=32?'Sehr gut':p>=27?'Gut':p>=22?'Befriedigend':p>=17?'Genügend':'Nicht genügend';
 
 /* Wo gingen die meisten Punkte verloren? Verlorene Punkte mal Häufigkeit in der Matura. */
@@ -668,7 +673,7 @@ function vorschlag(A){const V={};ALLITEMS.forEach(it=>{const k=gkKey(it.gk),x=MT
 function renderResult(A,rec){const r=total(A);rec.points=r.tot;save(data);
   const selfItems=ALLITEMS.filter(it=>(it.type==='self'||it.type==='open')&&(A[it.id]||{}).self==null),prov=selfItems.filter(it=>it.type==='open');
   $('resultBox').innerHTML='<div class="result"><h2>Auswertung</h2><div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:8px"><span class="sg" style="font-size:56px;font-weight:700">'+fmt(r.tot)+'</span><span style="font-size:20px">von 36 Punkten</span><span style="font-size:22px;font-weight:600;color:'+(r.tot>=17?'var(--green)':'var(--coral)')+'">'+GR(r.tot)+'</span></div>'+
-  (selfItems.length?'<div class="key">'+(prov.length?'Die Punktzahl enthält '+prov.length+' vorläufig bewertete Antwort'+(prov.length>1?'en':'')+'. ':'')+'Offene Antworten bestätigen Sie selbst mit dem Lösungsschlüssel: '+selfItems.map(it=>'<div style="margin-top:10px"><b>'+it.task.nr+' '+(it.label||'')+'</b>: '+(it.type==='open'?'Vorbewertung '+fmt(grade(it,A[it.id])[0])+' P., ':'')+'Lösung in der Aufgabe aufklappen, dann bewerten<div class="selfb" data-id="'+it.id+'">'+[0,1].map(v=>'<button aria-pressed="'+((A[it.id]||{}).self===v)+'" data-v="'+v+'">'+v+' P.</button>').join('')+'</div></div>').join('')+'</div>':'')+
+  (selfItems.length?'<div class="key">'+(prov.length?'Die Punktzahl enthält '+prov.length+' vorläufig bewertete Antwort'+(prov.length>1?'en':'')+'. ':'')+'Offene Antworten bestätigen Sie selbst mit dem Lösungsschlüssel: '+selfItems.map(it=>'<div style="margin-top:10px"><b>'+it.task.nr+(it.label?' '+it.label:'')+'</b>: '+(it.type==='open'?'Vorbewertung '+fmt(grade(it,A[it.id])[0])+' P., ':'')+'Lösung in der Aufgabe aufklappen, dann bewerten<div class="selfb" data-id="'+it.id+'">'+[0,1].map(v=>'<button aria-pressed="'+((A[it.id]||{}).self===v)+'" data-v="'+v+'">'+PB(it,A,v)+'</button>').join('')+'</div>'+LH(it,A)+'</div>').join('')+'</div>':'')+
   (()=>{const N={AG:'Algebra, Geometrie',FA:'Funktionen',AN:'Analysis',WS:'Wahrscheinlichkeit'},B={};T.tasks.filter(t=>t.teil===1).forEach(t=>{const a=gkKey(t.items[0].gk).slice(0,2);if(N[a]){B[a]=B[a]||[0,0];B[a][0]+=taskPts(t,A);B[a][1]+=taskMax(t)}});const V=vorschlag(A),F=T.tasks.filter(t=>t.items.some(it=>grade(it,A[it.id])[0]<1&&(t.teil===1||ueAnswered(A[it.id]))));
     return '<div class="arb">'+Object.keys(N).filter(a=>B[a]).map(a=>'<div><span>'+N[a]+' <b>'+fmt(B[a][0])+' von '+B[a][1]+'</b></span><i style="--w:'+Math.round(100*B[a][0]/B[a][1])+'%"></i></div>').join('')+'</div>'+
       (V.length?'<h3 style="margin:22px 0 0;font-size:22px">Das bringt jetzt am meisten</h3><p style="color:var(--tx2);font-size:15px;margin:4px 0 0">Verlorene Punkte, gewichtet nach der Häufigkeit in der Matura.</p><div class="nx3">'+V.map(v=>'<div><b>'+v.x.t+'</b><p>'+v.x.gk+', '+(v.l.length>1?'Aufgaben ':'Aufgabe ')+v.l.join(', ')+(v.x.n?'. Kam '+v.x.n+'-mal in 17 Terminen.':'.')+'</p><div class="bt"><a class="btn pri sm" href="grundkompetenzen.html#'+v.x.s+'-'+v.x.i+'">Zur Station</a>'+(v.x.p?'<a class="btn sec sm" href="#ueben-'+v.x.s+'-'+v.x.i+'">5 Aufgaben üben</a>':'')+'</div></div>').join('')+'</div>':'')+
@@ -678,20 +683,22 @@ function renderResult(A,rec){const r=total(A);rec.points=r.tot;save(data);
   $('resultBox').querySelectorAll('.selfb').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{A[g.dataset.id]=A[g.dataset.id]||{};A[g.dataset.id].self=+b.dataset.v;save(data);renderResult(A,rec)}));
 }
 
+/* Wer schon in derselben Prüfung ist und wenig Platz hat, sieht nach dem Blättern gleich die neue Aufgabe */
+let WAR='';function zurAufgabe(k){window.scrollTo(0,0);const v=$('taskView'),pl=($('portal')||{}).offsetHeight||0,b=document.querySelector('.bar.uhr'),y=v?v.getBoundingClientRect().top-pl-(b?b.offsetHeight:0)-6:0;if(WAR===k&&v&&v.getBoundingClientRect().top>innerHeight*.3)window.scrollTo(0,y);WAR=k}
 function renderTask(task,A,ernst,submitted,lock){
   const showHelp=!ernst||submitted;
   let h='';
   if(task.teil===2)h+='<div class="ctx"><div class="tag">Aufgabe '+task.nr+' (Teil 2'+(task.nr>25&&!task.own?', Best-of-Wertung':'')+')'+(task.src?'<span class="msrc">'+task.src+'</span>':'')+'</div><div class="ttl">'+task.title+'</div>'+task.intro+'</div>';
-  h+=task.items.map(it=>'<div class="part" id="p_'+it.id+'"><div class="part-h"><div class="q">'+(task.teil===1?'<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><span class="pid">Aufgabe '+task.nr+'</span>'+(showHelp&&it.gk?gkChip(it.gk):'')+'</div><div class="paperq"><div class="tag">'+task.title+(task.src?'<span class="msrc">'+task.src+'</span>':'')+'</div>':'<span class="pid">'+it.label+'</span>'+(it.gk?' '+gkChip(it.gk):'')+'<div class="paperq">')+'<span class="pmark">'+(it.pm||'[0 / 1 P.]')+'</span>'+it.q+'<div id="w_'+it.id+'"></div><div class="fb" id="fb_'+it.id+'"></div></div></div><div class="tools" id="tools_'+it.id+'"></div></div><div id="mb_'+it.id+'"></div><div id="hint_'+it.id+'"></div><div id="sol_'+it.id+'"></div><div id="walk_'+it.id+'"></div></div>').join('');
+  h+=task.items.map(it=>'<div class="part" id="p_'+it.id+'"><div class="part-h"><div class="q">'+(task.teil===1?'<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><span class="pid">Aufgabe '+task.nr+'</span>'+(showHelp&&it.gk?gkChip(it.gk):'')+'</div><div class="paperq"><div class="tag">'+task.title+(task.src?'<span class="msrc">'+task.src+'</span>':'')+'</div>':'<span class="pid">'+it.label+'</span>'+(it.gk?' '+gkChip(it.gk):'')+'<div class="paperq">')+'<span class="pmark">'+(it.pm||'[0 / 1 P.]')+'</span>'+it.q+'<div id="w_'+it.id+'"></div>'+(showHelp&&!lock?'<button type="button" class="btn pri prf" id="prf_'+it.id+'">'+(task.items.length>1?'Aufgabe '+it.label+' prüfen':'Prüfen')+'</button>':'')+'<div class="fb" id="fb_'+it.id+'" aria-live="polite"></div></div></div>'+(showHelp?'<div class="seit"><div class="tools" id="tools_'+it.id+'"></div><div id="mb_'+it.id+'"></div><div id="hint_'+it.id+'"></div></div>':'')+'</div><div id="sol_'+it.id+'"></div><div id="walk_'+it.id+'"></div></div>').join('');
   MBON.clear();
   $('taskView').innerHTML=h;
   task.items.forEach(it=>{
     renderWidget(it,$('w_'+it.id),A,lock,()=>{save(data)});
-    const tl=$('tools_'+it.id);
+    const tl=$('tools_'+it.id),pb=$('prf_'+it.id);if(pb)pb.onclick=()=>showFb(it,A);
     if(showHelp&&UE.on&&!lock){ueTools(it,A,task,tl);return}
     if(showHelp){
-      tl.innerHTML=(lock?'':'<button class="btn pri sm" data-a="check">Prüfen</button>')+(task.teil===2&&BR(it)?'<button class="btn sec sm" data-a="mb">Matura-Brille</button>':'')+(it.hints&&!lock?'<button class="btn sec sm" data-a="hint">Tipp</button>':'')+'<button class="btn sec sm" data-a="sol">'+(it.erk?'Erklärung':'Lösung')+'</button>'+(it.walk?'<button class="btn sec sm" data-a="walk">Lösungsweg</button>':'')+(it.kontext?'<button class="btn sec sm" data-a="ktx">Was heißt „im Kontext“?</button>':'');
-      let hl=0;const c=tl.querySelector('[data-a="check"]');if(c)c.onclick=()=>showFb(it,A);
+      tl.innerHTML=(task.teil===2&&BR(it)?'<button class="btn sec sm" data-a="mb">Matura-Brille</button>':'')+(it.hints&&!lock?'<button class="btn sec sm" data-a="hint">Tipp</button>':'')+'<button class="btn sec sm" data-a="sol">'+(it.erk?'Erklärung':'Lösung')+'</button>'+(it.walk?'<button class="btn sec sm" data-a="walk">Lösungsweg</button>':'')+(it.kontext?'<button class="btn sec sm" data-a="ktx">Was heißt „im Kontext“?</button>':'');
+      let hl=0;
       const hb=tl.querySelector('[data-a="hint"]');if(hb)hb.onclick=()=>{if(hl<it.hints.length)hl++;$('hint_'+it.id).innerHTML='<div class="hint">'+it.hints.slice(0,hl).map((x,i)=>'<div><b>Tipp '+(i+1)+':</b> '+x+'</div>').join('')+'</div>'};
       tl.querySelector('[data-a="sol"]').onclick=()=>toggleSol(it,A);
       const wb=tl.querySelector('[data-a="walk"]');if(wb)wb.onclick=()=>toggleWalk(it);const mbb=tl.querySelector('[data-a="mb"]');if(mbb)mbb.onclick=()=>toggleBrille(it);
@@ -708,11 +715,11 @@ function ueRec(it,pts,A){if(!REC||!ueAnswered(A[it.id]))return;const tk=T.tasks.
 /* Nach dem Abgeben: Beantwortetes zählt, leere Teil-1-Aufgaben zählen als falsch, wenn wenigstens die Hälfte von Teil 1 bearbeitet ist */
 function festhalten(A){const L=ALLITEMS.filter(it=>!it.entf),an=it=>ueAnswered(A[it.id]),halb=L.filter(it=>it.task.teil===1&&an(it)).length>=12;
   L.forEach(it=>{const leer=!an(it);if(leer&&(it.task.teil===2||!halb))return;const g=leer?[0]:grade(it,A[it.id]);if(it.type==='self'&&(A[it.id]||{}).self==null&&!leer)return;merke(it.srcTerm||T.id,it.srcId||it.id,it.gk,g[0],0)})}
-function showFb(it,A){if(it.type==='open'){const a=A[it.id]||{},el=$('fb_'+it.id),v=PK.vorb(it.rub,a.text);ueRec(it,a.self!=null?a.self:v.pts,A);el.className='fb';el.innerHTML=PK.vorbHTML(v,it.rub)+(a.self!=null?'<div class="vv ok" style="margin-top:8px">Selbst bestätigt: '+fmt(a.self)+' P.</div>':'');if(a.self==null)toggleSol(it,A,true);return}
+function showFb(it,A){const nb=$('next');if(nb){nb.classList.add('pri');nb.classList.remove('sec')}if(it.type==='open'){const a=A[it.id]||{},el=$('fb_'+it.id),v=PK.vorb(it.rub,a.text);ueRec(it,a.self!=null?a.self:v.pts,A);el.className='fb';el.innerHTML=PK.vorbHTML(v,it.rub)+(a.self!=null?'<div class="vv ok" style="margin-top:8px">Selbst bestätigt: '+fmt(a.self)+' P.</div>':'');if(a.self==null)toggleSol(it,A,true);return}
   const g=grade(it,A[it.id]),el=$('fb_'+it.id);if(!(it.type==='self'&&(A[it.id]||{}).self==null))ueRec(it,g[0],A);el.className='fb '+(g[2]?'half':g[0]>=1?'ok':g[0]>0?'half':'no');el.textContent=(it.type==='self'?'':(g[0]>=1?'✓ ':g[0]>0?'½ ':'✗ '))+g[1];if(it.type==='self'&&A[it.id]&&A[it.id].self==null)toggleSol(it,A,true)}
 function toggleSol(it,A,force){const box=$('sol_'+it.id);if(box.innerHTML&&!force){box.innerHTML='';return}
   if(it.erk){erkPanel(it,A,box,force);return}
-  box.innerHTML='<div class="solp">'+(it.expl?'<div class="off">Erklärung</div><div style="color:var(--tx)">'+it.expl+'</div>':'')+'<div class="off" style="color:var(--amt);margin-top:14px">Ergebnis</div><div class="lo">'+it.sol+'</div>'+((it.type==='self'||it.type==='open')?'<div style="margin-top:14px;color:var(--tx)">Wie viele Punkte hätten Sie bekommen?</div><div class="selfb">'+[0,1].map(v=>'<button aria-pressed="'+((A[it.id]||{}).self===v)+'" data-v="'+v+'">'+v+' P.</button>').join('')+'</div>':'')+'</div>';
+  box.innerHTML='<div class="solp">'+(it.expl?'<div class="off">Erklärung</div><div style="color:var(--tx)">'+it.expl+'</div>':'')+'<div class="off" style="color:var(--amt);margin-top:14px">Ergebnis</div><div class="lo">'+it.sol+'</div>'+((it.type==='self'||it.type==='open')?'<div style="margin-top:14px;color:var(--tx)">Wie viele Punkte hätten Sie bekommen?</div><div class="selfb">'+[0,1].map(v=>'<button aria-pressed="'+((A[it.id]||{}).self===v)+'" data-v="'+v+'">'+PB(it,A,v)+'</button>').join('')+'</div>'+LH(it,A):'')+'</div>';
   box.querySelectorAll('.selfb button').forEach(b=>b.onclick=()=>{A[it.id]=A[it.id]||{};A[it.id].self=+b.dataset.v;save(data);toggleSol(it,A,true);showFb(it,A)});
   if(it.solFig){const f=box.querySelector('.solp');const d=document.createElement('div');d.className='fig';d.style.marginTop='14px';f.appendChild(d);it.solFig(d)}}
 /* ===== Matura-Brille ===== */
@@ -733,12 +740,12 @@ function refreshMarks(){const view=$('taskView');if(!view)return;
     [['mf',b.mf||[]],['mg',b.mg||[]]].forEach(([c,l])=>l.forEach(ph=>{for(const r of roots)if(hlPhrase(r,ph,c))break}))})}
 function toggleBrille(it){const box=$('mb_'+it.id),b=BR(it);
   if(box.innerHTML){box.innerHTML='';if(!$('walk_'+it.id).innerHTML)MBON.delete(it.id);refreshMarks();return}
-  box.innerHTML='<div class="mbx"><div class="mbt"><b>Matura-Brille</b><span>In der Angabe markiert: gelb gefragt, türkis gegeben</span></div>'+brilleHTML(b,false)+'<div class="more"><button class="btn sec sm" data-mb="more">Idee und typischen Fehler zeigen</button></div></div>';
+  box.innerHTML='<div class="mbx"><div class="mbt"><b>Matura-Brille</b><span>In der Angabe markiert: gelb gefragt, türkis gegeben</span></div>'+brilleHTML(b,false)+'<div class="more"><button class="btn sec sm" data-mb="more">Idee und typischen Fehler zeigen</button></div></div>';if(!UE.on)box.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});
   box.querySelector('[data-mb="more"]').onclick=e=>{box.querySelectorAll('.ci,.cx').forEach(c=>c.hidden=false);e.target.parentNode.remove()};
   MBON.add(it.id);refreshMarks()}
 function brilleStep(b){return {t:'Matura-Brille',html:'<h3>Erst lesen, dann rechnen</h3><p>Was ist gefragt, was ist gegeben? In der Angabe oben ist beides markiert: gelb gefragt, türkis gegeben.</p><p>Erst danach kommt die Idee. Daneben steht ein Fehler, der bei dieser Art von Aufgabe oft Punkte kostet.</p>',fig:el=>{el.innerHTML=brilleHTML(b,true)}}}
 function erkPanel(it,A,box,force){const THINK=UE.on&&!force;let pend=false;const E=it.erk,steps=E.steps.map(st=>Array.isArray(st)?{t:st[0],x:st[1]}:st),n=steps.length,self=it.type==='self'||it.type==='open';let i=0,V=null;
-  box.innerHTML='<div class="solp erk"><div class="ehead"><b>Erklärung</b><span class="einfo"></span><span class="sp"></span><button class="btn sec sm" data-e="back">Zurück</button><button class="btn pri sm" data-e="next">Nächster Schritt</button><button class="btn sec sm" data-e="all">Alle Schritte</button></div><div class="eg'+(E.viz?' wf':'')+'">'+(E.viz?'<div class="el"><div class="ef"></div><div class="ectl" hidden></div></div>':'')+'<div class="er"><ol></ol>'+(E.merk?'<div class="merk" hidden><div class="off" style="color:var(--cyan)">Merk dir</div><div>'+E.merk+'</div></div>':'')+'<div class="erg" hidden><div class="off">Ergebnis</div><div class="lo">'+it.sol+'</div></div>'+(self?'<div class="selfw" hidden><div style="margin-top:14px;color:var(--tx)">Wie viele Punkte hätten Sie bekommen?</div><div class="selfb">'+[0,1].map(v=>'<button aria-pressed="'+((A[it.id]||{}).self===v)+'" data-v="'+v+'">'+v+' P.</button>').join('')+'</div></div>':'')+'</div></div><div class="sfig"></div></div>';
+  box.innerHTML='<div class="solp erk"><div class="ehead"><b>Erklärung</b><span class="einfo"></span><span class="sp"></span><button class="btn sec sm" data-e="back">Zurück</button><button class="btn pri sm" data-e="next">Nächster Schritt</button><button class="btn sec sm" data-e="all">Alle Schritte</button></div><div class="eg'+(E.viz?' wf':'')+'">'+(E.viz?'<div class="el"><div class="ef"></div><div class="ectl" hidden></div></div>':'')+'<div class="er"><ol></ol>'+(E.merk?'<div class="merk" hidden><div class="off" style="color:var(--cyan)">Merk dir</div><div>'+E.merk+'</div></div>':'')+'<div class="erg" hidden><div class="off">Ergebnis</div><div class="lo">'+it.sol+'</div></div>'+(self?'<div class="selfw" hidden><div style="margin-top:14px;color:var(--tx)">Wie viele Punkte hätten Sie bekommen?</div><div class="selfb">'+[0,1].map(v=>'<button aria-pressed="'+((A[it.id]||{}).self===v)+'" data-v="'+v+'">'+PB(it,A,v)+'</button>').join('')+'</div>'+LH(it,A)+'</div>':'')+'</div></div><div class="sfig"></div></div>';
   const host=box.querySelector('.ef'),ctl=box.querySelector('.ectl'),list=box.querySelector('.erk ol'),erg=box.querySelector('.erg'),merk=box.querySelector('.merk'),sw=box.querySelector('.selfw'),sf=box.querySelector('.sfig'),info=box.querySelector('.einfo'),bb=box.querySelector('[data-e="back"]'),nb=box.querySelector('[data-e="next"]'),ab=box.querySelector('[data-e="all"]');
   if(E.viz){V=E.viz(host);if(RM)host.classList.add('noanim')}
   const act=(st,anim)=>{if(!ctl)return;ctl.innerHTML='';ctl.hidden=true;if(!V)return;

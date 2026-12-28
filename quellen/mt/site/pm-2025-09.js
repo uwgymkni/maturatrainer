@@ -79,8 +79,8 @@ function fig6(){return '<svg viewBox="0 0 280 210" style="max-width:280px;margin
  +[['N',135,16],['S',135,208],['O',246,114],['W',24,114],['β',143,96],['Endpunkt',214,64],['Startpunkt',146,124]].map(t=>'<text x="'+t[1]+'" y="'+t[2]+'" font-size="11" fill="'+INK+'"'+(t[0]==='β'?' font-style="italic"':'')+'>'+t[0]+'</text>').join('')+'</svg>'}
 T1.push({nr:6,title:'Bewegung eines Objekts',items:[{id:'A6',type:'input',gk:'AG 4.1*',
  q:'Ein Objekt bewegt sich von einem Startpunkt aus zuerst a Meter nach Osten (O), dann b Meter nach Norden (N) und schließlich c Meter wieder nach Osten (O) zu seinem Endpunkt mit a, b, c &gt; 0.<br>Modellhaft wird angenommen, dass die Bewegung in jede Richtung geradlinig und jede Richtungsänderung unmittelbar erfolgt.<br><br>Der Winkel zwischen der direkten Verbindung von Startpunkt und Endpunkt und der Richtung nach Norden wird mit β bezeichnet. Er ist in der nachstehenden Skizze dargestellt.'+fig6()+'<b>Aufgabenstellung:</b><br>Stellen Sie eine Gleichung zur Berechnung von β auf. Verwenden Sie dabei a, b und c.',
- fields:[IN('<span class="b6">β =</span>','',300,'Formel für beta',{text:1,ph:'z. B. arctan(…)'})],
- grade:a=>{const f=expr((a.v||[])[0],['a','b','c']);if(!f)return no('Die Formel kann ich nicht lesen. Beispiel: arctan((a + c)/b)');
+ fields:[IN('<span class="b6">β =</span>','',300,'Formel für beta',{text:1,ph:'z. B. arccos(p/q)'})],
+ grade:a=>{const f=expr((a.v||[])[0],['a','b','c']);if(!f)return no('Die Formel kann ich nicht lesen. Verwenden Sie a, b und c. Schreibweise wie bei arccos(p/q).');
    const T=[{a:2,b:3,c:1},{a:1,b:5,c:2},{a:3,b:2,c:2.5}],R=V=>Math.atan((V.a+V.c)/V.b);
    if(sameF(f,R,T)||sameF(f,V=>R(V)*180/Math.PI,T)||sameF(f,V=>90-Math.atan(V.b/(V.a+V.c)),T)||sameF(f,V=>Math.PI/2-Math.atan(V.b/(V.a+V.c)),T))return ok('Richtig.');
    if(sameF(f,V=>Math.atan(V.b/(V.a+V.c)),T))return no('Das ist der Winkel zur Ostrichtung. β liegt an der Nordrichtung: Gegenkathete a + c, Ankathete b.');
@@ -93,7 +93,7 @@ T1.push({nr:6,title:'Bewegung eines Objekts',items:[{id:'A6',type:'input',gk:'AG
 /* 7 */
 function fig7(){const pl=P({W:360,H:240,x0:0,x1:23,y0:0,y1:55,l:36,r:12,t:12,b:26});return '<svg viewBox="0 0 360 240" style="max-width:360px;margin:10px auto" role="img" aria-label="Temperaturverlauf, steigend von 10 auf 40 Grad in 20 Sekunden">'+pl.axes([0,10,20],[0,10,20,30,40,50],'Zeit in s','Temperatur in °C',true)
  +'<path d="'+pl.path(t=>10+2.15*t-0.0325*t*t,0,20)+'" fill="none" stroke="'+INK+'" stroke-width="2.2"/></svg>'}
-T1.push({nr:7,title:'Temperaturverlauf',items:[{id:'A7',type:'open',gk:'FA 1.1*',rows:3,ph:'z. B. Jeder Temperatur …',
+T1.push({nr:7,title:'Temperaturverlauf',items:[{id:'A7',type:'open',gk:'FA 1.1*',rows:3,ph:'Begründung …',
  q:'Während eines bestimmten Experiments wird eine Flüssigkeit aufgewärmt. Der Temperaturverlauf während der ersten 20 s ist in der nachstehenden Abbildung als Graph einer stetigen Funktion dargestellt.'+fig7()+'<b>Aufgabenstellung:</b><br>Begründen Sie mithilfe des dargestellten Temperaturverlaufs, warum auch die Zeit im Intervall [0 s; 20 s] in Abhängigkeit von der Temperatur im Intervall [10 °C; 40 °C] als Funktion betrachtet werden kann.',
  rub:{min:6,need:1,crit:[{t:'Jeder Temperatur zwischen 10 °C und 40 °C ist genau ein Zeitpunkt zugeordnet (oder: Die Temperatur steigt streng monoton).',any:[/genau\s*(ein|eine|einem|1)\b/i,/eindeutig/i,/streng\w*\s*monoton|monoton\w*\s*steig|immer\s*(weiter\s*)?(steigt|zunimmt|größer)|nimmt\s*(ständig|immer)\s*zu|steigt\s*(ständig|immer|stetig)/i,/nur\s*(ein|einmal|einem)/i,/umkehrbar|umkehrfunktion|injektiv|bijektiv/i]}],
   flags:[{re:/stetig(?!\s*steig)/i,msg:'Stetigkeit allein reicht nicht. Entscheidend ist, dass jede Temperatur nur einmal vorkommt.'}]},
@@ -105,7 +105,7 @@ T1.push({nr:7,title:'Temperaturverlauf',items:[{id:'A7',type:'open',gk:'FA 1.1*'
 /* 8 */
 T1.push({nr:8,title:'Umfang eines Rechtecks',items:[{id:'A8',type:'input',gk:'FA 2.2*',
  q:'Ein Rechteck hat die Seitenlängen a und a + 5 mit a ∈ ℝ<sup>+</sup>.<br>Der Umfang u dieses Rechtecks kann in Abhängigkeit von dessen Seitenlänge a als lineare Funktion u: ℝ<sup>+</sup> → ℝ<sup>+</sup> beschrieben werden.<br><br><b>Aufgabenstellung:</b><br>Stellen Sie eine Funktionsgleichung von u auf.',
- fields:[IN('<span class="b6">u(a) =</span>','',220,'Term für u(a)',{text:1,ph:'z. B. 2·a + …'})],
+ fields:[IN('<span class="b6">u(a) =</span>','',220,'Term für u(a)',{text:1,ph:'mit a'})],
  grade:a=>{const f=expr((a.v||[])[0],['a']);if(!f)return no('Den Term kann ich nicht lesen.');const T=[{a:1},{a:2.5},{a:7}];if(sameF(f,V=>4*V.a+10,T))return ok('Richtig: u(a) = 4 · a + 10.');
    if(sameF(f,V=>2*V.a+5,T))return no('Das ist nur die halbe Umfangslänge. Jede Seite kommt zweimal vor.');if(sameF(f,V=>V.a*(V.a+5),T))return no('Das ist der Flächeninhalt.');return no('Noch nicht.')},
  hints:['Umfang: alle vier Seiten zusammen.'],sol:'u(a) = 4 · a + 10',expl:'u(a) = 2 · a + 2 · (a + 5) = 4 · a + 10.'}]});
@@ -252,7 +252,7 @@ T1.push({nr:21,title:'Median',items:[{id:'A21',type:'mc',gk:'WS 1.4*',
 /* 22 */
 T1.push({nr:22,title:'Wahlpflichtgegenstände',items:[{id:'A22',type:'input',gk:'WS 2.2*',
  q:'In einer bestimmten Mädchenschule müssen die Schülerinnen der 10. Schulstufe genau einen von fünf Wahlpflichtgegenständen wählen.<br>Die jeweilige Anzahl der Schülerinnen, die einen bestimmten Wahlpflichtgegenstand gewählt haben, ist in der nachstehenden Tabelle angeführt.<table class="tbl" style="margin:10px 0"><tr><th>Wahlpflichtgegenstand</th><th>Anzahl Schülerinnen</th></tr><tr><td>Sportkunde</td><td>29</td></tr><tr><td>Geografie</td><td>18</td></tr><tr><td>Biologie</td><td>41</td></tr><tr><td>Physik</td><td>a</td></tr><tr><td>Englisch</td><td>24</td></tr></table>Die Wahrscheinlichkeit, dass eine nach dem Zufallsprinzip ausgewählte Schülerin der 10. Schulstufe Physik als Wahlpflichtgegenstand gewählt hat, wird mit p bezeichnet.<br><br><b>Aufgabenstellung:</b><br>Stellen Sie mithilfe von a einen Term zur Berechnung von p auf.',
- fields:[IN('<span class="b6">p =</span>','',220,'Term für p',{text:1,ph:'z. B. a/(…)'})],
+ fields:[IN('<span class="b6">p =</span>','',220,'Term für p',{text:1,ph:'mit a'})],
  grade:a=>{const f=expr((a.v||[])[0],['a']);if(!f)return no('Den Term kann ich nicht lesen.');const T=[{a:3},{a:10},{a:27}];if(sameF(f,V=>V.a/(V.a+112),T))return ok('Richtig: p = a/(a + 112).');
    if(sameF(f,V=>V.a/112,T))return no('Im Nenner fehlen die Physik-Schülerinnen selbst: Es sind a + 112 Schülerinnen.');if(sameF(f,V=>V.a/5,T)||sameF(f,()=>0.2,T))return no('Die fünf Fächer sind nicht gleich beliebt. Es zählen die Schülerinnen.');return no('Noch nicht.')},
  hints:['Günstig: a Schülerinnen. Möglich: alle Schülerinnen.','29 + 18 + 41 + 24 = 112.'],sol:'p = '+fr('a','a + 112'),
@@ -269,7 +269,7 @@ T1.push({nr:23,title:'Erwartungswert',items:[{id:'A23',type:'input',gk:'WS 3.1',
 /* 24 */
 T1.push({nr:24,title:'Elektrobauteile',items:[{id:'A24',type:'input',gk:'WS 3.2',
  q:'Produzierte Elektrobauteile werden regelmäßig auf ihre Funktionstüchtigkeit hin überprüft.<br>Aus Erfahrung weiß man, dass 2 % aller produzierten Elektrobauteile nicht funktionstüchtig sind.<br>Es werden 100 Stück der produzierten Elektrobauteile nach dem Zufallsprinzip entnommen.<br>Die binomialverteilte Zufallsvariable X gibt dabei die Anzahl derjenigen entnommenen Elektrobauteile an, die nicht funktionstüchtig sind.<br><br><b>Aufgabenstellung:</b><br>Berechnen Sie die Wahrscheinlichkeit, dass höchstens 4 der 100 entnommenen Elektrobauteile nicht funktionstüchtig sind.',
- fields:[IN('<span class="b6">P =</span>','',140,'Wahrscheinlichkeit',{ph:'z. B. 0,95 oder 95 %'})],
+ fields:[IN('<span class="b6">P =</span>','',140,'Wahrscheinlichkeit',{ph:'z. B. 0,27 oder 27 %'})],
  grade:a=>{const v=numP((a.v||[])[0]);if(isNaN(v))return no('Noch keine Zahl eingetragen.');if(Math.abs(v-0.9491)<=0.0015)return ok('Richtig: P(X ≤ 4) ≈ 0,949.');if(Math.abs(v-0.8590)<=0.002)return no('Das ist P(X ≤ 3) oder P(X &lt; 4). „Höchstens 4“ schließt 4 mit ein.');if(Math.abs(v-0.0902)<=0.002)return no('Das ist P(X = 4). Gefragt ist P(X ≤ 4).');return no('Noch nicht.')},
  hints:['n = 100, p = 0,02, gesucht P(X ≤ 4).','GeoGebra: Binomial(100, 0.02, 4, true).'],sol:'P(X ≤ 4) ≈ 0,9491, also rund 94,9 %',
  expl:'„Höchstens 4“ heißt X = 0, 1, 2, 3 oder 4. Mit Technologie: P(X ≤ 4) = 0,9491… Ohne kumulierte Funktion summiert man die fünf Einzelwahrscheinlichkeiten.'}]});
@@ -348,8 +348,8 @@ const A26=t=>50*Math.pow(2,t/3),v26=t=>-1.12*t**3+45*t*t-490*t+1450,N26=t=>2500-
 T2.push({nr:26,teil:2,title:'Wasserflöhe',intro:'Wasserflöhe werden in Gartenteichen für die natürliche Reinigung eingesetzt.',items:[
 {id:'26a1',label:'a1',type:'input',gk:'FA 5.1*',
  q:'Familie Hausmann züchtet in einem Aquarium Wasserflöhe.<br>Modellhaft wird angenommen, dass sich die Wasserflöhe im Aquarium exponentiell vermehren.<br>Die Anzahl der Wasserflöhe hat sich 3 Tage nach Beginn der Zucht verdoppelt und es befinden sich nun 100 Wasserflöhe im Aquarium.<br>Die zeitliche Entwicklung der Anzahl der Wasserflöhe im Aquarium in den ersten 20 Tagen nach Beginn der Zucht kann durch die Exponentialfunktion A beschrieben werden.<br>t … Zeit in Tagen mit t = 0 für den Beginn der Zucht<br>A(t) … Anzahl der Wasserflöhe im Aquarium zum Zeitpunkt t<br><br><b>1)</b> Stellen Sie eine Funktionsgleichung von A auf.',
- fields:[IN('<span class="b6">A(t) =</span>','',240,'Term für A(t)',{text:1,ph:'z. B. 50·2^(t/3)'})],
- grade:a=>{const f=expr((a.v||[])[0],['t']);if(!f)return no('Den Term kann ich nicht lesen. Beispiel: 50·2^(t/3)');const P3=[{t:0},{t:3},{t:7.5},{t:12}];const near=(g)=>P3.every(p=>Math.abs(f(p)-g(p.t))<=0.002*Math.max(1,g(p.t)));
+ fields:[IN('<span class="b6">A(t) =</span>','',240,'Term für A(t)',{text:1,ph:'z. B. 30·1,4^t'})],
+ grade:a=>{const f=expr((a.v||[])[0],['t']);if(!f)return no('Den Term kann ich nicht lesen. Hoch schreiben Sie mit ^, zum Beispiel 7^(t/9).');const P3=[{t:0},{t:3},{t:7.5},{t:12}];const near=(g)=>P3.every(p=>Math.abs(f(p)-g(p.t))<=0.002*Math.max(1,g(p.t)));
    if(near(A26))return ok('Richtig: A(t) = 50 · 2<sup>t/3</sup> ≈ 50 · 1,26<sup>t</sup>.');if(near(t=>100*Math.pow(2,t/3)))return no('100 Wasserflöhe gibt es erst nach 3 Tagen. Am Anfang waren es halb so viele.');if(near(t=>50*Math.pow(2,3*t)))return no('Verdoppeln in 3 Tagen heißt Exponent t/3, nicht 3t.');return no('Noch nicht. Wie viele waren es bei t = 0?')},
  hints:['Am Anfang waren es 100 : 2 = 50 Wasserflöhe.','Verdoppelung alle 3 Tage: 2<sup>t/3</sup>.'],sol:'A(t) = 50 · 2<sup>t/3</sup> = 50 · 1,2599…<sup>t</sup> &nbsp; oder &nbsp; A(t) = 50 · e<sup>0,231… · t</sup>',
  expl:'Nach 3 Tagen sind es 100, also doppelt so viele wie am Anfang: A(0) = 50. Alle 3 Tage verdoppelt sich die Anzahl, daher 2<sup>t/3</sup>. Als Tagesfaktor: 2<sup>1/3</sup> ≈ 1,2599.',
@@ -365,7 +365,7 @@ T2.push({nr:26,teil:2,title:'Wasserflöhe',intro:'Wasserflöhe werden in Gartent
  grade:a=>{const v=num((a.v||[])[0]);if(isNaN(v))return no('Noch keine Zahl eingetragen.');if(tol(v,12,0.05))return ok('Richtig: nach 12 Tagen.');if(tol(v,9,0.05))return no('Von 100 auf 800 sind es 9 Tage. Gezählt wird aber ab Beginn der Zucht.');return no('Noch nicht.')},
  hints:['800 : 50 = 16 = 2<sup>4</sup>.'],sol:'t = 12 Tage',expl:'800 = 50 · 2<sup>t/3</sup> ergibt 2<sup>t/3</sup> = 16 = 2<sup>4</sup>, also t/3 = 4 und t = 12. Viermal verdoppeln, jeweils 3 Tage.',
  walk:()=>[{t:'Händisch',html:'<h3>Wie oft verdoppeln?</h3>'+HANDBTNS,fig:handStep([['50 · 2<sup>t/3</sup> = 800',''],['2<sup>t/3</sup> = 16 = 2⁴',': 50'],['t/3 = 4',''],['t = 12','Tage']])}]},
-{id:'26b1',label:'b1',type:'open',gk:'AN 4.3',rows:3,ph:'z. B. Im Zeitintervall …',
+{id:'26b1',label:'b1',type:'open',gk:'AN 4.3',rows:3,ph:'Ein ganzer Satz …',
  q:'In einem bestimmten Gartenteich befinden sich Wasserflöhe.<br>Die momentane Änderungsrate der Anzahl der Wasserflöhe im Gartenteich in den ersten 30 Tagen nach Beobachtungsbeginn kann durch die Funktion v beschrieben werden.<div class="formula">v(t) = –1,12 · t³ + 45 · t² – 490 · t + 1 450</div>t … Zeit in Tagen mit t = 0 für den Beobachtungsbeginn<br>v(t) … momentane Änderungsrate der Anzahl der Wasserflöhe im Gartenteich zum Zeitpunkt t in Wasserflöhen pro Tag<br><br><b>1)</b> Interpretieren Sie das Ergebnis der nachstehenden Berechnung im gegebenen Sachzusammenhang unter Angabe der zugehörigen Einheit.<div class="formula">'+fr(1,'t<sub>2</sub> – t<sub>1</sub>')+' · ∫<sub>t<sub>1</sub></sub><sup>t<sub>2</sub></sup> v(t) dt = 270</div>',
  rub:{min:8,need:3,crit:[{t:'durchschnittlich / im Mittel',any:[/durchschnitt|im\s*mittel|mittlere/i]},{t:'270 Wasserflöhe pro Tag (Einheit)',all:[/270/,/pro\s*tag|je\s*tag|\/\s*tag|täglich/i]},{t:'Zunahme im Zeitintervall [t₁; t₂]',any:[/zu(nahme|nehmen|genommen|kommen)|dazu|mehr|wächst|wachs|vermehr|steig/i]}],
   flags:[{re:/insgesamt\s*270|270\s*wasserflöhe\s*(mehr|dazu)(?!.*tag)/i,msg:'Insgesamt wären es 270 · (t₂ – t₁). Die 270 sind ein Durchschnitt pro Tag.'}]},
@@ -429,7 +429,7 @@ T2.push({nr:27,teil:2,title:'Seegrundstück',intro:'An einem See liegt ein Grund
  {t:'Mit GeoGebra',html:'<h3>CAS-Fenster</h3>'+CASBTN,fig:casStep([['f(x) := -0.0002 x^3 + 0.013 x^2 + 0.03 x + 25',''],['A := Integral(f(x), 0, 50)','A := 1516.67'],['NLöse(Integral(f(x), 0, z) = A / 2, z)','{z = 27.44}']],['f mit c = 0,03 und d = 25.','Ganze Fläche.','Obere Grenze z suchen, bei der die halbe Fläche erreicht ist: x₀ ≈ 27,44 m.'])}]},
 {id:'27b1',label:'b1',type:'input',gk:'AG 2.1*',
  q:'An einer der Grundstücksgrenzen wird ein 34 m langer Zaun aus n Brettern errichtet. Die verwendeten Bretter sind jeweils b cm breit und werden in einem Abstand von jeweils a cm auf Querbalken befestigt. Der Zaun beginnt und endet mit einem Brett.<br>Ein Teil des Zaunes ist in der nachstehenden nicht maßstabgetreuen Abbildung dargestellt.'+q27b()+'<b>1)</b> Stellen Sie eine Gleichung auf, die den Zusammenhang zwischen a, b und n beschreibt.',
- fields:[IN('','',300,'Gleichung',{text:1,ph:'z. B. n·b + … = …'})],
+ fields:[IN('','',300,'Gleichung',{text:1,ph:'mit a, b und n'})],
  grade:a=>{const s=String((a.v||[])[0]||'');const p=s.split('=');if(p.length!==2)return no('Bitte eine Gleichung mit einem Gleichheitszeichen eingeben.');const L=expr(p[0],['a','b','n']),R=expr(p[1],['a','b','n']);if(!L||!R)return no('Die Gleichung kann ich nicht lesen.');
    const res=V=>L(V)-R(V),pts=[[12,8],[5,10],[20,14]];const on=pts.every(([A,Bb])=>Math.abs(res({a:A,b:Bb,n:(3400+A)/(A+Bb)}))<1e-6*3400),off=pts.some(([A,Bb])=>Math.abs(res({a:A,b:Bb,n:(3400+A)/(A+Bb)+1}))>1e-3);if(on&&off)return ok('Richtig: n · b + (n – 1) · a = 3 400.');
    const onM=pts.every(([A,Bb])=>Math.abs(res({a:A,b:Bb,n:(34+A)/(A+Bb)}))<1e-6*34);if(onM)return no('Die Bretter sind in cm angegeben. 34 m sind 3 400 cm.');const onN=pts.every(([A,Bb])=>Math.abs(res({a:A,b:Bb,n:3400/(A+Bb)}))<1e-6*3400);if(onN)return no('Bei n Brettern gibt es nur n – 1 Abstände.');return no('Noch nicht. Zählen Sie Bretter und Abstände.')},
@@ -458,7 +458,7 @@ T2.push({nr:27,teil:2,title:'Seegrundstück',intro:'An einem See liegt ein Grund
 T2.push({nr:28,teil:2,title:'Spielwürfel',intro:'Bei den folgenden Spielen werden ein oder mehrere faire Würfel mit den Augenzahlen 1, 2, 3, 4, 5 und 6 geworfen.<br>Das Würfelergebnis entscheidet über den weiteren Spielverlauf.',items:[
 {id:'28a1',label:'a1',type:'input',gk:'WS 2.3*',
  q:'Beim Spiel <i>Monopoly</i> werden zwei Würfel geworfen. Bei einem Pasch zeigen beide Würfel nach dem Werfen die gleiche Augenzahl.<br>Wird ein Pasch geworfen, dann wird ein weiteres Mal gewürfelt. Erzielt man 3 Pasch-Würfe in Folge, dann muss man seine Spielfigur auf das sogenannte Gefängnisfeld setzen.<br>Leo wirft die beiden Würfel.<br><br><b>1)</b> Berechnen Sie die Wahrscheinlichkeit, dass Leo 3 Pasch-Würfe in Folge erzielt.',
- fields:[IN('<span class="b6">P =</span>','',140,'Wahrscheinlichkeit',{ph:'z. B. 0,0046'})],
+ fields:[IN('<span class="b6">P =</span>','',140,'Wahrscheinlichkeit',{ph:'z. B. 0,027'})],
  grade:a=>{const v=numP((a.v||[])[0]);if(isNaN(v))return no('Noch keine Zahl eingetragen.');if(tol(v,1/216,0.00006))return ok('Richtig: (1/6)³ ≈ 0,0046.');if(tol(v,1/46656,1e-6))return no('Ein Pasch hat die Wahrscheinlichkeit 1/6, nicht 1/36: Der erste Würfel darf beliebig fallen.');if(tol(v,0.5,0.01))return no('Das wäre 3 · 1/6. Bei „und dann“ wird multipliziert.');return no('Noch nicht.')},
  hints:['Pasch: Der zweite Würfel muss dieselbe Zahl zeigen wie der erste.','Drei unabhängige Würfe hintereinander: multiplizieren.'],sol:'P = (1/6)³ = 1/216 ≈ 0,0046',
  expl:'Von 36 gleich wahrscheinlichen Ausgängen sind 6 ein Pasch: 1/6. Dreimal hintereinander: (1/6)³ = 1/216 ≈ 0,46 %.',

@@ -83,13 +83,13 @@ function zahlen(fig,ctl){let K='dif',a=3,b=-2;
   ctl.querySelectorAll('[data-r]').forEach(r=>r.oninput=()=>{if(r.dataset.r==='a')a=+r.value;else b=+r.value;draw()});draw();GKUTIL.play(fig,ctl,(Q,done)=>{const clk=q=>{const e=ctl.querySelector(q);if(e)e.click()};const inp=(q,v)=>{const e=ctl.querySelector(q);if(e){e.value=v;e.dispatchEvent(new Event('input'))}};const steps=(arr,ms,end)=>{let i=0;const nx=()=>{if(i>=arr.length){end();return}arr[i++]();Q.wait(ms,nx)};nx()};const sweep=(q,a,b,ms,st,end)=>Q.tween(ms,k=>{let v=a+(b-a)*k;if(st)v=Math.round(v/st)*st;inp(q,+v.toFixed(3))},end);const ks=[...ctl.querySelectorAll('[data-k]')];steps([...ks.map(b=>()=>{b.click();sweep('[data-r="a"]',-2,4,1300,1,()=>{})}),()=>{ks[0].click();inp('[data-r="a"]',3)}],1900,done);})}
 
 /* ---------- Checks ---------- */
-function d1(str){const f=ev(str,['x']);if(!String(str||'').trim())return [0,'Noch kein Term eingetragen.'];if(!f)return [0,'Den Term kann ich nicht lesen. Beispiel: 6x^2 + 4/x^2'];
+function d1(str){const f=ev(str,['x']);if(!String(str||'').trim())return [0,'Noch kein Term eingetragen.'];if(!f)return [0,'Den Term kann ich nicht lesen. Hoch schreiben Sie mit ^, zum Beispiel 5x^4 − 7/x.'];
   const xs=[0.5,1,2,-1.5],want=x=>6*x*x+4/(x*x),got=xs.map(x=>f({x}));if(got.some(isNaN))return [0,'Den Term kann ich nicht lesen.'];
   if(xs.every((x,i)=>Math.abs(got[i]-want(x))<1e-6))return [1,'Richtig: f′(x) = 6x² + 4/x².'];
   if(xs.every((x,i)=>Math.abs(got[i]-(6*x*x-4/(x*x)))<1e-6))return [0,'Fast: Bei −4 · x⁻¹ kommt die Hochzahl −1 nach vorne. Minus mal minus ergibt plus.'];
   if(xs.every((x,i)=>Math.abs(got[i]-(6*x*x+4/(x*x)+5))<1e-6))return [0,'Die Konstante 5 fällt beim Ableiten weg.'];
   if(xs.every((x,i)=>Math.abs(got[i]-(6*x*x))<1e-6))return [0,'Der Bruch fehlt. Schreiben Sie 4/x als 4 · x⁻¹ und leiten Sie ihn ab.'];return [0,'Noch nicht. Schreiben Sie zuerst f(x) = 2x³ − 4x⁻¹ + 5.']}
-function d2(str){const f=ev(str,['x']);if(!String(str||'').trim())return [0,'Noch kein Term eingetragen.'];if(!f)return [0,'Den Term kann ich nicht lesen. Beispiel: 2x^3 - 6x + 2'];
+function d2(str){const f=ev(str,['x']);if(!String(str||'').trim())return [0,'Noch kein Term eingetragen.'];if(!f)return [0,'Den Term kann ich nicht lesen. Hoch schreiben Sie mit ^, zum Beispiel 5x^4 − 7x.'];
   const xs=[0.5,1,2,-1.5],T2=g=>xs.every(x=>Math.abs(f({x})-g(x))<1e-6);if(xs.some(x=>isNaN(f({x}))))return [0,'Den Term kann ich nicht lesen.'];
   if(T2(x=>2*x**3-6*x+2))return [1,'Richtig: f′(x) = 2x³ − 6x + 2.'];
   if(T2(x=>2*x**3-6*x+2-7))return [0,'Die Konstante −7 fällt beim Ableiten weg.'];

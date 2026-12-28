@@ -107,7 +107,7 @@ T1.push({nr:9,title:'Wahrscheinlichkeiten zuordnen',items:[{id:'N9',type:'zuord'
  expl:'μ ± σ = [40; 60] enthält rund 68 %. Außerhalb von μ ± 2σ = [30; 70] liegen rund 5 %, rechts davon rund 2,3 %. 0,16 wäre P(X ≥ 60).'}]});
 
 /* 10 Deuten */
-T1.push({nr:10,title:'Körpergröße',items:[{id:'N10',type:'open',gk:'WS 3.5',rows:2,ph:'z. B. Rund … % der …',
+T1.push({nr:10,title:'Körpergröße',items:[{id:'N10',type:'open',gk:'WS 3.5',rows:2,ph:'Ein ganzer Satz …',
  q:'Die Körpergröße X (in cm) 18-jähriger Männer in Österreich ist annähernd normalverteilt mit μ = 178 cm und σ = 7 cm. Es gilt: P(X ≤ 187) ≈ 0,9.<br><br><b>Aufgabenstellung:</b><br>Interpretieren Sie die Zahl 187 im gegebenen Sachzusammenhang.',
  rub:{min:5,need:2,crit:[{t:'90 % (Anteil)',any:[/90\s*%|90\s*prozent|0[,.]9/i]},{t:'höchstens / kleiner als 187 cm groß',any:[/(höchstens|maximal|nicht\s*größer|kleiner|unter|bis)\s*(als\s*)?187/i,/187\s*cm\s*(oder\s*kleiner|oder\s*weniger)/i]}],
   flags:[{re:/genau\s*187|187\s*cm\s*groß\s*sind(?!.*höchstens)/i,msg:'Es geht um „höchstens 187 cm“, nicht um genau 187 cm.'},{re:/10\s*%\s*(sind|der)[^.]*kleiner/i,msg:'Kleiner als 187 cm sind 90 %, nicht 10 %.'}]},
@@ -256,7 +256,7 @@ T1.push({nr:22,title:'Bolzen',items:[{id:'N22',type:'input',gk:'WS 3.5',
  expl:'Die Grenzen liegen 0,2 mm von μ entfernt. Nach der σ-Regel sind das rund 2σ, also σ ≈ 0,1 mm. Mit 1,96 statt 2 kommt man auf 0,102 mm.'}]});
 
 /* 23 */
-T1.push({nr:23,title:'Pizzalieferung',items:[{id:'N23',type:'open',gk:'WS 3.5',rows:2,ph:'z. B. Rund … % der Lieferungen …',
+T1.push({nr:23,title:'Pizzalieferung',items:[{id:'N23',type:'open',gk:'WS 3.5',rows:2,ph:'Ein ganzer Satz …',
  q:'Die Lieferzeit X (in min) eines Pizzadienstes ist annähernd normalverteilt mit μ = 30 min und σ = 6 min. Es gilt: P(X &gt; 40) ≈ 0,048.<br><br><b>Aufgabenstellung:</b><br>Interpretieren Sie diese Wahrscheinlichkeit im gegebenen Sachzusammenhang.',
  rub:{min:5,need:2,crit:[{t:'rund 4,8 % (etwa jede zwanzigste)',any:[/4[,.]8\s*%|4[,.]8\s*prozent|0[,.]048|(jede|jeder)\s*(20|zwanzigste)|5\s*%/i]},{t:'Lieferung dauert länger als 40 Minuten',any:[/(länger|mehr|über)\s*(als\s*)?40|40\s*min\w*\s*(oder\s*)?(länger|überschr)/i]}],
   flags:[{re:/genau\s*40/i,msg:'Es geht um mehr als 40 Minuten, nicht um genau 40.'},{re:/(höchstens|weniger\s*als|unter)\s*40/i,msg:'0,048 ist die Fläche rechts von 40: länger als 40 Minuten.'}]},
@@ -456,7 +456,7 @@ T2.push({nr:27,teil:2,own:true,title:'Bäckerei',intro:'Eine Bäckerei verkauft 
  hints:['Nicht verkauft: Fläche links von 485.','GeoGebra: Normal(500, 10, 485).'],sol:'P(X &lt; 485) ≈ 0,067',expl:'485 liegt 1,5 Standardabweichungen unter μ. Links davon liegen rund 6,7 % der Laibe.',
  walk:()=>[{t:'Grafik',html:'<h3>Fläche links von 485</h3>'+RP,fig:el=>bell(el,{m:500,s:10,x0:465,x1:535,y1:0.046,ticks:[470,480,490,500,510,520,530],areas:[[465,485,CY,'≈ 0,067',478,0.006]],marks:[[485,'485']],lab:'Glocke mit Fläche links von 485'})},
   {t:'Mit GeoGebra',html:'<h3>CAS-Fenster</h3>'+CASBTN,fig:casStep([['Normal(500, 10, 485)','0.0668']],['Normal(μ, σ, x) gibt die Fläche links von x.'])}]},
-{id:'27a2',label:'a2',type:'open',gk:'WS 3.5',rows:3,ph:'z. B. Die Bäckerei legt fest, dass …',
+{id:'27a2',label:'a2',type:'open',gk:'WS 3.5',rows:3,ph:'Ein ganzer Satz …',
  q:'Die Bäckerei bestimmt die Zahl m so, dass gilt: P(X ≥ m) = 0,9.<br><br><b>2)</b> Interpretieren Sie m im gegebenen Sachzusammenhang.',
  rub:{min:6,need:2,crit:[{t:'90 % der Laibe',any:[/90\s*%|90\s*prozent|0[,.]9\b|neun\s*von\s*zehn/i]},{t:'mindestens m Gramm schwer',any:[/(mindestens|wenigstens|nicht\s*weniger\s*als|m\s*(g|gramm)?\s*oder\s*mehr|schwerer\s*als|über)\s*(als\s*)?m\b|mindestens\s*m/i,/10\s*%[^.]{0,40}leichter\s*als\s*m/i]}],
   flags:[{re:/90\s*%[^.]{0,30}(leichter|weniger)\s*als\s*m|höchstens\s*m\b/i,msg:'P(X ≥ m) ist die Fläche rechts von m: mindestens m Gramm.'},{re:/genau\s*m/i,msg:'Es geht um „mindestens m“, nicht um genau m.'}]},
@@ -492,7 +492,7 @@ T2.push({nr:28,teil:2,own:true,title:'Reaktionszeit',intro:'In einer Fahrschule 
  grade:a=>{const v=vF((a.v||[])[0]);if(tol(v,1.1467,0.002))return ok('Richtig: t ≈ 1,15 s.');if(tol(v,0.6533,0.002))return no('Das ist das 5-%-Quantil. „Nicht überschritten“ von 95 %: links liegen 95 %.');if(tol(v,1.2,0.002))return no('μ + 2σ lässt links 97,7 %. Für genau 95 % braucht man das Quantil.');return no('Noch nicht. P(X ≤ t) = 0,95.')},
  hints:['„Von 95 % nicht überschritten“: P(X ≤ t) = 0,95.','GeoGebra: InversNormal(0.9, 0.15, 0.95).'],sol:'t ≈ 1,15 s',expl:'Gesucht ist das 95-%-Quantil: 0,9 + 1,645 · 0,15 ≈ 1,15 s.',
  walk:()=>[{t:'Mit GeoGebra',html:'<h3>CAS-Fenster</h3>'+CASBTN,fig:casStep([['InversNormal(0.9, 0.15, 0.95)','1.1467']],['InversNormal liefert die Stelle zu einer Fläche links.'])}]},
-{id:'28b1',label:'b1',type:'open',gk:'WS 3.4',rows:3,ph:'z. B. Die Glocke von Gruppe B ist …',
+{id:'28b1',label:'b1',type:'open',gk:'WS 3.4',rows:3,ph:'Vergleich in ganzen Sätzen …',
  q:'<b>b)</b> In einer zweiten Gruppe B ist die Reaktionszeit annähernd normalverteilt mit μ = 0,9 s und σ = 0,25 s.<br><br><b>1)</b> Beschreiben Sie, wie sich der Graph der Dichtefunktion von Gruppe B von dem der ersten Gruppe unterscheidet.',
  rub:{min:6,need:2,crit:[{t:'breiter',any:[/breiter|flacher\s*und\s*breiter|weiter\s*gestreut|mehr\s*gestreut|auseinander/i]},{t:'niedriger (flacher)',any:[/niedriger|flacher|tiefer|kleiner\w*\s*(hoch|maximum|gipfel)|weniger\s*hoch/i]}],
   flags:[{re:/verschoben|nach\s*rechts|nach\s*links/i,msg:'μ ist in beiden Gruppen 0,9. Der Gipfel liegt an derselben Stelle.'}]},
@@ -527,7 +527,7 @@ T2.push({nr:29,teil:2,own:true,title:'Smartphone-Akkus',intro:'Ein Hersteller te
  grade:a=>{const x=pct((a.v||[])[0]),y=pct((a.v||[])[1]),A=tol(x,0.8849,0.0015),B=tol(y,0.8413,0.0015);if(A&&B)return ok('Richtig: A ≈ 0,885, B ≈ 0,841.');if(A)return half('Modell A stimmt. Bei B: 21 = μ<sub>B</sub> – σ<sub>B</sub>, rechts davon rund 84 %.');if(B)return half('Modell B stimmt. Bei A: 1 – Normal(24, 2.5, 21).');return no('Noch nicht. Jeweils die Fläche rechts von 21.')},
  hints:['„Mindestens 21“: Fläche rechts von 21.','Modell B: 21 = 22 – 1 = μ – σ.'],sol:'Modell A: ≈ 0,885, Modell B: ≈ 0,841',expl:'Bei A liegt 21 1,2σ unter μ, rechts davon 88,5 %. Bei B liegt 21 genau σ unter μ, rechts davon 84,1 %.',
  walk:()=>[{t:'Mit GeoGebra',html:'<h3>CAS-Fenster</h3>'+CASBTN,fig:casStep([['1 - Normal(24, 2.5, 21)','0.8849'],['1 - Normal(22, 1, 21)','0.8413']],['Gleiche Grenze, zwei Glocken.'])}]},
-{id:'29b2',label:'b2',type:'open',gk:'WS 3.4',rows:3,ph:'z. B. Bei Modell B ist σ …',
+{id:'29b2',label:'b2',type:'open',gk:'WS 3.4',rows:3,ph:'Begründung …',
  q:'Bei Modell A beträgt die Wahrscheinlichkeit für eine Laufzeit von mindestens 26 h rund 21 %, bei Modell B nur rund 0,003 %.<br><br><b>2)</b> Begründen Sie anhand der Parameter, warum dieser Unterschied so groß ist.',
  rub:{min:8,need:2,crit:[{t:'σ von B ist klein: Laufzeiten liegen eng um 22',any:[/(σ|sigma|standardabweichung|streuung)[^.]{0,40}(klein|gering|niedrig|nur\s*1)|(eng|knapp|nahe)\s*(um|bei|an)\s*(22|μ|dem\s*erwartungswert)|streut\s*(kaum|wenig)/i]},{t:'26 liegt bei B weit vom Erwartungswert weg (4σ), bei A nahe (0,8σ)',any:[/4\s*(σ|sigma|standardabweichung)|vier\s*standardabweichung|(26|4\s*h)[^.]{0,60}(weit|entfernt|über)|μ\s*von\s*b[^.]{0,30}(kleiner|niedriger|22)|erwartungswert[^.]{0,40}(kleiner|niedriger|22)/i]}],
   flags:[{re:/zufall|messfehler/i,msg:'Der Unterschied folgt aus μ und σ, nicht aus Zufall.'}]},

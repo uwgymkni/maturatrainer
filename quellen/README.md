@@ -28,3 +28,10 @@ Gebraucht werden Python 3, Node mit `esbuild` und `three` (siehe `v3/package.jso
 - Die amtlichen Angaben und Lösungen liegen im Hauptordner unter `pdf/`.
 - KaTeX und die Schriften liegen unter `vendor/`.
 - Die Karte braucht Daten von Natural Earth und GeoNames. Das Ergebnis (`v3/boden.jpg`, `v3/hoehe.png`, `v3/lichter.js`) liegt im Hauptordner, neu erzeugt werden muss es nur bei einer anderen Karte.
+
+## Seit 28.12.2026
+
+- `probematura.html` wird nur noch im Hauptordner gepflegt. Die Fassung unter `mt/site/` ist älter und dient nur dem Bau von Version 2.
+- Beispiele in Eingabefeldern (`ph:`) nennen nie die Lösung und nie die Hälfte davon: fremde Zahlen oder „mit a und b“. Rückmeldungen („Noch nicht. …“) nennen den Denkfehler, nicht das Ergebnis.
+- `extras.js` vergrößert Diagramme, bis ihre Schrift 12 px erreicht, ohne dass Beschriftungen aufeinander liegen. Neue Zeichnungen brauchen dafür nur ein `viewBox`. Mit der Klasse `nogross` bleibt eine Zeichnung, wie sie ist.
+- „Stand sichern“ benutzt `/lern.js` aus dem Repo `uwgymkni.github.io`. Alte Codes (`MT0.`, `MT1.`) werden dort weiter gelesen.

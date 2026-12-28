@@ -66,7 +66,7 @@ function teich(fig,ctl){let t=3;const r=x=>50-10*x,W=x=>200+50*x-5*x*x;
   ctl.querySelector('input').oninput=e=>{t=+e.target.value;draw()};draw();GKUTIL.play(fig,ctl,(Q,done)=>{const clk=q=>{const e=ctl.querySelector(q);if(e)e.click()};const inp=(q,v)=>{const e=ctl.querySelector(q);if(e){e.value=v;e.dispatchEvent(new Event('input'))}};const steps=(arr,ms,end)=>{let i=0;const nx=()=>{if(i>=arr.length){end();return}arr[i++]();Q.wait(ms,nx)};nx()};const sweep=(q,a,b,ms,st,end)=>Q.tween(ms,k=>{let v=a+(b-a)*k;if(st)v=Math.round(v/st)*st;inp(q,+v.toFixed(3))},end);sweep('input[type=range]',0,8,4000,0.1,()=>Q.wait(600,()=>sweep('input[type=range]',8,3,1200,0.1,done)));})}
 
 /* ---------- Checks ---------- */
-function f1(str){if(!String(str||'').trim())return [0,'Noch kein Term eingetragen.'];const g=ev(str,['b']);if(!g)return [0,'Den Term kann ich nicht lesen. Beispiel: b + 4'];
+function f1(str){if(!String(str||'').trim())return [0,'Noch kein Term eingetragen.'];const g=ev(str,['b']);if(!g)return [0,'Den Term kann ich nicht lesen. Verwenden Sie b.'];
   const ok=[1,3,-2].every(b=>Math.abs(g({b})-(b+4))<1e-9);if(ok)return [1,'Richtig: F(1) = b + 4.'];
   if([1,3,-2].every(b=>Math.abs(g({b})-(b-4))<1e-9))return [0,'Vorzeichen: F(5) − F(1) = −4, also F(1) = F(5) + 4.'];return [0,'Noch nicht. Hauptsatz: ∫₁⁵ f = F(5) − F(1).']}
 const rub={teich:{min:6,need:4,crit:[

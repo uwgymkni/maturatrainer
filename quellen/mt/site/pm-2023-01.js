@@ -24,7 +24,7 @@ const PI=Math.PI;
 const I=(a,b)=>'∫<sub>'+a+'</sub><sup>'+b+'</sup> f(x) dx';
 
 /* 1 */
-T1.push({nr:1,title:'Summe und Produkt zweier Zahlen',items:[{id:'A1',type:'open',gk:'AG 1.1',rows:3,ph:'z. B. Wenn a und b negativ sind, dann …',
+T1.push({nr:1,title:'Summe und Produkt zweier Zahlen',items:[{id:'A1',type:'open',gk:'AG 1.1',rows:3,ph:'Begründung …',
  q:'Für zwei Zahlen a und b mit a, b ∈ ℝ gilt: a + b = a · b<br><br><b>Aufgabenstellung:</b><br>Begründen Sie allgemein, warum es unter dieser Voraussetzung nicht möglich ist, dass sowohl a als auch b negativ sind.',
  rub:{min:20,need:2,crit:[{t:'Summe zweier negativer Zahlen ist negativ',any:[/summe[^.]{0,60}negativ|negativ[^.]{0,30}(addiert|plus|summe)[^.]{0,30}negativ|a\s*\+\s*b\s*<\s*0/i]},{t:'Produkt zweier negativer Zahlen ist positiv',any:[/produkt[^.]{0,60}positiv|(minus\s*mal\s*minus|negativ\w*\s*mal\s*negativ)[^.]{0,30}(plus|positiv)|a\s*[·*]\s*b\s*>\s*0/i]}],
   flags:[{re:/beispiel|z\.\s*b\.|-\s*2\s*\+\s*\(?-/i,msg:'Ein Zahlenbeispiel reicht nicht: „allgemein begründen“ verlangt eine Begründung für alle negativen Zahlen.'}]},
@@ -34,8 +34,8 @@ T1.push({nr:1,title:'Summe und Produkt zweier Zahlen',items:[{id:'A1',type:'open
 /* 2 */
 T1.push({nr:2,title:'Reines Wasser',items:[{id:'A2',type:'input',gk:'AG 2.1',
  q:'Reines Wasser besteht ausschließlich aus Wassermolekülen. Modellhaft wird angenommen, dass ein Wassermolekül eine Masse von 3 · 10<sup>–23</sup> g hat.<br><br><b>Aufgabenstellung:</b><br>Berechnen Sie die Anzahl der Wassermoleküle in 3 kg reinem Wasser.',
- fields:[IN('Anzahl:','Moleküle',140,'Anzahl',{text:1,ph:'z. B. 10^…'})],
- grade:a=>{const v=vF(String((a.v||[])[0]||'').replace(/x\s*10|×\s*10/g,'*10'));if(!isFinite(v))return no('Die Zahl kann ich nicht lesen. Schreiben Sie etwa 10^26.');const r=Math.log10(Math.abs(v));if(Math.abs(r-26)<0.01)return ok('Richtig: 3 000 g : (3 · 10⁻²³ g) = 10²⁶.');if(Math.abs(r-23)<0.01)return no('3 kg sind 3 000 g, nicht 3 g.');if(Math.abs(r+20)<0.01||Math.abs(r+26)<0.01)return no('Umgekehrt dividiert: Gesamtmasse durch Masse eines Moleküls.');return no('Noch nicht. 3 kg = 3 · 10³ g, dann durch 3 · 10⁻²³ g teilen.')},
+ fields:[IN('Anzahl:','Moleküle',140,'Anzahl',{text:1,ph:'z. B. 4,2·10^8'})],
+ grade:a=>{const v=vF(String((a.v||[])[0]||'').replace(/x\s*10|×\s*10/g,'*10'));if(!isFinite(v))return no('Die Zahl kann ich nicht lesen. Hoch schreiben Sie mit ^, zum Beispiel 4,2·10^8.');const r=Math.log10(Math.abs(v));if(Math.abs(r-26)<0.01)return ok('Richtig: 3 000 g : (3 · 10⁻²³ g) = 10²⁶.');if(Math.abs(r-23)<0.01)return no('3 kg sind 3 000 g, nicht 3 g.');if(Math.abs(r+20)<0.01||Math.abs(r+26)<0.01)return no('Umgekehrt dividiert: Gesamtmasse durch Masse eines Moleküls.');return no('Noch nicht. 3 kg = 3 · 10³ g, dann durch 3 · 10⁻²³ g teilen.')},
  hints:['3 kg = 3 · 10<sup>3</sup> g.','Anzahl = Gesamtmasse : Masse eines Moleküls.'],sol:fr('3 · 10<sup>3</sup>','3 · 10<sup>–23</sup>')+' = 10<sup>26</sup>',
  expl:'In Gramm umrechnen: 3 kg = 3 · 10³ g. Durch die Masse eines Moleküls teilen: Die 3 kürzt sich, und 10³ : 10⁻²³ = 10²⁶.'}]});
 
@@ -43,7 +43,7 @@ T1.push({nr:2,title:'Reines Wasser',items:[{id:'A2',type:'input',gk:'AG 2.1',
 T1.push({nr:3,title:'Vermietung',items:[{id:'A3',type:'input',gk:'AG 3.1',
  q:'Alexander vermietet vier Wohnungen.<br>In der nachstehenden Tabelle sind die Bruttomieten und die Betriebskosten für ein bestimmtes Jahr angegeben.<table class="tbl"><tr><th></th><th>Bruttomiete (in €)</th><th>Betriebskosten (in €)</th></tr><tr><th>Wohnung 1</th><td>4 800</td><td>1 200</td></tr><tr><th>Wohnung 2</th><td>5 500</td><td>1 400</td></tr><tr><th>Wohnung 3</th><td>6 000</td><td>1 800</td></tr><tr><th>Wohnung 4</th><td>7 000</td><td>1 900</td></tr></table>Die Spalten der Tabelle können als Vektoren angeschrieben werden. Dabei gibt der Vektor B die jeweiligen Bruttomieten und der Vektor K die jeweiligen Betriebskosten an.<br>Die Bruttomieten sind die Summe aus Nettomieten und Betriebskosten. Der Gewinn (nach Abzug der Steuern) beträgt 60 % der Nettomieten.<br><br><b>Aufgabenstellung:</b><br>Berechnen Sie den Vektor G, dessen Komponenten Alexanders Gewinne aus der Vermietung der vier Wohnungen sind.',
  fields:[IN('<span class="b6">G = (</span>','',66,'G1'),IN('<span class="b6">|</span>','',66,'G2'),IN('<span class="b6">|</span>','',66,'G3'),IN('<span class="b6">|</span>','<span class="b6">)</span>',66,'G4')],
- grade:a=>{const v=(a.v||[]).map(nP),R=[2160,2460,2520,3060];if(v.length<4||v.some(isNaN))return no('Bitte alle vier Komponenten eintragen.');if(v.every((x,i)=>Math.abs(x-R[i])<0.01))return ok('Richtig: G = 0,6 · (B – K).');if(v.every((x,i)=>Math.abs(x-R[i]/0.6)<0.01))return no('Das sind die Nettomieten. Der Gewinn ist 60 % davon.');if(v.every((x,i)=>Math.abs(x-[2880,3300,3600,4200][i])<0.01))return no('60 % der Bruttomiete. Zuerst die Betriebskosten abziehen.');return no('Noch nicht. Nettomiete = B – K, Gewinn = 0,6 · (B – K).')},
+ grade:a=>{const v=(a.v||[]).map(nP),R=[2160,2460,2520,3060];if(v.length<4||v.some(isNaN))return no('Bitte alle vier Komponenten eintragen.');if(v.every((x,i)=>Math.abs(x-R[i])<0.01))return ok('Richtig: G = 0,6 · (B – K).');if(v.every((x,i)=>Math.abs(x-R[i]/0.6)<0.01))return no('Das sind die Nettomieten. Der Gewinn ist 60 % davon.');if(v.every((x,i)=>Math.abs(x-[2880,3300,3600,4200][i])<0.01))return no('60 % der Bruttomiete. Zuerst die Betriebskosten abziehen.');return no('Noch nicht. Nettomiete = B – K, der Gewinn ist ein Anteil davon.')},
  hints:['Nettomiete = Bruttomiete – Betriebskosten.','G = 0,6 · (B – K), komponentenweise.'],sol:'G = 0,6 · (B – K) = (2 160 | 2 460 | 2 520 | 3 060)',
  expl:'B – K = (3 600 | 4 100 | 4 200 | 5 100) sind die Nettomieten. 60 % davon: (2 160 | 2 460 | 2 520 | 3 060).'}]});
 
@@ -86,7 +86,7 @@ function fig7(sol){const pl=P({W:340,H:240,x0:-2,x1:58,y0:-1.5,y1:27,l:30,r:10,t
 T1.push({nr:7,title:'Behälter',items:[{id:'A7',type:'input',gk:'FA 1.4',
  q:'Es werden zylindrische Behälter, die alle das gleiche Volumen V<sub>0</sub> haben, produziert.<br>Die Funktion h beschreibt die Höhe eines solchen Behälters in Abhängigkeit vom Inhalt G seiner Grundfläche (G in cm<sup>2</sup>, h(G) in cm). Der Graph der Funktion h ist in der nachstehenden Abbildung dargestellt.'+fig7()+'<b>Aufgabenstellung:</b><br>Berechnen Sie V<sub>0</sub>.',
  fields:[IN('<span class="b6">V<sub>0</sub> =</span>','cm³',90,'V0')],
- grade:a=>{const v=nP((a.v||[])[0]);if(Math.abs(v-500)<0.5)return ok('Richtig: V₀ = G · h(G) = 25 · 20 = 500 cm³.');if(Math.abs(v-45)<0.5)return no('Volumen eines Zylinders: Grundfläche mal Höhe, nicht plus.');return no('Noch nicht. Lesen Sie einen Gitterpunkt ab, etwa (25 | 20), und rechnen Sie G · h.')},
+ grade:a=>{const v=nP((a.v||[])[0]);if(Math.abs(v-500)<0.5)return ok('Richtig: V₀ = G · h(G) = 25 · 20 = 500 cm³.');if(Math.abs(v-45)<0.5)return no('Volumen eines Zylinders: Grundfläche mal Höhe, nicht plus.');return no('Noch nicht. Lesen Sie einen Punkt ab, der genau auf dem Gitter liegt. Was ergibt Grundfläche mal Höhe?')},
  hints:['Zylinder: V = G · h.','Der Graph geht genau durch (25 | 20).'],sol:'V<sub>0</sub> = 25 · 20 = 500 cm³',solFig(d){d.innerHTML=fig7(true)},
  expl:'Jeder Punkt des Graphen gehört zu einem Behälter mit Volumen V<sub>0</sub> = G · h(G). Ein gut ablesbarer Punkt ist (25 | 20). Auch (50 | 10) passt: 50 · 10 = 500.'}]});
 
@@ -110,7 +110,7 @@ T1.push({nr:9,title:'Fallender Ball',items:[{id:'A9',type:'input',gk:'FA 3.2',
 T1.push({nr:10,title:'Kosten eines Betriebs',items:[{id:'A10',type:'input',gk:'FA 4.3',
  q:'Die Funktion K mit K(x) = 100 · x<sup>3</sup> – 1 800 · x<sup>2</sup> + 11 200 · x + 20 000 gibt die Gesamtkosten in Euro an, die für einen Betrieb bei der Erzeugung von x (in Tonnen) eines bestimmten Produkts entstehen.<br><br><b>Aufgabenstellung:</b><br>Berechnen Sie diejenige Produktionsmenge (in Tonnen), bei der die Gesamtkosten um € 48.000 höher als die Fixkosten sind.',
  fields:[IN('<span class="b6">x =</span>','t',80,'x')],
- grade:a=>{const v=nP((a.v||[])[0]);if(Math.abs(v-12)<0.01)return ok('Richtig: K(x) = 68 000 bei x = 12 t.');if(Math.abs(v-6.6)<0.3)return no('Die Fixkosten (20 000) gehören dazu: K(x) = 20 000 + 48 000 = 68 000.');return no('Noch nicht. Fixkosten K(0) = 20 000, also K(x) = 68 000 lösen.')},
+ grade:a=>{const v=nP((a.v||[])[0]);if(Math.abs(v-12)<0.01)return ok('Richtig: K(x) = 68 000 bei x = 12 t.');if(Math.abs(v-6.6)<0.3)return no('Die Fixkosten (20 000) gehören dazu: K(x) = 20 000 + 48 000 = 68 000.');return no('Noch nicht. Die Gesamtkosten setzen sich aus Fixkosten und variablen Kosten zusammen. Fehlen die Fixkosten?')},
  hints:['Fixkosten = K(0) = 20 000.','K(x) = 68 000 mit Technologie lösen.'],sol:'K(x) = 68 000 &nbsp;⇒&nbsp; x = 12 Tonnen',
  expl:'Die Fixkosten sind K(0) = 20 000 €. Gesucht ist die Menge mit K(x) = 68 000. Technologie liefert x = 12 (die einzige reelle Lösung).'}]});
 
@@ -131,12 +131,12 @@ function fig12(){const pl=P({W:360,H:220,x0:-3.9,x1:14.6,y0:-4.4,y1:4.4,l:10,r:1
 T1.push({nr:12,title:'Graph einer Sinusfunktion',items:[{id:'A12',type:'input',gk:'FA 6.2*',pm:'[0 / ½ / 1 P.]',
  q:'Die nachstehende Abbildung zeigt den Graphen der Sinusfunktion f mit f(x) = a · sin(b · x) mit a, b ∈ ℝ<sup>+</sup>.<br>Der Graph von f verläuft durch die Punkte P<sub>1</sub> = (3π | 3) und P<sub>2</sub> = (4π | 0).'+fig12()+'<b>Aufgabenstellung:</b><br>Geben Sie a und b an.',
  fields:[IN('<span class="b6">a =</span>','',70,'a',{text:1}),IN('<span class="b6">b =</span>','',70,'b',{text:1})],
- grade:a=>{const x=vF((a.v||[])[0]),y=vF((a.v||[])[1]),A=Math.abs(x-3)<1e-6,B=Math.abs(y-1.5)<1e-6;if(A&&B)return ok('Richtig: a = 3, b = 1,5.');if(A&&(Math.abs(y-0.5)<1e-6||Math.abs(y-0.25)<1e-6))return half('a stimmt. Zählen Sie die Schwingungen: Von 0 bis 4π sind es drei, die Periode ist 4π/3.');if(A)return half('a stimmt. Periode ablesen und b = 2π : Periode rechnen.');if(B)return half('b stimmt. a ist der höchste Funktionswert, also 3.');return no('Noch nicht. a = höchster Wert, b = 2π : Periode.')},
+ grade:a=>{const x=vF((a.v||[])[0]),y=vF((a.v||[])[1]),A=Math.abs(x-3)<1e-6,B=Math.abs(y-1.5)<1e-6;if(A&&B)return ok('Richtig: a = 3, b = 1,5.');if(A&&(Math.abs(y-0.5)<1e-6||Math.abs(y-0.25)<1e-6))return half('a stimmt. Zählen Sie die Schwingungen: Von 0 bis 4π sind es drei, die Periode ist 4π/3.');if(A)return half('a stimmt. Periode ablesen und b = 2π : Periode rechnen.');if(B)return half('b stimmt. a ist der höchste Funktionswert.');return no('Noch nicht. a = höchster Wert, b = 2π : Periode.')},
  hints:['Der Graph erreicht höchstens 3.','Von 0 bis 4π laufen genau drei Schwingungen ab. Periode = 4π : 3.'],sol:'a = 3, &nbsp; b = 1,5',
  expl:'Der höchste Funktionswert ist 3, also a = 3. Zwischen 0 und 4π liegen drei volle Schwingungen, die Periode ist 4π/3. b = 2π : (4π/3) = 1,5. Probe: f(3π) = 3 · sin(4,5π) = 3 und f(4π) = 3 · sin(6π) = 0.'}]});
 
 /* 13 */
-T1.push({nr:13,title:'Bevölkerungsentwicklung',items:[{id:'A13',type:'open',gk:'AN 1.1',rows:2,ph:'z. B. Die Bevölkerungszahl …',
+T1.push({nr:13,title:'Bevölkerungsentwicklung',items:[{id:'A13',type:'open',gk:'AN 1.1',rows:2,ph:'Ein ganzer Satz …',
  q:'In einem bestimmten Land hat die Bevölkerungszahl seit 1960 stark zugenommen.<br>Mit B(t) wird die Bevölkerungszahl dieses Landes im Jahr t bezeichnet.<br><br><b>Aufgabenstellung:</b><br>Interpretieren Sie <span class="formula" style="display:inline-block">'+fr('B(2017) – B(1960)','B(1960)')+' = 3,23</span> im gegebenen Sachzusammenhang.',
  rub:{min:15,need:2,crit:[{t:'Zunahme um 323 % (relative Änderung)',any:[/(um|zunahme\s*von|zuwachs\s*von|wachstum\s*von)\s*323\s*%/i,/323\s*%[^.]{0,40}(zugenommen|gestiegen|gewachsen|mehr|zunahme|höher)/i,/relative\s*(änderung|zunahme)[^.]{0,40}3[,.]23/i]},{t:'von 1960 bis 2017',any:[/1960[^.]{0,30}2017|2017[^.]{0,30}1960/]}],
   flags:[{re:/auf\s*323\s*%|3[,.]23-?fache/i,msg:'Achtung: Die Bevölkerung ist um 323 % gestiegen, also auf 423 % bzw. das 4,23-Fache.'},{re:/(pro|je)\s*jahr/i,msg:'Es ist die Änderung über den ganzen Zeitraum, nicht pro Jahr.'}]},
@@ -195,12 +195,12 @@ T1.push({nr:18,title:'Bestimmte Integrale',items:[{id:'A18',type:'zuord',gk:'AN 
 T1.push({nr:19,title:'Kursbesuche',items:[{id:'A19',type:'input',gk:'WS 1.3',
  q:'Im Zeitraum von 2015 bis 2020 wurde an einer Bildungseinrichtung jedes Jahr ein bestimmter Kurs angeboten. Die nachstehende Tabelle zeigt für jedes Jahr in diesem Zeitraum die Anzahl der Kursbesucher/innen. Die Anzahl der Kursbesucher/innen im Jahr 2016 wird mit x bezeichnet.<table class="tbl"><tr><th>Jahr</th><th>Anzahl der Kursbesucher/innen</th></tr><tr><td>2015</td><td>12</td></tr><tr><td>2016</td><td>x</td></tr><tr><td>2017</td><td>11</td></tr><tr><td>2018</td><td>12</td></tr><tr><td>2019</td><td>12</td></tr><tr><td>2020</td><td>15</td></tr></table>Das arithmetische Mittel der Anzahl der Kursbesucher/innen im Zeitraum von 2015 bis 2020 beträgt 12.<br><br><b>Aufgabenstellung:</b><br>Berechnen Sie x.',
  fields:[IN('<span class="b6">x =</span>','',70,'x')],
- grade:a=>{const v=nP((a.v||[])[0]);if(v===10)return ok('Richtig: 6 · 12 = 72, 72 – 62 = 10.');if(v===12)return no('Dann wäre die Summe 74, das Mittel also über 12.');if(Math.abs(v-12.4)<0.01)return no('Es sind 6 Jahre, nicht 5.');return no('Noch nicht. Summe aller 6 Werte = 6 · 12 = 72.')},
+ grade:a=>{const v=nP((a.v||[])[0]);if(v===10)return ok('Richtig: 6 · 12 = 72, 72 – 62 = 10.');if(v===12)return no('Dann wäre die Summe 74, das Mittel also über 12.');if(Math.abs(v-12.4)<0.01)return no('Es sind 6 Jahre, nicht 5.');return no('Noch nicht. Aus dem Mittel und der Zahl der Jahre folgt die Summe aller Werte.')},
  hints:['Summe = 6 · 12 = 72.','Die bekannten Werte ergeben 62.'],sol:'x = 72 – 62 = 10',
  expl:'Mittel 12 bei 6 Jahren heißt: zusammen 72 Personen. Ohne 2016 sind es 12 + 11 + 12 + 12 + 15 = 62. Also x = 10.'}]});
 
 /* 20 */
-T1.push({nr:20,title:'Erfolg und Misserfolg',items:[{id:'A20',type:'open',gk:'WS 2.1',rows:2,ph:'z. B. E = „…“',
+T1.push({nr:20,title:'Erfolg und Misserfolg',items:[{id:'A20',type:'open',gk:'WS 2.1',rows:2,ph:'Ereignis in Worten …',
  q:'Ein bestimmtes Zufallsexperiment besteht aus n unabhängigen Durchführungen eines Versuchs (n ∈ ℕ\\{0}). Bei jedem Versuch tritt „Erfolg“ mit der Wahrscheinlichkeit p ein, ansonsten „Misserfolg“.<br><br><b>Aufgabenstellung:</b><br>Beschreiben Sie ein mögliches Ereignis E bei diesem Zufallsexperiment, das mit der Wahrscheinlichkeit 1 – (1 – p)<sup>n</sup> eintritt.',
  rub:{min:8,need:1,crit:[{t:'mindestens einmal Erfolg',any:[/mindestens\s*(1|ein)\w*[^.]{0,20}erfolg/i,/nicht\s*(jedes\s*mal|immer|nur)\s*(ein\s*)?misserfolg|nicht\s*n-?mal\s*misserfolg/i,/wenigstens\s*(1|ein)\w*\s*erfolg/i]}],
   flags:[{re:/genau\s*(1|ein)\w*\s*(mal\s*)?erfolg/i,msg:'„Genau einmal“ wäre n · p · (1 – p)ⁿ⁻¹.'},{re:/höchstens/i,msg:'1 – (1 – p)ⁿ ist das Gegenereignis von „nur Misserfolge“, also „mindestens einmal Erfolg“.'}]},
@@ -320,7 +320,7 @@ T2.push({nr:26,teil:2,title:'Schwimmkurs',intro:'',items:[
  grade:a=>{const b=a.b;if(!b)return no('Noch kein Boxplot.');if(b.every((v,i)=>v===BP26[i]))return ok('Richtig: 1,5 | 2 | 3 | 4 | 7.');const w=LB26.filter((l,i)=>b[i]!==BP26[i]);return no('Noch nicht richtig: '+w.join(', ')+'. Tipp: q₁ = q₃ – 2, Maximum = Minimum + 5,5.')},
  hints:['q₁ = q₃ – Interquartilsabstand = 4 – 2.','Maximum = Minimum + Spannweite = 1,5 + 5,5.'],sol:'Minimum 1,5 | q₁ 2 | Median 3 | q₃ 4 | Maximum 7',solFig(d){d.innerHTML=fig26(null,true)},expl:'Zwei Werte muss man ausrechnen: q₁ = 4 – 2 = 2 und das Maximum 1,5 + 5,5 = 7. Die Box reicht von 2 bis 4, der Strich in der Box liegt bei 3.',
  walk:()=>[{t:'Händisch',html:'<h3>Fehlende Kennzahlen</h3>'+HANDBTNS,fig:handStep([['q₁ = 4 – 2 = 2','Interquartilsabstand'],['Maximum = 1,5 + 5,5 = 7','Spannweite'],['Boxplot: 1,5 | 2 | 3 | 4 | 7','']])}]},
-{id:'26a2',label:'a2',type:'open',gk:'WS 1.3*',rows:3,ph:'z. B. Bei 17 Werten ist der Median …',
+{id:'26a2',label:'a2',type:'open',gk:'WS 1.3*',rows:3,ph:'Begründung …',
  q:'Bei einem anderen Kinder-Schwimmkurs wurden die geschwommenen Distanzen für 17 Kinder notiert.<br>Der Median dieser geschwommenen Distanzen beträgt 12 m.<br>Jemand behauptet, dass 10 Kinder eine Distanz von weniger als 12 m geschwommen sind.<br><br><b>2)</b> Begründen Sie, warum diese Behauptung nicht richtig ist.',
  rub:{min:20,need:2,crit:[{t:'Median = 9. Wert bzw. mindestens 9 Kinder mit mindestens 12 m',any:[/9\.?\s*(wert|kind|stelle|platz)|mindestens\s*9|neunte/i]},{t:'also höchstens 8 Kinder unter 12 m',any:[/höchstens\s*8|maximal\s*8|nur\s*8|8\s*kinder/i]}],
   flags:[{re:/genau\s*8/i,msg:'Es können auch weniger als 8 sein, wenn mehrere Kinder genau 12 m geschwommen sind: „höchstens 8“.'}]},
@@ -343,13 +343,13 @@ T2.push({nr:26,teil:2,title:'Schwimmkurs',intro:'',items:[
 T2.push({nr:27,teil:2,title:'Spezielle Polynomfunktionen vierten Grades',intro:'Gegeben ist eine Polynomfunktion f mit f(x) = a · x<sup>4</sup> + b · x<sup>2</sup> + c mit a, b, c ∈ ℝ\\{0}.',items:[
 {id:'27a1',label:'a1',type:'input',gk:'AN 3.3*',
  q:'<b>1)</b> Stellen Sie unter Verwendung von a und b eine Gleichung zur Berechnung der Wendestellen von f auf.',
- fields:[IN('Gleichung:','',240,'Gleichung',{text:1,ph:'z. B. … = 0'})],
+ fields:[IN('Gleichung:','',240,'Gleichung',{text:1,ph:'mit a, b und x'})],
  grade:a=>{const f=EQ((a.v||[])[0],['a','b','x']);if(!f)return no('Ich brauche eine Gleichung mit einem Gleichheitszeichen, mit a, b und x.');const P=[[1,-6],[2,-3],[-1,3],[0.5,-6]];let good=true;
    P.forEach(([A,B])=>{const x0=Math.sqrt(-B/(6*A)),v0=f({a:A,b:B,x:x0}),v1=f({a:A,b:B,x:-x0}),w=f({a:A,b:B,x:x0+0.7}),w2=f({a:A,b:B,x:0.3*x0});if(!(Math.abs(v0)<1e-6&&Math.abs(v1)<1e-6&&Math.abs(w)>1e-4&&Math.abs(w2)>1e-4))good=false});
    if(good)return ok('Richtig: f″(x) = 12ax² + 2b = 0.');const P2=[[1,-6],[2,-3]].every(([A,B])=>{const x1=Math.sqrt(-B/(2*A));return Math.abs(f({a:A,b:B,x:x1}))<1e-6});if(P2)return no('Das ist f′(x) = 0, also die Extremstellen. Wendestellen: f″(x) = 0.');return no('Noch nicht. Zweimal ableiten und f″(x) = 0 setzen.')},
  hints:['f′(x) = 4ax³ + 2bx.','f″(x) = 12ax² + 2b = 0.'],sol:'12 · a · x<sup>2</sup> + 2 · b = 0',expl:'Wendestellen sind Nullstellen von f″ (mit Vorzeichenwechsel). f″(x) = 12ax² + 2b. Die Konstante c fällt beim Ableiten weg.',
  walk:()=>[{t:'Händisch',html:'<h3>Zweimal ableiten</h3>'+HANDBTNS,fig:handStep([['f′(x) = 4ax<sup>3</sup> + 2bx',''],['f″(x) = 12ax<sup>2</sup> + 2b',''],['12ax<sup>2</sup> + 2b = 0','Wendestellen']])}]},
-{id:'27b1',label:'b1',type:'open',gk:'AN 3.3*',rows:4,ph:'f′(x) = … , f′(0) = … , f″(x) = … , f″(0) = …',
+{id:'27b1',label:'b1',type:'open',gk:'AN 3.3*',rows:4,ph:'Rechnung und Schluss …',
  q:'<b>1)</b> Weisen Sie rechnerisch mithilfe der 1. und 2. Ableitung von f nach, dass auf der senkrechten Achse ein Extrempunkt P des Graphen von f liegt.',
  rub:{min:15,need:2,crit:[{t:'f′(0) = 0',any:[/f\s*['′]\s*\(\s*0\s*\)\s*=\s*0/i]},{t:'f″(0) = 2b ≠ 0',any:[/f\s*(″|''|"|′′)\s*\(\s*0\s*\)\s*=\s*2\s*[·*]?\s*b/i,/2\s*[·*]?\s*b\s*(≠|!=|ungleich)\s*0/i]}],
   flags:[{re:/f\s*\(\s*0\s*\)\s*=\s*c/i,msg:'f(0) = c gibt nur die Höhe des Punktes. Für den Nachweis brauchen Sie f′(0) und f″(0).'}]},
@@ -362,7 +362,7 @@ T2.push({nr:27,teil:2,title:'Spezielle Polynomfunktionen vierten Grades',intro:'
  walk:()=>[{t:'Vorzeichen',html:'<h3>Krümmung bei 0</h3>'+HANDBTNS,fig:handStep([['f″(0) = 2b',''],['Hochpunkt ⇔ f″(0) &lt; 0 ⇔ b &lt; 0','']])}]},
 {id:'27c1',label:'c1',type:'input',gk:'FA 4.3*',
  q:'Gegeben ist eine Polynomfunktion g mit g(x) = d · (x + e)<sup>2</sup> · (x – e)<sup>2</sup> mit d ≠ 0 und e ∈ ℝ.<br>Der Graph von g verläuft durch den Punkt N = (2 | 0).<br><br><b>1)</b> Ermitteln Sie unter diesen Voraussetzungen alle möglichen Werte von e.',
- fields:[IN('<span class="b6">e =</span>','',160,'Werte von e',{text:1,ph:'z. B. … oder …'})],
+ fields:[IN('<span class="b6">e =</span>','',160,'Werte von e',{text:1,ph:'alle Werte'})],
  grade:a=>{const s=String((a.v||[])[0]||'').replace(/±\s*(\d)/,'$1 -$1').replace(/[–−]/g,'-');const ns=(s.match(/-?\d+(?:[.,]\d+)?/g)||[]).map(x=>+x.replace(',','.'));const S=new Set(ns);if(S.has(2)&&S.has(-2)&&S.size===2)return ok('Richtig: e = –2 oder e = 2.');if(S.has(2)&&S.size===1)return no('Es gibt noch einen Wert: Auch e = –2 macht g(2) = 0.');if(S.has(-2)&&S.size===1)return no('Auch e = 2 macht g(2) = 0.');return no('Noch nicht. Setzen Sie N ein: d · (2 + e)² · (2 – e)² = 0.')},
  hints:['g(2) = 0: d · (2 + e)<sup>2</sup> · (2 – e)<sup>2</sup> = 0.','d ≠ 0, also muss einer der Faktoren null sein.'],sol:'e = –2 oder e = 2',expl:'Ein Produkt ist null, wenn ein Faktor null ist. d ≠ 0, also 2 + e = 0 oder 2 – e = 0. Beide Werte liefern denselben Graphen, weil e nur im Quadrat vorkommt.',
  walk:()=>[{t:'Händisch',html:'<h3>Produkt null</h3>'+HANDBTNS,fig:handStep([['g(2) = d · (2 + e)<sup>2</sup> · (2 – e)<sup>2</sup> = 0',''],['2 + e = 0 oder 2 – e = 0','d ≠ 0'],['e = –2 oder e = 2','']])}]}

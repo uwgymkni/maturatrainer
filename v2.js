@@ -30,16 +30,24 @@ const wt=x=>NEU[x.gk]||x.n||0;
 const cover=d=>{const A=all().filter(x=>x.g!==T2),S=A.reduce((s,x)=>s+wt(x),0),k=(d&&d.gk)||{};return S?A.reduce((s,x)=>s+(k[x.gk]?wt(x):0),0)*24/S:0};
 /* Reihenfolge, in der offene Stationen drankommen: Kernroute, Teil 2, dann der Rest nach Häufigkeit */
 const queue=d=>{const k=(d&&d.gk)||{},A=all(),R=A.filter(x=>x.g!==T2&&!KERN.includes(x.gk)).sort((a,b)=>b.n-a.n);return [...KERN.map(find),...A.filter(x=>x.g===T2),...R].filter(x=>x&&!k[x.gk])};
-/* Eine nächste Station für alle Seiten: die zuletzt geöffnete, solange sie offen ist, dann eine offene Kernstation im selben Gebiet, sonst die nächste der Reihe */
+/* Eine nächste Station für alle Seiten (die Startseite aller Klassen rechnet gleich: quellen/stand.js, M): die zuletzt geöffnete, solange sie offen ist, dann eine offene Kernstation im selben Gebiet, sonst die nächste der Reihe */
 function next(d){const m=((d&&d.v2&&d.v2.last)||'').match(/^([a-z]{1,2}\d)-(\d+)$/),Q=queue(d);if(!Q.length)return null;
-  const o=x=>({g:x.g,n:x.i,s:x});if(m){const c=Q.find(x=>x.s===m[1]&&x.i===+m[2]);if(c)return o(c);const k=Q.find(x=>x.s===m[1]&&(KERN.includes(x.gk)||x.g===T2));if(k)return o(k)}return o(Q[0])}
+  const o=x=>({g:x.g,n:x.i,s:x});if(m){const c=Q.find(x=>x.s===m[1]&&x.i===+m[2]);if(c)return o(c);const k=Q.find(x=>x.s===m[1]&&KERN.includes(x.gk));if(k)return o(k)}return o(Q[0])}
 /* Wiederholen auf einer Leiter: Falsches (oder nur mit Lösung Geschafftes) kommt nach 2 Tagen wieder, richtig gelöst nach 7, dann nach 21 Tagen, dann ist es erledigt.
    Ein Eintrag hat s (Stufe) und d (fällig ab). Geschaffte Stationen (data.gz) kommen nach 7 und 21 Tagen mit einer neuen Aufgabe. */
-const TAG=864e5,STUFE=[2,7,21];
+const TAG=864e5,STUFE=[2,7,21],AMTAG=6,tagNr=t=>Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/TAG);
 const rep={TAG,
   an:a=>!a?null:a.d!=null?{s:a.s||0,d:a.d}:a.p==null||a.p<1||(a.h||0)>=3?{s:0,d:(a.t||0)+2*TAG}:null,
   weiter(a,gut,now){now=now||Date.now();if(!gut)return {s:0,d:now+2*TAG};const x=rep.an(a);if(!x)return {};if(now<x.d)return x;return x.s>=2?{}:{s:x.s+1,d:now+STUFE[x.s+1]*TAG}},
-  start(d,gk){d.gz=d.gz||{};if(!d.gz[gk])d.gz[gk]={s:0,d:Date.now()+7*TAG}},
+  start(d,gk){d.gz=d.gz||{};if(d.gz[gk])return;let t=Date.now()+7*TAG;const v=rep.voll(d);while((v[tagNr(t)]||0)>=AMTAG)t+=TAG;d.gz[gk]={s:0,d:t}},
+  /* Alles, was wiederkommt, als Gruppen: eine Teil-2-Aufgabe mit mehreren Teilaufgaben zählt einmal */
+  liste(d){const E={},add=(art,k,x,g)=>{(E[g]=E[g]||[]).push({art,k,d:x.d,s:x.s})},r=(d.ue||{}).res||{};
+    Object.keys(r).forEach(k=>{const x=rep.an(r[k]);if(x)add('res',k,x,'r'+k.replace(/(:2[5-8]).*$/,'$1'))});Object.keys(d.wv||{}).forEach(k=>{const x=rep.an(d.wv[k]);if(x)add('wv',k,x,'w'+k)});
+    Object.keys(d.gz||{}).forEach(k=>{const x=d.gz[k];if(x.d!=null&&(find(k)||{}).p)add('gz',k,x,'g'+k)});return Object.values(E)},
+  voll(d){const v={};rep.liste(d).forEach(L=>{const t=tagNr(Math.min(...L.map(x=>x.d)));v[t]=(v[t]||0)+1});return v},
+  /* Höchstens AMTAG Wiederholungen am Tag: Zuerst kommt, was falsch war, der Rest rückt auf die nächsten Tage. true, wenn sich etwas verschoben hat */
+  verteile(d,now){now=now||Date.now();const h=tagNr(now),F=rep.liste(d).filter(L=>L.some(x=>x.d<=now)).map(L=>({L,g:L[0].art==='gz'?1:0,d:Math.min(...L.map(x=>x.d))})).sort((a,b)=>a.g-b.g||a.d-b.d),v=rep.voll(d);
+    F.slice(AMTAG).forEach(({L})=>{let t=1;while((v[h+t]||0)>=AMTAG)t++;v[h+t]=(v[h+t]||0)+1;L.filter(x=>x.d<=now).forEach(x=>{const o=x.art==='res'?d.ue.res:d[x.art];o[x.k]=Object.assign({},o[x.k],{s:x.s||0,d:now+t*TAG})})});return F.length>AMTAG},
   zug(d,gk,gut){const z=(d.gz||{})[gk],now=Date.now();if(!z||z.d==null)return;if(!gut)d.gz[gk]={s:0,d:now+7*TAG};else if(now>=z.d)d.gz[gk]=z.s?{s:2}:{s:1,d:now+21*TAG}},
   faellig(d,now){now=now||Date.now();const f=o=>Object.keys(o||{}).filter(k=>{const x=rep.an(o[k]);return x&&x.d<=now});
     return {res:f((d.ue||{}).res),wv:f(d.wv),gz:Object.keys(d.gz||{}).filter(k=>d.gz[k].d!=null&&d.gz[k].d<=now&&(find(k)||{}).p)}}};

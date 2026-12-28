@@ -76,7 +76,7 @@ function prop(fig,ctl){let x=1,mode='dir';const o={x0:0,x1:8,y0:0,y1:9,l:24,t:12
   ctl.querySelector('[data-r]').oninput=e=>{x=+e.target.value;ctl.querySelector('[data-rv="x"]').textContent=ns(x);draw()};draw();GKUTIL.play(fig,ctl,(Q,done)=>{const clk=q=>{const e=ctl.querySelector(q);if(e)e.click()};const inp=(q,v)=>{const e=ctl.querySelector(q);if(e){e.value=v;e.dispatchEvent(new Event('input'))}};const steps=(arr,ms,end)=>{let i=0;const nx=()=>{if(i>=arr.length){end();return}arr[i++]();Q.wait(ms,nx)};nx()};const sweep=(q,a,b,ms,st,end)=>Q.tween(ms,k=>{let v=a+(b-a)*k;if(st)v=Math.round(v/st)*st;inp(q,+v.toFixed(3))},end);clk('[data-m="dir"]');sweep('[data-r="x"]',0.5,4,1800,0.5,()=>{clk('[data-m="ind"]');sweep('[data-r="x"]',0.5,4,1800,0.5,()=>{clk('[data-m="dir"]');inp('[data-r="x"]',1);done()})});})}
 
 /* ---------------------------------------------------------------- Term-Check Mai 2025 A8 */
-function mai8(str){const raw=String(str||'');if(!raw.trim())return [0,'Noch kein Term eingetragen.'];const f=GKUTIL.ev(raw,['x']);if(!f)return [0,'Den Term kann ich nicht lesen. Beispiel: -3x - 12'];
+function mai8(str){const raw=String(str||'');if(!raw.trim())return [0,'Noch kein Term eingetragen.'];const f=GKUTIL.ev(raw,['x']);if(!f)return [0,'Den Term kann ich nicht lesen. So geht es zum Beispiel: 5x + 9'];
   const v=[f({x:0}),f({x:1}),f({x:-4})];if(Math.abs(v[0]+12)<1e-9&&Math.abs(v[1]+15)<1e-9)return [1,'Richtig: f(x) = −3x − 12.'];
   if(Math.abs(v[1]-v[0]+6)<1e-9)return [0,'Die Steigung −6 gilt für zwei Schritte. Pro Schritt ist k = −3.'];if(Math.abs(v[1]-v[0]+3)<1e-9)return [0,'k = −3 stimmt. Prüfen Sie d mit f(−4) = 0.'];return [0,'Noch nicht. k ist die Änderung pro Schritt: −6 auf zwei Schritte.']}
 
@@ -125,7 +125,7 @@ function zweip(fig,ctl){const F=[{n:'Radverleih',P:[2,11],Q:[5,20],X:7,Y:30,dy:5
   GKUTIL.play(fig,ctl,(Q,done)=>{cw(0);Q.tween(2400,q=>{k=Math.round((-1+4*q)*2)/2;draw()},()=>Q.wait(1400,()=>{bk=true;draw();Q.wait(2200,()=>{cw(0);done()})}))})}
 
 /* ---------------------------------------------------------------- Term-Check Kerze (FA 2.1) */
-function kerze(str){const f=GKUTIL.ev(str,['t','x']);if(!String(str||'').trim())return [0,'Noch keine Gleichung eingetragen.'];if(!f)return [0,'Den Term kann ich nicht lesen. Beispiel: 10 − 0,05 · t'];
+function kerze(str){const f=GKUTIL.ev(str,['t','x']);if(!String(str||'').trim())return [0,'Noch keine Gleichung eingetragen.'];if(!f)return [0,'Den Term kann ich nicht lesen. So geht es zum Beispiel: 7t + 30'];
   const v=t=>f({t,x:t}),same=g=>[0,30,120].every(t=>Math.abs(v(t)-g(t))<1e-6);if(same(t=>10-.05*t))return [1,'Richtig: 10 cm am Anfang, pro Minute 0,05 cm weniger.'];
   if(same(t=>10+.05*t))return [0,'Dann würde die Kerze länger. Sie wird kürzer, also ist die Steigung negativ.'];if(same(t=>10-6*t))return [0,'6 cm ist der Verlust in 120 Minuten. Gesucht ist der Verlust pro Minute.'];if(same(t=>10-20*t))return [0,'120 : 6 = 20 sind Minuten pro Zentimeter. Gesucht sind Zentimeter pro Minute: 6 : 120.'];if(Math.abs(v(0)-10)<1e-9)return [0,'Der Anfangswert stimmt. Wie viele Zentimeter verschwinden pro Minute?'];return [0,'Noch nicht. Probe: L(0) muss 10 sein und L(120) muss 4 sein.']}
 

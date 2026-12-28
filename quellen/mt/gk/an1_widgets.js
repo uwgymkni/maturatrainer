@@ -101,7 +101,7 @@ const rub={bad:{min:6,need:4,crit:[
 function termT(str){const raw=String(str||'');if(!raw.trim())return [0,'Noch kein Term eingetragen.'];if(/\d\s*:\s*\d\d/.test(raw))return [0,'Uhrzeiten wie 15:30 sind keine Zahlen: 15:30 Uhr ist t = 15,5. So gibt es laut Korrekturheft keinen Punkt.'];
   const ev=Tf=>{let s=raw.replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/:/g,'/').replace(/,/g,'.').replace(/\s/g,'');s=s.replace(/T\(([-\d.]+)\)/g,(m,x)=>'('+Tf(+x)+')');if(!/^[-\d.+*/()]+$/.test(s))return NaN;try{return Function('return ('+s+')')()}catch(e){return NaN}};
   const fs=[t=>0.04*t*t+0.3*t+15,t=>20+3*Math.sin(t/4)],want=fs.map(f=>(f(15.5)-f(12))/3.5),got=fs.map(ev);
-  if(got.every(isNaN))return [0,'Den Term kann ich nicht lesen. Schreiben Sie z. B. (T(15,5) − T(12)) / 3,5.'];if(got.every((g,i)=>Math.abs(g-want[i])<1e-9))return [1,'Richtig.'];
+  if(got.every(isNaN))return [0,'Den Term kann ich nicht lesen. Schreiben Sie T(…) mit einer Zahl in der Klammer.'];if(got.every((g,i)=>Math.abs(g-want[i])<1e-9))return [1,'Richtig.'];
   if(got.every((g,i)=>Math.abs(g-(fs[i](15.5)-fs[i](12)))<1e-9))return [0,'Das ist die absolute Änderung. Für die Rate noch durch 3,5 Stunden teilen.'];return [0,'Noch nicht.']}
 window.GKW=window.GKW||{};const AUF={
  bars:[

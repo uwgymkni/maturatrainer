@@ -59,8 +59,8 @@ function fig6(){return '<svg viewBox="0 0 300 190" style="max-width:300px;margin
  +tx(66,14,'A',{it:1,fs:12})+tx(186,96,'E',{it:1,fs:12})+tx(254,154,'B',{it:1,fs:12})+tx(140,93,'α',{it:1,fs:12})+tx(6,64,'3 m')+tx(205,190,'2 m')+'</svg>'}
 T1.push({nr:6,title:'Gang',items:[{id:'A6',type:'input',gk:'AG 4.1*',
  q:'Die nachstehende (nicht maßstabgetreue) Abbildung zeigt einen Gang in einem Gebäude. Der Gang hat eine Breite von 3 m bzw. 2 m.<br>Die Strecke AB verläuft durch den Eckpunkt E.'+fig6()+'<b>Aufgabenstellung:</b><br>Stellen Sie unter Verwendung des Winkels α eine Formel zur Berechnung der Länge der Strecke AB auf.',
- fields:[IN('<span class="b6">AB =</span>','',300,'Formel für AB',{text:1,ph:'z. B. 3/sin(α) + …'})],
- grade:a=>{const f=expr((a.v||[])[0],['a'],{'α':'a','alpha':'a'});if(!f)return no('Die Formel kann ich nicht lesen. Beispiel: 3/sin(α) + 2/cos(α)');const T=[{a:0.4},{a:0.7},{a:1.1}];
+ fields:[IN('<span class="b6">AB =</span>','',300,'Formel für AB',{text:1,ph:'mit α'})],
+ grade:a=>{const f=expr((a.v||[])[0],['a'],{'α':'a','alpha':'a'});if(!f)return no('Die Formel kann ich nicht lesen. Verwenden Sie α und setzen Sie Klammern.');const T=[{a:0.4},{a:0.7},{a:1.1}];
    if(sameF(f,V=>3/Math.sin(V.a)+2/Math.cos(V.a),T))return ok('Richtig: AB = 3/sin(α) + 2/cos(α).');if(sameF(f,V=>3/Math.cos(V.a)+2/Math.sin(V.a),T))return no('Sinus und Cosinus vertauscht. Von α aus ist die Gangbreite 3 m die Gegenkathete.');if(sameF(f,V=>3*Math.sin(V.a)+2*Math.cos(V.a),T))return no('Die Strecke ist die Hypotenuse: 3 = AE · sin(α), also AE = 3/sin(α).');return no('Noch nicht. Teilen Sie AB bei E in zwei Stücke.')},
  hints:['AB = AE + EB. Jedes Stück ist Hypotenuse eines rechtwinkeligen Dreiecks.','Im oberen Dreieck liegt 3 m gegenüber von α, im unteren liegt 2 m an α an.'],sol:'AB = '+fr(3,'sin(α)')+' + '+fr(2,'cos(α)'),
  expl:'E teilt AB. Oben: 3 m liegt α gegenüber, AE = 3/sin(α). Unten: Der Winkel bei E zwischen EB und der Waagrechten ist wieder α, die Gangbreite 2 m liegt an ihm an, EB = 2/cos(α).'}]});
@@ -83,7 +83,7 @@ T1.push({nr:7,title:'Lohnsteuer',items:[{id:'A7',type:'mc',gk:'FA 1.4*',grid:tru
 /* 8 */
 T1.push({nr:8,title:'Lineare Funktion',items:[{id:'A8',type:'input',gk:'FA 2.2*',
  q:'Von der linearen Funktion f sind folgende Eigenschaften bekannt:<br>• Die Funktion f hat an der Stelle –4 eine Nullstelle.<br>• Für alle x ∈ ℝ gilt: f(x + 2) = f(x) – 6<br><br><b>Aufgabenstellung:</b><br>Stellen Sie eine Funktionsgleichung von f auf.',
- fields:[IN('<span class="b6">f(x) =</span>','',220,'Term für f(x)',{text:1,ph:'z. B. k·x + d'})],
+ fields:[IN('<span class="b6">f(x) =</span>','',220,'Term für f(x)',{text:1,ph:'z. B. 3,5·x – 8'})],
  grade:a=>{const f=expr((a.v||[])[0],['x']);if(!f)return no('Den Term kann ich nicht lesen.');const T=[{x:0},{x:1},{x:-4}];if(sameF(f,V=>-3*V.x-12,T))return ok('Richtig: f(x) = –3 · x – 12.');if(sameF(f,V=>-6*V.x-24,T))return no('Die –6 gilt für 2 Schritte. Pro Schritt sind es –3.');if(sameF(f,V=>-3*V.x+12,T))return no('Die Steigung stimmt. Prüfen Sie f(–4) = 0.');return no('Noch nicht.')},
  hints:['2 Schritte nach rechts bringen –6, ein Schritt also –3.','f(–4) = 0: –3 · (–4) + d = 0.'],sol:'f(x) = –3 · x – 12',expl:'k = –6 : 2 = –3. Aus f(–4) = 12 + d = 0 folgt d = –12.'}]});
 
@@ -107,8 +107,8 @@ T1.push({nr:10,title:'Argument einer quadratischen Funktion',items:[{id:'A10',ty
 function fig11(){const pl=P({W:300,H:220,x0:-0.6,x1:4.6,y0:-0.3,y1:4.2,l:16,r:10,t:10,b:18});return '<svg viewBox="0 0 300 220" style="max-width:300px;margin:10px auto" role="img" aria-label="Graph einer Exponentialfunktion durch P">'+'<line x1="'+pl.sx(-0.5)+'" y1="'+pl.sy(0)+'" x2="'+pl.sx(4.5)+'" y2="'+pl.sy(0)+'" stroke="'+INK+'"/><line x1="'+pl.sx(0)+'" y1="'+pl.sy(-0.2)+'" x2="'+pl.sx(0)+'" y2="'+pl.sy(4.1)+'" stroke="'+INK+'"/><path d="'+pl.path(x=>0.7*Math.pow(1.6,x),-0.5,4.3)+'" fill="none" stroke="'+INK+'" stroke-width="2"/><line x1="'+pl.sx(0)+'" y1="'+pl.sy(0.7*4.096)+'" x2="'+pl.sx(3)+'" y2="'+pl.sy(0.7*4.096)+'" stroke="'+INK+'" stroke-dasharray="4 4"/><line x1="'+pl.sx(3)+'" y1="'+pl.sy(0)+'" x2="'+pl.sx(3)+'" y2="'+pl.sy(0.7*4.096)+'" stroke="'+INK+'" stroke-dasharray="4 4"/><circle cx="'+pl.sx(3)+'" cy="'+pl.sy(0.7*4.096)+'" r="3.5" fill="'+INK+'"/>'+tx(pl.sx(3)-12,pl.sy(2.87)-6,'P',{it:1,fs:12})+tx(pl.sx(0)-4,pl.sy(2.87)+4,'c',{it:1,a:'end',fs:12})+tx(pl.sx(3),pl.sy(0)+13,'3',{a:'middle'})+tx(pl.sx(4),pl.sy(3.3),'f',{it:1,fs:12})+'</svg>'}
 T1.push({nr:11,title:'Exponentialfunktion',items:[{id:'A11',type:'input',gk:'FA 5.1*',
  q:'In der nachstehenden Abbildung ist der Graph einer Exponentialfunktion f mit f(x) = a · b<sup>x</sup> mit a, b ∈ ℝ<sup>+</sup> dargestellt. Der Punkt P = (3 | c) mit c ∈ ℝ<sup>+</sup> liegt auf dem Graphen von f.'+fig11()+'<b>Aufgabenstellung:</b><br>Vervollständigen Sie unter Verwendung von a und c die nachstehende Gleichung der Funktion f.<div class="formula">f(x) = a · ( ▢ )<sup>x</sup></div>',
- fields:[IN('<span class="b6">Basis b =</span>','',220,'Basis',{text:1,ph:'z. B. (c/a)^(1/3)'})],
- grade:a=>{const f=expr((a.v||[])[0],['a','c']);if(!f)return no('Den Term kann ich nicht lesen. Beispiel: (c/a)^(1/3)');const T=[{a:2,c:16},{a:0.5,c:3},{a:3,c:5}];if(sameF(f,V=>Math.cbrt(V.c/V.a),T))return ok('Richtig: b = ∛(c/a).');if(sameF(f,V=>V.c/V.a,T))return no('c/a ist b³. Ziehen Sie noch die dritte Wurzel.');if(sameF(f,V=>Math.cbrt(V.c),T))return no('Der Faktor a fehlt: a · b³ = c.');return no('Noch nicht.')},
+ fields:[IN('<span class="b6">Basis b =</span>','',220,'Basis',{text:1,ph:'mit a und c'})],
+ grade:a=>{const f=expr((a.v||[])[0],['a','c']);if(!f)return no('Den Term kann ich nicht lesen. Verwenden Sie a und c. Hoch schreiben Sie mit ^.');const T=[{a:2,c:16},{a:0.5,c:3},{a:3,c:5}];if(sameF(f,V=>Math.cbrt(V.c/V.a),T))return ok('Richtig: b = ∛(c/a).');if(sameF(f,V=>V.c/V.a,T))return no('c/a ist b³. Ziehen Sie noch die dritte Wurzel.');if(sameF(f,V=>Math.cbrt(V.c),T))return no('Der Faktor a fehlt: a · b³ = c.');return no('Noch nicht.')},
  hints:['f(3) = a · b<sup>3</sup> = c.'],sol:'f(x) = a · ('+sqrt('<sup>3</sup>c/a')+')<sup>x</sup> = a · (c/a)<sup>x/3</sup>',
  expl:'P liegt auf dem Graphen: a · b<sup>3</sup> = c. Also b<sup>3</sup> = c/a und b = ∛(c/a).'}]});
 
@@ -211,7 +211,7 @@ T1.push({nr:20,title:'Tageshöchsttemperaturen',items:[{id:'A20',gk:'WS 1.2*',
 /* 21 */
 T1.push({nr:21,title:'Arithmetisches Mittel',items:[{id:'A21',type:'input',gk:'WS 1.4*',
  q:'Gegeben ist eine Datenliste x<sub>1</sub>, x<sub>2</sub>, …, x<sub>6</sub> mit dem arithmetischen Mittel a.<br>Diese Datenliste wird um 4 Werte erweitert, sodass eine neue Datenliste x<sub>1</sub>, …, x<sub>10</sub> mit dem arithmetischen Mittel b entsteht.<br><br><b>Aufgabenstellung:</b><br>Geben Sie mithilfe von a und b eine in jedem Fall gültige Formel zur Berechnung der nachstehenden Summe an.',
- fields:[IN('<span class="b6">x<sub>7</sub> + x<sub>8</sub> + x<sub>9</sub> + x<sub>10</sub> =</span>','',200,'Formel',{text:1,ph:'z. B. 10·b – …'})],
+ fields:[IN('<span class="b6">x<sub>7</sub> + x<sub>8</sub> + x<sub>9</sub> + x<sub>10</sub> =</span>','',200,'Formel',{text:1,ph:'mit a und b'})],
  grade:a=>{const f=expr((a.v||[])[0],['a','b']);if(!f)return no('Die Formel kann ich nicht lesen.');const T=[{a:3,b:5},{a:7,b:2},{a:1.5,b:4}];if(sameF(f,V=>10*V.b-6*V.a,T))return ok('Richtig: 10 · b – 6 · a.');if(sameF(f,V=>4*(V.b-V.a),T)||sameF(f,V=>V.b-V.a,T))return no('Mittelwerte darf man nicht einfach abziehen. Rechnen Sie mit den Summen.');return no('Noch nicht.')},
  hints:['Summe = Mittel · Anzahl.'],sol:'x<sub>7</sub> + x<sub>8</sub> + x<sub>9</sub> + x<sub>10</sub> = 10 · b – 6 · a',expl:'Alle zehn Werte haben die Summe 10 · b, die ersten sechs die Summe 6 · a. Die Differenz ist die Summe der vier neuen Werte.'}]});
 
@@ -225,14 +225,14 @@ T1.push({nr:22,title:'Würfel',items:[{id:'A22',type:'input',gk:'WS 2.2*',
 /* 23 */
 T1.push({nr:23,title:'Wahrscheinlichkeitsverteilung einer Zufallsvariablen',items:[{id:'A23',type:'input',gk:'WS 3.1*',
  q:'In der nachstehenden Tabelle ist die Wahrscheinlichkeitsverteilung einer Zufallsvariablen X angegeben, die nur 0, 1, 2, 3 oder 4 als Wert annehmen kann.<table class="tbl"><tr><th>k</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>P(X = k)</th><td>'+fr(1,16)+'</td><td>'+fr(4,16)+'</td><td>?</td><td>'+fr(4,16)+'</td><td>'+fr(1,16)+'</td></tr></table><b>Aufgabenstellung:</b><br>Tragen Sie in der obigen Tabelle den fehlenden Wert ein.',
- fields:[IN('<span class="b6">P(X = 2) =</span>','',110,'fehlender Wert',{ph:'z. B. 6/16'})],
+ fields:[IN('<span class="b6">P(X = 2) =</span>','',110,'fehlender Wert',{ph:'z. B. 3/7'})],
  grade:a=>{const s=String((a.v||[])[0]||'').replace(/\s/g,'');const m=s.match(/^(\d+(?:[.,]\d+)?)\/(\d+(?:[.,]\d+)?)$/);const v=m?num(m[1])/num(m[2]):num(s);if(isNaN(v))return no('Noch kein Wert eingetragen.');if(Math.abs(v-0.375)<1e-6)return ok('Richtig: 6/16.');return no('Noch nicht. Alle Wahrscheinlichkeiten zusammen ergeben 1.')},
  hints:['Summe aller Wahrscheinlichkeiten: 1 = 16/16.'],sol:'P(X = 2) = '+fr(6,16),expl:'1 – (1 + 4 + 4 + 1)/16 = 6/16. Das ist die Binomialverteilung mit n = 4 und p = 0,5.'}]});
 
 /* 24 */
 T1.push({nr:24,title:'Versuchsreihe',items:[{id:'A24',type:'input',gk:'WS 3.2',
  q:'In einer Versuchsreihe wird ein bestimmter Versuch 20-mal durchgeführt. Jeder einzelne Versuch führt dabei, unabhängig von allen anderen Versuchen, mit der gleichen Wahrscheinlichkeit p zum Erfolg.<br>Gesucht ist ein Ausdruck, mit dem die Wahrscheinlichkeit, dass genau ein Versuch in einer solchen Versuchsreihe zum Erfolg führt, berechnet werden kann.<br><br><b>Aufgabenstellung:</b><br>Stellen Sie unter Verwendung von p einen Ausdruck auf, mit dem diese Wahrscheinlichkeit berechnet werden kann.',
- fields:[IN('<span class="b6">P =</span>','',240,'Ausdruck',{text:1,ph:'z. B. 20·p·(1 – p)^19'})],
+ fields:[IN('<span class="b6">P =</span>','',240,'Ausdruck',{text:1,ph:'mit p'})],
  grade:a=>{const f=expr((a.v||[])[0],['p']);if(!f)return no('Den Ausdruck kann ich nicht lesen.');const T=[{p:0.1},{p:0.3},{p:0.55}];if(sameF(f,V=>20*V.p*Math.pow(1-V.p,19),T))return ok('Richtig: 20 · p · (1 – p)<sup>19</sup>.');if(sameF(f,V=>V.p*Math.pow(1-V.p,19),T))return no('Das ist eine einzelne Reihenfolge. Der Erfolg kann bei jedem der 20 Versuche kommen.');return no('Noch nicht.')},
  hints:['Ein Erfolg, 19 Misserfolge.','Der Erfolg kann bei jedem der 20 Versuche liegen.'],sol:'20 · p · (1 – p)<sup>19</sup>',expl:'Eine bestimmte Reihenfolge hat die Wahrscheinlichkeit p · (1 – p)<sup>19</sup>. Es gibt '+binom(20,1)+' = 20 Stellen für den Erfolg.'}]});
 
@@ -273,7 +273,7 @@ T2.push({nr:25,teil:2,title:'Garten',intro:'',items:[
  expl:'Nach unten offen heißt a < 0. Der Scheitel liegt bei (0 | b) über der x-Achse, also b > 0.',
  walk:()=>[{t:'Ablesen',html:'<h3>Form und Scheitel</h3><p>Nach unten geöffnet: a &lt; 0. Der höchste Punkt liegt auf der senkrechten Achse bei f(0) = b, und der ist positiv.</p><button class="btn sec sm" data-replay>Nochmal</button>',
   fig:el=>{const pl=P({W:640,H:300,x0:-4,x1:4,y0:-0.6,y1:4,l:40,r:16,t:16,b:30});const go=()=>anim(1600,k=>{let s=pl.axes([-3,-2,-1,1,2,3],[1,2,3],'x','f(x)')+'<path d="'+pl.path(f25,-3,-3+6*k)+'" fill="none" stroke="'+CY+'" stroke-width="3"/>';if(k>0.6)s+='<circle cx="'+pl.sx(0)+'" cy="'+pl.sy(3.2)+'" r="7" fill="'+AM+'"/>'+T(pl.sx(0)+12,pl.sy(3.2)-8,'(0 | b), b > 0',AM,{w:700});if(k>0.85)s+=T(pl.sx(2.2),pl.sy(2.6),'nach unten offen: a < 0',NE);el.innerHTML=SV('Parabel mit Scheitel',s)});go();return go}}]},
-{id:'25a2',label:'a2',type:'open',gk:'AN 4.3*',rows:2,sym:true,ph:'z. B. c = 1/6 · ∫ …',
+{id:'25a2',label:'a2',type:'open',gk:'AN 4.3*',rows:2,sym:true,ph:'Formel mit f …',
  q:'Dieses Blumenbeet soll so umgestaltet werden, dass es die Form eines Rechtecks mit der Länge 6 m und der Breite c (in m) hat (siehe nachstehende Abbildung). Der Flächeninhalt des Blumenbeets soll durch die Umgestaltung nicht verändert werden.'+q25a(true)+'<b>2)</b> Stellen Sie mithilfe von f eine Formel zur Berechnung von c auf.',
  rub:{min:3,need:2,crit:[{t:'Fläche als Integral von –3 bis 3',any:[/∫|integral/i]},{t:'durch die Länge 6 geteilt',any:[/\/\s*6|:\s*6|1\s*\/\s*6|⅙|\/\s*\(\s*3\s*-\s*\(?\s*-\s*3/]}],
   flags:[{re:/\/\s*3(?!\d)/,msg:'Die Länge des Rechtecks ist 6 m, nicht 3 m.'}]},
@@ -324,13 +324,13 @@ T2.push({nr:26,teil:2,title:'Wirkstoffe',intro:'Wirkstoffe werden im menschliche
    if(k>0.6)s+=T(pl.sx(13)+8,pl.sy(22.5)+4,'22,5 mg > 20 mg',WH,{fs:13,w:700});el.innerHTML=SV('Wirkstoffmenge halbiert sich alle 2 Stunden',s)});go();return go}}]},
 {id:'26b1',label:'b1',type:'input',gk:'AN 1.3*',
  q:'Frau Egger bekommt zum Zeitpunkt t = 0 den Wirkstoff B verabreicht.<br>Die reelle Funktion m<sub>B</sub> mit m<sub>B</sub>(t) = 1,019 · t · e<sup>–0,025 · t</sup> beschreibt modellhaft die Menge des Wirkstoffs B in Frau Eggers Körper in Abhängigkeit von der Zeit (t in min, m<sub>B</sub>(t) in mg).<br>Ab dem Zeitpunkt t = 240 min kann die Menge des Wirkstoffs B in Frau Eggers Körper in Abhängigkeit von der Zeit t modellhaft durch die lineare Funktion f beschrieben werden (t in min, f(t) in mg).<br>Die Funktionen m<sub>B</sub> und f haben an der Stelle t = 240 min den gleichen Funktionswert und die gleiche Steigung.<br><br><b>1)</b> Stellen Sie eine Funktionsgleichung von f auf.',
- fields:[IN('<span class="b6">f(t) =</span>','',240,'Term für f(t)',{text:1,ph:'z. B. -0,0126·t + …'})],
+ fields:[IN('<span class="b6">f(t) =</span>','',240,'Term für f(t)',{text:1,ph:'z. B. 2,5·t – 8'})],
  grade:a=>{const f=expr(String((a.v||[])[0]||'').replace(/(\d),(\d)/g,'$1.$2'),['t']);if(!f)return no('Den Term kann ich nicht lesen.');const g=t=>-0.0126292*t+3.637222;const okk=[240,300,400].every(t=>Math.abs(f({t})-g(t))<=0.012);if(okk)return ok('Richtig: f(t) ≈ –0,0126 · t + 3,637.');
    if([240,300].every(t=>Math.abs(f({t})-(-0.0126292*t))<=0.01))return no('Der Achsenabschnitt fehlt. f muss bei 240 den Wert m<sub>B</sub>(240) ≈ 0,606 haben.');return no('Noch nicht. k = m<sub>B</sub>′(240), d aus f(240) = m<sub>B</sub>(240).')},
  hints:['Steigung: k = m<sub>B</sub>′(240).','Gleicher Wert: k · 240 + d = m<sub>B</sub>(240).'],sol:'f(t) ≈ –0,0126 · t + 3,6372',
  expl:'f ist die Tangente an m<sub>B</sub> bei 240. m<sub>B</sub>(240) ≈ 0,6062 und m<sub>B</sub>′(240) ≈ –0,01263. Aus –0,01263 · 240 + d = 0,6062 folgt d ≈ 3,6372.',
  walk:()=>[{t:'Mit GeoGebra',html:'<h3>Tangente bei 240</h3>'+CASBTN,fig:casStep([['m(t) := 1.019 t exp(-0.025 t)',''],['m(240)','0.6062'],['m\'(240)','-0.01263'],['Tangente(240, m)','y = -0.01263t + 3.6372']],['Funktion definieren.','Gleicher Funktionswert bei 240.','Gleiche Steigung bei 240.','GeoGebra liefert die Tangente direkt: das ist f.'])}]},
-{id:'26c1',label:'c1',type:'open',gk:'WS 3.2*',rows:3,ph:'z. B. Die Wahrscheinlichkeit, dass …',
+{id:'26c1',label:'c1',type:'open',gk:'WS 3.2*',rows:3,ph:'Ein ganzer Satz …',
  q:'Die Wahrscheinlichkeit, dass nach der Einnahme des Wirkstoffs C Übelkeit als Nebenwirkung auftritt, beträgt 14 %.<br>Es werden n Personen, die den Wirkstoff C eingenommen haben, nach dem Zufallsprinzip ausgewählt. Die Anzahl derjenigen Personen, bei denen Übelkeit als Nebenwirkung auftritt, wird als binomialverteilt angenommen.<br><br><b>1)</b> Interpretieren Sie die nachstehende Ungleichung im gegebenen Sachzusammenhang.<div class="formula">1 – 0,86<sup>n</sup> ≥ 0,90</div>',
  rub:{min:8,need:2,crit:[{t:'bei mindestens einer der n Personen tritt Übelkeit auf',any:[/mindestens\s*(einer|eine|1)\b/i,/nicht\s*bei\s*allen\s*keine/i]},{t:'Wahrscheinlichkeit mindestens 90 %',all:[/90|0[,.]9/],any:[/mindestens|zumindest|größer|≥|>=|nicht\s*weniger/i]}],
   flags:[{re:/genau\s*(einer|eine|1)\b/i,msg:'1 – 0,86ⁿ ist das Gegenereignis von „niemand“, also „mindestens eine Person“, nicht „genau eine“.'}]},
