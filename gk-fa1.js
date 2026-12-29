@@ -55,7 +55,7 @@ function eigensch(fig,ctl){let e='frei',tv=6;const w=Math.PI/11,f=t=>1-6*Math.co
   GKUTIL.play(fig,ctl,(Q,done)=>{wahl('frei');Q.tween(4200,k=>set(24*k),()=>{const L=['mono','ext','wend','null','frei'];let i=0;const nx=()=>{if(i>=L.length){done();return}wahl(L[i++]);Q.wait(1700,nx)};nx()})})}
 
 /* ---------------------------------------------------------------- Formel: Welche Größe läuft? (FA 1.2) */
-function formtyp(fig,ctl){const HI='var(--am)',P=Math.PI;
+function formtyp(fig,ctl){const HI='#ffb547',P=Math.PI;
   const F=[{n:'Kegel',f:v=>'V=\\tfrac{1}{3}\\cdot '+(v==='r'?H('r^2'):'r^2')+'\\cdot\\pi\\cdot '+(v==='h'?H('h'):'h'),y:'V in cm³',
      v:{h:['h','Höhe h',12,x=>P*9*x/3,340,'linear, sogar direkt proportional','$h$ ist ein Faktor. Doppeltes $h$, doppeltes $V$.',2,'r = 3 cm fest'],r:['r','Radius r',6,x=>P*x*x*9/3,340,'quadratisch','$r$ steht im Quadrat. Doppeltes $r$, viermal so großes $V$.',2,'h = 9 cm fest']}},
     {n:'Fahrzeit',f:v=>'t=\\frac{'+(v==='s'?H('s'):'s')+'}{'+(v==='v'?H('v'):'v')+'}',y:'t in h',

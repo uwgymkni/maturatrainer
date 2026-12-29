@@ -100,7 +100,7 @@ function gerade(fig,ctl){let t=1,h='keine';const Pp=[1,1],gv=[2,1],o={x0:-4,x1:9
     let help='';
     if(h!=='keine'){const [,Q,v]=H[h];s+=line(Q,v,h==='ident'?AM:'#7F8CA6',h==='ident'?3:2,h==='ident'?'9 7':'');s+='</g>';s+='<circle cx="'+sx(Q[0])+'" cy="'+sy(Q[1])+'" r="5" fill="'+TX3+'"/>'+T(sx(Q[0])+8,sy(Q[1])-8,'Q',{c:TX3,s:13,f:'Schibsted Grotesk',w:700})+arw(sx(Q[0]),sy(Q[1]),sx(Q[0]+v[0]),sy(Q[1]+v[1]),'#7F8CA6',2.2);
       if(h==='schneid')s+='<circle cx="'+sx(5)+'" cy="'+sy(3)+'" r="8" fill="none" stroke="'+AM+'" stroke-width="2.6"/>'+T(sx(5)+12,sy(3)+18,'S = (5 | 3)',{c:AM,s:12,w:700})}else s+='</g>';
-    for(let k=-1;k<=3;k++){const Z=[Pp[0]+k*gv[0],Pp[1]+k*gv[1]];if(Z[0]>o.x1)continue;s+='<circle cx="'+sx(Z[0])+'" cy="'+sy(Z[1])+'" r="3" fill="'+NE+'"/>'+T(sx(Z[0])+2,sy(Z[1])+17,'t='+k,{c:TX3,s:10})}
+    for(let k=-1;k<=3;k++){const Z=[Pp[0]+k*gv[0],Pp[1]+k*gv[1]];if(Z[0]>o.x1)continue;s+='<circle cx="'+sx(Z[0])+'" cy="'+sy(Z[1])+'" r="3" fill="'+NE+'"/>'+T(sx(Z[0])+2,sy(Z[1])+17,'t='+String(k).replace('-','−'),{c:TX3,s:10})}
     s+=arw(sx(Pp[0]),sy(Pp[1]),sx(Pp[0]+gv[0]),sy(Pp[1]+gv[1]),CY,3.2)+T(sx(Pp[0])-8,sy(Pp[1])-8,'P',{a:'end',c:NE,s:14,f:'Schibsted Grotesk',w:700})+VL(sx(Pp[0]+gv[0]/2)-6,sy(Pp[1]+gv[1]/2)-12,'g',CY);
     s+='<circle cx="'+sx(X[0])+'" cy="'+sy(X[1])+'" r="7" fill="'+AM+'"/>'+T(sx(X[0])+10,sy(X[1])-10,'X',{c:AM,s:14,f:'Schibsted Grotesk',w:700});
     fig.innerHTML=s+'</svg>';GKUTIL.st(fig,{t,h});

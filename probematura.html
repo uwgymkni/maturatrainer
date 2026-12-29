@@ -69,7 +69,7 @@ h2{margin:0;font:700 30px/1.15 'Schibsted Grotesk',sans-serif}
 .part-h .q{flex:1 1 460px;min-width:0}
 .part-h .pid{font:700 15px 'Schibsted Grotesk',monospace;color:var(--amt)}
 .paperq{background:var(--paper);color:var(--ink);border-radius:14px;padding:20px 24px;margin-top:12px;font-size:15px}
-.paperq svg{max-width:100%;height:auto;display:block}
+.paperq svg{max-width:100%;height:auto;display:block}.wbtns button[aria-pressed="true"]{background:var(--ink)!important;color:#fff!important}.paperq .btn.sec{background:none;border-color:#a9a894;color:var(--ink)}
 .pmark{font:12px 'Schibsted Grotesk',monospace;color:#5C6478;float:right;margin-left:12px}
 #resultBox{scroll-margin-top:70px}.ans{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .inp{font:17px 'Schibsted Grotesk',monospace;padding:8px 12px;border-radius:9px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);min-height:46px;width:160px}
@@ -281,8 +281,8 @@ const sqrt=s=>'√<span style="border-top:1.3px solid currentColor;padding:0 1px
 function P(o){const W=o.W,H=o.H,l=o.l||46,r=o.r||16,t=o.t||16,b=o.b||34;const sx=x=>l+(x-o.x0)/(o.x1-o.x0)*(W-l-r),sy=y=>H-b-(y-o.y0)/(o.y1-o.y0)*(H-t-b);
   return {W,H,l,r,t,b,sx,sy,axes(xs,ys,xl,yl,light){const c=light?'#1F2A44':'#AEB9CC',g=light?'rgba(31,42,68,.12)':'#141C2B';let s='';
     const ax=Math.min(H-b,Math.max(t,sy(0))),ay=Math.max(l,Math.min(W-r,sx(0)));
-    xs.forEach(v=>{s+='<line x1="'+sx(v)+'" y1="'+t+'" x2="'+sx(v)+'" y2="'+(H-b)+'" stroke="'+g+'"/><text x="'+sx(v)+'" y="'+(ax+16)+'" fill="'+c+'" font-size="11" font-family="Schibsted Grotesk" text-anchor="middle">'+(v?String(v).replace('.',','):'')+'</text>'});
-    ys.forEach(v=>{s+='<line x1="'+l+'" y1="'+sy(v)+'" x2="'+(W-r)+'" y2="'+sy(v)+'" stroke="'+g+'"/><text x="'+(ay-6)+'" y="'+(sy(v)+4)+'" fill="'+c+'" font-size="11" font-family="Schibsted Grotesk" text-anchor="end">'+(v?String(v).replace('.',','):'')+'</text>'});
+    xs.forEach(v=>{s+='<line x1="'+sx(v)+'" y1="'+t+'" x2="'+sx(v)+'" y2="'+(H-b)+'" stroke="'+g+'"/><text x="'+sx(v)+'" y="'+(ax+16)+'" fill="'+c+'" font-size="11" font-family="Schibsted Grotesk" text-anchor="middle">'+(v?String(v).replace('.',',').replace('-','−'):'')+'</text>'});
+    ys.forEach(v=>{s+='<line x1="'+l+'" y1="'+sy(v)+'" x2="'+(W-r)+'" y2="'+sy(v)+'" stroke="'+g+'"/><text x="'+(ay-6)+'" y="'+(sy(v)+4)+'" fill="'+c+'" font-size="11" font-family="Schibsted Grotesk" text-anchor="end">'+(v?String(v).replace('.',',').replace('-','−'):'')+'</text>'});
     s+='<line x1="'+l+'" y1="'+ax+'" x2="'+(W-r)+'" y2="'+ax+'" stroke="'+c+'" stroke-width="1.5"/><line x1="'+ay+'" y1="'+(H-b)+'" x2="'+ay+'" y2="'+t+'" stroke="'+c+'" stroke-width="1.5"/>';
     if(xl)s+='<text x="'+(W-r)+'" y="'+(ax-8)+'" fill="'+c+'" font-size="12" font-family="Schibsted Grotesk" text-anchor="end">'+xl+'</text>';if(yl)s+='<text x="'+(ay+8)+'" y="'+(t+12)+'" fill="'+c+'" font-size="12" font-family="Schibsted Grotesk">'+yl+'</text>';return s},
     path(f,a,bb,n){let d='';n=n||160;for(let i=0;i<=n;i++){const x=a+(bb-a)*i/n;d+=(i?'L':'M')+sx(x).toFixed(1)+' '+sy(f(x)).toFixed(1)}return d},
@@ -292,12 +292,13 @@ function fly(svg,pl,f,a,b,ms,id){const ball=svg.querySelector('#'+id),trail=svg.
     pts.push(pl.sx(x).toFixed(1)+' '+pl.sy(f(x)).toFixed(1));if(trail)trail.setAttribute('d','M'+pts.join(' L'));if(k<1&&document.body.contains(ball))requestAnimationFrame(step)};requestAnimationFrame(step)}
 function anim(ms,fn){let st=null,id=0;const step=ts=>{if(!st)st=ts;const k=RM?1:Math.min(1,(ts-st)/ms);fn(k);if(k<1)id=requestAnimationFrame(step)};id=requestAnimationFrame(step);return ()=>cancelAnimationFrame(id)}
 function num(s){s=String(s==null?'':s).trim().replace(/\s/g,'').replace(/%$/,'').replace(/,/g,'.').replace(/−/g,'-');const m=s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);if(m)return parseFloat(m[1])/parseFloat(m[2]);return s===''?NaN:Number(s)}
-function expr(s,vars,alias){s=String(s||'').replace(/\s/g,'').replace(/,/g,'.').replace(/[·×]/g,'*').replace(/[−–]/g,'-').replace(/:/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/π/g,'pi');
+function expr(s,vars,alias){s=String(s||'').replace(/\s/g,'').replace(/,/g,'.').replace(/[·×]/g,'*').replace(/[−–]/g,'-').replace(/:/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/π/g,'pi').replace(/ℯ/g,'e').replace(/√\(/g,'sqrt(').replace(/√(\d+(?:\.\d+)?|[a-z])/gi,'sqrt($1)');
   Object.keys(alias||{}).forEach(k=>{s=s.split(k).join(alias[k])});s=s.toLowerCase();
-  const toks=s.match(/[a-z]+|\d+(?:\.\d+)?|[()+\-*/^]/g);if(!toks||toks.join('')!==s)return null;
-  const fn={sin:'Math.sin',cos:'Math.cos',tan:'Math.tan',sqrt:'Math.sqrt',pi:'Math.PI',arctan:'Math.atan',atan:'Math.atan',arcsin:'Math.asin',asin:'Math.asin',arccos:'Math.acos',acos:'Math.acos',ln:'Math.log',exp:'Math.exp'};let out=[],prev=null;
-  for(const t of toks){let cur;if(/^[a-z]+$/.test(t)){if(fn[t])cur=fn[t];else if(vars.includes(t))cur='V.'+t;else return null}else if(t==='^')cur='**';else if(t==='-'&&(prev===null||prev==='('||['+','-','*','/','**','(-1)*'].includes(prev)))cur='(-1)*';else cur=t;
-    const isVal=x=>x&&(/^[\d.]/.test(x)||x.startsWith('V.')||x==='Math.PI'||x===')');const isStart=x=>/^[\d.]/.test(x)||x.startsWith('V.')||x.startsWith('Math.')||x==='(';
+  const fn={sin:'Math.sin',cos:'Math.cos',tan:'Math.tan',sqrt:'Math.sqrt',pi:'Math.PI',arctan:'Math.atan',atan:'Math.atan',arcsin:'Math.asin',asin:'Math.asin',arccos:'Math.acos',acos:'Math.acos',ln:'Math.log',exp:'Math.exp'};if(!vars.includes('e'))fn.e='Math.E';
+  s=s.replace(/[a-z]+/g,w=>fn[w]||vars.includes(w)||![...w].every(c=>vars.includes(c)||fn[c])?w:[...w].join('*'));
+  const toks=s.match(/[a-z]+|\d+(?:\.\d+)?|[()+\-*/^]/g);if(!toks||toks.join('')!==s)return null;let out=[],prev=null;
+  for(const t of toks){let cur;if(/^[a-z]+$/.test(t)){if(fn[t])cur=fn[t];else if(vars.includes(t))cur='V.'+t;else return null}else if(t==='^')cur='**';else if(t==='-'&&(prev===null||prev==='('||['+','-','*','/','**','(-1)*'].includes(prev)))cur=prev==='**'?'-':'(-1)*';else cur=t;
+    const isVal=x=>x&&(/^[\d.]/.test(x)||x.startsWith('V.')||x==='Math.PI'||x==='Math.E'||x===')');const isStart=x=>/^[\d.]/.test(x)||x.startsWith('V.')||x.startsWith('Math.')||x==='(';
     if(isVal(prev)&&isStart(cur))out.push('*');out.push(cur);prev=cur}
   try{const f=new Function('V','return ('+out.join('')+');');return V=>{const r=f(V);return typeof r==='number'&&isFinite(r)?r:NaN}}catch(e){return null}}
 return {RM,fmt,fr,X,vec,sqrt,P,fly,anim,num,expr,LB:'<span class="ov">L</span>'};
@@ -354,7 +355,7 @@ const svgPt=(svg,e)=>{const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal
 function dragOn(svg,lock,fn){if(lock)return;svg.style.cursor='crosshair';svg.style.touchAction='none';svg.onpointerdown=e=>{e.preventDefault();svg.setPointerCapture(e.pointerId);fn(svgPt(svg,e));svg.onpointermove=ev=>fn(svgPt(svg,ev))};svg.onpointerup=()=>{svg.onpointermove=null}}
 const ggbView=(lines,line)=>'<div class="ggb"><div class="hd">CAS</div>'+lines.map((l,i)=>'<div class="ln"><div class="n">'+(i+1)+'</div><div class="c">'+(i<line?l[0]+(l[1]?'<div class="out">→ '+l[1]+'</div>':''):i===line?'<span class="typ" data-s="'+l[0].replace(/"/g,'&quot;')+'"></span><span class="caret"></span>':'')+'</div></div>').join('')+'</div>';
 function typeIn(el){const t=el.querySelector('.typ');if(!t)return;const s=t.dataset.s;let i=0;const go=()=>{if(!document.body.contains(t))return;t.textContent=s.slice(0,i);if(i++<s.length&&!RM)setTimeout(go,26);else t.textContent=s};go()}
-function casStep(lines,notes){return (el,root)=>{let line=0;const draw=()=>{el.innerHTML=ggbView(lines,line);typeIn(el);const n=root.querySelector('.casnote'),b=root.querySelector('.casbtn');if(n)n.innerHTML=notes[Math.min(line,notes.length-1)];if(b){b.disabled=line>=lines.length;b.textContent=line===0?'Eingabe tippen':line>=lines.length?'Fertig':'Nächste Eingabe';b.onclick=()=>{line++;draw()}}};draw()}}
+function casStep(lines,notes){return (el,root)=>{let line=0;const draw=()=>{el.innerHTML=ggbView(lines,line);typeIn(el);const n=root.querySelector('.casnote'),b=root.querySelector('.casbtn');if(n)n.innerHTML=(notes||[])[Math.min(line,(notes||[]).length-1)]||'';if(b){b.disabled=line>=lines.length;b.textContent=line===0?'Eingabe tippen':line>=lines.length?'Fertig':'Nächste Eingabe';b.onclick=()=>{line++;draw()}}};draw()}}
 function handStep(lines){return (el,root)=>{let line=0;const draw=()=>{el.innerHTML='<div style="padding:12px 14px">'+lines.map((l,i)=>'<div class="eqline eq'+(i<=line?' show':'')+'"><span>'+l[0]+'</span><span class="why">'+(l[1]||'')+'</span></div>').join('')+'</div>';const b=root.querySelector('.handbtn');if(b){b.disabled=line>=lines.length-1;b.onclick=()=>{line++;draw()}}const a=root.querySelector('.handall');if(a)a.onclick=()=>{line=lines.length-1;draw()}};draw()}}
 const HANDBTNS='<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri sm handbtn">Nächste Zeile</button><button class="btn sec sm handall">Alles zeigen</button></div>';
 const CASBTN='<p class="casnote"></p><button class="btn pri sm casbtn">Eingabe tippen</button>';
@@ -362,8 +363,8 @@ const binom=(n,k)=>'<span class="cv" style="border-radius:12px"><span>'+n+'</spa
 const expr=OM.expr;
 /* --- Freie Eingabe: Symbolleiste, Formeln mit Integralen, Gleichungen, Vorbewertung --- */
 const SYMS=['∫','²','³','√','π','·','′','≈','<','>','≤','≥'];
-function symBar(root){const bar=document.createElement('div');bar.className='symbar';bar.setAttribute('aria-label','Sonderzeichen einfügen');
-  bar.innerHTML=SYMS.map(c=>'<button type="button" data-s="'+c+'">'+c+'</button>').join('');let last=null;
+function symBar(root,q){const bar=document.createElement('div');bar.className='symbar';bar.setAttribute('aria-label','Sonderzeichen einfügen');
+  bar.innerHTML=SYMS.concat(['α','β','φ'].filter(c=>String(q||'').includes(c))).map(c=>'<button type="button" data-s="'+c+'">'+c+'</button>').join('');let last=null;
   root.addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))last=e.target});
   bar.addEventListener('pointerdown',e=>e.preventDefault());
   bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{const f=last||root.querySelector('input:not([type=range]),textarea');if(!f||f.disabled)return;const s=b.dataset.s,ins=s==='∫'?'∫(;)':s==='√'?'√()':s;
@@ -443,13 +444,30 @@ function loadTerm(id,cb){if(window.TERMDATA[id]){cb();return}
   function fail(){app.innerHTML='<p class="lead" style="padding:56px 0">Die Datei pm-'+id+'.js wurde nicht gefunden. Sie muss im selben Ordner liegen wie diese Seite.</p><a class="btn sec" href="#">Zur Terminliste</a>'}}
 
 /* ---------- Bewertung ---------- */
+/* Zahlenfelder: Einheit hinter der Zahl weg, Punkt als Komma lesen, jede richtige Rundung ab zwei Ziffern gilt, Prozent und Dezimalzahl getrennt */
+const ZRE=/^([-−–]?)\s*(\d[\d\s]*(?:[.,]\d+)*(?:\s*\/\s*\d+)?)\s*(%?)(?:\s*(?:[€°a-zäöüA-ZÄÖÜ][^\d%]*?[²³]?\.?))?$/;
+const zpz=f=>/^\s*%/.test(String(f.suf||'').replace(/<[^>]*>/g,''));
+const zput=(s,f)=>{const m=String(s==null?'':s).trim().match(ZRE);return m?(m[1]?'-':'')+m[2].replace(/\s/g,'')+(zpz(f)?'':m[3]):zterm(s)};
+/* √130000, 4,22·10^7, 360/7 im Zahlenfeld ausrechnen */
+const zterm=s=>{const f=/[\d)][^=]*$/.test(String(s||''))&&/[√^*·\/+²³]/.test(s)?OM.expr(s,[]):null,x=f?f({}):NaN;return isNaN(x)?s:String(+x.toPrecision(12)).replace('.',',')};
+const zrund=s=>{const m=String(s).match(/^(-?)(\d+)[.,](\d+)(%?)$/);if(!m||(m[2]+m[3]).replace(/^0+/,'').length<2)return [s];
+  const d=m[3].length,v=+(m[2]+'.'+m[3]),h=Math.min(.5*10**-d,(v<1?.05:.015)*v),o=[s];for(let i=0;i<=40;i++)o.push(m[1]+(v-h+h*i/20).toFixed(d+4).replace('.',',')+m[4]);return o};
+function zgrade(it,a){const F=it.fields,Z=F.map((f,i)=>!f.text||/^[-−–]?\d[\d\s]*([.,]\d+)?\s*%?$/.test(String((a.v||[])[i]||'').trim())),G=v=>it.grade(Object.assign({},a,{v}));let v=(a.v||[]).map((x,i)=>Z[i]?zput(x,F[i]):x),r=G(v);
+  if(r[0]<1&&v.some((x,i)=>Z[i]&&/\.\d/.test(x))){const w=v.map((x,i)=>Z[i]?String(x).replace(/\.(?=\d+%?$)/,','):x),q=G(w);if(q[0]>r[0]||/^-?0\./.test(v.find((x,i)=>Z[i]&&/\.\d/.test(x)))){r=q;v=w}}
+  if(r[0]<1&&F.length<3&&v.every((x,i)=>Z[i]&&String(x||'').trim())){const L=v.map(zrund);
+    L[0].some(p=>(L[1]||[null]).some(q=>{const g=G(q==null?[p]:[p,q]);if(g[0]>r[0])r=g;return r[0]>=1}))}
+  if(r[0]>=1)for(let i=0;i<F.length;i++){const s=String(v[i]||''),x=parseFloat(s.replace(',','.'));if(!Z[i]||!x||/[%\/]/.test(s))continue;
+    const mal=k=>G(v.map((y,j)=>j===i?String(+(x*k).toPrecision(12)).replace('.',','):y))[0]>=1;
+    if(zpz(F[i])&&mal(100)&&!mal(10)&&!mal(.01))return [0,'Das ist die Dezimalzahl. Vor dem Prozentzeichen steht das Hundertfache.'];
+    if(!zpz(F[i])&&mal(.01)&&!mal(.1)&&!mal(100))return [0,'Das ist die Zahl in Prozent. Schreiben Sie das %-Zeichen dazu oder die Dezimalzahl.']}
+  return r}
 function grade(it,a){a=a||{};
   if(it.type==='mc'){const s=(a.sel||[]).slice().sort((x,y)=>x-y).join(),ok=it.right.slice().sort((x,y)=>x-y).join();if(!(a.sel||[]).length)return [0,'Noch nichts angekreuzt.'];return s===ok?[1,'Richtig.']:((a.sel||[]).length>it.right.length?[0,'Zu viele Kreuze. Es zählt nur die exakte Auswahl.']:[0,it.wrongMsg||'Noch nicht richtig.'])}
   if(it.type==='lueck'){if(it.both){const n=(a.g1===it.ans[0])+(a.g2===it.ans[1]);return [n===2?1:0,n===2?'Beide Lücken richtig.':(a.g1==null&&a.g2==null?'Noch nichts angekreuzt.':n===1?'Eine Lücke stimmt. Hier gibt es den Punkt nur für beide.':'Beide Lücken noch falsch.')]}const p=(a.g1===it.ans[0]?.5:0)+(a.g2===it.ans[1]?.5:0);return [p,p===1?'Beide Lücken richtig.':p===.5?'Eine Lücke richtig: ½ Punkt.':(a.g1==null&&a.g2==null?'Noch nichts angekreuzt.':'Beide Lücken noch falsch.')]}
   if(it.type==='zuord'){const R=it.rows.length,n=it.rows.filter((r,i)=>(a.z||[])[i]===r[1]).length;if(R!==4)return [n===R?1:0,n===R?'Beide Zuordnungen richtig.':n+' von '+R+' Zuordnungen richtig. Den Punkt gibt es nur für alle.'];return [n===4?1:n>=2?.5:0,n+' von 4 Zuordnungen richtig.']}
   if(it.type==='self'){return a.self==null?[0,'Selbst bewerten: Lösung ansehen und vergleichen.',true]:[a.self,'Selbst bewertet: '+fmt(a.self)+' P.']}
   if(it.type==='open'){if(a.self!=null)return [a.self,'Selbst bewertet: '+fmt(a.self)+' P.'];const v=PK.vorb(it.rub,a.text);return [v.pts,v.verdict,true,v]}
-  if(it.fields&&!it.widget&&!(a.v||[]).some(x=>String(x||'').trim()))return [0,'Noch nichts eingetragen.'];return it.grade(a);
+  if(it.fields&&!it.widget&&!(a.v||[]).some(x=>String(x||'').trim()))return [0,'Noch nichts eingetragen.'];return it.type==='input'&&it.fields&&!it.widget?zgrade(it,a):it.grade(a);
 }
 function taskPts(t,A){return t.items.reduce((s,it)=>s+grade(it,A[it.id])[0],0)}
 function taskMax(t){return t.items.length}
@@ -464,7 +482,7 @@ function renderWidget(it,el,A,lock,onch){
   else if(it.type==='zuord'){a.z=a.z||[];el.innerHTML=(it.rows.length===4&&it.opts.length===6?'<div class="aus6"><b>Hinweis zum Format:</b> „4 zu 6“ gibt es bei Ihrer Matura nicht mehr. Dort ordnen Sie zwei Aussagen aus vier Möglichkeiten zu (2 zu 4). Die Aufgabe ist hier im Original belassen.</div>':'')+'<div class="zu"><div>'+it.rows.map((r,i)=>'<div class="zurow"><span style="flex:1">'+r[0]+'</span><select data-i="'+i+'" aria-label="Zuordnung '+(i+1)+'"'+(lock?' disabled':'')+'><option value="">–</option>'+'ABCDEF'.split('').map(c=>'<option'+(a.z[i]===c?' selected':'')+'>'+c+'</option>').join('')+'</select></div>').join('')+'</div><div>'+it.opts.map(o=>'<div class="zurow"><b style="width:20px">'+o[0]+'</b><span>'+o[1]+'</span></div>').join('')+'</div></div>';
     el.querySelectorAll('select').forEach(s=>s.onchange=()=>{a.z[+s.dataset.i]=s.value;ch()})}
   else if(it.type==='input'){el.innerHTML='<div class="ans">'+it.fields.map((f,i)=>'<span style="display:inline-flex;align-items:center;gap:8px">'+(f.pre||'')+'<input class="inp" data-i="'+i+'" style="width:'+(f.w||160)+'px" inputmode="'+(f.text?'text':'decimal')+'" aria-label="'+(f.label||'Antwort')+'"'+(f.ph?' placeholder="'+f.ph+'"':'')+(lock?' disabled':'')+'>'+(f.suf||'')+'</span>').join('')+'</div>';
-    a.v=a.v||[];el.querySelectorAll('input').forEach(inp=>{inp.value=a.v[+inp.dataset.i]||'';inp.oninput=()=>{a.v[+inp.dataset.i]=inp.value;ch()}});if(!lock&&it.fields.some(f=>f.text))el.appendChild(PK.symBar(el));if(it.preview){const pv=document.createElement('div');pv.className='pv';el.appendChild(pv);const up=()=>{pv.innerHTML=it.preview(a.v||[])};el.addEventListener('input',up);up()}}
+    a.v=a.v||[];el.querySelectorAll('input').forEach(inp=>{inp.value=a.v[+inp.dataset.i]||'';inp.oninput=()=>{a.v[+inp.dataset.i]=inp.value;ch()}});if(!lock&&it.fields.some(f=>f.text))el.appendChild(PK.symBar(el,it.q));if(it.preview){const pv=document.createElement('div');pv.className='pv';el.appendChild(pv);const up=()=>{pv.innerHTML=it.preview(a.v||[])};el.addEventListener('input',up);up()}}
   else if(it.type==='self'){el.innerHTML='<textarea class="inp" aria-label="Antwort"'+(lock?' disabled':'')+' placeholder="Antwort hier notieren …"></textarea>';const ta=el.querySelector('textarea');ta.value=a.text||'';ta.oninput=()=>{a.text=ta.value;ch()}}
   else if(it.type==='open'){el.innerHTML='<textarea class="inp" aria-label="Antwort"'+(lock?' disabled':'')+' placeholder="'+(it.ph||'Antwort hier schreiben …')+'" autocapitalize="sentences" spellcheck="true"'+(it.rows?' style="min-height:'+it.rows*28+'px"':'')+'></textarea>';const ta=el.querySelector('textarea');ta.value=a.text||'';ta.oninput=()=>{a.text=ta.value;ch()};if(!lock&&it.sym)el.appendChild(PK.symBar(el))}
   else if(it.widget){it.widget(el,a,()=>ch(),lock)}
@@ -499,7 +517,7 @@ function ueStatI(its){let n=0,ok=0;its.forEach(x=>{const r=ueRes(x.term,x.id);if
 /* Was der Check-in gezeigt hat: Falsches und „Weiß ich nicht“ zählt mit, bis die Station geschafft ist. r: Die Aufgabe steht schon in data.ue.res */
 function mitCi(s,pred){Object.keys(data.ci||{}).forEach(k=>{const c=data.ci[k];if(!c.r&&pred(k)&&(c.p||!(data.gk||{})[k])){s.n++;s.ok+=c.p}});return s}
 function ueItems(P,pred){const o=[];P.forEach(t=>t.its.forEach(x=>{if(pred(x.k))o.push({term:t.term,id:x.id})}));return o}
-function ueStart(list,title){const U=ueData();U.sess={list:list.map(t=>[t.term,t.nr]),i:0,title};ueLeer(U.sess.list);UE.hs={};save(data);location.hash='ueben-run'}
+function ueStart(list,title){const U=ueData();U.sess={list:list.map(t=>[t.term,t.nr]),i:0,title,t:Date.now()};ueLeer(U.sess.list);UE.hs={};save(data);location.hash='ueben-run'}
 function ueLeer(L){const A=ueData().ans;L.forEach(([t,nr])=>{const k=window.TERMDATA[t]&&window.TERMDATA[t].tasks.find(x=>x.nr===nr);if(k&&A[t])k.items.forEach(i=>delete A[t][i.id])})}
 function ueRing(s,size){const r=size/2-3,c=2*Math.PI*r,f=s.n?s.ok/s.n:0;return '<svg class="ue-ring" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" aria-hidden="true"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="rgba(201,210,224,.14)" stroke-width="4"/>'+(s.n?'<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 '+size/2+' '+size/2+')"/>':'')+'</svg>'}
 const ueAcc=s=>s.n?Math.round(100*s.ok/s.n)+' %':'–';
@@ -584,19 +602,19 @@ function renderUeRun(){const U=ueData(),S=U.sess;if(!S||!S.list.length){location
   $('prev').onclick=()=>{S.i--;save(data);renderUeRun()};$('next').onclick=()=>{S.i++;save(data);renderUeRun()};zurAufgabe('ue')}
 const UEHL=['ohne Hilfe','mit Werkzeug','mit Tipp','mit Lösungsweg'];
 function renderUeSum(){const U=ueData(),S=U.sess,H=UH();UE.on=false;let n=0,ok=0,half=0,bad=0,miss=0;const rep={};
-  const rows=S.list.map(([term,nr])=>{const TD=window.TERMDATA[term],t=TD.tasks.find(x=>x.nr===nr);const rs=t.items.map(it=>ueRes(term,it.id));const chk=rs.filter(Boolean);
+  const rows=S.list.map(([term,nr])=>{const TD=window.TERMDATA[term],t=TD.tasks.find(x=>x.nr===nr);const rs=t.items.map(it=>{const r=ueRes(term,it.id);return r&&r.t>=(S.t||0)?r:null});const chk=rs.filter(Boolean);
     n+=chk.length;ok+=chk.reduce((s,r)=>s+r.p,0);chk.forEach(r=>{if(r.p>=1)half+=0;else if(r.p>0)half++;else bad++});miss+=rs.length-chk.length;
     t.items.forEach((it,j)=>{const r=rs[j];if(ueWeakR(r)){const k=gkKey(it.gk);if(H.st[k])rep[k]=(rep[k]||0)+1}});
     const p=chk.length?chk.reduce((s,r)=>s+r.p,0)/t.items.length:null,hl=chk.reduce((m,r)=>Math.max(m,r.h||0),0);
     return '<div class="ue-row"><span class="ue-dot '+(p==null?'':p>=1?'ok':p>0?'half':'no')+'"></span><span style="flex:1">'+t.title+'</span>'+(chk.length?'<span class="ue-hb h'+hl+'">'+UEHL[hl]+'</span>':'<span class="ue-hb">nicht geprüft</span>')+'<span class="b6" style="font-size:12px;color:var(--tx3)">'+(TD.own?'OpenMath, Normalverteilung':TD.date+', Aufgabe '+nr)+'</span></div>'}).join('');
   const tot=n+miss,seg=(v,c)=>tot&&v?'<i class="'+c+'" style="flex:'+v+'"></i>':'';
   const nx=MT2.next(data),okN=n-half-bad,repK=Object.keys(rep).sort((a,b)=>rep[b]-rep[a]).slice(0,3);
-  app.innerHTML='<section style="padding:48px 0 8px"><h1>Geschafft</h1><p class="lead">'+(n?fmt(ok)+' von '+n+' geprüften Punkten richtig.':'Sie haben keine Aufgabe geprüft.')+(miss?' '+miss+' Teilaufgaben haben Sie nicht geprüft.':'')+'</p></section>'+
+  app.innerHTML='<section style="padding:48px 0 8px"><h1>Geschafft</h1><p class="lead">'+(n?fmt(ok)+' von '+n+' geprüften Punkten richtig.':'Sie haben keine Aufgabe geprüft.')+(miss?' '+miss+(miss===1?' Teilaufgabe haben':' Teilaufgaben haben')+' Sie nicht geprüft.':'')+'</p></section>'+
     (tot?'<div class="ue-stack" aria-hidden="true">'+seg(okN,'ok')+seg(half,'half')+seg(bad,'no')+seg(miss,'mi')+'</div><div class="ue-leg"><span><i class="ok"></i>richtig '+okN+'</span><span><i class="half"></i>halb '+half+'</span><span><i class="no"></i>falsch '+bad+'</span><span><i class="mi"></i>nicht geprüft '+miss+'</span></div>':'')+
     '<div class="ue-list">'+rows+'</div>'+
     (repK.length?'<h2 class="ue-sub">Das lohnt sich noch einmal</h2><p class="ue-note">Hier hat es gehakt oder ging nur mit dem Lösungsweg.</p><div class="ue-rep">'+repK.map(k=>wzHTML(k,H.st[k],true)).join('')+'</div>':'')+
     '<div class="pager"><a class="btn sec" href="#ueben">Zur Übersicht</a><button class="btn sec" id="again">Gleiche Aufgaben nochmal</button>'+(nx?'<a class="btn pri" href="grundkompetenzen.html#'+nx.s.s+'-'+nx.n+'">Weiter lernen: '+nx.s.t+'</a>':'')+'</div>';
-  $('again').onclick=()=>{S.i=0;ueLeer(S.list);UE.hs={};save(data);renderUeRun()};window.scrollTo(0,0)}
+  $('again').onclick=()=>{S.i=0;S.t=Date.now();ueLeer(S.list);UE.hs={};save(data);renderUeRun()};window.scrollTo(0,0)}
 
 /* ---------- Mix 2027 ---------- */
 const GORD=['ag1','ag2','ag3','ag4','fa1','fa2','fa3','fa4','fa5','fa6','an1','an2','an3','an4','ws1','ws2','ws3'];
@@ -716,7 +734,7 @@ function ueRec(it,pts,A){if(!REC||!ueAnswered(A[it.id]))return;const tk=T.tasks.
 function festhalten(A){const L=ALLITEMS.filter(it=>!it.entf),an=it=>ueAnswered(A[it.id]),halb=L.filter(it=>it.task.teil===1&&an(it)).length>=12;
   L.forEach(it=>{const leer=!an(it);if(leer&&(it.task.teil===2||!halb))return;const g=leer?[0]:grade(it,A[it.id]);if(it.type==='self'&&(A[it.id]||{}).self==null&&!leer)return;merke(it.srcTerm||T.id,it.srcId||it.id,it.gk,g[0],0)})}
 function showFb(it,A){const nb=$('next');if(nb){nb.classList.add('pri');nb.classList.remove('sec')}if(it.type==='open'){const a=A[it.id]||{},el=$('fb_'+it.id),v=PK.vorb(it.rub,a.text);ueRec(it,a.self!=null?a.self:v.pts,A);el.className='fb';el.innerHTML=PK.vorbHTML(v,it.rub)+(a.self!=null?'<div class="vv ok" style="margin-top:8px">Selbst bestätigt: '+fmt(a.self)+' P.</div>':'');if(a.self==null)toggleSol(it,A,true);return}
-  const g=grade(it,A[it.id]),el=$('fb_'+it.id);if(!(it.type==='self'&&(A[it.id]||{}).self==null))ueRec(it,g[0],A);el.className='fb '+(g[2]?'half':g[0]>=1?'ok':g[0]>0?'half':'no');el.textContent=(it.type==='self'?'':(g[0]>=1?'✓ ':g[0]>0?'½ ':'✗ '))+g[1];if(it.type==='self'&&A[it.id]&&A[it.id].self==null)toggleSol(it,A,true)}
+  const g=grade(it,A[it.id]),el=$('fb_'+it.id);if(!(it.type==='self'&&(A[it.id]||{}).self==null))ueRec(it,g[0],A);el.className='fb '+(g[2]?'half':g[0]>=1?'ok':g[0]>0?'half':'no');el.innerHTML=(it.type==='self'?'':(g[0]>=1?'✓ ':g[0]>0?'½ ':'✗ '))+g[1];if(it.type==='self'&&A[it.id]&&A[it.id].self==null)toggleSol(it,A,true)}
 function toggleSol(it,A,force){const box=$('sol_'+it.id);if(box.innerHTML&&!force){box.innerHTML='';return}
   if(it.erk){erkPanel(it,A,box,force);return}
   box.innerHTML='<div class="solp">'+(it.expl?'<div class="off">Erklärung</div><div style="color:var(--tx)">'+it.expl+'</div>':'')+'<div class="off" style="color:var(--amt);margin-top:14px">Ergebnis</div><div class="lo">'+it.sol+'</div>'+((it.type==='self'||it.type==='open')?'<div style="margin-top:14px;color:var(--tx)">Wie viele Punkte hätten Sie bekommen?</div><div class="selfb">'+[0,1].map(v=>'<button aria-pressed="'+((A[it.id]||{}).self===v)+'" data-v="'+v+'">'+PB(it,A,v)+'</button>').join('')+'</div>'+LH(it,A):'')+'</div>';

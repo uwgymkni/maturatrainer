@@ -7,9 +7,9 @@ data.ca=data.ca||{};data.wv=data.wv||{};
 const FB=key=>(((window.TXT||{}).FB||{})[key])||{};
 /* Etikett: „Matura-Aufgabe“ nur bei Wortlaut und Format des Originals (b.voll). Gekürzte oder umgebaute Fassungen heißen „Nach SRP …“. */
 const isSrp=b=>/^(nach )?SRP /.test(b.src);
-function num(t){t=String(t==null?'':t).replace(/[€°%\s]|cm|kg/g,'').replace(/−|–/g,'-');if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)&&t.length>4)t=t.replace(/\./g,'');t=t.replace(/,/g,'.');
+function num(t){t=String(t==null?'':t).replace(/[€°%\s]|cm|kg/g,'').replace(/−|–/g,'-');t=t.replace(/^[a-z]\w?=/i,'').replace(/^(-?[\d.,/]+)[a-zäöü][a-zäöü\/]*[²³]?$/i,'$1');if(/^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(t)&&t.length>4)t=t.replace(/\./g,'');t=t.replace(/,/g,'.');
   if(/^-?[\d.]+\/-?[\d.]+$/.test(t)){const p=t.split('/');return parseFloat(p[0])/parseFloat(p[1])}return /^-?(\d+\.?\d*|\.\d+)$/.test(t)?parseFloat(t):NaN}
-function val(t,want){const x=num(t);return /%\s*$/.test(String(t).trim())&&Math.abs(want)<1.5?x/100:x}
+function val(t,want){let x=num(t);const p=String(t).trim().match(/^-?\d+\.\d{3}$/);if(p&&Math.abs(+p[0]-want)<Math.abs(x-want))x=+p[0];return /%\s*$/.test(String(t).trim())&&Math.abs(want)<1.5?x/100:x}
 /* Was ist an der Zahl falsch? Zuerst die eigenen Hinweise der Aufgabe, dann die üblichen Verwechslungen. */
 function why(x,f,i,b,own){const w=f[1],tol=f[2]||1e-6;if(isNaN(x))return 'Bitte eine Zahl eintragen.';
   const h=(own||[]).filter(y=>y[0]===i&&Math.abs(y[1]-x)<=Math.max(1e-6,Math.abs(y[1])*.006)).sort((p,q)=>Math.abs(p[1]-x)-Math.abs(q[1]-x))[0];if(h)return h[2];

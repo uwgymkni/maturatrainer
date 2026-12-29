@@ -116,3 +116,6 @@ html.hell .flz ellipse{fill:#C98A2A}
 .v3 .ctl.gross .btn{min-height:54px;min-width:58px;padding:6px 15px;font-size:19px}
 
 @media(max-width:700px){a.gf{grid-template-columns:32px minmax(0,1fr);column-gap:9px;padding-left:10px;padding-right:6px}a.gf .pic{width:32px;height:auto}a.gf .gn{font-size:14px;min-width:0}a.gf .pt{flex-wrap:wrap}a.btn.big,button.btn.big{white-space:normal;max-width:100%;text-align:left;line-height:1.25;padding-top:10px;padding-bottom:10px}}
+/* Rechnungen neben der Abbildung nicht zusammendrücken; Urliste am Handy zum Schieben statt winzig */
+.scn-main.side.v3 .ctlw>.ex{flex:none}
+@media (max-width:760px){.fig:has(>svg[aria-label^="Von der Urliste"]){overflow-x:auto!important;overflow-y:hidden}.fig>svg[aria-label^="Von der Urliste"]{width:660px!important;min-width:660px;max-width:none!important;height:330px!important}}
